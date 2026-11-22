@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102c3d">
+<meta name="description" content="NCERT Class 11 Physics Chapter 11 Section 11.1 Thermodynamics Introduction: interactive energy-conversion lab, macroscopic view, concept predictions, chapter roadmap and worked Exemplar questions.">
+<title>11.1 Introduction | Thermodynamics — NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#193345;--muted:#557080;--line:#d8e5e9;--navy:#102c3d;--teal:#087e87;--tealsoft:#e6f6f5;--heat:#c45c34;--heatsoft:#fff0e6;--work:#7355ae;--worksoft:#f2edfa;--green:#197351;--greensoft:#eaf8ef;--gold:#977019;--goldsoft:#fff8e5;--rad:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.23;letter-spacing:-.025em}h1{font-size:clamp(34px,6vw,54px);margin:11px 0 15px}h2{font-size:clamp(23px,4vw,31px);margin:5px 0 15px}h3{font-size:18px;margin:7px 0 9px}
+p{margin:0 0 13px}p:last-child{margin-bottom:0}
+ul,ol{margin:10px 0;padding-left:23px}li{margin:5px 0}
+a{color:#08718d;text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #efb957;outline-offset:3px}
+sub,sup{font-size:.7em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.24em}sup{top:-.47em}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:10px;background:#fff;color:var(--navy);padding:9px;z-index:80}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:20;background:#f3f7f8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{display:flex;gap:7px;max-width:940px;margin:auto;padding:9px 14px;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;flex:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:800;color:#23566a}
+main{max-width:940px;margin:auto;padding:16px 14px 55px;display:grid;gap:19px;min-width:0}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:clamp(25px,5vw,43px);color:#fff;background:linear-gradient(123deg,#123346 0%,#16546a 58%,#13837f 115%)}
+.hero:before{content:"";position:absolute;right:-93px;top:-105px;width:280px;height:280px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 0 38px #ffffff0c,0 0 0 78px #ffffff0a;z-index:-1}
+.hero p{color:#e3f2f1;max-width:700px}.hero strong{color:#fff}
+.eyebrow{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--teal)}
+.hero .eyebrow{color:#a7f0e7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips span{border:1px solid #ffffff6b;background:#ffffff13;color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:5px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(18px,4vw,29px);min-width:0;box-shadow:0 7px 26px #1b40560a;scroll-margin-top:72px}
+.lead{color:var(--muted);font-size:15px}.mini{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.tile{min-width:0;background:#f8fbfc;border:1px solid var(--line);border-radius:15px;padding:16px}
+.tile h3{margin:0 0 7px}.tile p,.tile li{font-size:14px}
+.tile.heat{background:var(--heatsoft);border-color:#f0d5c6}.tile.work{background:var(--worksoft);border-color:#ded4f1}.tile.teal{background:var(--tealsoft);border-color:#c5e9e6}
+.tag{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}
+.heattext{color:var(--heat)}.worktext{color:var(--work)}.tealtext{color:var(--teal)}
+.callout{border-left:4px solid var(--teal);background:var(--tealsoft);padding:12px 15px;border-radius:0 12px 12px 0;font-size:14px;margin:15px 0}
+.callout.warn{background:var(--goldsoft);border-color:#dca33a}
+.callout.work{background:var(--worksoft);border-color:var(--work)}
+.lab{background:#f7fbfc;border:1px solid var(--line);border-radius:16px;padding:clamp(12px,3vw,19px);margin:16px 0}
+.labhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:11px}
+.labhead strong{font-size:15px}.labhead span{background:var(--tealsoft);color:var(--teal);border:1px solid #c5e8e2;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:850}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.switch button{background:#fff;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 14px;font-size:13px;min-height:44px;font-weight:850}
+.switch button[aria-pressed=true]{background:#0e6270;color:#fff;border-color:#0e6270}
+.fig{margin:13px 0;border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,#fff,#f0f8fa);padding:10px;min-width:0}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;margin-top:9px}
+.control{margin:14px 0}.control label{display:block;font-size:14px;font-weight:750;margin-bottom:5px}
+.control input[type=range]{width:100%;height:36px;accent-color:var(--teal)}
+.control output{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:900}
+.endlabels{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}
+.ledger{display:grid;gap:10px;margin:13px 0}
+.ledgerrow{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) minmax(52px,82px);align-items:center;gap:9px;font-size:13px;font-weight:780}
+.track{height:19px;border-radius:6px;background:#e4edf0;overflow:hidden}
+.fill{height:100%;transition:width .2s ease}.fill.work{background:var(--work)}.fill.heat{background:var(--heat)}.fill.teal{background:var(--teal)}
+.ledgerrow output{text-align:right;font-variant-numeric:tabular-nums}
+.status{background:#fff;border:1px solid #d0e4e8;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.predict{margin:15px 0 0;background:#fffaf2;border:1px solid #f1dec1;border-radius:14px;padding:16px}
+.predict h3{font-size:16px;margin:4px 0 10px}
+.answers{display:grid;gap:8px}
+.choice{display:block;width:100%;border:1.5px solid #d7dfe1;background:#fff;border-radius:10px;color:var(--ink);padding:10px 12px;text-align:left;font-size:14px;line-height:1.48;min-height:44px}
+.choice.correct{background:var(--greensoft);border-color:var(--green);color:#11573e}
+.choice.wrong{background:#fff1ed;border-color:#c7674e;color:#7a3427}
+.choice:disabled{cursor:default}
+.explain{margin-top:10px;border-radius:11px;border:1px solid #b5dece;background:var(--greensoft);padding:12px 13px;font-size:14px}
+.explain strong{color:#166142}
+.roadmap{display:grid;gap:10px}
+.road{display:grid;grid-template-columns:64px minmax(0,1fr);gap:13px;background:#fcfefe;border:1px solid var(--line);border-radius:13px;padding:12px}
+.roadnum{background:var(--tealsoft);color:var(--teal);border-radius:9px;display:grid;place-items:center;padding:8px 4px;font-weight:900;text-align:center;font-size:12px;line-height:1.4}
+.road h3{font-size:15px;margin:0 0 4px}.road p{font-size:13px;color:var(--muted);margin:0}
+.mathbox{margin:13px 0;background:#f0f7fa;border:1px solid #d1e5ec;border-radius:12px;padding:12px 13px;overflow-x:auto;max-width:100%}
+.mathrow{display:grid;grid-template-columns:minmax(0,.95fr) 17px minmax(0,1.4fr);gap:8px;align-items:center;padding:8px 3px;border-bottom:1px solid #dce8ed;font-size:15px;min-width:0}
+.mathrow:last-child{border-bottom:0}
+.mathrow .lhs{text-align:right;min-width:0}.mathrow .equals{text-align:center;font-weight:900;color:var(--teal)}
+.mathrow .rhs{min-width:0}
+math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.07em}
+.mathrow math{font-size:1em}
+.mathrow .rhs,.mathrow .lhs{overflow-wrap:anywhere}
+.step{font-size:11px;font-weight:930;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;margin:12px 0 4px}
+.problem{border:1px solid var(--line);border-radius:15px;margin:15px 0;padding:clamp(14px,3vw,19px);min-width:0;background:#fff}
+.problem h3{margin:0 0 9px}.problem p,.problem li{font-size:14px}
+.stem{border-radius:10px;background:#f2f8fa;padding:11px 13px;margin-bottom:10px}
+.answer{background:var(--greensoft);border:1px solid #bae1cc;border-radius:11px;padding:12px 14px;color:#18583f;font-size:14px;margin-top:12px}
+.recall{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:9px 0;background:#fff}
+.recall summary{padding:13px 14px;font-size:14px;font-weight:810;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.recall summary::-webkit-details-marker{display:none}.recall summary:after{content:"Reveal";font-size:11px;color:var(--teal);font-weight:900;white-space:nowrap}
+.recall[open] summary:after{content:"Hide"}
+.recall .reveal{border-top:1px solid var(--line);background:var(--greensoft);padding:12px 14px;font-size:14px}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:3px}.footer a{overflow-wrap:anywhere}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:690px){.grid2,.grid3{grid-template-columns:1fr}.hero{border-radius:19px}.card{border-radius:16px}.ledgerrow{grid-template-columns:96px minmax(0,1fr) 59px;gap:6px;font-size:12px}.mathrow{font-size:13px;grid-template-columns:minmax(0,.86fr) 13px minmax(0,1.35fr);gap:5px}.road{grid-template-columns:51px minmax(0,1fr);gap:9px}.lab{padding:12px}}
+@media(max-width:390px){main{padding:11px 10px 40px;gap:13px}.hero{padding:24px 19px}.card{padding:16px}.mathrow{font-size:12.5px;padding:8px 0}.tile{padding:13px}.fig{padding:6px}.navinner{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none!important}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#start" class="skip">Skip to the lesson</a>
+<nav class="nav" aria-label="On-page navigation"><div class="navinner">
+<a href="#experiment">Experiment</a><a href="#meaning">Core idea</a><a href="#view">Macro view</a><a href="#history">History</a><a href="#map">Chapter map</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a>
+</div></nav>
+<main id="start">
+<header class="hero">
+ <div class="eyebrow">NCERT Class 11 Physics · Chapter 11 · Section 11.1</div>
+ <h1>Thermodynamics<br>starts with a swap.</h1>
+ <p>Rub your palms: <strong>work makes them warmer.</strong> Let steam push a piston: <strong>thermal energy helps do work.</strong> This chapter explains the rules behind both transformations.</p>
+ <div class="chips"><span>Chapter big-picture map</span><span>Interactive energy lab</span><span>3 Exemplar bridges</span><span>Instant recall</span></div>
+</header>
+
+<section class="card" id="experiment" aria-labelledby="experiment-title">
+ <div class="eyebrow">01 / Before the theory · change the energy</div>
+ <h2 id="experiment-title">Two experiments. Opposite directions.</h2>
+ <p>Choose the familiar <strong>palms</strong> experiment or a <strong>steam engine</strong>. Move the slider and follow the energy. These are idealised energy-accounting models—not measurements of real hands or a real engine.</p>
+ <div class="lab">
+  <div class="labhead"><strong>Energy conversion lab</strong><span>Values in joules (J)</span></div>
+  <div class="switch" role="group" aria-label="Choose energy conversion example">
+   <button type="button" id="rubButton" aria-pressed="true">✋ Rubbing palms</button>
+   <button type="button" id="engineButton" aria-pressed="false">⚙ Steam engine</button>
+  </div>
+  <figure class="fig">
+   <svg viewBox="0 0 720 252" role="img" aria-labelledby="vizTitle vizDesc">
+    <title id="vizTitle">Conversion between mechanical work and thermal energy</title>
+    <desc id="vizDesc">The palm view depicts friction producing internal energy; the engine view depicts heat input split between useful work and rejected heat over a complete cycle.</desc>
+    <defs>
+     <marker id="arrowWork" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7355ae"/></marker>
+     <marker id="arrowHeat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c45c34"/></marker>
+    </defs>
+    <g id="palmsScene">
+     <rect x="12" y="13" width="210" height="219" rx="18" fill="#f2edfa" stroke="#dfd0f0"/>
+     <text x="117" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#7355ae">Mechanical work in</text>
+     <path d="M80 77Q69 69 60 87Q45 111 67 143L99 175Q118 188 128 168L118 114Q113 98 103 102L98 86Q89 72 80 77Z" fill="#f5b58e" stroke="#a85a46" stroke-width="3"/>
+     <path d="M145 80Q157 66 166 88Q178 120 160 144L135 174Q120 184 115 163L123 111Q126 98 135 105Z" fill="#e9a780" stroke="#a85a46" stroke-width="3"/>
+     <path d="M42 118H22M189 118H209" stroke="#7355ae" stroke-width="4" stroke-linecap="round"/>
+     <text x="117" y="211" text-anchor="middle" font-size="12" fill="#654c9f">Hands rubbing</text>
+     <path d="M231 120H394" stroke="#7355ae" stroke-width="7" marker-end="url(#arrowWork)" stroke-linecap="round"/>
+     <text x="313" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="#7355ae">Work</text>
+     <rect x="415" y="13" width="290" height="219" rx="18" fill="#fff0e6" stroke="#f0d5c6"/>
+     <g fill="#ed8d56" opacity=".95"><circle cx="475" cy="80" r="9"/><circle cx="517" cy="103" r="8"/><circle cx="561" cy="74" r="10"/><circle cx="602" cy="116" r="7"/><circle cx="651" cy="88" r="9"/><circle cx="486" cy="136" r="7"/><circle cx="546" cy="148" r="8"/><circle cx="621" cy="154" r="8"/></g>
+     <text x="557" y="46" text-anchor="middle" font-size="15" font-weight="900" fill="#a84f28">Internal energy rises</text>
+     <text x="557" y="201" text-anchor="middle" font-size="12" fill="#894628">Hands + contact region</text>
+    </g>
+    <g id="engineScene" hidden>
+     <rect x="12" y="15" width="170" height="217" rx="17" fill="#fff0e6" stroke="#eccdbb"/>
+     <g stroke="#c45c34" fill="none" stroke-width="4"><path d="M62 138Q44 126 62 112Q80 99 65 85M91 138Q73 126 91 112Q109 99 94 85M119 138Q101 126 119 112Q137 99 122 85"/></g>
+     <text x="97" y="52" text-anchor="middle" font-size="15" font-weight="900" fill="#a84f28">Hot source</text>
+     <text x="97" y="190" text-anchor="middle" font-size="12" fill="#a84f28">Heat supplied</text>
+     <path d="M187 112H287" stroke="#c45c34" stroke-width="6" marker-end="url(#arrowHeat)"/>
+     <text x="236" y="94" text-anchor="middle" font-size="14" font-weight="850" fill="#a84f28">Heat in</text>
+     <rect x="307" y="35" width="164" height="174" rx="14" fill="#e7f3f8" stroke="#7faaba" stroke-width="2"/>
+     <rect x="340" y="105" width="98" height="72" rx="3" fill="#c6e7ef" stroke="#417b90" stroke-width="3"/>
+     <rect x="340" y="98" width="98" height="13" rx="2" fill="#637d88"/>
+     <rect x="383" y="55" width="12" height="43" fill="#637d88"/>
+     <path d="M389 51V20" stroke="#7355ae" stroke-width="6" marker-end="url(#arrowWork)"/>
+     <text x="389" y="194" text-anchor="middle" font-size="12" font-weight="800" fill="#2a687c">Engine / piston</text>
+     <path d="M475 83H563" stroke="#7355ae" stroke-width="6" marker-end="url(#arrowWork)"/>
+     <text x="526" y="67" text-anchor="middle" font-size="13" font-weight="850" fill="#7355ae">Work out</text>
+     <path d="M475 160H558" stroke="#c45c34" stroke-width="6" marker-end="url(#arrowHeat)"/>
+     <text x="523" y="148" text-anchor="middle" font-size="12" font-weight="850" fill="#b15834">Heat out</text>
+     <rect x="579" y="14" width="126" height="90" rx="11" fill="#f2edfa" stroke="#dfd0f0"/>
+     <text x="642" y="50" text-anchor="middle" font-size="13" font-weight="850" fill="#7355ae">Useful work</text>
+     <text x="642" y="71" text-anchor="middle" font-size="11" fill="#7355ae">e.g. wheels</text>
+     <rect x="579" y="122" width="126" height="110" rx="11" fill="#e7f6f5" stroke="#c5e9e6"/>
+     <text x="642" y="159" text-anchor="middle" font-size="13" font-weight="850" fill="#087e87">Cool sink</text>
+     <text x="642" y="178" text-anchor="middle" font-size="11" fill="#316e75">Receives</text>
+     <text x="642" y="195" text-anchor="middle" font-size="11" fill="#316e75">rejected heat</text>
+    </g>
+   </svg>
+   <figcaption id="sceneCaption">Rubbing converts supplied mechanical work into increased internal energy. The hands and nearby contact surfaces warm up.</figcaption>
+  </figure>
+  <div class="control">
+   <label for="inputEnergy"><span id="energyLabel">Mechanical work supplied</span>: <output id="energyValue" for="inputEnergy">120 J</output></label>
+   <input id="inputEnergy" type="range" min="50" max="300" value="120" step="10">
+   <div class="endlabels"><span>50 J</span><span>300 J</span></div>
+  </div>
+  <div id="efficiencyWrap" class="control" hidden>
+   <label for="efficiency">Illustrative fraction emerging as useful work: <output id="efficiencyValue" for="efficiency">30%</output></label>
+   <input id="efficiency" type="range" min="10" max="50" value="30" step="5">
+   <div class="endlabels"><span>10%</span><span>50%</span></div>
+  </div>
+  <div class="ledger" aria-label="Calculated energy balance">
+   <div class="ledgerrow"><span id="inputName">Work input</span><div class="track"><div id="inputFill" class="fill work" style="width:40%"></div></div><output id="inputNumber">120 J</output></div>
+   <div class="ledgerrow"><span id="outputName">Internal energy gain</span><div class="track"><div id="outputFill" class="fill heat" style="width:40%"></div></div><output id="outputNumber">120 J</output></div>
+   <div class="ledgerrow" id="rejectRow" hidden><span>Heat to sink</span><div class="track"><div id="rejectFill" class="fill teal" style="width:28%"></div></div><output id="rejectNumber">84 J</output></div>
+  </div>
+  <p class="status" id="labStatus" role="status" aria-live="polite">Simplified palms model: 120 J of work supplied becomes a 120 J increase in internal energy of the chosen insulated system, with negligible other transfers.</p>
+ </div>
+ <div class="predict" data-correct="b">
+  <div class="eyebrow">Predict here · work → warming</div>
+  <h3>Why do your palms get warm when you rub them?</h3>
+  <div class="answers"><button type="button" class="choice" data-choice="a">A. A hidden heat-fluid appears inside the palms.</button><button type="button" class="choice" data-choice="b">B. Friction helps turn mechanical work into internal energy.</button><button type="button" class="choice" data-choice="c">C. Your hands lose all their internal energy.</button></div>
+  <div class="explain" hidden><strong>B is correct.</strong> The muscles do work in rubbing; friction increases the internal energy of the hands and surroundings. They become warmer. Heat is energy in transit due to a temperature difference, not a fluid stored in the hands.</div>
+ </div>
+</section>
+
+<section class="card" id="meaning">
+ <div class="eyebrow">02 / The one-sentence core</div>
+ <h2>Thermodynamics is the accounting of thermal energy.</h2>
+ <p>It studies <strong>heat, temperature and conversion between heat transfer and other energy-transfer modes such as work</strong>. It tells us what changes are possible and how energy is balanced.</p>
+ <div class="grid3">
+  <div class="tile heat"><span class="tag heattext">Heat · Q</span><h3>Energy crossing a boundary</h3><p>Energy transferred <strong>because of a temperature difference</strong>. It is not a material contained inside a body.</p></div>
+  <div class="tile work"><span class="tag worktext">Work · W</span><h3>Energy transfer by forces</h3><p>A piston moving against a force, or palms being rubbed, can transfer energy mechanically.</p></div>
+  <div class="tile teal"><span class="tag tealtext">Internal energy · U</span><h3>Energy belonging to a system</h3><p>Microscopic motions and interactions contribute to energy stored internally. <strong>Heat and work are transfers; U is a state property.</strong></p></div>
+ </div>
+ <div class="callout"><strong>Connect to Chapter 10:</strong> You learned how materials expand, absorb energy, change state and transfer heat. Chapter 11 asks the next question: <em>How is energy conserved when heat and work happen together?</em></div>
+ <div class="predict" data-correct="c">
+  <div class="eyebrow">Predict here · steam → work</div><h3>A steam engine runs through a full cycle. Which statement is best?</h3>
+  <div class="answers">
+   <button class="choice" type="button" data-choice="a">A. Every joule entering as heat must become useful work.</button>
+   <button class="choice" type="button" data-choice="b">B. Steam contains a permanent store of “heat fluid”.</button>
+   <button class="choice" type="button" data-choice="c">C. Some supplied energy becomes work; a real cyclic engine also rejects energy as heat.</button>
+  </div>
+  <div class="explain" hidden><strong>C is correct.</strong> Steam can push a piston and do work, but a real cyclic heat engine must also reject heat to a cooler sink. The first law keeps the energy balance; the second law limits full conversion of heat into work.</div>
+ </div>
+ <h3>First-law preview (not new theory to memorise yet)</h3>
+ <p class="mini">NCERT's sign convention: <em>Q</em> is positive when heat enters the system; <em>W</em> is positive when the <strong>system does work on the outside</strong>. Each board line is one step.</p>
+ <div class="mathbox" aria-label="First law preview with separate aligned maths lines">
+  <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><mi>Q</mi><mo>−</mo><mi>W</mi></math></div></div>
+  <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><mn>200</mn><mo>−</mo><mn>70</mn><mspace width=".2em"/><mi>J</mi></math></div></div>
+  <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><mn>130</mn><mspace width=".2em"/><mi>J</mi></math></div></div>
+ </div>
+ <p class="mini">Illustration only: 200 J heat enters a gas and it does 70 J of work. Internal energy increases by 130 J. You will prove and apply this properly in §11.5.</p>
+</section>
+
+<section class="card" id="view">
+ <div class="eyebrow">03 / Change the scale of description</div>
+ <h2>Millions of molecules. Just a few readings.</h2>
+ <p>Thermodynamics is a <strong>macroscopic science</strong>: it describes a whole sample of gas without tracking every molecule. Imagine placing a sensor on a sealed container.</p>
+ <figure class="fig">
+  <svg viewBox="0 0 720 260" role="img" aria-labelledby="gasTitle gasDesc">
+   <title id="gasTitle">Gas molecules inside a container and three observable macroscopic properties</title>
+   <desc id="gasDesc">A sealed gas-filled container with many dots representing molecules; external gauges display pressure, volume and temperature, not individual trajectories.</desc>
+   <defs><clipPath id="gasClip"><rect x="24" y="22" width="347" height="207" rx="13"/></clipPath></defs>
+   <rect x="24" y="22" width="347" height="207" rx="13" fill="#e5f6f5" stroke="#3c9e9f" stroke-width="4"/>
+   <g clip-path="url(#gasClip)" fill="#4b9ea3">
+    <circle cx="59" cy="65" r="5"/><circle cx="108" cy="91" r="4"/><circle cx="157" cy="55" r="5"/><circle cx="204" cy="97" r="5"/><circle cx="258" cy="58" r="4"/><circle cx="333" cy="73" r="5"/>
+    <circle cx="74" cy="143" r="5"/><circle cx="135" cy="145" r="5"/><circle cx="180" cy="175" r="4"/><circle cx="231" cy="144" r="5"/><circle cx="292" cy="162" r="5"/><circle cx="342" cy="123" r="4"/>
+    <circle cx="57" cy="206" r="4"/><circle cx="119" cy="197" r="4"/><circle cx="239" cy="203" r="5"/><circle cx="324" cy="207" r="5"/><circle cx="181" cy="113" r="3"/>
+   </g>
+   <g stroke="#50a1a4" stroke-width="2.3" stroke-linecap="round"><path d="M60 65l16 -12m33 39l-11 14m59 -51l19 -8m29 50l12 12m41 -51l10 -16m-193 101l11 13m60 -11l17 -15m54 45l14 -9m44 -21l14 15"/></g>
+   <path d="M378 123H424" stroke="#a6bac2" stroke-dasharray="5 6" stroke-width="3"/>
+   <rect x="430" y="20" width="270" height="220" rx="16" fill="#fff" stroke="#cfdee4" stroke-width="2"/>
+   <text x="565" y="51" font-size="13" font-weight="800" text-anchor="middle" fill="#587282">MACROSCOPIC READINGS</text>
+   <g fill="#f2f8fa" stroke="#d8e5e9"><rect x="448" y="66" width="232" height="45" rx="8"/><rect x="448" y="119" width="232" height="45" rx="8"/><rect x="448" y="172" width="232" height="45" rx="8"/></g>
+   <g font-size="16" fill="#193345" font-weight="800"><text x="464" y="95">Pressure</text><text x="464" y="149">Volume</text><text x="464" y="201">Temperature</text></g>
+   <g font-size="12" fill="#087e87" font-weight="850" text-anchor="end"><text x="665" y="94">P</text><text x="665" y="148">V</text><text x="665" y="201">T</text></g>
+  </svg>
+  <figcaption>The dots are a conceptual microscopic picture. Thermodynamics chiefly needs bulk variables such as pressure, volume, temperature, mass and composition.</figcaption>
+ </figure>
+ <div class="grid2">
+  <div class="tile teal"><span class="tag tealtext">Thermodynamics · this chapter</span><h3>Measure the whole gas</h3><p>Use a pressure gauge, thermometer, volume markings, and known amount/composition of gas. We do not need trajectories for individual molecules.</p></div>
+  <div class="tile"><span class="tag worktext">Kinetic theory · Chapter 12</span><h3>Explain from particles</h3><p>Connect macroscopic quantities to statistical molecular motion, collisions and speed distributions. That is the <em>microscopic</em> approach.</p></div>
+ </div>
+ <div class="predict" data-correct="a">
+  <div class="eyebrow">Predict here · level of description</div>
+  <h3>To specify a gas in thermodynamics, which data are most useful?</h3>
+  <div class="answers"><button type="button" class="choice" data-choice="a">A. Its bulk pressure, volume, temperature and amount.</button><button type="button" class="choice" data-choice="b">B. The exact position and velocity of every single molecule.</button><button type="button" class="choice" data-choice="c">C. Only the speed of the whole container.</button></div>
+  <div class="explain" hidden><strong>A is correct.</strong> Macroscopic quantities are measurable and describe the gas as a system. We do not track every molecule, and the container's overall motion does not specify the gas's internal state.</div>
+ </div>
+</section>
+
+<section class="card" id="history">
+ <div class="eyebrow">04 / The experiment that changed the story</div>
+ <h2>Why Count Rumford's cannon mattered</h2>
+ <div class="grid2">
+  <div class="tile"><span class="tag worktext">Old, incorrect model</span><h3>“Caloric” as a fluid</h3><p>Some scientists once imagined heat as an invisible material. This could not correctly explain how sustained mechanical work produces thermal effects.</p></div>
+  <div class="tile heat"><span class="tag heattext">1798 · Experiment</span><h3>Drill a brass cannon</h3><p>Benjamin Thompson (Count Rumford) observed large amounts of warming during boring, related to the <strong>mechanical work</strong> being done—even enough to boil water.</p></div>
+ </div>
+ <div class="callout"><strong>What changed?</strong> It is not that a drill excavates a reservoir of “heat fluid”. Mechanical energy supplied by work can be dissipated into internal energy. Modern thermodynamics treats <strong>heat as energy transfer</strong>, not a substance.</div>
+ <div class="predict" data-correct="b">
+  <div class="eyebrow">Predict here · mechanics vs thermodynamics</div>
+  <h3>A fast bullet gets lodged in wood and stops. Where can its initial bulk kinetic energy go?</h3>
+  <div class="answers"><button class="choice" type="button" data-choice="a">A. It vanishes because the bullet stops.</button><button class="choice" type="button" data-choice="b">B. Into internal energy, deformation and other effects in bullet, wood and surroundings.</button><button class="choice" type="button" data-choice="c">C. Into a permanent increase in the bullet's bulk speed.</button></div>
+  <div class="explain" hidden><strong>B is correct.</strong> Before impact we track motion of the bullet as a whole (mechanics); during stopping, its energy transfers into deformation, internal energy, sound and other forms. Energy is not destroyed. This is the bridge NCERT uses between mechanics and thermodynamics.</div>
+ </div>
+</section>
+
+<section class="card" id="map">
+ <div class="eyebrow">05 / Your map for all of Chapter 11</div>
+ <h2>Five connected questions, from start to finish.</h2>
+ <p class="lead">This introduction provides the map; the later sections provide the precise laws and calculations.</p>
+ <div class="roadmap">
+  <div class="road"><div class="roadnum">11.2<br>11.3</div><div><h3>When are two bodies at the same temperature?</h3><p>Thermal equilibrium and the zeroth law explain why thermometers work.</p></div></div>
+  <div class="road"><div class="roadnum">11.4<br>11.5<br>11.6</div><div><h3>Where does energy go?</h3><p>Distinguish heat, internal energy and work; apply the first law and specific heat capacity.</p></div></div>
+  <div class="road"><div class="roadnum">11.7<br>11.8</div><div><h3>How do we describe a change?</h3><p>States, equations of state and paths: isothermal, adiabatic, isobaric and isochoric processes.</p></div></div>
+  <div class="road"><div class="roadnum">11.9<br>11.10</div><div><h3>Which processes are possible, and why does direction matter?</h3><p>The second law distinguishes possible energy transfers and reversible/irreversible processes.</p></div></div>
+  <div class="road"><div class="roadnum">11.11</div><div><h3>How efficient can an engine be?</h3><p>The ideal Carnot engine provides a benchmark for converting heat into useful work.</p></div></div>
+ </div>
+ <div class="callout work"><strong>Links you already know:</strong> Chapter 5 gave work and energy conservation; Chapter 10 gave temperature, heat, specific heat, ideal gases and heat transfer. <strong>What comes next:</strong> Chapter 12 will look inside the gas through kinetic theory.</div>
+</section>
+
+<section class="card" id="exemplar">
+ <div class="eyebrow">06 / NCERT Exemplar · concept bridges</div>
+ <h2>Three solved Exemplar problems</h2>
+ <p class="lead">The Exemplar PDF numbers this unit <strong>Chapter 12: Thermodynamics</strong>, although the current textbook uses <strong>Chapter 11</strong>. These questions connect directly to this introduction; their fuller theory appears later in the chapter.</p>
+ <article class="problem">
+  <h3>Exemplar 12.12 · Can heat enter without a temperature rise?</h3>
+  <p class="stem">Question (paraphrased): Can a system be supplied heat while its temperature remains constant?</p>
+  <div class="step">Given</div><p>Heat is supplied to a system; temperature need not behave like a direct meter of the transferred energy.</p>
+  <div class="step">To find</div><p>Whether constant temperature is physically possible.</p>
+  <div class="step">Idea</div><p>Energy can change phase or be transferred out as work without raising temperature.</p>
+  <div class="step">Steps</div><ol><li>At a fixed pressure, a liquid boiling during a phase change can take in latent heat while its temperature remains constant.</li><li>An ideal gas can also absorb heat during an <em>isothermal expansion</em> while doing an equal amount of work; its internal energy stays unchanged.</li><li>Therefore adding heat does not, by itself, force the temperature to increase.</li></ol>
+  <div class="answer"><strong>Answer: Yes.</strong> For example, a boiling liquid can absorb latent heat at constant temperature. An ideal gas in isothermal expansion is another example (§11.8).</div>
+ </article>
+ <article class="problem">
+  <h3>Exemplar 12.15 · Can a gas get hotter without heat entering?</h3>
+  <p class="stem">Question (paraphrased): Is it possible to increase the temperature of a gas without supplying heat to it?</p>
+  <div class="step">Given</div><p>A gas receives no heat transfer; assume its internal energy increases with temperature (as for an ideal gas).</p>
+  <div class="step">To find</div><p>A mechanism that can still raise its temperature.</p>
+  <div class="step">Idea</div><p>Compress it rapidly in a well-insulated cylinder: the <em>surroundings do work on the gas</em>.</p>
+  <div class="step">Steps</div>
+  <ol><li>With negligible heat transfer, the process is approximately adiabatic: <math><mi>Q</mi><mo>=</mo><mn>0</mn></math>.</li><li>During compression the gas does negative work, so its internal energy rises.</li><li>For an ideal gas, higher internal energy means higher temperature.</li></ol>
+  <div class="mathbox" aria-label="Three aligned steps of the adiabatic-compression energy calculation">
+   <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><mi>Q</mi><mo>−</mo><mi>W</mi></math></div></div>
+   <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><mn>0</mn><mo>−</mo><mo>(</mo><mo>−</mo><msub><mi>W</mi><mtext>in</mtext></msub><mo>)</mo></math></div></div>
+   <div class="mathrow"><div class="lhs"><math><mi>ΔU</mi></math></div><div class="equals">=</div><div class="rhs"><math><msub><mi>W</mi><mtext>in</mtext></msub><mo>&gt;</mo><mn>0</mn></math></div></div>
+  </div>
+  <div class="answer"><strong>Answer: Yes.</strong> External work in an approximately adiabatic compression can raise a gas's internal energy and temperature without supplying heat (§11.5 and §11.8).</div>
+ </article>
+ <article class="problem">
+  <h3>Exemplar 12.16 · Why does tyre pressure rise during driving?</h3>
+  <p class="stem">Question (paraphrased): Air pressure in a car tyre increases during a drive. Explain why.</p>
+  <div class="step">Given</div><p>Air in a tyre warms while the vehicle is driven. For a first approximation, the gas amount and tyre volume stay almost constant.</p>
+  <div class="step">To find</div><p>Why the measured tyre pressure increases.</p>
+  <div class="step">Idea</div><p>The road/tyre system dissipates energy through deformation and friction, heating the air. Use the ideal-gas equation already introduced in Chapter 10.</p>
+  <div class="step">Steps</div>
+  <ol><li>Tyre flexing and other dissipative effects warm the tyre and enclosed gas.</li><li>At approximately constant gas amount and volume, ideal-gas <strong>absolute pressure</strong> is proportional to absolute temperature.</li><li>So as the air warms, its absolute pressure increases. Gauge pressure normally increases too if atmospheric pressure is unchanged.</li></ol>
+  <div class="mathbox" aria-label="Gas-law reasoning in separate aligned equations">
+   <div class="mathrow"><div class="lhs"><math><mi>pV</mi></math></div><div class="equals">=</div><div class="rhs"><math><mi>nRT</mi></math></div></div>
+   <div class="mathrow"><div class="lhs"><math><mfrac><mi>p</mi><mi>T</mi></mfrac></math></div><div class="equals">=</div><div class="rhs"><math><mfrac><mi>nR</mi><mi>V</mi></mfrac></math></div></div>
+   <div class="mathrow"><div class="lhs"><math><mfrac><msub><mi>p</mi><mn>2</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac></math></div><div class="equals">=</div><div class="rhs"><math><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac></math></div></div>
+   <div class="mathrow"><div class="lhs"><math><msub><mi>p</mi><mn>2</mn></msub></math></div><div class="equals">=</div><div class="rhs"><math><msub><mi>p</mi><mn>1</mn></msub><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac></math></div></div>
+  </div>
+  <p class="mini">Use kelvin for temperature and absolute pressure in these equations. Real tyres also change volume slightly, so the proportionality is approximate.</p>
+  <div class="answer"><strong>Answer:</strong> Air warms during driving and, with roughly fixed volume, its pressure rises. This connects macroscopic <em>p</em> and <em>T</em> to real energy transfers.</div>
+ </article>
+</section>
+
+<section class="card" id="recall">
+ <div class="eyebrow">07 / End with a 30-second recall</div>
+ <h2>Can you say it without looking?</h2>
+ <p class="lead">Think of the answer first, then tap each row to reveal.</p>
+ <details class="recall"><summary>1. Which way does energy conversion happen when you rub your palms?</summary><div class="reveal">Work is done against friction, increasing internal energy of the hands and surroundings. <strong>Work → internal energy.</strong></div></details>
+ <details class="recall"><summary>2. What is the difference between heat and internal energy?</summary><div class="reveal"><strong>Heat</strong> is transfer of energy due to a temperature difference; <strong>internal energy</strong> is a property of the state of a system.</div></details>
+ <details class="recall"><summary>3. Why can thermodynamics use a few measurements instead of tracking molecules?</summary><div class="reveal">It treats systems macroscopically. Variables such as <strong>pressure, volume and temperature</strong> describe their bulk state without tracking every particle.</div></details>
+ <details class="recall"><summary>4. What did Rumford's cannon-boring observation challenge?</summary><div class="reveal">The incorrect idea of heat as a stored fluid. Mechanical work can produce thermal effects by increasing internal energy.</div></details>
+ <details class="recall"><summary>5. Which laws are coming up and what does each do?</summary><div class="reveal"><strong>Zeroth:</strong> defines thermal equilibrium/temperature. <strong>First:</strong> energy balance of heat, work and internal energy. <strong>Second:</strong> direction and limits of thermal processes.</div></details>
+ <div class="callout"><strong>Your one-line takeaway:</strong> Thermodynamics describes the internal macroscopic state of systems and the rules governing energy transfer by heat and work.</div>
+</section>
+<footer class="footer">
+ Based on <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Class 11 Physics, Chapter 11, §11.1 (pp. 226–227)</a> and
+ <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Exemplar, Chapter 12</a>.
+ Explanations, visual models and solved steps are original teaching aids. The exemplar questions are paraphrased.
+</footer>
+</main>
+<script>
+(function(){
+ "use strict";
+ var rubButton=document.getElementById("rubButton"), engineButton=document.getElementById("engineButton");
+ var input=document.getElementById("inputEnergy"), eff=document.getElementById("efficiency");
+ var isEngine=false;
+ function setText(id,val){document.getElementById(id).textContent=val;}
+ function setWidth(id,value){document.getElementById(id).style.width=Math.max(0,Math.min(100,value))+"%";}
+ function update(){
+  var energy=Number(input.value), fraction=Number(eff.value)/100, work=Math.round(energy*fraction), rejected=energy-work;
+  setText("energyLabel",isEngine?"Heat supplied by hot source":"Mechanical work supplied");
+  setText("energyValue",energy+" J");
+  setText("efficiencyValue",Math.round(fraction*100)+"%");
+  setText("inputName",isEngine?"Heat input":"Work input");
+  setText("inputNumber",energy+" J");
+  setText("outputName",isEngine?"Useful work":"Internal energy gain");
+  setText("outputNumber",(isEngine?work:energy)+" J");
+  setWidth("inputFill",100*energy/300);
+  setWidth("outputFill",100*(isEngine?work:energy)/300);
+  setWidth("rejectFill",100*rejected/300);
+  if(isEngine){
+   setText("rejectNumber",rejected+" J");
+   setText("labStatus","Idealised complete engine cycle: "+energy+" J arrives from the hot source, "+work+" J goes out as work, and "+rejected+" J is rejected as heat. The working substance returns to its original internal energy after the cycle.");
+  }else{
+   setText("labStatus","Simplified insulated palms model: "+energy+" J of mechanical work supplied becomes "+energy+" J more internal energy in the chosen system; we neglect heat escaping and other energy transfers.");
+  }
+ }
+ function choose(engine){
+  isEngine=engine;
+  rubButton.setAttribute("aria-pressed",String(!engine));
+  engineButton.setAttribute("aria-pressed",String(engine));
+  document.getElementById("palmsScene").hidden=engine;
+  document.getElementById("engineScene").hidden=!engine;
+  document.getElementById("efficiencyWrap").hidden=!engine;
+  document.getElementById("rejectRow").hidden=!engine;
+  document.getElementById("inputFill").className="fill "+(engine?"heat":"work");
+  document.getElementById("outputFill").className="fill "+(engine?"work":"heat");
+  setText("sceneCaption",engine?"A schematic cyclic heat engine: heat from a hot source is divided between useful work and heat rejected to a cooler sink. No fixed real-engine efficiency is implied.":"Rubbing converts supplied mechanical work into increased internal energy. The hands and nearby contact surfaces warm up.");
+  update();
+ }
+ rubButton.addEventListener("click",function(){choose(false);});
+ engineButton.addEventListener("click",function(){choose(true);});
+ input.addEventListener("input",update);
+ eff.addEventListener("input",update);
+ document.querySelectorAll(".predict").forEach(function(panel){
+  var correct=panel.getAttribute("data-correct");
+  panel.querySelectorAll(".choice").forEach(function(button){
+   button.addEventListener("click",function(){
+    panel.querySelectorAll(".choice").forEach(function(b){
+     b.disabled=true;
+     if(b.getAttribute("data-choice")===correct){b.classList.add("correct");}
+     else if(b===button){b.classList.add("wrong");}
+    });
+    panel.querySelector(".explain").hidden=false;
+   });
+  });
+ });
+ choose(false);
+})();
+</script>
+</body>
+</html>
