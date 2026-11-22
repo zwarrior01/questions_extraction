@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.4 Bernoulli's Principle | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+
+    /* Consistent energy colour coding */
+    --pres: #0b7fb8;   /* Static pressure P */
+    --pres-bg: #eaf5fc;
+    --kin: #e08a12;    /* Kinetic energy density ½ρv² */
+    --kin-bg: #fdf4e5;
+    --grav: #0f9467;   /* Gravitational energy density ρgh */
+    --grav-bg: #e8f7f0;
+
+    --rose: #d6345a;
+    --rose-bg: #fdecf0;
+    --violet: #7046d8;
+    --violet-bg: #f2edfd;
+    --amber: #c76f07;
+
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+    --radius: 14px;
+  }
+
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--text);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact mobile-first nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+  .topbar a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .topbar a:hover, .topbar a.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Header */
+  .hero { display: grid; gap: 6px; }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--pres);
+  }
+  h1 {
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -.025em;
+    line-height: 1.14;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 750;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--soft);
+  }
+  .pill.pres { background: var(--pres-bg); color: #085d88; border-color: #c5e3f5; }
+  .pill.kin  { background: var(--kin-bg);  color: #935707; border-color: #f4d8ad; }
+  .pill.grav { background: var(--grav-bg); color: #0b6647; border-color: #bfe8d7; }
+
+  /* Section wrapper */
+  .sec { display: grid; gap: 11px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; gap: 2px; }
+  .sec-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .sec-title {
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.018em;
+    line-height: 1.24;
+    text-wrap: balance;
+  }
+
+  /* Panels & cards */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+  }
+  .panel h3 { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Stepper (rolling-race-lab style) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 7px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Stage canvas container */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(180deg, #edf4fa 0%, #f9f7f2 72%, #f1ece2 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas { display: block; width: 100%; height: 100%; }
+  .stage-h-hook { height: 268px; }
+  .stage-h-energy { height: 225px; }
+  .stage-h-derive { height: 245px; }
+  .stage-h-lab { height: 255px; }
+  .stage-h-cond { height: 210px; }
+
+  .stage-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    pointer-events: none;
+  }
+  .stage-legend {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 750;
+    color: var(--soft);
+    pointer-events: none;
+  }
+  .stage-legend span {
+    background: rgba(255,255,255,.9);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(227,223,213,.8);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+
+  /* Prediction grid (rolling-race-lab style) */
+  .pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pbtn {
+    font: inherit;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 10px 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    min-height: 74px;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .pbtn:active { transform: scale(.98); }
+  .pbtn svg { width: 32px; height: 24px; }
+  .pbtn.selected {
+    border-color: var(--text);
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset;
+    color: var(--text);
+  }
+
+  /* Inline predict choices */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 9px;
+  }
+  .q-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+  .q-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.32; }
+  .choice-list { display: grid; gap: 7px; }
+  .cbtn {
+    font: inherit;
+    text-align: left;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .cbtn:active { transform: scale(.99); }
+  .cbtn.right {
+    background: var(--grav-bg);
+    border-color: var(--grav);
+    color: #0b4f38;
+  }
+  .cbtn.wrong {
+    background: var(--rose-bg);
+    border-color: var(--rose);
+    color: #821730;
+  }
+
+  /* Primary buttons */
+  .btn {
+    font: inherit;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn.go { background: var(--grav); color: #fff; border-color: var(--grav); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Segmented mode tabs */
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    flex: 1 1 auto;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .seg button.on {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  /* Verdicts, callouts, traps */
+  .verdict {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .verdict.ok { background: var(--grav-bg); color: #0c4d37; border-left: 4px solid var(--grav); }
+  .verdict.bad { background: var(--kin-bg); color: #6b3d05; border-left: 4px solid var(--kin); }
+  .note {
+    background: var(--pres-bg);
+    border-left: 4px solid var(--pres);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #163a4f;
+  }
+  .trap {
+    background: var(--rose-bg);
+    border-left: 4px solid var(--rose);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #6b1529;
+  }
+  .explain-box {
+    background: #f7f5ef;
+    border-radius: 11px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .explain-box p { font-size: 13.8px; color: var(--text); }
+
+  /* Readout metrics */
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: grid;
+    gap: 2px;
+  }
+  .metric .mlab { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .metric .mval { font: 800 17px ui-monospace, Menlo, monospace; color: var(--text); }
+  .metric.pres .mval { color: var(--pres); }
+  .metric.kin  .mval { color: var(--kin); }
+  .metric.grav .mval { color: var(--grav); }
+
+  /* Stacked energy bars */
+  .ebars { display: grid; gap: 10px; }
+  .erow { display: grid; gap: 4px; }
+  .erow .elab {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .erow .elab span.tot { font-family: ui-monospace, Menlo, monospace; color: var(--soft); }
+  .ebar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ece8df;
+    border: 1px solid rgba(0,0,0,.05);
+  }
+  .ebar .seg-p { background: var(--pres); transition: width .25s ease; }
+  .ebar .seg-k { background: var(--kin);  transition: width .25s ease; }
+  .ebar .seg-g { background: var(--grav); transition: width .25s ease; }
+  .esub { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+  .ekey { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; font-weight: 700; color: var(--soft); }
+  .ekey i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+
+  /* Three energy account cards */
+  .acct-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 480px) { .acct-grid { grid-template-columns: repeat(3, 1fr); } }
+  .acct {
+    border-radius: 12px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .acct.pres { border-top: 3.5px solid var(--pres); }
+  .acct.kin  { border-top: 3.5px solid var(--kin); }
+  .acct.grav { border-top: 3.5px solid var(--grav); }
+  .acct .atag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .acct.pres .atag { color: var(--pres); }
+  .acct.kin  .atag { color: var(--kin); }
+  .acct.grav .atag { color: var(--grav); }
+  .acct .amath { font-size: 18px; padding: 2px 0; }
+  .acct p { font-size: 12.5px; color: var(--soft); line-height: 1.42; }
+
+  /* Board-style aligned math blocks */
+  .math-board {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--pres);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+  .math-board.hero-eq {
+    background: #ffffff;
+    border: 1.5px solid var(--text);
+    border-left: 5px solid var(--text);
+    text-align: center;
+    padding: 13px 12px;
+  }
+  .math-board.amber { border-left-color: var(--kin); }
+  .math-board.green { border-left-color: var(--grav); }
+  .math-board.violet { border-left-color: var(--violet); }
+  .math-board .katex-display { margin: .25em 0 !important; }
+  .math-board .katex { font-size: 1.03em; }
+
+  /* Sliders */
+  .sliders { display: grid; gap: 10px; }
+  .sl { display: grid; gap: 3px; }
+  .sl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--pres); }
+  input[type=range] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--pres);
+    cursor: pointer;
+  }
+
+  /* Two-column assumptions / watch out */
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 480px) { .two-col { grid-template-columns: 1fr 1fr; } }
+  .list-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 7px;
+    align-content: start;
+  }
+  .list-card.good { border-top: 3px solid var(--grav); }
+  .list-card.warn { border-top: 3px solid var(--rose); }
+  .list-card h4 { font-size: 13.5px; font-weight: 800; }
+  .list-card ul { padding-left: 17px; display: grid; gap: 5px; font-size: 13px; color: var(--soft); }
+
+  /* Problem cards */
+  .prob-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 10px;
+  }
+  .prob-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--violet-bg);
+    color: var(--violet);
+  }
+  .prob-badge.prac { background: var(--pres-bg); color: #085d88; }
+  .prob-svg {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #f8f6f1;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .meta-line { font-size: 13.5px; color: var(--soft); }
+  .meta-line b { color: var(--text); }
+  .ans-box {
+    background: var(--grav-bg);
+    border-left: 4px solid var(--grav);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: #0b4d37;
+  }
+
+  /* Recall details cards */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(40,36,25,.04);
+  }
+  details > summary {
+    cursor: pointer;
+    padding: 12px 13px;
+    font-size: 14px;
+    font-weight: 800;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after {
+    content: "▸";
+    color: var(--muted);
+    font-size: 14px;
+    transition: transform .15s;
+    flex-shrink: 0;
+  }
+  details[open] > summary::after { transform: rotate(90deg); color: var(--pres); }
+  details > .ans-in {
+    padding: 0 13px 13px;
+    font-size: 13.8px;
+    color: var(--soft);
+    border-top: 1px solid #f0ece3;
+    padding-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hook">Skip to lesson</a>
+
+<nav class="topbar" aria-label="Lesson sections">
+  <div class="topbar-inner">
+    <a href="#hook">Try it</a>
+    <a href="#energies">Three energies</a>
+    <a href="#derive">Derive</a>
+    <a href="#pipe-lab">Pipe lab</a>
+    <a href="#conditions">Conditions</a>
+    <a href="#problems">Problems</a>
+    <a href="#recall">Recall</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT · Class XI · Physics · Chapter 9 · § 9.4</div>
+    <h1>Bernoulli's Principle</h1>
+    <p class="sub">When water flows, pressure, speed and height can change — yet their combined mechanical energy stays constant along a streamline in an ideal, steady flow.</p>
+    <div class="pill-row">
+      <span class="pill pres">Pressure work</span>
+      <span class="pill kin">Continuity &amp; speed</span>
+      <span class="pill grav">Conservation of energy</span>
+      <span class="pill">Interactive lab</span>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY                         -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="hook">
+    <div class="sec-head">
+      <div class="sec-tag">01 · Hook Experiment</div>
+      <h2 class="sec-title">Pinch a hose. What happens inside the narrow neck?</h2>
+    </div>
+
+    <nav class="steps" id="hook-steps" aria-label="Hook experiment steps">
+      <button data-hs="1" class="on">1 Predict</button>
+      <button data-hs="2" disabled>2 Watch</button>
+      <button data-hs="3" disabled>3 Why?</button>
+    </nav>
+
+    <div class="stage-wrap stage-h-hook">
+      <div class="stage-pill" id="hook-pill">Ready · Horizontal pipe</div>
+      <canvas id="hook-canvas" aria-label="Horizontal pipe narrowing from 4 cm to 2 cm with two vertical pressure tubes"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--pres)"></i>Static pressure P</span>
+        <span><i class="dot" style="background:var(--kin)"></i>Flow speed v</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="sec-tag">Step 1 · Predict</div>
+      <h3>Water flows steadily from a 4 cm wide pipe into a 2 cm narrow neck at the same height.</h3>
+      <p>The pipe is completely full of water. Before we uncover the two vertical pressure tubes, predict what happens to <strong>speed</strong> and <strong>static pressure</strong> in the narrow neck.</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button class="pbtn" data-hp="fast-high">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M4 15h11m0 0-3-3m3 3-3 3" stroke="#e08a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M25 18V6m0 0-3 3m3-3 3 3" stroke="#0b7fb8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Faster,<br>higher pressure</span>
+        </button>
+        <button class="pbtn" data-hp="fast-low">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M4 12h12m0 0-3-3m3 3-3 3" stroke="#e08a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M25 6v12m0 0-3-3m3 3 3-3" stroke="#0b7fb8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Faster,<br>lower pressure</span>
+        </button>
+        <button class="pbtn" data-hp="fast-same">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M4 12h12m0 0-3-3m3 3-3 3" stroke="#e08a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M21 10h9M21 14h9" stroke="#0b7fb8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span>Faster,<br>same pressure</span>
+        </button>
+        <button class="pbtn" data-hp="slow-low">
+          <svg viewBox="0 0 36 24" aria-hidden="true">
+            <path d="M14 12H5m0 0 3-3m-3 3 3 3" stroke="#e08a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M25 6v12m0 0-3-3m3 3 3-3" stroke="#0b7fb8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Slower,<br>lower pressure</span>
+        </button>
+      </div>
+      <button class="btn go" id="hook-run" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="sec-tag">Step 2 · Watch</div>
+      <p>Watch the tracer droplets squeeze into the 2 cm neck — they shoot <strong>4× faster</strong> while the blue pressure column <strong>drops</strong>! Tap a region to inspect its exact numbers:</p>
+      <div class="seg" id="hook-region-btns">
+        <button class="on" data-reg="wide">Wide section (4 cm)</button>
+        <button data-reg="neck">Narrow neck (2 cm)</button>
+      </div>
+      <div class="metrics">
+        <div class="metric kin">
+          <span class="mlab">Selected speed</span>
+          <span class="mval" id="hook-v">2.0 m/s</span>
+        </div>
+        <div class="metric pres">
+          <span class="mlab">Selected gauge pressure</span>
+          <span class="mval" id="hook-p">140 kPa</span>
+        </div>
+      </div>
+      <p class="small">For circular pipes, cross-sectional area scales with the square of diameter. Schematic, not a free water jet.</p>
+      <div class="btn-row">
+        <button class="btn" id="hook-pause">Pause</button>
+        <button class="btn go" id="hook-to-why">See Why? →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div class="panel" id="hp3" hidden>
+      <div class="sec-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+
+      <h3>Where did the extra kinetic energy come from?</h3>
+      <p class="small">Both sections share the exact same total mechanical energy density (142 kPa = 142 kJ/m<sup>3</sup>) because height doesn't change.</p>
+      <div class="ebars">
+        <div class="erow">
+          <div class="elab"><span>Wide section (4 cm)</span><span class="tot">Total 142 kPa</span></div>
+          <div class="ebar">
+            <div class="seg-p" style="width:98.6%"></div>
+            <div class="seg-k" style="width:1.4%"></div>
+          </div>
+          <div class="esub">Pressure 140 kPa · Kinetic 2 kPa</div>
+        </div>
+        <div class="erow">
+          <div class="elab"><span>Narrow neck (2 cm)</span><span class="tot">Total 142 kPa</span></div>
+          <div class="ebar">
+            <div class="seg-p" style="width:77.5%"></div>
+            <div class="seg-k" style="width:22.5%"></div>
+          </div>
+          <div class="esub">Pressure 110 kPa · Kinetic 32 kPa (−30 kPa pressure → +30 kPa kinetic)</div>
+        </div>
+      </div>
+      <div class="ekey">
+        <span><i style="background:var(--pres)"></i>Static pressure P</span>
+        <span><i style="background:var(--kin)"></i>Kinetic energy ½ρv<sup>2</sup></span>
+      </div>
+
+      <div class="explain-box">
+        <p><strong>Connection to § 9.3 (Continuity):</strong> The same volume crosses each section every second. Half the diameter means one-quarter the area, so water moves <strong>4× faster</strong>.</p>
+        <p><strong>New in § 9.4 (Pressure work):</strong> Speeding up water requires net work. The higher pressure behind the neck pushes harder than the lower pressure inside it — converting <strong>30 kPa of pressure</strong> into <strong>30 kPa of kinetic energy density</strong>.</p>
+      </div>
+
+      <p class="small"><strong>Conservation of volume, step by step:</strong></p>
+      <div class="math-board">
+        $$\begin{aligned} A_1 v_1 &= A_2 v_2 \\ v_2 &= \frac{A_1}{A_2} v_1 \\ &= 4 \times 2\text{ m/s} \\ &= 8\text{ m/s} \end{aligned}$$
+      </div>
+
+      <!-- Predict 01 inline right beside the concept -->
+      <div class="q-card" data-qid="p1" data-ans="1">
+        <div class="q-tag">Predict 01 · Quick check</div>
+        <div class="q-title">In a level ideal pipe, what decreases when the flow enters the narrow neck?</div>
+        <div class="choice-list">
+          <button class="cbtn" data-idx="0">Speed</button>
+          <button class="cbtn" data-idx="1">Static pressure</button>
+          <button class="cbtn" data-idx="2">Mass flow rate</button>
+        </div>
+        <div class="verdict" hidden></div>
+      </div>
+
+      <button class="btn" id="hook-replay">↺ Replay hook experiment</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 02 · THREE ENERGY ACCOUNTS                                            -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="energies">
+    <div class="sec-head">
+      <div class="sec-tag">02 · The Central Idea</div>
+      <h2 class="sec-title">Three energy accounts. One fixed total.</h2>
+    </div>
+
+    <!-- Visual FIRST -->
+    <div class="stage-wrap stage-h-energy">
+      <div class="stage-pill" id="en-pill">Level pipe · varying area</div>
+      <canvas id="energy-canvas" aria-label="Animated fluid parcel exchanging pressure, kinetic, and gravitational energy"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--pres)"></i>P</span>
+        <span><i class="dot" style="background:var(--kin)"></i>½ρv<sup>2</sup></span>
+        <span><i class="dot" style="background:var(--grav)"></i>ρgh</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="en-mode-btns">
+        <button class="on" data-mode="level">Level, narrowing</button>
+        <button data-mode="rising">Rising, equal area</button>
+        <button data-mode="both">Rising + narrowing</button>
+      </div>
+
+      <p>Watch the fluid parcel move along the streamline above: as it enters a new region, the three bars trade height — yet their <strong>combined total never changes</strong>. Bernoulli keeps track of these three contributions per unit volume.</p>
+
+      <div class="acct-grid">
+        <div class="acct pres">
+          <div class="atag">Pressure account</div>
+          <div class="amath">\(P\)</div>
+          <p><strong>Static pressure.</strong> Pressure work available to exchange with the other forms of energy.</p>
+        </div>
+        <div class="acct kin">
+          <div class="atag">Motion account</div>
+          <div class="amath">\(\tfrac{1}{2}\rho v^2\)</div>
+          <p><strong>Kinetic energy density.</strong> Higher speed means greater kinetic energy per unit volume.</p>
+        </div>
+        <div class="acct grav">
+          <div class="atag">Height account</div>
+          <div class="amath">\(\rho g h\)</div>
+          <p><strong>Gravitational energy density.</strong> Higher elevation means greater potential energy per unit volume.</p>
+        </div>
+      </div>
+
+      <div class="math-board hero-eq">
+        $$P + \frac{1}{2}\rho v^2 + \rho g h = \text{constant}$$
+      </div>
+      <p class="small"><strong>NCERT Eq. (9.13).</strong> Each term has units \(\text{Pa} = \text{J/m}^3\). Symbols: \(P\) = static pressure, \(\rho\) = density, \(v\) = flow speed, \(g\) = gravitational acceleration, \(h\) = elevation.</p>
+
+      <h3>Two clean special cases</h3>
+      <p class="small"><strong>Level pipe, varying area:</strong> Height is unchanged (\(h_1 = h_2\)), so higher speed is balanced by lower pressure.</p>
+      <div class="math-board amber">
+        $$\begin{aligned} P_1 + \frac{1}{2}\rho v_1^2 &= P_2 + \frac{1}{2}\rho v_2^2 \end{aligned}$$
+      </div>
+
+      <p class="small"><strong>Rising pipe, equal area:</strong> Speed is unchanged (\(v_1 = v_2\)). Fluid rising to a higher level needs more potential energy, so pressure falls.</p>
+      <div class="math-board green">
+        $$\begin{aligned} P_1 + \rho g h_1 &= P_2 + \rho g h_2 \end{aligned}$$
+      </div>
+
+      <!-- Predict 02 inline -->
+      <div class="q-card" data-qid="p2" data-ans="1">
+        <div class="q-tag">Predict 02 · Beside the concept</div>
+        <div class="q-title">An ideal pipe rises by 2 m without changing cross-section. What changes?</div>
+        <div class="choice-list">
+          <button class="cbtn" data-idx="0">Speed increases; pressure stays the same.</button>
+          <button class="cbtn" data-idx="1">Speed stays the same; pressure decreases.</button>
+          <button class="cbtn" data-idx="2">Both speed and pressure increase.</button>
+        </div>
+        <div class="verdict" hidden></div>
+      </div>
+
+      <div class="trap">
+        <strong>Exam trap:</strong> “Faster means lower pressure” is <strong>not</strong> a universal rule. It applies at equal elevation along an ideal steady streamline. When height changes, include \(\rho g h\); with friction, pumps or turbulence, the simple equation may not apply.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 03 · DERIVATION (NCERT FIG. 9.9)                                      -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="derive">
+    <div class="sec-head">
+      <div class="sec-tag">03 · Derivation</div>
+      <h2 class="sec-title">From Newton's work-energy theorem to Bernoulli.</h2>
+    </div>
+
+    <!-- Visual FIRST -->
+    <div class="stage-wrap stage-h-derive">
+      <div class="stage-pill" id="der-pill">Step 1 · Equal volume ΔV</div>
+      <canvas id="derive-canvas" aria-label="Animated NCERT Fig. 9.9 flow tube showing fluid parcel displacement over time Δt"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--pres)"></i>P<sub>1</sub> pushes in</span>
+        <span><i class="dot" style="background:var(--rose)"></i>P<sub>2</sub> pushes back</span>
+        <span><i class="dot" style="background:var(--grav)"></i>Height h<sub>1</sub> → h<sub>2</sub></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="der-step-btns">
+        <button class="on" data-ds="1">1 Volume</button>
+        <button data-ds="2">2 Work</button>
+        <button data-ds="3">3 Energy</button>
+        <button data-ds="4">4 Combine</button>
+      </div>
+      <div class="sl">
+        <label>Slide fluid forward in time \(\Delta t\) <b id="der-t-val">70%</b></label>
+        <input type="range" id="der-slider" min="0" max="100" value="70">
+      </div>
+      <p class="small">Original animated view of NCERT Fig. 9.9. In a short time \(\Delta t\), section 1 admits volume \(\Delta V\) while section 2 releases the same volume. The inlet pressure pushes <em>with</em> the motion; the outlet pressure pushes <em>against</em> it.</p>
+
+      <h3>Step 1 · Use continuity to fix the transported volume</h3>
+      <div class="math-board">
+        $$\begin{aligned} \Delta V &= A_1 v_1 \Delta t \\ &= A_2 v_2 \Delta t \\ \Delta m &= \rho \Delta V \end{aligned}$$
+      </div>
+
+      <h3>Step 2 · Pressure work: positive at entry, negative at exit</h3>
+      <div class="math-board violet">
+        $$\begin{aligned} W_{\text{in}} &= P_1 \Delta V \\ W_{\text{out, on fluid}} &= -P_2 \Delta V \\ W_{\text{net}} &= (P_1 - P_2)\Delta V \end{aligned}$$
+      </div>
+
+      <h3>Step 3 · Express the changes in mechanical energy</h3>
+      <div class="math-board amber">
+        $$\begin{aligned} \Delta K &= \frac{1}{2}\Delta m\,(v_2^2 - v_1^2) \\ &= \frac{1}{2}\rho \Delta V\,(v_2^2 - v_1^2) \\ \Delta U &= \Delta m\,g\,(h_2 - h_1) \\ &= \rho g \Delta V\,(h_2 - h_1) \end{aligned}$$
+      </div>
+
+      <h3>Step 4 · Apply work-energy theorem, then divide by \(\Delta V\)</h3>
+      <div class="math-board green">
+        $$\begin{aligned} W_{\text{net}} &= \Delta K + \Delta U \\ (P_1 - P_2)\Delta V &= \frac{1}{2}\rho \Delta V\,(v_2^2 - v_1^2) + \rho g \Delta V\,(h_2 - h_1) \\ P_1 - P_2 &= \frac{1}{2}\rho\,(v_2^2 - v_1^2) + \rho g\,(h_2 - h_1) \end{aligned}$$
+      </div>
+
+      <p>Rearrange, collecting each section's contributions on its own side:</p>
+      <div class="math-board hero-eq">
+        $$P_1 + \frac{1}{2}\rho v_1^2 + \rho g h_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho g h_2$$
+      </div>
+      <p class="small"><strong>NCERT Eq. (9.12).</strong> The conserved sum holds along a streamline under the ideal assumptions below. Its constant is not necessarily identical on different streamlines.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 04 · INTERACTIVE PIPE LAB                                             -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="pipe-lab">
+    <div class="sec-head">
+      <div class="sec-tag">04 · Interactive Pipe Lab</div>
+      <h2 class="sec-title">Control a pipe. See where its energy goes.</h2>
+    </div>
+
+    <!-- Visual FIRST -->
+    <div class="stage-wrap stage-h-lab">
+      <div class="stage-pill" id="lab-pill">Ideal water · ρ = 1000 kg/m³</div>
+      <canvas id="lab-canvas" aria-label="Interactive pipe simulation with adjustable outlet area, inlet speed, and height"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--pres)"></i>Pressure head</span>
+        <span><i class="dot" style="background:var(--kin)"></i>Flow speed</span>
+        <span><i class="dot" style="background:var(--grav)"></i>Elevation</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sliders">
+        <div class="sl">
+          <label>Outlet area ÷ inlet area (A<sub>2</sub>/A<sub>1</sub>) <b id="lab-ar-val">0.75</b></label>
+          <input type="range" id="lab-ar" min="0.35" max="1.80" step="0.05" value="0.75">
+        </div>
+        <div class="sl">
+          <label>Inlet speed (v<sub>1</sub>) <b id="lab-v1-val">3.0 m/s</b></label>
+          <input type="range" id="lab-v1" min="0.5" max="6.0" step="0.1" value="3.0">
+        </div>
+        <div class="sl">
+          <label>Outlet height minus inlet height (h<sub>2</sub> − h<sub>1</sub>) <b id="lab-dh-val">+1.0 m</b></label>
+          <input type="range" id="lab-dh" min="-3.5" max="4.0" step="0.5" value="1.0">
+        </div>
+      </div>
+
+      <div id="lab-cav" class="trap" hidden>
+        <strong>Cavitation zone!</strong> Absolute pressure at the outlet has dropped to or below zero (\(\le -101.3\text{ kPa}\) gauge). Real water would vaporise into bubbles here.
+      </div>
+
+      <div class="metrics">
+        <div class="metric kin">
+          <span class="mlab">Inlet speed (v<sub>1</sub>)</span>
+          <span class="mval" id="out-v1">3.00 m/s</span>
+        </div>
+        <div class="metric kin">
+          <span class="mlab">Outlet speed (v<sub>2</sub>)</span>
+          <span class="mval" id="out-v2">4.00 m/s</span>
+        </div>
+        <div class="metric pres">
+          <span class="mlab">Inlet gauge pressure (P<sub>1</sub>)</span>
+          <span class="mval" id="out-p1">120.0 kPa</span>
+        </div>
+        <div class="metric pres">
+          <span class="mlab">Outlet gauge pressure (P<sub>2</sub>)</span>
+          <span class="mval" id="out-p2">106.7 kPa</span>
+        </div>
+      </div>
+
+      <div class="ebars">
+        <div class="erow">
+          <div class="elab"><span>Section 1: inlet</span><span class="tot" id="tot-1">Total 163.7 kPa</span></div>
+          <div class="ebar">
+            <div class="seg-p" id="b1-p" style="width:73%"></div>
+            <div class="seg-k" id="b1-k" style="width:3%"></div>
+            <div class="seg-g" id="b1-g" style="width:24%"></div>
+          </div>
+          <div class="esub" id="sub-1">Pressure 120.0 · kinetic 4.5 · height 39.2 kPa</div>
+        </div>
+        <div class="erow">
+          <div class="elab"><span>Section 2: outlet</span><span class="tot" id="tot-2">Total 163.7 kPa</span></div>
+          <div class="ebar">
+            <div class="seg-p" id="b2-p" style="width:65%"></div>
+            <div class="seg-k" id="b2-k" style="width:5%"></div>
+            <div class="seg-g" id="b2-g" style="width:30%"></div>
+          </div>
+          <div class="esub" id="sub-2">Pressure 106.7 · kinetic 8.0 · height 49.0 kPa</div>
+        </div>
+      </div>
+
+      <div class="ekey">
+        <span><i style="background:var(--pres)"></i>Pressure</span>
+        <span><i style="background:var(--kin)"></i>Kinetic energy</span>
+        <span><i style="background:var(--grav)"></i>Height energy</span>
+      </div>
+
+      <p class="small">Water density: 1000 kg/m<sup>3</sup>; inlet gauge pressure: 120 kPa; inlet reference height: 4 m; \(g = 9.8\text{ m/s}^2\). Geometry is schematic with radius proportional to \(\sqrt{\text{area}}\). Using gauge pressure is valid here because the constant atmospheric offset cancels between the two sections.</p>
+
+      <!-- Predict 03 inline -->
+      <div class="q-card" data-qid="p3" data-ans="0">
+        <div class="q-tag">Predict 03 · Test it with the controls</div>
+        <div class="q-title">Set the outlet area equal to the inlet area and lower the outlet by 3 m. What changes?</div>
+        <div class="choice-list">
+          <button class="cbtn" data-idx="0">Speed stays the same; outlet pressure increases.</button>
+          <button class="cbtn" data-idx="1">Speed rises; outlet pressure falls.</button>
+          <button class="cbtn" data-idx="2">Both speed and pressure stay the same.</button>
+        </div>
+        <div class="verdict" hidden></div>
+        <button class="btn" id="lab-preset-p3">Snap sliders to test (A<sub>2</sub>/A<sub>1</sub> = 1.00, Δh = −3.0 m)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 05 · WHERE IT WORKS (ASSUMPTIONS & HYDROSTATIC LIMIT)                 -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="conditions">
+    <div class="sec-head">
+      <div class="sec-tag">05 · Where It Works</div>
+      <h2 class="sec-title">When is Bernoulli a good model?</h2>
+    </div>
+
+    <!-- Visual FIRST -->
+    <div class="stage-wrap stage-h-cond">
+      <div class="stage-pill" id="cond-pill">Ideal steady streamline</div>
+      <canvas id="cond-canvas" aria-label="Visual comparison of ideal flow, fluid at rest, viscous friction loss, and turbulence"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--grav)"></i>Total energy line</span>
+        <span><i class="dot" style="background:var(--pres)"></i>Streamlines / piezometers</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="cond-btns">
+        <button class="on" data-cm="ideal">Ideal steady</button>
+        <button data-cm="rest">Fluid at rest</button>
+        <button data-cm="friction">Friction loss</button>
+        <button data-cm="turb">Turbulence</button>
+      </div>
+      <p id="cond-desc">Smooth, steady, incompressible flow with negligible viscosity: the total energy line stays flat from inlet to outlet, so Bernoulli's equation holds cleanly along each streamline.</p>
+
+      <div class="two-col">
+        <div class="list-card good">
+          <h4>Assumptions</h4>
+          <ul>
+            <li>Steady motion (velocity at a point doesn't change with time)</li>
+            <li>Incompressible fluid (fixed density \(\rho\))</li>
+            <li>Negligible viscosity and mechanical energy loss</li>
+            <li>Comparing two points on one streamline</li>
+          </ul>
+        </div>
+        <div class="list-card warn">
+          <h4>Watch out</h4>
+          <ul>
+            <li>Internal friction converts mechanical energy to heat.</li>
+            <li>Turbulence and pumps require extra terms.</li>
+            <li>Very low absolute pressure can cause cavitation.</li>
+            <li>Pressure is not always lower merely because a flow is faster somewhere else.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Special case: fluid at rest (\(v_1 = v_2 = 0\))</h3>
+      <p>Set both speeds to zero. The kinetic terms vanish and Bernoulli reduces to the hydrostatic pressure-depth equation from § 9.2:</p>
+      <div class="math-board green">
+        $$\begin{aligned} P_1 + \rho g h_1 &= P_2 + \rho g h_2 \\ P_1 - P_2 &= \rho g (h_2 - h_1) \end{aligned}$$
+      </div>
+
+      <!-- Predict 04 inline -->
+      <div class="q-card" data-qid="p4" data-ans="1">
+        <div class="q-tag">Predict 04 · Hydrostatic limit</div>
+        <div class="q-title">In a lake at rest, point 2 is 5 m deeper than point 1. Which has greater pressure?</div>
+        <div class="choice-list">
+          <button class="cbtn" data-idx="0">Point 1</button>
+          <button class="cbtn" data-idx="1">Point 2</button>
+          <button class="cbtn" data-idx="2">Same pressure</button>
+        </div>
+        <div class="verdict" hidden></div>
+      </div>
+
+      <div class="note">
+        <strong>Connect the dots:</strong> § 9.2 gave pressure and hydrostatics; § 9.3 gave conservation of mass (\(Av = \text{constant}\)); § 9.4 adds the work-energy theorem from mechanics. Viscosity, studied later, explains why the ideal energy budget drops in real pipes.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 06 · WORK IT OUT (EXEMPLAR + PRACTICE)                                -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="problems">
+    <div class="sec-head">
+      <div class="sec-tag">06 · Work It Out</div>
+      <h2 class="sec-title">NCERT Exemplar &amp; application problems</h2>
+    </div>
+
+    <div class="note">
+      The chapter's NCERT Exemplar question paper has no direct Bernoulli-equation exercise among 10.1–10.23. Its continuity question <strong>10.4</strong> belongs mainly to § 9.3, but is the essential prerequisite, so it is solved here as a bridge. The subsequent Bernoulli examples are original practice, not Exemplar questions.
+    </div>
+
+    <!-- Exemplar 10.4 -->
+    <article class="prob-card">
+      <span class="prob-badge">NCERT Exemplar 10.4 · Continuity bridge (MCQ I)</span>
+      <h3>Speed ratio in two connected circular pipes</h3>
+      <svg class="prob-svg" viewBox="0 0 360 94" aria-label="Pipe expanding from 2.5 cm diameter to 3.75 cm diameter">
+        <rect x="0" y="0" width="360" height="94" fill="#f8f6f1"/>
+        <path d="M24 33 L148 33 C172 33 184 22 210 22 L336 22 L336 72 L210 72 C184 72 172 61 148 61 L24 61 Z" fill="#d8edf9" stroke="#0b7fb8" stroke-width="2"/>
+        <line x1="84" y1="33" x2="84" y2="61" stroke="#1d2433" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="276" y1="22" x2="276" y2="72" stroke="#1d2433" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <text x="84" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">d₁ = 2.5 cm</text>
+        <text x="276" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">d₂ = 3.75 cm</text>
+        <path d="M46 47 L112 47" stroke="#e08a12" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="116,47 107,42 107,52" fill="#e08a12"/>
+        <text x="84" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#b46a06">v₁ (faster)</text>
+        <path d="M246 47 L286 47" stroke="#e08a12" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="290,47 281,42 281,52" fill="#e08a12"/>
+        <text x="276" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#b46a06">v₂ (slower)</text>
+      </svg>
+      <p class="meta-line"><b>Given:</b> An ideal fluid flows through two circular pipes of diameters \(2.5\text{ cm}\) and \(3.75\text{ cm}\).</p>
+      <p class="meta-line"><b>To find:</b> Speed ratio \(v_1 : v_2\) for the \(2.5\text{ cm}\) and \(3.75\text{ cm}\) sections, respectively.</p>
+      <p class="meta-line"><b>Idea:</b> Volume flow rates match, and cross-sectional area is proportional to diameter squared.</p>
+      <div class="math-board violet">
+        $$\begin{aligned} A_1 v_1 &= A_2 v_2 \\ \frac{v_1}{v_2} &= \frac{A_2}{A_1} \\ &= \left(\frac{d_2}{d_1}\right)^2 \\ &= \left(\frac{3.75}{2.5}\right)^2 \\ &= \left(\frac{3}{2}\right)^2 \\ &= \frac{9}{4} \end{aligned}$$
+      </div>
+      <div class="ans-box"><strong>Answer:</strong> \(v_1 : v_2 = 9 : 4\), option (a). Water flows faster through the smaller circular section.</div>
+    </article>
+
+    <!-- Practice A -->
+    <article class="prob-card">
+      <span class="prob-badge prac">Practice A · Horizontal narrow pipe</span>
+      <h3>Speed and gauge pressure in a level constriction</h3>
+      <svg class="prob-svg" viewBox="0 0 360 98" aria-label="Horizontal pipe narrowing from 4 cm to 2 cm">
+        <rect x="0" y="0" width="360" height="98" fill="#f8f6f1"/>
+        <path d="M24 22 L146 22 C172 22 184 36 212 36 L336 36 L336 62 L212 62 C184 62 172 76 146 76 L24 76 Z" fill="#d8edf9" stroke="#0b7fb8" stroke-width="2"/>
+        <text x="84" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">d₁ = 4 cm · P₁ = 140 kPa</text>
+        <text x="274" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">d₂ = 2 cm · P₂ = ?</text>
+        <path d="M56 49 L98 49" stroke="#e08a12" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="103,49 94,44 94,54" fill="#e08a12"/>
+        <text x="84" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#b46a06">v₁ = 2 m/s</text>
+        <path d="M236 49 L308 49" stroke="#e08a12" stroke-width="2.8" stroke-linecap="round"/>
+        <polygon points="314,49 304,44 304,54" fill="#e08a12"/>
+        <text x="274" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#b46a06">v₂ = ?</text>
+      </svg>
+      <p class="meta-line"><b>Given:</b> Water density \(\rho = 1000\text{ kg/m}^3\); inlet diameter \(4\text{ cm}\); neck diameter \(2\text{ cm}\); inlet speed \(v_1 = 2\text{ m/s}\); inlet gauge pressure \(P_1 = 140\text{ kPa}\); equal heights (\(h_1 = h_2\)).</p>
+      <p class="meta-line"><b>To find:</b> Neck speed \(v_2\) and gauge pressure \(P_2\).</p>
+      <p class="meta-line"><b>Idea:</b> Continuity gives speed, then Bernoulli gives pressure.</p>
+      <div class="math-board">
+        $$\begin{aligned} \frac{A_1}{A_2} &= \left(\frac{4}{2}\right)^2 \\ &= 4 \\ v_2 &= \frac{A_1}{A_2} \times v_1 \\ &= 4 \times 2\text{ m/s} \\ &= 8\text{ m/s} \end{aligned}$$
+      </div>
+      <div class="math-board amber">
+        $$\begin{aligned} P_2 &= P_1 + \frac{1}{2}\rho\,(v_1^2 - v_2^2) \\ &= 140000 + \frac{1}{2}(1000)(2^2 - 8^2) \\ &= 140000 - 30000 \\ &= 110000\text{ Pa} \\ &= 110\text{ kPa} \end{aligned}$$
+      </div>
+      <div class="ans-box"><strong>Answer:</strong> Speed \(8\text{ m/s}\), gauge pressure \(110\text{ kPa}\). Pressure falls by \(30\text{ kPa}\) while kinetic-energy density rises by \(30\text{ kPa}\).</div>
+    </article>
+
+    <!-- Practice B -->
+    <article class="prob-card">
+      <span class="prob-badge prac">Practice B · Rising &amp; accelerating pipe</span>
+      <h3>Pressure pays for both height and speed</h3>
+      <svg class="prob-svg" viewBox="0 0 360 112" aria-label="Pipe rising by 2 m while speeding up from 3 m/s to 5 m/s">
+        <rect x="0" y="0" width="360" height="112" fill="#f8f6f1"/>
+        <path d="M22 64 L118 64 C166 64 188 22 238 22 L338 22 L338 46 L238 46 C196 46 174 92 118 92 L22 92 Z" fill="#d8edf9" stroke="#0b7fb8" stroke-width="2"/>
+        <line x1="18" y1="78" x2="342" y2="78" stroke="#0f9467" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="322" y1="34" x2="322" y2="78" stroke="#0f9467" stroke-width="2"/>
+        <text x="308" y="61" text-anchor="end" font-size="11" font-weight="800" fill="#0f9467">Δh = +2 m</text>
+        <text x="74" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">P₁ = 150 kPa</text>
+        <text x="74" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#b46a06">v₁ = 3 m/s</text>
+        <text x="278" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">v₂ = 5 m/s · P₂ = ?</text>
+      </svg>
+      <p class="meta-line"><b>Given:</b> Water density \(\rho = 1000\text{ kg/m}^3\), \(g = 9.8\text{ m/s}^2\), \(v_1 = 3\text{ m/s}\), \(v_2 = 5\text{ m/s}\), \(P_1 = 150\text{ kPa}\), and an outlet \(2\text{ m}\) higher (\(h_1 - h_2 = -2\text{ m}\)).</p>
+      <p class="meta-line"><b>To find:</b> Outlet gauge pressure \(P_2\).</p>
+      <p class="meta-line"><b>Idea:</b> Pressure contributes to both a speed increase and a height increase.</p>
+      <div class="math-board green">
+        $$\begin{aligned} P_2 &= P_1 + \frac{1}{2}\rho\,(v_1^2 - v_2^2) + \rho g\,(h_1 - h_2) \\ &= 150000 + \frac{1}{2}(1000)(3^2 - 5^2) + (1000)(9.8)(-2) \\ &= 150000 - 8000 - 19600 \\ &= 122400\text{ Pa} \\ &= 122.4\text{ kPa} \end{aligned}$$
+      </div>
+      <div class="ans-box"><strong>Answer:</strong> Outlet gauge pressure \(122.4\text{ kPa}\). The drop has two parts: \(8.0\text{ kPa}\) for greater speed and \(19.6\text{ kPa}\) for greater height.</div>
+    </article>
+
+    <p class="small">Source: NCERT Class XI Physics, § 9.4, equations (9.12) and (9.13); NCERT Exemplar Chapter 10, Question 10.4 (continuity). The examples labelled “Practice” are original.</p>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 07 · 60-SECOND RECALL                                                 -->
+  <!-- ===================================================================== -->
+  <section class="sec" id="recall">
+    <div class="sec-head">
+      <div class="sec-tag">07 · 60-Second Recall</div>
+      <h2 class="sec-title">Tap to reveal after answering yourself.</h2>
+    </div>
+
+    <p class="small" id="recall-prog">0 / 6 questions revealed</p>
+
+    <details class="rec-item">
+      <summary>1. What is Bernoulli's equation, in words?</summary>
+      <div class="ans-in">Along a steady, ideal incompressible streamline, the sum of static pressure, kinetic energy per unit volume and gravitational energy per unit volume remains constant.</div>
+    </details>
+
+    <details class="rec-item">
+      <summary>2. Why is pressure lower in an ideal horizontal pipe's neck?</summary>
+      <div class="ans-in">Continuity makes speed higher in the neck. Extra kinetic energy per unit volume comes from a reduction in static pressure.</div>
+    </details>
+
+    <details class="rec-item">
+      <summary>3. What happens in a constant-area pipe that climbs upward?</summary>
+      <div class="ans-in">Speed remains unchanged in steady incompressible flow. Static pressure decreases as gravitational energy per unit volume increases.</div>
+    </details>
+
+    <details class="rec-item">
+      <summary>4. Name the assumptions needed to use the simple equation.</summary>
+      <div class="ans-in">Steady, incompressible, negligible-viscosity flow, compared along a single streamline without extra work (such as pumps) or significant energy losses.</div>
+    </details>
+
+    <details class="rec-item">
+      <summary>5. What does it become when the fluid is at rest?</summary>
+      <div class="ans-in">\(P_1 - P_2 = \rho g (h_2 - h_1)\): the hydrostatic pressure-difference relation from § 9.2.</div>
+    </details>
+
+    <details class="rec-item">
+      <summary>6. Why are all three terms measured in pascals?</summary>
+      <div class="ans-in">All three terms are energies per unit volume; \(1\text{ Pa} = 1\text{ N/m}^2 = 1\text{ J/m}^3\).</div>
+    </details>
+  </section>
+
+  <footer>
+    NCERT Class XI Physics · Chapter 9 · § 9.4 Bernoulli's Principle · Interactive visual study page
+  </footer>
+</main>
+
+<script>
+// ================= KATEX AUTO-RENDER =================
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+
+// ================= HELPER: HI-DPI CANVAS =================
+function prepCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth || 360;
+  const h = canvas.clientHeight || 240;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.4) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const head = 7;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// =========================================================================
+// 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY
+// =========================================================================
+const hookState = {
+  step: 1,
+  maxStep: 1,
+  pred: null,
+  paused: false,
+  region: 'wide',
+  reveal: 0, // 0 = masked in predict, 1 = revealed in watch/why
+  particles: []
+};
+for (let i = 0; i < 34; i++) {
+  hookState.particles.push({
+    x: Math.random(),
+    lane: (Math.random() - 0.5) * 1.55
+  });
+}
+
+const hookBtns = document.querySelectorAll('#hook-steps button');
+const hookPredBtns = document.querySelectorAll('#hook-pred-grid .pbtn');
+const hookRunBtn = document.getElementById('hook-run');
+const hookPauseBtn = document.getElementById('hook-pause');
+const hookToWhyBtn = document.getElementById('hook-to-why');
+const hookReplayBtn = document.getElementById('hook-replay');
+const hookPill = document.getElementById('hook-pill');
+
+const HOOK_LABELS = {
+  'fast-high': 'faster, higher pressure',
+  'fast-low': 'faster, lower pressure',
+  'fast-same': 'faster, same pressure',
+  'slow-low': 'slower, lower pressure'
+};
+
+function setHookStep(s) {
+  hookState.step = s;
+  hookState.maxStep = Math.max(hookState.maxStep, s);
+  [1, 2, 3].forEach(i => { document.getElementById('hp' + i).hidden = (i !== s); });
+  hookBtns.forEach(b => {
+    const n = +b.dataset.hs;
+    b.classList.toggle('on', n === s);
+    b.disabled = n > hookState.maxStep;
+  });
+  if (s === 1) {
+    hookPill.textContent = 'Step 1 · Predict before flow runs';
+  } else if (s === 2) {
+    hookPill.textContent = 'Step 2 · Live flow (v₂ = 4 × v₁)';
+  } else {
+    hookPill.textContent = 'Step 3 · Pressure drops 30 kPa';
+  }
+}
+
+hookBtns.forEach(b => b.addEventListener('click', () => setHookStep(+b.dataset.hs)));
+
+hookPredBtns.forEach(b => b.addEventListener('click', () => {
+  hookState.pred = b.dataset.hp;
+  hookPredBtns.forEach(x => x.classList.toggle('selected', x === b));
+  hookRunBtn.disabled = false;
+  hookRunBtn.textContent = '▶ Run the flow';
+}));
+
+hookRunBtn.addEventListener('click', () => {
+  if (!hookState.pred) return;
+  hookState.paused = false;
+  hookPauseBtn.textContent = 'Pause';
+  hookState.maxStep = Math.max(hookState.maxStep, 3);
+  setHookStep(2);
+  buildHookVerdict();
+});
+
+hookPauseBtn.addEventListener('click', () => {
+  hookState.paused = !hookState.paused;
+  hookPauseBtn.textContent = hookState.paused ? '▶ Resume' : 'Pause';
+});
+
+hookToWhyBtn.addEventListener('click', () => setHookStep(3));
+
+hookReplayBtn.addEventListener('click', () => {
+  hookState.pred = null;
+  hookState.reveal = 0;
+  hookState.maxStep = 1;
+  hookPredBtns.forEach(x => x.classList.remove('selected'));
+  hookRunBtn.disabled = true;
+  hookRunBtn.textContent = 'Pick your guess first';
+  setHookStep(1);
+});
+
+function buildHookVerdict() {
+  const v = document.getElementById('hook-verdict');
+  const right = hookState.pred === 'fast-low';
+  v.className = 'verdict ' + (right ? 'ok' : 'bad');
+  v.innerHTML = right
+    ? '<strong>✅ You guessed right!</strong> In the narrow neck, water moves <strong>4× faster</strong> (8 m/s) and static pressure <strong>drops</strong> from 140 kPa to 110 kPa.'
+    : '<strong>💡 Not quite</strong> — you guessed ' + HOOK_LABELS[hookState.pred] + '. In the narrow neck, water moves <strong>4× faster</strong> (8 m/s) while static pressure <strong>drops</strong> from 140 kPa to 110 kPa.';
+}
+
+document.querySelectorAll('#hook-region-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    hookState.region = b.dataset.reg;
+    document.querySelectorAll('#hook-region-btns button').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('hook-v').textContent = hookState.region === 'wide' ? '2.0 m/s' : '8.0 m/s';
+    document.getElementById('hook-p').textContent = hookState.region === 'wide' ? '140 kPa' : '110 kPa';
+  });
+});
+
+function hookHalfH(u) {
+  // u in [0, 1]: wide left (0..0.38), smooth neck right (0.56..1.0)
+  const rWide = 38;
+  const rNeck = 19;
+  if (u <= 0.36) return rWide;
+  if (u >= 0.56) return rNeck;
+  const t = (u - 0.36) / 0.20;
+  const s = t * t * (3 - 2 * t);
+  return rWide + (rNeck - rWide) * s;
+}
+
+function drawHook(dt) {
+  const canvas = document.getElementById('hook-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const targetReveal = hookState.step >= 2 ? 1 : 0;
+  hookState.reveal += (targetReveal - hookState.reveal) * Math.min(1, dt * 6);
+
+  const padX = 20;
+  const pipeW = w - padX * 2;
+  const cy = h * 0.72;
+
+  // Highlight selected region in Step 2/3
+  if (hookState.step >= 2) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 127, 184, 0.08)';
+    if (hookState.region === 'wide') {
+      ctx.fillRect(padX, 26, pipeW * 0.38, h - 52);
+    } else {
+      ctx.fillRect(padX + pipeW * 0.56, 26, pipeW * 0.44, h - 52);
+    }
+    ctx.restore();
+  }
+
+  // Pipe interior fill
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const u = i / 60;
+    const x = padX + u * pipeW;
+    const y = cy - hookHalfH(u);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  for (let i = 60; i >= 0; i--) {
+    const u = i / 60;
+    const x = padX + u * pipeW;
+    const y = cy + hookHalfH(u);
+    ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  const waterGrad = ctx.createLinearGradient(0, cy - 40, 0, cy + 40);
+  waterGrad.addColorStop(0, '#c7e8fa');
+  waterGrad.addColorStop(0.5, '#dff2fc');
+  waterGrad.addColorStop(1, '#b6e0f7');
+  ctx.fillStyle = waterGrad;
+  ctx.fill();
+
+  // Particles
+  const speedScale = hookState.step === 1 ? 0.05 : (hookState.paused ? 0 : 0.17);
+  hookState.particles.forEach(p => {
+    const hh = hookHalfH(p.x);
+    const areaRatio = Math.pow(38 / hh, 2); // 1 in wide, 4 in neck
+    p.x += dt * speedScale * areaRatio;
+    if (p.x > 1.02) p.x -= 1.04;
+    const px = padX + p.x * pipeW;
+    const py = cy + p.lane * (hh * 0.52);
+    const stretch = 3.5 + areaRatio * 2.2;
+    ctx.fillStyle = areaRatio > 2 ? '#e08a12' : '#0b7fb8';
+    ctx.beginPath();
+    ctx.roundRect(px - stretch / 2, py - 2.3, stretch, 4.6, 2.3);
+    ctx.fill();
+  });
+
+  // Pipe walls
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const u = i / 60;
+    const x = padX + u * pipeW;
+    const y = cy - hookHalfH(u);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const u = i / 60;
+    const x = padX + u * pipeW;
+    const y = cy + hookHalfH(u);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Two vertical piezometer tubes
+  const tubes = [
+    { u: 0.22, pKpa: 140, colH: 96, label: 'P₁ = 140 kPa', dLab: 'd₁ = 4 cm', vLab: 'v₁ = 2 m/s' },
+    { u: 0.76, pKpa: 110, colH: 52, label: 'P₂ = 110 kPa', dLab: 'd₂ = 2 cm', vLab: 'v₂ = 8 m/s' }
+  ];
+  tubes.forEach((tb, idx) => {
+    const tx = padX + tb.u * pipeW;
+    const base = cy - hookHalfH(tb.u);
+    const tubeTop = 34;
+    const tw = 16;
+
+    // Tube glass
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.fillRect(tx - tw / 2, tubeTop, tw, base - tubeTop + 2);
+    ctx.strokeStyle = '#677085';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(tx - tw / 2, tubeTop, tw, base - tubeTop);
+
+    // Liquid column (animated rise/drop)
+    const maxCol = base - tubeTop - 8;
+    const targetH = idx === 0 ? maxCol * 0.88 : maxCol * 0.56;
+    const curH = targetH * hookState.reveal;
+    if (curH > 1) {
+      ctx.fillStyle = '#0b7fb8';
+      ctx.fillRect(tx - tw / 2 + 2, base - curH, tw - 4, curH + 1);
+    }
+
+    // Mystery curtain in Step 1
+    if (hookState.reveal < 0.85) {
+      ctx.save();
+      ctx.globalAlpha = 1 - hookState.reveal;
+      ctx.fillStyle = '#e6e1d6';
+      ctx.fillRect(tx - tw / 2 - 4, tubeTop - 2, tw + 8, base - tubeTop - 2);
+      ctx.strokeStyle = '#b9b1a1';
+      ctx.strokeRect(tx - tw / 2 - 4, tubeTop - 2, tw + 8, base - tubeTop - 2);
+      ctx.fillStyle = '#3b4456';
+      ctx.font = '800 15px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('?', tx, (tubeTop + base) / 2 + 5);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#085d88';
+      ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(tb.label, tx, tubeTop - 6);
+    }
+
+    // Diameter & speed labels below pipe
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '750 11px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(tb.dLab, tx, cy + 52);
+    if (hookState.reveal > 0.5) {
+      ctx.fillStyle = '#b46a06';
+      ctx.font = '800 11px ui-monospace, Menlo, monospace';
+      ctx.fillText(tb.vLab, tx, cy + 66);
+    }
+  });
+}
+
+// =========================================================================
+// 02 · THREE ENERGY ACCOUNTS ANIMATED PARCEL
+// =========================================================================
+const enState = { mode: 'level', t: 0 };
+const enPill = document.getElementById('en-pill');
+const EN_TITLES = {
+  level: 'Level pipe · varying area',
+  rising: 'Rising pipe · equal area',
+  both: 'Rising + narrowing pipe'
+};
+
+document.querySelectorAll('#en-mode-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    enState.mode = b.dataset.mode;
+    enState.t = 0;
+    document.querySelectorAll('#en-mode-btns button').forEach(x => x.classList.toggle('on', x === b));
+    enPill.textContent = EN_TITLES[enState.mode];
+  });
+});
+
+function drawEnergyScene(dt) {
+  const canvas = document.getElementById('energy-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  enState.t = (enState.t + dt * 0.28) % 1;
+  const u = enState.t;
+  const s = u < 0.25 ? 0 : (u > 0.75 ? 1 : (u - 0.25) / 0.5);
+  const ease = s * s * (3 - 2 * s);
+
+  const pipeLeft = 18;
+  const pipeRight = w * 0.58;
+  const pipeSpan = pipeRight - pipeLeft;
+
+  // Pipe centerline & half-width function
+  function geom(f) {
+    const t = f < 0.25 ? 0 : (f > 0.75 ? 1 : (f - 0.25) / 0.5);
+    const e = t * t * (3 - 2 * t);
+    const y0 = enState.mode === 'level' ? h * 0.54 : h * 0.72;
+    const y1 = enState.mode === 'level' ? h * 0.54 : h * 0.34;
+    const r0 = 26;
+    const r1 = enState.mode === 'rising' ? 26 : 15;
+    return { x: pipeLeft + f * pipeSpan, y: y0 + (y1 - y0) * e, r: r0 + (r1 - r0) * e };
+  }
+
+  // Draw pipe
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const g = geom(i / 40);
+    if (i === 0) ctx.moveTo(g.x, g.y - g.r); else ctx.lineTo(g.x, g.y - g.r);
+  }
+  for (let i = 40; i >= 0; i--) {
+    const g = geom(i / 40);
+    ctx.lineTo(g.x, g.y + g.r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#d8edf9';
+  ctx.fill();
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Moving parcel
+  const cur = geom(u);
+  ctx.fillStyle = '#0b7fb8';
+  ctx.beginPath();
+  ctx.arc(cur.x, cur.y, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Compute three accounts (sum = 100)
+  let pVal, kVal, gVal;
+  if (enState.mode === 'level') {
+    gVal = 20;
+    kVal = 10 + 36 * ease;
+    pVal = 100 - gVal - kVal;
+  } else if (enState.mode === 'rising') {
+    kVal = 16;
+    gVal = 14 + 38 * ease;
+    pVal = 100 - kVal - gVal;
+  } else {
+    kVal = 10 + 26 * ease;
+    gVal = 14 + 30 * ease;
+    pVal = 100 - kVal - gVal;
+  }
+
+  // Live stacked energy column on right
+  const barX = w * 0.68;
+  const barW = Math.min(82, w * 0.24);
+  const barBot = h - 34;
+  const barMaxH = h - 78;
+
+  // Fixed total ceiling dashed line
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(barX - 10, barBot - barMaxH);
+  ctx.lineTo(barX + barW + 10, barBot - barMaxH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 10.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Fixed total', barX + barW / 2, barBot - barMaxH - 6);
+
+  // Stack: bottom = grav (green), middle = kinetic (amber), top = pressure (blue)
+  const hG = (gVal / 100) * barMaxH;
+  const hK = (kVal / 100) * barMaxH;
+  const hP = (pVal / 100) * barMaxH;
+
+  ctx.fillStyle = '#0f9467';
+  ctx.fillRect(barX, barBot - hG, barW, hG);
+  ctx.fillStyle = '#e08a12';
+  ctx.fillRect(barX, barBot - hG - hK, barW, hK);
+  ctx.fillStyle = '#0b7fb8';
+  ctx.fillRect(barX, barBot - hG - hK - hP, barW, hP);
+
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(barX, barBot - barMaxH, barW, barMaxH);
+
+  // Labels inside segments
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 11px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  if (hP > 16) ctx.fillText('P', barX + barW / 2, barBot - hG - hK - hP / 2 + 4);
+  if (hK > 14) ctx.fillText('½ρv²', barX + barW / 2, barBot - hG - hK / 2 + 4);
+  if (hG > 14) ctx.fillText('ρgh', barX + barW / 2, barBot - hG / 2 + 4);
+}
+
+// =========================================================================
+// 03 · DERIVATION ANIMATED DIAGRAM (NCERT FIG. 9.9)
+// =========================================================================
+const derState = { step: 1, frac: 0.70 };
+const derPill = document.getElementById('der-pill');
+const DER_PILLS = {
+  1: 'Step 1 · Equal volume ΔV',
+  2: 'Step 2 · Net pressure work',
+  3: 'Step 3 · Changes ΔK and ΔU',
+  4: 'Step 4 · Work = ΔK + ΔU'
+};
+
+document.querySelectorAll('#der-step-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    derState.step = +b.dataset.ds;
+    document.querySelectorAll('#der-step-btns button').forEach(x => x.classList.toggle('on', x === b));
+    derPill.textContent = DER_PILLS[derState.step];
+  });
+});
+
+document.getElementById('der-slider').addEventListener('input', e => {
+  derState.frac = +e.target.value / 100;
+  document.getElementById('der-t-val').textContent = e.target.value + '%';
+});
+
+function drawDerive() {
+  const canvas = document.getElementById('derive-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const groundY = h - 32;
+  // Datum line
+  ctx.strokeStyle = '#9aa3b2';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(16, groundY);
+  ctx.lineTo(w - 16, groundY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Pipe centerline from left-bottom to right-top
+  function pipePt(u) {
+    const x = 32 + u * (w - 64);
+    const e = u * u * (3 - 2 * u);
+    const y = (groundY - 46) - e * (h * 0.40);
+    const r = 27 - e * 11;
+    return { x, y, r };
+  }
+
+  // Full pipe outline
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pipePt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y - p.r); else ctx.lineTo(p.x, p.y - p.r);
+  }
+  for (let i = 50; i >= 0; i--) {
+    const p = pipePt(i / 50);
+    ctx.lineTo(p.x, p.y + p.r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#e5f2fa';
+  ctx.fill();
+
+  // Displaced fluid volume slices ΔV at inlet and outlet
+  const dx1 = 0.03 + derState.frac * 0.13; // wider section -> shorter displacement
+  const dx2 = dx1 * 1.95;                  // narrower section -> longer displacement
+
+  // Helper to shade slice [uA, uB]
+  function fillSlice(uA, uB, fillCol) {
+    ctx.beginPath();
+    for (let i = 0; i <= 16; i++) {
+      const p = pipePt(uA + (uB - uA) * (i / 16));
+      if (i === 0) ctx.moveTo(p.x, p.y - p.r); else ctx.lineTo(p.x, p.y - p.r);
+    }
+    for (let i = 16; i >= 0; i--) {
+      const p = pipePt(uA + (uB - uA) * (i / 16));
+      ctx.lineTo(p.x, p.y + p.r);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fillCol;
+    ctx.fill();
+  }
+
+  const u1 = 0.12;
+  const u2 = 0.66;
+  fillSlice(u1, u1 + dx1, 'rgba(11, 127, 184, 0.36)');
+  fillSlice(u2, Math.min(0.96, u2 + dx2), 'rgba(224, 138, 18, 0.38)');
+
+  // Pipe walls
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.3;
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pipePt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y - p.r); else ctx.lineTo(p.x, p.y - p.r);
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pipePt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y + p.r); else ctx.lineTo(p.x, p.y + p.r);
+  }
+  ctx.stroke();
+
+  const p1 = pipePt(u1);
+  const p2 = pipePt(u2);
+
+  // Height markers h₁, h₂
+  ctx.strokeStyle = '#0f9467';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1.x, groundY);
+  ctx.moveTo(p2.x, p2.y); ctx.lineTo(p2.x, groundY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f9467';
+  ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('h₁', p1.x + 4, groundY - 6);
+  ctx.fillText('h₂', p2.x + 5, groundY - 22);
+
+  // Force / Pressure arrows
+  drawArrow(ctx, p1.x - 26, p1.y, p1.x - 2, p1.y, '#0b7fb8', 2.8);
+  drawArrow(ctx, Math.min(w - 14, p2.x + 56), p2.y, Math.min(w - 36, p2.x + 30), p2.y, '#d6345a', 2.8);
+
+  // Labels
+  ctx.fillStyle = '#085d88';
+  ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('P₁A₁', p1.x - 10, p1.y - p1.r - 8);
+  ctx.fillText('ΔV', p1.x + dx1 * (w - 64) * 0.5, p1.y + 4);
+
+  ctx.fillStyle = '#a81c3e';
+  ctx.fillText('P₂A₂', Math.min(w - 28, p2.x + 44), p2.y - p2.r - 8);
+  ctx.fillStyle = '#935707';
+  ctx.fillText('ΔV', p2.x + Math.min(0.28, dx2) * (w - 64) * 0.5, p2.y + 4);
+}
+
+// =========================================================================
+// 04 · INTERACTIVE PIPE LAB
+// =========================================================================
+const labState = {
+  ar: 0.75,
+  v1: 3.0,
+  dh: 1.0,
+  rho: 1000,
+  g: 9.8,
+  p1: 120.0, // kPa gauge
+  h1: 4.0,   // m
+  particles: []
+};
+for (let i = 0; i < 36; i++) {
+  labState.particles.push({ x: Math.random(), lane: (Math.random() - 0.5) * 1.5 });
+}
+
+function updateLabNumbers() {
+  const { ar, v1, dh, rho, g, p1, h1 } = labState;
+  const v2 = v1 / ar;
+  const h2 = h1 + dh;
+
+  const k1 = 0.5 * rho * v1 * v1 / 1000;
+  const g1 = rho * g * h1 / 1000;
+  const tot = p1 + k1 + g1;
+
+  const k2 = 0.5 * rho * v2 * v2 / 1000;
+  const g2 = rho * g * h2 / 1000;
+  const p2 = tot - k2 - g2;
+
+  document.getElementById('lab-ar-val').textContent = ar.toFixed(2);
+  document.getElementById('lab-v1-val').textContent = v1.toFixed(1) + ' m/s';
+  document.getElementById('lab-dh-val').textContent = (dh >= 0 ? '+' : '−') + Math.abs(dh).toFixed(1) + ' m';
+
+  document.getElementById('out-v1').textContent = v1.toFixed(2) + ' m/s';
+  document.getElementById('out-v2').textContent = v2.toFixed(2) + ' m/s';
+  document.getElementById('out-p1').textContent = p1.toFixed(1) + ' kPa';
+  document.getElementById('out-p2').textContent = p2.toFixed(1) + ' kPa';
+
+  document.getElementById('tot-1').textContent = 'Total ' + tot.toFixed(1) + ' kPa';
+  document.getElementById('tot-2').textContent = 'Total ' + tot.toFixed(1) + ' kPa';
+  document.getElementById('sub-1').textContent =
+    'Pressure ' + p1.toFixed(1) + ' · kinetic ' + k1.toFixed(1) + ' · height ' + g1.toFixed(1) + ' kPa';
+  document.getElementById('sub-2').textContent =
+    'Pressure ' + p2.toFixed(1) + ' · kinetic ' + k2.toFixed(1) + ' · height ' + g2.toFixed(1) + ' kPa';
+
+  // Clamp bar widths cleanly if p2 goes negative
+  const p1w = Math.max(0, p1), p2w = Math.max(0, p2);
+  const g1w = Math.max(0, g1), g2w = Math.max(0, g2);
+  const scale = Math.max(tot, p2w + k2 + g2w, 1);
+
+  document.getElementById('b1-p').style.width = (p1w / scale * 100).toFixed(1) + '%';
+  document.getElementById('b1-k').style.width = (k1 / scale * 100).toFixed(1) + '%';
+  document.getElementById('b1-g').style.width = (g1w / scale * 100).toFixed(1) + '%';
+
+  document.getElementById('b2-p').style.width = (p2w / scale * 100).toFixed(1) + '%';
+  document.getElementById('b2-k').style.width = (k2 / scale * 100).toFixed(1) + '%';
+  document.getElementById('b2-g').style.width = (g2w / scale * 100).toFixed(1) + '%';
+
+  document.getElementById('lab-cav').hidden = (p2 > -101.3);
+  labState.computed = { v2, p2, k1, k2, g1, g2, tot };
+}
+
+['lab-ar', 'lab-v1', 'lab-dh'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    labState.ar = parseFloat(document.getElementById('lab-ar').value);
+    labState.v1 = parseFloat(document.getElementById('lab-v1').value);
+    labState.dh = parseFloat(document.getElementById('lab-dh').value);
+    updateLabNumbers();
+  });
+});
+
+document.getElementById('lab-preset-p3').addEventListener('click', () => {
+  labState.ar = 1.0;
+  labState.dh = -3.0;
+  document.getElementById('lab-ar').value = '1.00';
+  document.getElementById('lab-dh').value = '-3.0';
+  updateLabNumbers();
+});
+
+updateLabNumbers();
+
+function drawLab(dt) {
+  const canvas = document.getElementById('lab-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const padX = 20;
+  const span = w - padX * 2;
+  const r1 = 25;
+  const r2 = Math.max(12, Math.min(36, r1 * Math.sqrt(labState.ar)));
+  const y1 = h * 0.56;
+  const y2 = y1 - labState.dh * 13; // +dh moves pipe UP
+
+  function pt(u) {
+    const t = u < 0.32 ? 0 : (u > 0.68 ? 1 : (u - 0.32) / 0.36);
+    const e = t * t * (3 - 2 * t);
+    return {
+      x: padX + u * span,
+      y: y1 + (y2 - y1) * e,
+      r: r1 + (r2 - r1) * e
+    };
+  }
+
+  // Reference horizontal line at inlet height
+  ctx.strokeStyle = 'rgba(15, 148, 103, 0.35)';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(padX, y1);
+  ctx.lineTo(w - padX, y1);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Pipe interior
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y - p.r); else ctx.lineTo(p.x, p.y - p.r);
+  }
+  for (let i = 50; i >= 0; i--) {
+    const p = pt(i / 50);
+    ctx.lineTo(p.x, p.y + p.r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#d8edf9';
+  ctx.fill();
+
+  // Flowing particles
+  labState.particles.forEach(ptc => {
+    const cur = pt(ptc.x);
+    const localAreaRatio = Math.pow(r1 / cur.r, 2);
+    const speed = labState.v1 * localAreaRatio;
+    ptc.x += dt * speed * 0.045;
+    if (ptc.x > 1.02) ptc.x -= 1.04;
+    const drawP = pt(Math.max(0, Math.min(1, ptc.x)));
+    const py = drawP.y + ptc.lane * (drawP.r * 0.52);
+    const len = Math.min(18, 3.5 + speed * 1.1);
+    ctx.fillStyle = speed > labState.v1 * 1.15 ? '#e08a12' : '#0b7fb8';
+    ctx.beginPath();
+    ctx.roundRect(drawP.x - len / 2, py - 2.1, len, 4.2, 2.1);
+    ctx.fill();
+  });
+
+  // Pipe walls
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y - p.r); else ctx.lineTo(p.x, p.y - p.r);
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const p = pt(i / 50);
+    if (i === 0) ctx.moveTo(p.x, p.y + p.r); else ctx.lineTo(p.x, p.y + p.r);
+  }
+  ctx.stroke();
+
+  // Piezometer badges at u=0.18 and u=0.82
+  const pA = pt(0.18);
+  const pB = pt(0.82);
+  const { p2, v2 } = labState.computed;
+
+  function drawGauge(p, pressKpa, speedVal, tag) {
+    const tubeH = 54;
+    const topY = Math.max(26, p.y - p.r - tubeH);
+    const colFrac = Math.max(0.05, Math.min(1, (pressKpa + 40) / 220));
+    const colH = (p.y - p.r - topY) * colFrac;
+
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillRect(p.x - 6, topY, 12, p.y - p.r - topY);
+    ctx.strokeStyle = '#677085';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(p.x - 6, topY, 12, p.y - p.r - topY);
+
+    ctx.fillStyle = pressKpa < 0 ? '#d6345a' : '#0b7fb8';
+    ctx.fillRect(p.x - 4.5, p.y - p.r - colH, 9, colH);
+
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 10.5px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(tag + ': ' + pressKpa.toFixed(1) + ' kPa', p.x, topY - 5);
+    ctx.fillStyle = '#b46a06';
+    ctx.fillText(speedVal.toFixed(1) + ' m/s', p.x, p.y + p.r + 14);
+  }
+
+  drawGauge(pA, labState.p1, labState.v1, 'P₁');
+  drawGauge(pB, p2, v2, 'P₂');
+}
+
+// =========================================================================
+// 05 · CONDITIONS & SPECIAL CASE VISUALIZER
+// =========================================================================
+const condState = { mode: 'ideal', phase: 0 };
+const COND_INFO = {
+  ideal: {
+    pill: 'Ideal steady streamline',
+    desc: 'Smooth, steady, incompressible flow with negligible viscosity: the total energy line stays flat from inlet to outlet, so Bernoulli\'s equation holds cleanly along each streamline.'
+  },
+  rest: {
+    pill: 'Fluid at rest (v = 0)',
+    desc: 'No motion means kinetic energy is zero everywhere. Pressure increases purely with depth: P₂ − P₁ = ρg(h₁ − h₂). Bernoulli reduces exactly to § 9.2 hydrostatics.'
+  },
+  friction: {
+    pill: 'Viscous friction loss',
+    desc: 'Real fluids rub against pipe walls and adjacent layers. Mechanical energy steadily leaks into heat, so the total energy line slopes downward — pressure falls even in a level uniform pipe.'
+  },
+  turb: {
+    pill: 'Turbulent eddies',
+    desc: 'Swirling eddies mix streamlines and dissipate mechanical energy irregularly. Simple streamline Bernoulli cannot be applied across a turbulent region without extra loss terms.'
+  }
+};
+
+document.querySelectorAll('#cond-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    condState.mode = b.dataset.cm;
+    document.querySelectorAll('#cond-btns button').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('cond-pill').textContent = COND_INFO[condState.mode].pill;
+    document.getElementById('cond-desc').textContent = COND_INFO[condState.mode].desc;
+  });
+});
+
+function drawCond(dt) {
+  const canvas = document.getElementById('cond-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  condState.phase += dt * 2.2;
+  const m = condState.mode;
+
+  if (m === 'rest') {
+    // Lake cross-section with two depths
+    const surfY = 48;
+    ctx.fillStyle = '#cfeaf9';
+    ctx.fillRect(24, surfY, w - 48, h - surfY - 28);
+    ctx.strokeStyle = '#0b7fb8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(24, surfY);
+    ctx.lineTo(w - 24, surfY);
+    ctx.stroke();
+
+    const p1y = surfY + 28;
+    const p2y = surfY + 92;
+    const cx = w * 0.45;
+
+    ctx.strokeStyle = '#0f9467';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(cx, p1y);
+    ctx.lineTo(cx, p2y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    [
+      { y: p1y, lab: 'Point 1 (shallower · lower P)', col: '#0b7fb8' },
+      { y: p2y, lab: 'Point 2 (+5 m deeper · higher P)', col: '#085d88' }
+    ].forEach(pt => {
+      ctx.fillStyle = pt.col;
+      ctx.beginPath();
+      ctx.arc(cx, pt.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1d2433';
+      ctx.font = '750 11.5px -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(pt.lab, cx + 14, pt.y + 4);
+    });
+
+    ctx.fillStyle = '#0f9467';
+    ctx.font = '800 11px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('Δh = 5 m', cx - 10, (p1y + p2y) / 2 + 4);
+    return;
+  }
+
+  // Uniform horizontal pipe for ideal / friction / turbulence
+  const topY = h * 0.46;
+  const botY = h * 0.78;
+  ctx.fillStyle = '#d8edf9';
+  ctx.fillRect(22, topY, w - 44, botY - topY);
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.2;
+  ctx.strokeRect(22, topY, w - 44, botY - topY);
+
+  // Total energy line above pipe
+  const eY1 = 44;
+  const eY2 = m === 'ideal' ? 44 : (m === 'friction' ? 76 : 82);
+  ctx.strokeStyle = m === 'ideal' ? '#0f9467' : '#d6345a';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  ctx.moveTo(28, eY1);
+  ctx.lineTo(w - 28, eY2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = m === 'ideal' ? '#0f9467' : '#d6345a';
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(m === 'ideal' ? 'Total energy = constant' : 'Mechanical energy drops → heat', w - 26, eY1 - 6);
+
+  // Streamlines inside pipe
+  const lanes = [0.22, 0.50, 0.78];
+  lanes.forEach((f, idx) => {
+    const y0 = topY + f * (botY - topY);
+    ctx.strokeStyle = '#0b7fb8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 28; x <= w - 28; x += 6) {
+      let y = y0;
+      if (m === 'turb') {
+        y += Math.sin((x * 0.08) - condState.phase * 2.2 + idx * 2) * 7 * Math.sin((x - 28) / (w - 56) * Math.PI);
+      }
+      if (x === 28) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Moving bead
+    const spd = (m === 'friction' && idx !== 1) ? 0.55 : 1.0;
+    const bx = 28 + (((condState.phase * 42 * spd) + idx * 95) % (w - 56));
+    let by = y0;
+    if (m === 'turb') {
+      by += Math.sin((bx * 0.08) - condState.phase * 2.2 + idx * 2) * 7 * Math.sin((bx - 28) / (w - 56) * Math.PI);
+    }
+    ctx.fillStyle = '#e08a12';
+    ctx.beginPath();
+    ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+// =========================================================================
+// INLINE PREDICT QUESTIONS (P1, P2, P3, P4)
+// =========================================================================
+const Q_FEEDBACK = {
+  p1: {
+    ok: '<strong>✅ Correct!</strong> Continuity fixes the mass flow rate, and the neck\'s speed increases. The extra kinetic-energy density is supplied by a decrease in static pressure.',
+    bad: '<strong>💡 Look closely:</strong> Continuity keeps mass flow rate constant, and speed increases 4× in the neck. Static pressure is what decreases to pay for that extra kinetic energy.'
+  },
+  p2: {
+    ok: '<strong>✅ Correct!</strong> Continuity keeps speed constant when cross-section doesn\'t change. Pressure falls by ρgΔh to supply the increase in gravitational energy.',
+    bad: '<strong>💡 Check continuity first:</strong> With equal cross-section, speed must stay the same. Rising 2 m increases gravitational energy density by ρgΔh, so static pressure decreases by that exact amount.'
+  },
+  p3: {
+    ok: '<strong>✅ Spot on!</strong> With equal areas, both speeds are equal. A 3 m drop decreases gravitational energy density by ρg(3 m); static pressure rises by the exact same amount (+29.4 kPa).',
+    bad: '<strong>💡 Try the sliders above:</strong> Equal areas keep speed unchanged. Lowering the outlet by 3 m frees up ρg(3 m) of gravitational energy, which goes directly into higher static pressure.'
+  },
+  p4: {
+    ok: '<strong>✅ Correct!</strong> Point 2 is 5 m deeper, so its pressure is higher by ρg(5 m). Bernoulli\'s static limit agrees with the pressure-at-depth law from § 9.2.',
+    bad: '<strong>💡 Remember hydrostatics:</strong> Point 2 sits 5 m deeper under the water column, so its pressure is greater by ρg(5 m).'
+  }
+};
+
+document.querySelectorAll('.q-card').forEach(card => {
+  const qid = card.dataset.qid;
+  const ans = +card.dataset.ans;
+  const btns = card.querySelectorAll('.cbtn');
+  const verd = card.querySelector('.verdict');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pick = +btn.dataset.idx;
+      btns.forEach(x => {
+        x.classList.remove('right', 'wrong');
+        if (+x.dataset.idx === ans) x.classList.add('right');
+      });
+      if (pick !== ans) btn.classList.add('wrong');
+      verd.hidden = false;
+      verd.className = 'verdict ' + (pick === ans ? 'ok' : 'bad');
+      verd.innerHTML = pick === ans ? Q_FEEDBACK[qid].ok : Q_FEEDBACK[qid].bad;
+    });
+  });
+});
+
+// =========================================================================
+// RECALL PROGRESS COUNTER
+// =========================================================================
+const recItems = document.querySelectorAll('.rec-item');
+const seenRec = new Set();
+recItems.forEach((d, idx) => {
+  d.addEventListener('toggle', () => {
+    if (d.open) seenRec.add(idx);
+    document.getElementById('recall-prog').textContent = seenRec.size + ' / ' + recItems.length + ' questions revealed';
+  });
+});
+
+// =========================================================================
+// MASTER ANIMATION LOOP
+// =========================================================================
+let lastTime = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  drawHook(dt);
+  drawEnergyScene(dt);
+  drawDerive();
+  drawLab(dt);
+  drawCond(dt);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
