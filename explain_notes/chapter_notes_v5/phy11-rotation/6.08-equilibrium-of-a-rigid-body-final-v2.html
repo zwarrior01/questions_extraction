@@ -788,7 +788,7 @@ details > .in {
 
       <div class="switch-row">
         <button class="sw-btn on-ok" id="sw-f">ΣF = 0 (Balanced)</button>
-        <button class="sw-btn on-ok" id="sw-t">Στ_COM = 0 (Balanced)</button>
+        <button class="sw-btn on-ok" id="sw-t">Στ<sub>COM</sub> = 0 (Balanced)</button>
       </div>
       <div class="seg two" id="bal-init">
         <button data-init="rest" class="on">Start: At rest (v=0, ω=0)</button>
@@ -796,7 +796,7 @@ details > .in {
       </div>
       <div class="metrics">
         <div class="metric"><div class="k">Linear Momentum P</div><div class="v ok" id="bm-p">Constant</div></div>
-        <div class="metric"><div class="k">Spin Momentum L_COM</div><div class="v ok" id="bm-l">Constant</div></div>
+        <div class="metric"><div class="k">Spin Momentum L<sub>COM</sub></div><div class="v ok" id="bm-l">Constant</div></div>
         <div class="metric"><div class="k">State</div><div class="v ok" id="bm-st">Static Eq.</div></div>
       </div>
     </div>
@@ -873,7 +873,7 @@ details > .in {
     <div class="panel">
       <div class="seg" id="cp-modes">
         <button data-m="couple" class="on">Couple (ΣF = 0)</button>
-        <button data-m="par">Same Dir (Στ_C = 0)</button>
+        <button data-m="par">Same Dir (Στ<sub>C</sub> = 0)</button>
         <button data-m="full">Collinear (0 &amp; 0)</button>
       </div>
 
@@ -1244,7 +1244,7 @@ details > .in {
         <button class="btn blue" id="btn-69-rst">NCERT Preset (70.5°, μ=0.35)</button>
       </div>
       <div class="metrics">
-        <div class="metric"><div class="k">Wall F_w (= f)</div><div class="v blue" id="ro-69-fw">34.7 N</div></div>
+        <div class="metric"><div class="k">Wall F<sub>w</sub> (= f)</div><div class="v blue" id="ro-69-fw">34.7 N</div></div>
         <div class="metric"><div class="k">Max Friction μN</div><div class="v rose" id="ro-69-fm">68.6 N</div></div>
         <div class="metric"><div class="k">Status</div><div class="v ok" id="ro-69-st">STABLE</div></div>
       </div>
@@ -1324,7 +1324,7 @@ details > .in {
             <line x1="-10" y1="-28" x2="-10" y2="20" stroke="#c76f07" stroke-width="2" stroke-dasharray="3 2"/>
             <line x1="12" y1="14" x2="12" y2="-22" stroke="#0b7fb8" stroke-width="2.5" marker-end="url(#ar-b)"/>
             <text y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">(c) Parallel</text>
-            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">τ_axis = 0</text>
+            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">τ<tspan baseline-shift="sub" font-size="75%">axis</tspan> = 0</text>
           </g>
           <!-- (d) Cancel -->
           <g transform="translate(315,54)">
@@ -1472,9 +1472,9 @@ details > .in {
           <line x1="120" y1="36" x2="245" y2="36" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#ar-f19)"/>
           <text x="255" y="40" font-size="12" font-weight="800" fill="#0b7fb8">ΣF ≠ 0</text>
           <circle cx="90" cy="36" r="5" fill="#0f9467"/>
-          <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f9467">O (τ_O = 0)</text>
+          <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f9467">O (τ<tspan baseline-shift="sub" font-size="75%">O</tspan> = 0)</text>
           <circle cx="155" cy="84" r="5" fill="#c76f07"/>
-          <text x="155" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">O′ (τ_O′ ≠ 0)</text>
+          <text x="155" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">O′ (τ<tspan baseline-shift="sub" font-size="75%">O′</tspan> ≠ 0)</text>
           <line x1="94" y1="40" x2="150" y2="80" stroke="#c76f07" stroke-width="2" marker-end="url(#ar-a19)"/>
           <text x="114" y="72" font-size="11" font-weight="800" fill="#c76f07">a</text>
         </svg>
@@ -1570,7 +1570,7 @@ details > .in {
           <circle cx="202" cy="65" r="11" fill="#f2edfc" stroke="#7046d8" stroke-width="2"/>
           <circle cx="202" cy="65" r="3" fill="#7046d8"/>
           <text x="217" y="62" font-size="10.5" font-weight="800" fill="#7046d8">τ: out of page</text>
-          <text x="217" y="76" font-size="10" font-weight="700" fill="#677085">horizontal; τ_z = 0</text>
+          <text x="217" y="76" font-size="10" font-weight="700" fill="#677085">horizontal; τ<tspan baseline-shift="sub" font-size="75%">z</tspan> = 0</text>
         </svg>
       </div>
       <p>A door hangs from a vertical hinge and is free to swing horizontally. Does its own weight produce torque <em>about the vertical hinge axis</em>?</p>
@@ -1920,7 +1920,7 @@ function resetBalMotion() {
 function updateBalUI() {
   $('sw-f').textContent = bal.fZero ? 'ΣF = 0 (Balanced)' : 'ΣF ≠ 0 (Unbalanced)';
   $('sw-f').className = 'sw-btn ' + (bal.fZero ? 'on-ok' : 'on-force');
-  $('sw-t').textContent = bal.tZero ? 'Στ_COM = 0 (Balanced)' : 'Στ_COM ≠ 0 (Unbalanced)';
+  $('sw-t').innerHTML = bal.tZero ? 'Στ<sub>COM</sub> = 0 (Balanced)' : 'Στ<sub>COM</sub> ≠ 0 (Unbalanced)';
   $('sw-t').className = 'sw-btn ' + (bal.tZero ? 'on-ok' : 'on-turn');
   $('bm-p').textContent = bal.fZero ? 'Constant' : 'Changing!';
   $('bm-p').className = 'v ' + (bal.fZero ? 'ok' : 'blue');
@@ -1993,7 +1993,7 @@ function renderCp() {
     f1 = +cp.F; f2 = +cp.F; netF = 2 * cp.F;
     netT = (-cp.d / 2 - oxm) * f1 + (cp.d / 2 - oxm) * f2;
     ind = false; topCol = '#0b7fb8';
-    topTxt = `Same Dir: ΣF = +${netF} N · Στ_O changes as O moves!`;
+    topTxt = `Same Dir: ΣF = +${netF} N · Στ<tspan baseline-shift="sub" font-size="75%">O</tspan> changes as O moves!`;
   } else {
     netF = 0; netT = 0; ind = true; topCol = '#0f9467';
     topTxt = 'Collinear: ΣF = 0 and Στ = 0 about every point O';
@@ -2307,15 +2307,15 @@ function renderEx69() {
     <text x="62" y="134" fill="#677085" font-size="10" font-weight="800" text-anchor="end">Wall</text>
     <line x1="${wx}" y1="${ty}" x2="${bx}" y2="${fy}" stroke="${slips ? '#d6345a' : '#3b4456'}" stroke-width="7" stroke-linecap="round"/>
     <line x1="${wx}" y1="${ty}" x2="${wx + Math.min(82, Fw * 0.42 + 18)}" y2="${ty}" stroke="#0b7fb8" stroke-width="3.2" marker-end="url(#e69-b)"/>
-    <text x="${wx + Math.min(82, Fw * 0.42 + 18) + 5}" y="${ty + 4}" fill="#0b7fb8" font-size="11" font-weight="800">F_w</text>
+    <text x="${wx + Math.min(82, Fw * 0.42 + 18) + 5}" y="${ty + 4}" fill="#0b7fb8" font-size="11" font-weight="800">F<tspan baseline-shift="sub" font-size="75%">w</tspan></text>
     <line x1="${mx}" y1="${my}" x2="${mx}" y2="${my + Math.min(48, fy - my - 14)}" stroke="#c76f07" stroke-width="3.2" marker-end="url(#e69-a)"/>
     <text x="${mx + 8}" y="${my + 14}" fill="#c76f07" font-size="11" font-weight="800">W=196N</text>
     <line x1="${bx}" y1="${fy}" x2="${bx}" y2="${fy - 54}" stroke="#0f9467" stroke-width="3.2" marker-end="url(#e69-g)"/>
     <text x="${bx + 8}" y="${fy - 44}" fill="#0f9467" font-size="11" font-weight="800">N</text>
     <line x1="${bx}" y1="${fy}" x2="${bx - Math.min(78, Fw * 0.42 + 18)}" y2="${fy}" stroke="#d6345a" stroke-width="3.2" marker-end="url(#e69-r)"/>
-    <text x="${bx - Math.min(78, Fw * 0.42 + 18) - 4}" y="${fy + 16}" fill="#d6345a" font-size="11" font-weight="800" text-anchor="end">f_req</text>
+    <text x="${bx - Math.min(78, Fw * 0.42 + 18) - 4}" y="${fy + 16}" fill="#d6345a" font-size="11" font-weight="800" text-anchor="end">f<tspan baseline-shift="sub" font-size="75%">req</tspan></text>
     <text x="195" y="21" fill="${slips ? '#d6345a' : '#0f9467'}" font-size="12" font-weight="800" text-anchor="middle">
-      ${slips ? '⚠️ SLIPS! Required f > μ_s N' : '✅ SAFE EQUILIBRIUM (f_req ≤ μ_s N)'}
+      ${slips ? '⚠️ SLIPS! Required f > μ<tspan baseline-shift="sub" font-size="75%">s</tspan> N' : '✅ SAFE EQUILIBRIUM (f<tspan baseline-shift="sub" font-size="75%">req</tspan> ≤ μ<tspan baseline-shift="sub" font-size="75%">s</tspan> N)'}
     </text>`;
 
   $('val-69th').textContent = ex69.th.toFixed(1) + '°';
