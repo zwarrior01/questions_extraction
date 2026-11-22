@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moment of Inertia | Class 11 NCERT 6.9 | Complete Interactive Notes + Exemplar Solutions</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg, .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Grid of shape pills */
+  .shape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .shape-btn {
+    min-height: 40px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #0b1120;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .shape-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Dual selector for spin-up race */
+  .race-pick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .race-pick select {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+/* Editorial notes layer: original Gemini controls and scripts remain inline. */
+header{position:relative;padding:18px 16px 14px}
+header h1{font-size:clamp(22px,5vw,30px);letter-spacing:-.03em}
+header p{font-size:13px;line-height:1.5}
+.nav-wrap{top:0}
+main{max-width:880px;padding:18px 14px 40px}
+.lesson-note{background:#131c31;border:1px solid #334560;border-radius:16px;padding:clamp(16px,3.5vw,24px);margin:0 0 18px;overflow-wrap:anywhere}
+.note-kicker{font-size:11px;letter-spacing:.105em;text-transform:uppercase;font-weight:850;color:#38bdf8;margin-bottom:8px}
+.lesson-note h2{font-size:clamp(19px,4.6vw,25px);line-height:1.22;letter-spacing:-.025em;color:#fff;margin:0 0 13px}
+.lesson-note h3{font-size:16px;line-height:1.4;color:#e0f2fe;margin:18px 0 7px}
+.lesson-note p,.lesson-note li{color:#d6e2f0;font-size:14px;line-height:1.7}
+.lesson-note p+p{margin-top:10px}
+.lesson-note strong{color:#fff}
+.lesson-note em{color:#fcd34d}
+.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.equation{border:1px solid #3a506c;background:#0b1529;border-radius:11px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.equation small{text-transform:uppercase;letter-spacing:.03em;color:#a5b4c8;font-size:11px}
+.equation b{font-size:clamp(19px,4.2vw,27px);color:#fbbf24;line-height:1.3;overflow-wrap:anywhere}
+.equation span{font-size:12px;color:#b1c1d6;line-height:1.6}
+.derivation{counter-reset:lessonsteps;list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:9px}
+.derivation>li{position:relative;padding:11px 12px 11px 46px;border-radius:10px;background:#0d1a30;border:1px solid #293c59}
+.derivation>li:before{counter-increment:lessonsteps;content:counter(lessonsteps);position:absolute;left:12px;top:12px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#1b5069;color:#a5f3fc;font-size:12px;font-weight:850}
+.analogy,.comparison{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:14px 0}
+.analogy>span:not(.analogy-arrow),.comparison>div{background:#112038;border:1px solid #304463;border-radius:10px;padding:12px;line-height:1.8;font-size:13px;color:#c4d6e8}
+.analogy-arrow{display:grid;place-items:center;color:#fbbf24;font-size:22px}
+.comparison{grid-template-columns:1fr 1fr}
+.comparison strong,.comparison span,.comparison small{display:block}
+.comparison span{font-size:20px;color:#fbbf24;font-weight:800;line-height:1.5}
+.comparison small{font-size:12px;color:#b3c9da;line-height:1.5}
+.eqline{font-size:clamp(14px,3.6vw,18px);font-weight:600;line-height:1.65;letter-spacing:.01em;padding:14px;background:#0b1529;border:1px solid #415878;border-left:4px solid #fbbf24;border-radius:10px;margin:13px 0;overflow-x:auto;overflow-wrap:anywhere}
+.predict,.scope{margin:14px 0 4px!important;padding:12px 14px;background:#0b2232;border:1px solid #2d6372;border-radius:10px;font-size:13px!important}
+.scope{background:#1c1b2a;border-color:#47425f}
+.lesson-note details{margin:10px 0}
+.lesson-note summary{cursor:pointer;font-size:13px;font-weight:800;color:#7dd3fc;padding:9px 0;touch-action:manipulation}
+.lesson-note details p{margin:8px 0}
+.table-scroll{overflow-x:auto;border:1px solid #364962;border-radius:10px;margin:12px 0;-webkit-overflow-scrolling:touch}
+.notes-table{width:100%;border-collapse:collapse;text-align:left;min-width:570px;line-height:1.45}
+.notes-table thead{background:#21334e}
+.notes-table th{font-size:12px;color:#e9f4ff;padding:11px 12px}
+.notes-table td{font-size:12.5px;padding:10px 12px;color:#d0dfed;border-top:1px solid #30435d}
+.notes-table td:first-child{font-weight:800;color:#fff}
+.notes-table tbody tr:nth-child(even){background:#0f1b2d}
+.lesson-note .problem{border:1px solid #344967;background:#0b1528;border-radius:13px;padding:15px;margin:16px 0}
+.problem-head{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:#67e8f9;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.03em}
+.problem .answer{border-left:4px solid #34d399;background:rgba(52,211,153,.09);padding:12px;border-radius:6px;color:#d6fbed;font-size:14px;line-height:1.6}
+.problem .trap{font-size:13px!important;color:#ffdea5!important}
+.ex-figure{width:100%;height:auto;display:block;margin:10px 0 4px;border:1px solid #30445e;border-radius:10px;background:#091224}
+.stage-hint{max-width:calc(100% - 16px);white-space:normal;text-align:center;line-height:1.25}
+.formula-box{line-height:1.6}
+.card{overflow-wrap:anywhere}
+#btn-prev,#btn-next{min-width:0}
+@media(max-width:420px){.formula-grid{grid-template-columns:1fr}.analogy{grid-template-columns:1fr;gap:5px}.analogy-arrow{min-height:18px;font-size:16px}.comparison{gap:7px}.comparison span{font-size:17px}.comparison>div{padding:9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics .metric:nth-child(3):last-child{grid-column:span 2}.metric .v{font-size:13px}.lesson-note .problem{padding:11px}.ex-figure text{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.tab,.btn{transition:none}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NCERT Class 11 • Chapter 6 • Section 6.9</div>
+  <h1>Moment of Inertia</h1>
+  <p>Complete concept notes · live labs · all NCERT table formulas · Exemplar 7.15 and 7.27</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="sec-def">1. I = Σ mᵢrᵢ²</button>
+    <button class="tab" data-target="sec-race">2. Spin-Up &amp; Flywheel</button>
+    <button class="tab" data-target="sec-tbl">3. Table 6.1 &amp; k</button>
+    <button class="tab" data-target="sec-axis">4. Axis Matters</button>
+    <button class="tab" data-target="sec-quiz">5. Solved Exemplar & Quiz</button>
+  </div>
+</div>
+
+<main>
+  <!-- ================= 1. I = SUM(m_i r_i^2) & ROTATIONAL KE ================= -->
+  <section id="sec-def" class="panel active">
+
+<article class="lesson-note" aria-labelledby="learn-start">
+  <div class="note-kicker">01 · Core idea and derivation</div>
+  <h2 id="learn-start">The rotational analogue of mass</h2>
+  <p>Which is harder to spin: a solid disc or a bicycle wheel of the same mass and radius? <strong>Mass alone does not answer this.</strong> In rotation, the distance of each bit of mass from the <em>chosen axis</em> matters. That combined measure is the <strong>moment of inertia</strong>, written <strong>I</strong>.</p>
+  <div class="formula-grid">
+    <div class="equation"><small>Rotational inertia · NCERT (6.34)</small><b>I = Σ mᵢrᵢ²</b><span>rᵢ = shortest perpendicular distance to the axis</span></div>
+    <div class="equation"><small>Rotational kinetic energy · NCERT (6.35)</small><b>K = ½ Iω²</b><span>Same angular speed ω for every particle of a rigid body about one fixed axis</span></div>
+  </div>
+  <h3>Build the formula in four steps</h3>
+  <ol class="derivation">
+    <li><strong>Choose the axis.</strong> Divide the body conceptually into small masses m₁, m₂, … with perpendicular distances r₁, r₂, … .</li>
+    <li><strong>Find particle speeds.</strong> Fixed-axis rigid rotation gives vᵢ = rᵢω. Distant particles move faster, though all have the same ω.</li>
+    <li><strong>Add individual kinetic energies.</strong> K = Σ(½mᵢvᵢ²) = Σ(½mᵢrᵢ²ω²).</li>
+    <li><strong>Factor out the common ω².</strong> K = ½ω²Σmᵢrᵢ² = <strong>½Iω²</strong>. The sum defines I and is independent of ω.</li>
+  </ol>
+  <div class="analogy">
+    <span><strong>Translation</strong><br>mass m · speed v<br>K = ½mv²</span>
+    <span class="analogy-arrow" aria-hidden="true">↔</span>
+    <span><strong>Fixed-axis rotation</strong><br>moment of inertia I · speed ω<br>K = ½Iω²</span>
+  </div>
+  <p><strong>Units and dimensions:</strong> each term mᵢrᵢ² has SI unit <strong>kg·m²</strong> and dimension <strong>[ML²]</strong>. Do not confuse moment of inertia with torque (N·m) or angular momentum (kg·m²/s).</p>
+  <h3>NCERT example A · thin ring</h3>
+  <p>For a ring of mass M and radius R, spinning about the axis through its centre <em>perpendicular to its plane</em>, every piece is exactly distance R away. Hence I = ΣmᵢR² = <strong>MR²</strong>. Its K is ½MR²ω². This result <em>does not</em> apply unchanged to a ring rotating about a diameter.</p>
+  <h3>NCERT example B · two masses on a negligible-mass rod (Fig. 6.28)</h3>
+  <p>Total point-mass M, rod length ℓ; each point mass is M/2 and is ℓ/2 from the central perpendicular axis:</p>
+  <div class="eqline">I = (M/2)(ℓ/2)² + (M/2)(ℓ/2)² = <strong>Mℓ²/4</strong></div>
+  <p><strong>Check:</strong> if M = 4 kg and ℓ = 2 m, I = 4 kg·m². At ω = 3 rad/s, K = ½ × 4 × 9 = <strong>18 J</strong>. The rod is assumed massless; otherwise include the rod’s contribution.</p>
+  <div class="predict"><strong>Predict before sliding:</strong> Starting with r₁ = 1 m and r₂ = 2 m, both masses 2 kg, which contributes more to I? <details><summary>Reveal the reasoning</summary><p>I₁ = 2(1)² = 2 kg·m², while I₂ = 2(2)² = 8 kg·m². The farther mass contributes <strong>four times</strong> as much, although both have equal mass.</p></details></div>
+</article>
+    <div class="card">
+      <div class="card-title">1. Rotational Inertia: I = Σ mᵢ rᵢ²</div>
+      <div class="card-sub">Drag the two weights (m₁ cyan, m₂ rose) inward or outward along the spinning rod! Watch how doubling <strong>r</strong> quadruples <strong>I</strong> and <strong>K = ½Iω²</strong>!</div>
+
+      <div class="stage">
+        <svg id="svg-def" viewBox="0 0 360 250"></svg>
+        <div class="stage-hint">Drag m₁ or m₂ along the rod • Notice the r² jump!</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Left Distance r₁ (cyan, m₁ = 2 kg)</span><span id="val-d-r1">1.0 m</span></div>
+        <input type="range" id="sl-d-r1" min="0.2" max="2.5" step="0.1" value="1.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Right Distance r₂ (rose, m₂ = 2 kg)</span><span id="val-d-r2">2.0 m</span></div>
+        <input type="range" id="sl-d-r2" min="0.2" max="2.5" step="0.1" value="2.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Angular Speed ω</span><span id="val-d-w">2.0 rad/s</span></div>
+        <input type="range" id="sl-d-w" min="0.5" max="4.0" step="0.1" value="2.0">
+      </div>
+
+      <div class="formula-box" id="f-def">I = 2(1.0)² + 2(2.0)² = 2.0 + 8.0 = 10.0 kg·m²</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Total I</div><div class="v amber" id="ro-d-I">10.0 kg·m²</div></div>
+        <div class="metric"><div class="k">Rot. KE = ½Iω²</div><div class="v green" id="ro-d-K">20.0 J</div></div>
+        <div class="metric"><div class="k">Ratio I₂ / I₁</div><div class="v rose" id="ro-d-rat">4.0×</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-d-in">Pull Both In (0.5 m)</button>
+        <button class="btn primary" id="btn-d-out">Push Both Out (2.0 m)</button>
+      </div>
+
+      <div class="callout">
+        <strong>Why r² Matters (NCERT Eqs. 6.34–6.35):</strong> Rotational kinetic energy is <strong>K = Σ ½ mᵢ (ωrᵢ)² = ½ I ω²</strong>, where <strong>I = Σ mᵢ rᵢ²</strong>. Because distance is <em>squared</em>, moving a mass twice as far from the axis increases its rotational inertia by <strong>4 times</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. SAME TORQUE SPIN-UP RACE & FLYWHEEL ================= -->
+  <section id="sec-race" class="panel">
+
+<article class="lesson-note">
+  <div class="note-kicker">02 · Physical meaning and application</div>
+  <h2>Why mass distribution changes spin-up</h2>
+  <p>Imagine equal-mass ring and disc, each radius R. The ring puts more mass far from the axis, so its I is larger. A larger I means greater resistance to a change in angular motion under comparable torque—just as a larger mass resists change of translational motion.</p>
+  <div class="comparison">
+    <div><strong>Thin ring</strong><span>I = MR²</span><small>All the mass is at the rim.</small></div>
+    <div><strong>Solid disc</strong><span>I = ½MR²</span><small>Much of its mass lies inside the rim.</small></div>
+  </div>
+  <p>With the same constant applied torque about a fixed axis, the later dynamical law α = τ/I predicts that the disc gains angular speed twice as fast as the ring. <strong>This race uses that law as a preview</strong>; Section 6.9 itself establishes I through rotational kinetic energy.</p>
+  <h3>Flywheel: what high I actually does</h3>
+  <ol class="derivation">
+    <li>An engine’s driving torque fluctuates over a cycle.</li>
+    <li>A heavy-rimmed flywheel has a large I and stores K = ½Iω² while rotating.</li>
+    <li>For a given short torque impulse, its angular speed changes less, smoothing speed fluctuations. It cannot eliminate friction or keep speed constant without energy input.</li>
+  </ol>
+  <div class="predict"><strong>Try the animation:</strong> choose a ring at left and disc at right; apply +8 N·m. Compare the live angular speeds. Then apply negative torque. Negative torque can slow, stop, and eventually reverse a wheel; the button is not an automatic stop.</div>
+</article>
+    <div class="card">
+      <div class="card-title">2. Same Mass, Same Torque — Who Spins Faster?</div>
+      <div class="card-sub">Both wheels have the exact same mass <strong>M = 4 kg</strong> and radius <strong>R = 1 m</strong>. Apply the same torque <strong>τ</strong> and watch how mass distribution controls <strong>α = τ / I</strong>!</div>
+
+      <div class="race-pick">
+        <select id="sel-r1" aria-label="Left wheel shape">
+          <option value="ring" selected>Left: Thin Ring (MR²)</option>
+          <option value="disc">Left: Solid Disc (½MR²)</option>
+          <option value="ssphere">Left: Solid Sphere (⅖MR²)</option>
+          <option value="hsphere">Left: Hollow Sphere (⅔MR²)</option>
+        </select>
+        <select id="sel-r2" aria-label="Right wheel shape">
+          <option value="ring">Right: Thin Ring (MR²)</option>
+          <option value="disc" selected>Right: Solid Disc (½MR²)</option>
+          <option value="ssphere">Right: Solid Sphere (⅖MR²)</option>
+          <option value="hsphere">Right: Hollow Sphere (⅔MR²)</option>
+        </select>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-race" width="720" height="410"></canvas>
+        <div class="stage-hint">Tap Push Torque or Brake — smaller I responds faster!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-rc-push">⚡ Apply +Torque</button>
+        <button class="btn rose" id="btn-rc-brake">🛑 Brake (−Torque)</button>
+        <button class="btn" id="btn-rc-rst">Reset (ω = 0)</button>
+      </div>
+
+      <div class="metrics two">
+        <div class="metric"><div class="k" id="k-rc-1">Left Wheel ω₁</div><div class="v cyan" id="ro-rc-w1">0.0 rad/s</div></div>
+        <div class="metric"><div class="k" id="k-rc-2">Right Wheel ω₂</div><div class="v rose" id="ro-rc-w2">0.0 rad/s</div></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>The Flywheel (NCERT Section 6.9):</strong> Notice how the <strong>Thin Ring</strong> (all mass at the rim ⇒ largest I = MR²) resists sudden speed-ups AND resists sudden braking! Machines like engines use heavy-rimmed <strong>flywheels</strong> for this exact reason: large I smooths out jerky torque pulses.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. NCERT TABLE 6.1 & RADIUS OF GYRATION ================= -->
+  <section id="sec-tbl" class="panel">
+
+<article class="lesson-note">
+  <div class="note-kicker">03 · Formula atlas and k</div>
+  <h2>NCERT Table 6.1 — know the axis, not just the shape</h2>
+  <p>These are the <strong>eight entries in the supplied NCERT section</strong>. Unless the axis matches exactly, do not substitute its formula. M is the body’s mass; R is a radius and L a rod length.</p>
+  <div class="table-scroll" role="region" aria-label="NCERT Table 6.1" tabindex="0">
+  <table class="notes-table">
+    <thead><tr><th>Body</th><th>Axis of rotation</th><th>I</th><th>k = √(I/M)</th></tr></thead>
+    <tbody>
+      <tr><td>Thin ring</td><td>Through centre, perpendicular to plane</td><td>MR²</td><td>R</td></tr>
+      <tr><td>Thin ring</td><td>Along a diameter</td><td>½MR²</td><td>R/√2</td></tr>
+      <tr><td>Thin rod</td><td>Through midpoint, perpendicular to rod</td><td>ML²/12</td><td>L/√12</td></tr>
+      <tr><td>Uniform disc</td><td>Through centre, perpendicular to plane</td><td>½MR²</td><td>R/√2</td></tr>
+      <tr><td>Uniform disc</td><td>Along a diameter</td><td>¼MR²</td><td>R/2</td></tr>
+      <tr><td>Thin-walled hollow cylinder</td><td>Along cylinder axis</td><td>MR²</td><td>R</td></tr>
+      <tr><td>Solid cylinder</td><td>Along cylinder axis</td><td>½MR²</td><td>R/√2</td></tr>
+      <tr><td>Solid sphere</td><td>Along any diameter</td><td>⅖MR²</td><td>R√(2/5)</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Additional comparison:</strong> a uniform thin spherical shell about a diameter has I = ⅔MR². Gemini’s explorer includes this <em>extension</em>; it is not one of the eight rows in the supplied Table 6.1.</p>
+  <h3>Radius of gyration: replace an extended body by one equivalent point mass</h3>
+  <div class="eqline">I = Mk² &nbsp;⇒&nbsp; <strong>k = √(I/M) = √(Σmᵢrᵢ² / Σmᵢ)</strong></div>
+  <p>This is the <strong>mass-weighted root-mean-square distance</strong> from the axis, not the average distance. If the entire mass M were placed at the single distance k, its I about that axis would be unchanged.</p>
+  <p>For a fixed shape, axis and <em>uniform scaling of mass everywhere</em>, k does not depend on total mass. Change the mass distribution, however, and k may change even when the total mass does not. It is not necessarily the geometric radius R.</p>
+  <div class="predict"><strong>Predict:</strong> a disc has k = R/√2 about its central perpendicular axis. Is k the same about its diameter? <details><summary>Reveal</summary><p>No: I changes from ½MR² to ¼MR², so k changes from R/√2 to <strong>R/2</strong>.</p></details></div>
+</article>
+    <div class="card">
+      <div class="card-title">3. NCERT Table 6.1 &amp; Radius of Gyration (k)</div>
+      <div class="card-sub">Explore NCERT's regular bodies, plus a hollow-sphere extension. The dashed gold ring shows its <strong>Radius of Gyration k = √(I / M)</strong> — where all mass could sit to have the same I!</div>
+
+      <div class="shape-grid" id="tbl-grid">
+        <button class="shape-btn active" data-s="ring_perp">Thin Ring (⊥ Centre)</button>
+        <button class="shape-btn" data-s="ring_diam">Thin Ring (Diameter)</button>
+        <button class="shape-btn" data-s="disc_perp">Solid Disc (⊥ Centre)</button>
+        <button class="shape-btn" data-s="disc_diam">Solid Disc (Diameter)</button>
+        <button class="shape-btn" data-s="ssphere">Solid Sphere (Diam.)</button>
+        <button class="shape-btn" data-s="hsphere">Hollow Sphere (extension)</button>
+        <button class="shape-btn" data-s="rod_mid">Thin Rod (Midpoint)</button>
+        <button class="shape-btn" data-s="cyl_hollow">Hollow Cylinder (Axis)</button>
+        <button class="shape-btn" data-s="cyl_solid">Solid Cylinder (Axis)</button>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-tbl" viewBox="0 0 360 250"></svg>
+        <div class="stage-hint">Dashed gold ring = Radius of Gyration k = √(I / M)</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Mass M</span><span id="val-tb-m">4.0 kg</span></div>
+        <input type="range" id="sl-tb-m" min="1" max="10" step="0.5" value="4">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span id="lbl-tb-r">Radius R</span><span id="val-tb-r">1.5 m</span></div>
+        <input type="range" id="sl-tb-r" min="0.5" max="2.5" step="0.1" value="1.5">
+      </div>
+
+      <div class="formula-box" id="f-tbl">I = M·R²  |  k = R  (k/R = 1.000)</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Moment I</div><div class="v cyan" id="ro-tb-I">9.00 kg·m²</div></div>
+        <div class="metric"><div class="k">Gyration k</div><div class="v amber" id="ro-tb-k">1.50 m</div></div>
+        <div class="metric"><div class="k">Ratio k / R</div><div class="v green" id="ro-tb-rat">1.000</div></div>
+      </div>
+
+      <div class="callout green" id="tbl-callout">
+        <strong>Radius of Gyration (definition):</strong> Writing <strong>I = M k²</strong> defines <strong>k</strong> as the root-mean-square distance of all mass elements from the axis. For uniform mass scaling, <strong>k</strong> depends on the mass distribution and chosen axis, not the total mass.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. AXIS MATTERS (SLIDING PIVOT ON A ROD) ================= -->
+  <section id="sec-axis" class="panel">
+
+<article class="lesson-note">
+  <div class="note-kicker">04 · The axis is part of the question</div>
+  <h2>Same body, different axis → different I</h2>
+  <p>Rotational inertia depends on <strong>the position and orientation of the axis</strong>. Compare the ring’s central perpendicular axis with a diameter: MR² versus ½MR², even though M and R are identical.</p>
+  <h3>Sliding the pivot on a uniform rod · enrichment</h3>
+  <p>The interactive rod uses a later result, the <em>parallel-axis theorem</em>, to connect the rod’s midpoint to its end. For parallel axes separated by d:</p>
+  <div class="eqline">I(d) = I<sub>CM</sub> + Md² = ML²/12 + Md²</div>
+  <div class="comparison">
+    <div><strong>Pivot at midpoint</strong><span>I = ML²/12</span><small>d = 0; minimum for this family of parallel axes.</small></div>
+    <div><strong>Pivot at an end</strong><span>I = ML²/3</span><small>d = L/2; four times the midpoint value.</small></div>
+  </div>
+  <p>At the same torque, resistance to spin-up is greater at the end. The rod’s <em>wiggling animation is illustrative</em>, not an exact time-evolution model for a driven rod or physical pendulum. The parabola and numerical I(d) readouts represent the exact parallel-axis relation.</p>
+  <p class="scope"><strong>Scope:</strong> formal proofs and application of the perpendicular- and parallel-axis theorems belong to the next section, 6.10. The axis-dependence lesson here prepares for them.</p>
+</article>
+    <div class="card">
+      <div class="card-title">4. Why I Depends on the Axis of Rotation</div>
+      <div class="card-sub">Slide the rotation pivot along a uniform thin rod of length <strong>L</strong> from its midpoint (d = 0) to its end (d = L/2). Watch <strong>I</strong> quadruple!</div>
+
+      <div class="stage">
+        <canvas id="cv-axis" width="720" height="430"></canvas>
+        <div class="stage-hint">For parallel axes, minimum I is through the centre of mass</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Pivot Offset d from Midpoint</span><span id="val-ax-d">0.00 L (Midpoint)</span></div>
+        <input type="range" id="sl-ax-d" min="-0.5" max="0.5" step="0.02" value="0">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-ax-mid">Midpoint (1/12 ML²)</button>
+        <button class="btn amber" id="btn-ax-end">End of Rod (1/3 ML²)</button>
+      </div>
+
+      <div class="formula-box" id="f-axis">I(d) = I_cm + M·d² = (1/12)ML² + M(0.00 L)² = 0.083 ML²</div>
+
+      <div class="metrics two">
+        <div class="metric"><div class="k">I in units of ML²</div><div class="v amber" id="ro-ax-I">0.083 ML²</div></div>
+        <div class="metric"><div class="k">Compared to Midpoint</div><div class="v rose" id="ro-ax-x">1.00× (Minimum!)</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Try It Physically!</strong> Hold a cricket bat or meter stick at its middle and twist it back and forth — easy (I = (1/12)ML²). Now hold it by one end and twist — it feels <strong>4 times harder</strong> (I = (1/3)ML²)! Unlike mass, Moment of Inertia always depends on <em>where</em> the axis is.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. EXEMPLAR SOLUTIONS + CONCEPT CHECK ================= -->
+  <section id="sec-quiz" class="panel">
+
+<article class="lesson-note">
+  <div class="note-kicker">05 · Official Exemplar, worked step by step</div>
+  <h2>NCERT Exemplar problems belonging to this concept</h2>
+  <p>Checked against the original Chapter 7 Exemplar PDF (printed pp. 53 and 56). The Exemplar retains an older chapter number <strong>7</strong>; your NCERT textbook labels this section <strong>6.9</strong>. Question 7.15 is a direct Section 6.9 comparison; 7.27 is a more advanced application of distribution and axis selection.</p>
+  <div class="problem">
+    <div class="problem-head"><span>Exemplar 7.15 · VSA · direct match</span><span>Printed p. 53</span></div>
+    <h3>Why does a solid sphere have smaller I than a hollow cylinder of the same mass and radius?</h3>
+    <p><strong>Predict first:</strong> Which object puts more of its mass near the symmetry axis?</p>
+    <details open><summary>Step-by-step solution</summary>
+      <ol class="derivation">
+        <li>Fix the axis: use each body’s <strong>own symmetry axis</strong>. For the sphere this is a diameter; for the cylinder it is the longitudinal axis.</li>
+        <li>NCERT Table 6.1 gives for the uniform solid sphere <strong>I<sub>sphere</sub> = (2/5)MR²</strong>.</li>
+        <li>For a thin-walled hollow cylinder, essentially all mass lies distance R from the axis, so <strong>I<sub>hollow cylinder</sub> = MR²</strong>.</li>
+        <li>Compare: <strong>I<sub>sphere</sub> / I<sub>cylinder</sub> = 2/5 = 0.4</strong>. Thus I of the sphere is 60% smaller.</li>
+        <li><strong>Physical reason:</strong> much of the sphere’s mass lies at perpendicular distances smaller than R, and the r² factor weights that inner mass less.</li>
+      </ol>
+      <div class="answer"><strong>Answer:</strong> ⅖MR² &lt; MR². The solid sphere concentrates more mass closer to its rotation axis.</div>
+    </details>
+    <p class="trap"><strong>Exam trap:</strong> “same mass and radius” does not mean same I, and the hollow cylinder must be thin-walled for the MR² formula.</p>
+  </div>
+  <div class="problem">
+    <div class="problem-head"><span>Exemplar 7.27 · LA · axis/distribution extension</span><span>Printed p. 56 · Fig. 7.11</span></div>
+    <h3>Uniform rectangle versus equal-area, equal-mass square</h3>
+    <p>The figure shows a <strong>horizontally longer</strong> rectangle with sides a (horizontal) and b (vertical), a &gt; b; the square has side c. Both are uniform laminas and have the same mass M and area, so c² = ab. Axes x and y pass through the centres in the planes; z is perpendicular through the centre.</p>
+    <svg class="ex-figure" viewBox="0 0 560 190" role="img" aria-label="Rectangle of width a greater than b and equal area square c, with horizontal x and vertical y axes through centres">
+      <rect x="36" y="45" width="240" height="94" rx="3" fill="rgba(56,189,248,.16)" stroke="#38bdf8" stroke-width="3"/>
+      <path d="M20 92 H291 M156 25 V160" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="156" cy="92" r="4" fill="#fbbf24"/>
+      <text x="300" y="95" fill="#cbd5e1" font-size="14">x</text><text x="162" y="22" fill="#cbd5e1" font-size="14">y</text>
+      <text x="156" y="178" fill="#38bdf8" font-size="15" text-anchor="middle">Rectangle: a × b (a &gt; b)</text>
+      <rect x="372" y="38" width="112" height="112" rx="3" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="3"/>
+      <path d="M356 94 H503 M428 22 V165" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="428" cy="94" r="4" fill="#fbbf24"/>
+      <text x="510" y="98" fill="#cbd5e1" font-size="14">x</text><text x="435" y="18" fill="#cbd5e1" font-size="14">y</text>
+      <text x="428" y="178" fill="#34d399" font-size="15" text-anchor="middle">Square: c × c</text>
+    </svg>
+    <p>Show (i) I<sub>xR</sub>/I<sub>xS</sub> &lt; 1; (ii) I<sub>yR</sub>/I<sub>yS</sub> &gt; 1; (iii) I<sub>zR</sub>/I<sub>zS</sub> &gt; 1.</p>
+    <details open><summary>Full derivation and proof</summary>
+      <ol class="derivation">
+        <li><strong>Set up equal-area condition.</strong> A<sub>R</sub> = ab = A<sub>S</sub> = c², so c² = ab. Both masses are M.</li>
+        <li><strong>Find the x-axis inertia from the definition.</strong> For a uniform rectangle, a horizontal thin strip at height y has dm = (M/b)dy; therefore I<sub>xR</sub> = ∫<sub>−b/2</sub><sup>b/2</sup> y²(M/b)dy = <strong>Mb²/12</strong>. For the square, I<sub>xS</sub> = <strong>Mc²/12</strong>.</li>
+        <li><strong>Compare x:</strong> I<sub>xR</sub>/I<sub>xS</sub> = b²/c² = b²/(ab) = <strong>b/a &lt; 1</strong>, since a &gt; b.</li>
+        <li><strong>Compare y:</strong> interchange horizontal and vertical dimensions: I<sub>yR</sub> = Ma²/12 and I<sub>yS</sub> = Mc²/12. Their ratio is a²/(ab) = <strong>a/b &gt; 1</strong>.</li>
+        <li><strong>Compare z:</strong> for a flat lamina, distance squared from z is x² + y², hence I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub>. Thus I<sub>zR</sub> = M(a²+b²)/12 and I<sub>zS</sub> = M(2c²)/12 = M(2ab)/12.</li>
+        <li><strong>Prove greater than one:</strong> I<sub>zR</sub>/I<sub>zS</sub> = (a²+b²)/(2ab) = 1 + (a−b)²/(2ab) <strong>&gt; 1</strong> when a ≠ b.</li>
+      </ol>
+      <div class="answer"><strong>Results:</strong> (i) b/a &lt; 1; (ii) a/b &gt; 1; (iii) 1 + (a−b)²/(2ab) &gt; 1.</div>
+    </details>
+    <p class="trap"><strong>What this teaches:</strong> a longer rectangle has less spread relative to x but more spread relative to y. Spreading the same area unequally raises the z-axis I. The strip integration and in-plane axis addition are useful JEE-level extensions beyond the formulas explicitly derived in 6.9.</p>
+  </div>
+  <p class="scope"><strong>Exemplar scope note:</strong> Q7.13 tests perpendicular-/parallel-axis theorems (6.10); Q7.18, 7.25 and 7.28 involve rolling and rotational dynamics; Q7.24 addresses angular-momentum conservation. They are intentionally not mislabeled as direct 6.9 problems.</p>
+  <h3>5 traps to catch before the exam</h3>
+  <div class="table-scroll"><table class="notes-table"><thead><tr><th>Tempting claim</th><th>Correction</th></tr></thead><tbody>
+    <tr><td>Same mass ⇒ same I.</td><td>No; I depends on where mass lies relative to the axis.</td></tr>
+    <tr><td>I grows linearly with r.</td><td>No; each mass contributes mr².</td></tr>
+    <tr><td>Ring and disc both have I = MR².</td><td>Only a thin ring about its central perpendicular axis has MR²; disc has ½MR².</td></tr>
+    <tr><td>k is always the actual radius.</td><td>k = √(I/M); it is the equivalent RMS distance.</td></tr>
+    <tr><td>I changes when ω changes.</td><td>For a rigid body with unchanged axis and mass distribution, I stays constant as ω changes.</td></tr>
+  </tbody></table></div>
+  <div class="eqline"><strong>One-minute recap:</strong> vᵢ = rᵢω → K = Σ½mᵢvᵢ² → I = Σmᵢrᵢ² → K = ½Iω² → k = √(I/M).</div>
+</article>
+
+    <div class="card">
+      <div class="card-title">5. Section 6.9 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.9 &amp; Table 6.1.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">⚙️</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.9 Summary:</strong> Moment of inertia <strong>I = Σ mᵢ rᵢ²</strong> (SI unit: <strong>kg·m²</strong>) is the rotational analogue of mass, appearing in <strong>K = ½Iω²</strong>. It depends on mass, mass distribution, and the chosen axis. Radius of gyration is <strong>k = √(I/M)</strong>.
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+</main>
+<footer style="max-width:880px;margin:0 auto;padding:0 16px 30px;color:#a6b8ce;font-size:12px;line-height:1.7">
+<strong>Sources and scope:</strong> NCERT Class XI Physics, Ch. 6 §6.9 (text and Table 6.1);
+<a style="color:#7dd3fc" href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">NCERT Exemplar, Ch. 7</a> (problems 7.15 and 7.27, pp. 53/56).
+Original live visual explorations from the supplied Gemini HTML are embedded as functional inline SVG/canvas/JavaScript, not external iframes or screenshots.
+The hollow-sphere formula, torque race, shifted-axis identity and rectangle integration are explicitly indicated enrichments. No network dependency is required for the lesson.
+</footer>
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-def', 'sec-race', 'sec-tbl', 'sec-axis', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) => t.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').onclick = () => showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () => showTab(curTab + 1);
+showTab(0);
+
+// ================= 1. I = SUM(m_i r_i^2) =================
+const svgDef = document.getElementById('svg-def');
+let dSt = { r1: 1.0, r2: 2.0, m1: 2.0, m2: 2.0, w: 2.0, drag: 0 };
+
+function renderDef() {
+  const cx = 180, cy = 112, sc = 56; // 56 px per meter
+  const x1 = cx - dSt.r1 * sc;
+  const x2 = cx + dSt.r2 * sc;
+  const I1 = dSt.m1 * dSt.r1 * dSt.r1;
+  const I2 = dSt.m2 * dSt.r2 * dSt.r2;
+  const Itot = I1 + I2;
+  const K = 0.5 * Itot * dSt.w * dSt.w;
+
+  // Bar heights at bottom showing I1 vs I2
+  const maxI = 12.5;
+  const b1W = Math.min(130, (I1 / maxI) * 130);
+  const b2W = Math.min(130, (I2 / maxI) * 130);
+
+  svgDef.innerHTML = `
+    <!-- Rotation axis (vertical dashed gold) -->
+    <line x1="${cx}" y1="22" x2="${cx}" y2="174" stroke="#fbbf24" stroke-dasharray="6 4" stroke-width="2.5"/>
+    <text x="${cx}" y="16" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">Axis of Rotation (ω = ${dSt.w.toFixed(1)})</text>
+    <!-- Light connecting rod -->
+    <line x1="30" y1="${cy}" x2="330" y2="${cy}" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+    <!-- Distance indicators -->
+    <line x1="${x1}" y1="${cy - 34}" x2="${cx}" y2="${cy - 34}" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="${(x1+cx)/2}" y="${cy - 40}" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">r₁=${dSt.r1.toFixed(1)}m</text>
+    <line x1="${cx}" y1="${cy - 34}" x2="${x2}" y2="${cy - 34}" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="${(x2+cx)/2}" y="${cy - 40}" fill="#fb7185" font-size="11" font-weight="700" text-anchor="middle">r₂=${dSt.r2.toFixed(1)}m</text>
+
+    <!-- Draggable Mass 1 (cyan) -->
+    <g id="def-m1" transform="translate(${x1},${cy})" style="cursor:grab">
+      <circle r="26" fill="transparent"/>
+      <circle r="15" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+      <text y="4" fill="#08101f" font-size="11" font-weight="800" text-anchor="middle">2kg</text>
+    </g>
+    <!-- Draggable Mass 2 (rose) -->
+    <g id="def-m2" transform="translate(${x2},${cy})" style="cursor:grab">
+      <circle r="26" fill="transparent"/>
+      <circle r="15" fill="#fb7185" stroke="#fff" stroke-width="2.5"/>
+      <text y="4" fill="#08101f" font-size="11" font-weight="800" text-anchor="middle">2kg</text>
+    </g>
+
+    <!-- Contribution comparison bars -->
+    <rect x="24" y="188" width="312" height="50" rx="8" fill="#10192d" stroke="#22304d"/>
+    <text x="34" y="206" fill="#38bdf8" font-size="11" font-weight="700">I₁ = m₁r₁²</text>
+    <rect x="102" y="196" width="${Math.max(4, b1W)}" height="12" rx="4" fill="#38bdf8"/>
+    <text x="${108 + Math.max(4, b1W)}" y="206" fill="#cbd5e1" font-size="11" font-weight="700">${I1.toFixed(2)}</text>
+
+    <text x="34" y="228" fill="#fb7185" font-size="11" font-weight="700">I₂ = m₂r₂²</text>
+    <rect x="102" y="218" width="${Math.max(4, b2W)}" height="12" rx="4" fill="#fb7185"/>
+    <text x="${108 + Math.max(4, b2W)}" y="228" fill="#cbd5e1" font-size="11" font-weight="700">${I2.toFixed(2)}</text>
+  `;
+
+  document.getElementById('def-m1').addEventListener('pointerdown', e => {
+    e.preventDefault(); dSt.drag = 1; e.currentTarget.setPointerCapture(e.pointerId);
+  });
+  document.getElementById('def-m2').addEventListener('pointerdown', e => {
+    e.preventDefault(); dSt.drag = 2; e.currentTarget.setPointerCapture(e.pointerId);
+  });
+
+  document.getElementById('f-def').textContent =
+    `I = 2(${dSt.r1.toFixed(1)})² + 2(${dSt.r2.toFixed(1)})² = ${I1.toFixed(2)} + ${I2.toFixed(2)} = ${Itot.toFixed(2)} kg·m²`;
+  document.getElementById('ro-d-I').textContent = Itot.toFixed(2) + ' kg·m²';
+  document.getElementById('ro-d-K').textContent = K.toFixed(1) + ' J';
+  document.getElementById('ro-d-rat').textContent = (I2 / I1).toFixed(2) + '×';
+}
+
+svgDef.addEventListener('pointermove', e => {
+  if (!dSt.drag) return;
+  const r = svgDef.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (360 / r.width);
+  if (dSt.drag === 1) {
+    dSt.r1 = Math.round(Math.max(0.2, Math.min(2.5, (180 - mx) / 56)) * 10) / 10;
+    document.getElementById('sl-d-r1').value = dSt.r1;
+    document.getElementById('val-d-r1').textContent = dSt.r1.toFixed(1) + ' m';
+  } else {
+    dSt.r2 = Math.round(Math.max(0.2, Math.min(2.5, (mx - 180) / 56)) * 10) / 10;
+    document.getElementById('sl-d-r2').value = dSt.r2;
+    document.getElementById('val-d-r2').textContent = dSt.r2.toFixed(1) + ' m';
+  }
+  renderDef();
+});
+window.addEventListener('pointerup', () => dSt.drag = 0);
+
+document.getElementById('sl-d-r1').oninput = e => {
+  dSt.r1 = parseFloat(e.target.value);
+  document.getElementById('val-d-r1').textContent = dSt.r1.toFixed(1) + ' m';
+  renderDef();
+};
+document.getElementById('sl-d-r2').oninput = e => {
+  dSt.r2 = parseFloat(e.target.value);
+  document.getElementById('val-d-r2').textContent = dSt.r2.toFixed(1) + ' m';
+  renderDef();
+};
+document.getElementById('sl-d-w').oninput = e => {
+  dSt.w = parseFloat(e.target.value);
+  document.getElementById('val-d-w').textContent = dSt.w.toFixed(1) + ' rad/s';
+  renderDef();
+};
+document.getElementById('btn-d-in').onclick = () => {
+  dSt.r1 = 0.5; dSt.r2 = 0.5;
+  document.getElementById('sl-d-r1').value = 0.5; document.getElementById('val-d-r1').textContent = '0.5 m';
+  document.getElementById('sl-d-r2').value = 0.5; document.getElementById('val-d-r2').textContent = '0.5 m';
+  renderDef();
+};
+document.getElementById('btn-d-out').onclick = () => {
+  dSt.r1 = 2.0; dSt.r2 = 2.0;
+  document.getElementById('sl-d-r1').value = 2.0; document.getElementById('val-d-r1').textContent = '2.0 m';
+  document.getElementById('sl-d-r2').value = 2.0; document.getElementById('val-d-r2').textContent = '2.0 m';
+  renderDef();
+};
+renderDef();
+
+// ================= 2. SAME TORQUE SPIN-UP RACE & FLYWHEEL =================
+const cvRace = document.getElementById('cv-race');
+const ctxRace = cvRace.getContext('2d');
+const raceSpecs = {
+  ring:    { c: 1.0,   name: 'Thin Ring',     eq: 'I = MR²' },
+  disc:    { c: 0.5,   name: 'Solid Disc',    eq: 'I = ½MR²' },
+  ssphere: { c: 0.4,   name: 'Solid Sphere',  eq: 'I = ⅖MR²' },
+  hsphere: { c: 2/3,   name: 'Hollow Sphere', eq: 'I = ⅔MR²' }
+};
+let rc = { s1: 'ring', s2: 'disc', w1: 0, w2: 0, th1: 0, th2: 0, tau: 0, pulseT: 0 };
+
+document.getElementById('sel-r1').onchange = e => { rc.s1 = e.target.value; rc.w1 = 0; rc.w2 = 0; };
+document.getElementById('sel-r2').onchange = e => { rc.s2 = e.target.value; rc.w1 = 0; rc.w2 = 0; };
+document.getElementById('btn-rc-push').onclick = () => { rc.tau = +8.0; rc.pulseT = 0.85; };
+document.getElementById('btn-rc-brake').onclick = () => { rc.tau = -8.0; rc.pulseT = 0.85; };
+document.getElementById('btn-rc-rst').onclick = () => { rc.w1 = 0; rc.w2 = 0; rc.tau = 0; rc.pulseT = 0; };
+
+function drawWheel(ctx, cx, cy, R, shapeKey, th, col, wVal) {
+  const sp = raceSpecs[shapeKey];
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-th);
+
+  if (shapeKey === 'ring') {
+    ctx.strokeStyle = col; ctx.lineWidth = 18;
+    ctx.beginPath(); ctx.arc(0, 0, R - 9, 0, Math.PI * 2); ctx.stroke();
+  } else if (shapeKey === 'disc') {
+    ctx.fillStyle = col === '#38bdf8' ? 'rgba(56,189,248,0.28)' : 'rgba(251,113,133,0.28)';
+    ctx.strokeStyle = col; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (shapeKey === 'ssphere') {
+    const grd = ctx.createRadialGradient(-25, -25, 10, 0, 0, R);
+    grd.addColorStop(0, col);
+    grd.addColorStop(1, '#0f172a');
+    ctx.fillStyle = grd; ctx.strokeStyle = col; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.strokeStyle = col; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.arc(0, 0, R - 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.ellipse(0, 0, R - 5, (R - 5) * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Reference spoke + gold marker dot so rotation speed is immediately visible
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(R - 4, 0); ctx.stroke();
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath(); ctx.arc(R - 14, 0, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Center pin & labels
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = col; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(sp.name, cx, cy + R + 30);
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 15px monospace';
+  ctx.fillText(`${sp.eq}  |  α = ${(8 / (4 * sp.c)).toFixed(1)}`, cx, cy + R + 52);
+  ctx.textAlign = 'left';
+}
+
+function stepRace(dt) {
+  const M = 4.0, R = 1.0;
+  const I1 = raceSpecs[rc.s1].c * M * R * R;
+  const I2 = raceSpecs[rc.s2].c * M * R * R;
+
+  if (rc.pulseT > 0) {
+    rc.pulseT = Math.max(0, rc.pulseT - dt);
+    rc.w1 = Math.max(-12, Math.min(12, rc.w1 + (rc.tau / I1) * dt));
+    rc.w2 = Math.max(-12, Math.min(12, rc.w2 + (rc.tau / I2) * dt));
+  }
+  rc.th1 += rc.w1 * dt;
+  rc.th2 += rc.w2 * dt;
+
+  const W = cvRace.width, H = cvRace.height;
+  ctxRace.clearRect(0, 0, W, H);
+  ctxRace.fillStyle = '#080e1c';
+  ctxRace.fillRect(0, 0, W, H);
+
+  // Divider
+  ctxRace.strokeStyle = '#1e293b'; ctxRace.lineWidth = 2;
+  ctxRace.beginPath(); ctxRace.moveTo(W / 2, 50); ctxRace.lineTo(W / 2, H - 30); ctxRace.stroke();
+
+  // Banner
+  ctxRace.fillStyle = rc.pulseT > 0 ? (rc.tau > 0 ? '#34d399' : '#fb7185') : '#fbbf24';
+  ctxRace.font = 'bold 17px sans-serif'; ctxRace.textAlign = 'center';
+  ctxRace.fillText(
+    rc.pulseT > 0 ? (rc.tau > 0 ? 'Applying SAME Torque τ = +8 N·m to BOTH!' : 'Applying SAME Brake τ = −8 N·m to BOTH!') : 'Same Mass M = 4 kg, Same Radius R = 1 m (Coasting)',
+    W / 2, 34
+  );
+  ctxRace.textAlign = 'left';
+
+  drawWheel(ctxRace, W * 0.25, 200, 108, rc.s1, rc.th1, '#38bdf8', rc.w1);
+  drawWheel(ctxRace, W * 0.75, 200, 108, rc.s2, rc.th2, '#fb7185', rc.w2);
+
+  document.getElementById('k-rc-1').textContent = `${raceSpecs[rc.s1].name} ω₁`;
+  document.getElementById('k-rc-2').textContent = `${raceSpecs[rc.s2].name} ω₂`;
+  document.getElementById('ro-rc-w1').textContent = `${rc.w1.toFixed(1)} rad/s`;
+  document.getElementById('ro-rc-w2').textContent = `${rc.w2.toFixed(1)} rad/s`;
+}
+
+// ================= 3. NCERT TABLE 6.1 & RADIUS OF GYRATION =================
+const svgTbl = document.getElementById('svg-tbl');
+const tblData = {
+  ring_perp: { c: 1.0,    isRod: false, eq: 'I = M·R²',         keq: 'k = R',          axis: '⊥ to plane through centre', note: 'Every bit of mass sits at distance R from the axis, so k = R (maximum possible for radius R).' },
+  ring_diam: { c: 0.5,    isRod: false, eq: 'I = ½ M·R²',       keq: 'k = R / √2',     axis: 'Along a diameter',          note: 'By perpendicular axis symmetry (I_x + I_y = I_z ⇒ 2I_d = MR²), flipping the axis to a diameter halves I!' },
+  disc_perp: { c: 0.5,    isRod: false, eq: 'I = ½ M·R²',       keq: 'k = R / √2',     axis: '⊥ to disc through centre',  note: 'Mass is spread from r = 0 to R, giving half the moment of inertia of a thin ring of the same mass & radius.' },
+  disc_diam: { c: 0.25,   isRod: false, eq: 'I = ¼ M·R²',       keq: 'k = R / 2',      axis: 'Along a diameter',          note: 'Half of the perpendicular-axis value: I_diam = ½ (½MR²) = ¼ MR², so k = 0.5 R.' },
+  ssphere:   { c: 0.4,    isRod: false, eq: 'I = ⅖ M·R²',       keq: 'k = √(2/5) R',   axis: 'Along a diameter',          note: 'A solid sphere packs mass even closer to the axis than a disc, giving the smallest I (0.4 MR²) among spheres/cylinders.' },
+  hsphere:   { c: 2/3,    isRod: false, eq: 'I = ⅔ M·R²',       keq: 'k = √(2/3) R',   axis: 'Along a diameter',          note: 'Mass sits on the spherical shell (closer on average to the diameter than a ring), giving I = ⅔ MR².' },
+  rod_mid:   { c: 1/12,   isRod: true,  eq: 'I = (1/12) M·L²',  keq: 'k = L / √12',    axis: '⊥ to rod at midpoint',      note: 'For a thin rod of total length L about its midpoint, I = ML²/12 and k = L/√12 ≈ 0.289 L.' },
+  cyl_hollow: { c: 1.0, isRod: false, eq: 'I = M·R²', keq: 'k = R', axis: 'Along thin hollow-cylinder axis', note: 'A thin-walled hollow cylinder has all its mass at radial distance R: I = MR², just like a ring.' },
+  cyl_solid: { c: 0.5,    isRod: false, eq: 'I = ½ M·R²',       keq: 'k = R / √2',     axis: 'Along cylinder axis',       note: 'A solid cylinder is simply a stack of solid discs along the same axis, so it has the exact same I = ½ MR²!' }
+};
+let tbSt = { key: 'ring_perp', M: 4.0, R: 1.5 };
+
+function renderTbl() {
+  const sp = tblData[tbSt.key];
+  const dim = tbSt.R; // R (or L for rod)
+  const I = sp.c * tbSt.M * dim * dim;
+  const k = Math.sqrt(I / tbSt.M);
+  const ratio = k / dim;
+
+  const cx = 180, cy = 128;
+  const pxR = Math.min(82, dim * 33);
+  const pxK = sp.isRod ? (k / dim) * (pxR * 2) : (k / dim) * pxR;
+
+  let shapeHtml = '';
+  if (tbSt.key === 'ring_perp') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="none" stroke="#38bdf8" stroke-width="11"/>` +
+                `<circle cx="${cx}" cy="${cy}" r="5" fill="#fb7185"/>`;
+  } else if (tbSt.key === 'ring_diam') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="none" stroke="#38bdf8" stroke-width="10"/>` +
+                `<line x1="${cx}" y1="${cy-pxR-22}" x2="${cx}" y2="${cy+pxR+22}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  } else if (tbSt.key === 'disc_perp') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="3"/>` +
+                `<circle cx="${cx}" cy="${cy}" r="5" fill="#fb7185"/>`;
+  } else if (tbSt.key === 'disc_diam') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="3"/>` +
+                `<line x1="${cx}" y1="${cy-pxR-22}" x2="${cx}" y2="${cy+pxR+22}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  } else if (tbSt.key === 'ssphere') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="rgba(52,211,153,0.24)" stroke="#34d399" stroke-width="3"/>` +
+                `<ellipse cx="${cx}" cy="${cy}" rx="${pxR}" ry="${pxR*0.3}" fill="none" stroke="#34d399" stroke-dasharray="4 4"/>` +
+                `<line x1="${cx}" y1="${cy-pxR-22}" x2="${cx}" y2="${cy+pxR+22}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  } else if (tbSt.key === 'hsphere') {
+    shapeHtml = `<circle cx="${cx}" cy="${cy}" r="${pxR}" fill="none" stroke="#a78bfa" stroke-width="8"/>` +
+                `<ellipse cx="${cx}" cy="${cy}" rx="${pxR}" ry="${pxR*0.3}" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"/>` +
+                `<line x1="${cx}" y1="${cy-pxR-22}" x2="${cx}" y2="${cy+pxR+22}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  } else if (tbSt.key === 'rod_mid') {
+    const halfL = pxR * 1.15;
+    shapeHtml = `<rect x="${cx - halfL}" y="${cy - 9}" width="${2 * halfL}" height="18" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185" stroke-width="2.5"/>` +
+                `<line x1="${cx}" y1="${cy-78}" x2="${cx}" y2="${cy+78}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  } else if (tbSt.key === 'cyl_hollow') {
+    const w = pxR * 1.2, hh = 92;
+    shapeHtml = '<path d="M ' + (cx-w/2) + ' ' + (cy-hh/2) + ' V ' + (cy+hh/2) + ' M ' + (cx+w/2) + ' ' + (cy-hh/2) + ' V ' + (cy+hh/2) + '" fill="none" stroke="#38bdf8" stroke-width="5"/>' +
+                '<ellipse cx="' + cx + '" cy="' + (cy-hh/2) + '" rx="' + (w/2) + '" ry="14" fill="none" stroke="#38bdf8" stroke-width="4"/>' +
+                '<ellipse cx="' + cx + '" cy="' + (cy+hh/2) + '" rx="' + (w/2) + '" ry="14" fill="none" stroke="#38bdf8" stroke-width="4"/>' +
+                '<line x1="' + cx + '" y1="' + (cy-78) + '" x2="' + cx + '" y2="' + (cy+78) + '" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>';
+  } else {
+    // Solid cylinder
+    const w = pxR * 1.2, h = 92;
+    shapeHtml = `<rect x="${cx - w/2}" y="${cy - h/2}" width="${w}" height="${h}" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.5"/>` +
+                `<ellipse cx="${cx}" cy="${cy - h/2}" rx="${w/2}" ry="14" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="2.5"/>` +
+                `<ellipse cx="${cx}" cy="${cy + h/2}" rx="${w/2}" ry="14" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.5"/>` +
+                `<line x1="${cx}" y1="${cy-78}" x2="${cx}" y2="${cy+78}" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>`;
+  }
+
+  // Gold Radius of Gyration ring/distance indicator
+  const kVis = sp.isRod ? (k / dim) * (pxR * 2.3) : pxK;
+  svgTbl.innerHTML = `
+    ${shapeHtml}
+    <circle cx="${cx}" cy="${cy}" r="${kVis}" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + kVis}" y2="${cy}" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="${cx + kVis / 2}" y="${cy - 8}" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">k</text>
+    <text x="180" y="22" fill="#cbd5e1" font-size="12" font-weight="700" text-anchor="middle">Axis: ${sp.axis}</text>
+  `;
+
+  const dimSym = sp.isRod ? 'L' : 'R';
+  document.getElementById('lbl-tb-r').textContent = sp.isRod ? 'Rod Length L' : 'Radius R';
+  document.getElementById('f-tbl').textContent = `${sp.eq}  |  ${sp.keq}  (k/${dimSym} = ${ratio.toFixed(3)})`;
+  document.getElementById('ro-tb-I').textContent = I.toFixed(2) + ' kg·m²';
+  document.getElementById('ro-tb-k').textContent = k.toFixed(2) + ' m';
+  document.getElementById('ro-tb-rat').textContent = ratio.toFixed(3);
+  document.getElementById('tbl-callout').innerHTML = `<strong>NCERT Table 6.1 Note:</strong> ${sp.note}`;
+}
+
+document.querySelectorAll('#tbl-grid .shape-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#tbl-grid .shape-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    tbSt.key = b.dataset.s;
+    renderTbl();
+  };
+});
+document.getElementById('sl-tb-m').oninput = e => {
+  tbSt.M = parseFloat(e.target.value);
+  document.getElementById('val-tb-m').textContent = tbSt.M.toFixed(1) + ' kg';
+  renderTbl();
+};
+document.getElementById('sl-tb-r').oninput = e => {
+  tbSt.R = parseFloat(e.target.value);
+  document.getElementById('val-tb-r').textContent = tbSt.R.toFixed(1) + ' m';
+  renderTbl();
+};
+renderTbl();
+
+// ================= 4. AXIS MATTERS (SLIDING PIVOT ON ROD) =================
+const cvAx = document.getElementById('cv-axis');
+const ctxAx = cvAx.getContext('2d');
+let axD = 0.0; // in units of L (-0.5 to +0.5)
+let axPhase = 0;
+
+document.getElementById('sl-ax-d').oninput = e => {
+  axD = parseFloat(e.target.value);
+  updateAxLabels();
+};
+document.getElementById('btn-ax-mid').onclick = () => { axD = 0; document.getElementById('sl-ax-d').value = 0; updateAxLabels(); };
+document.getElementById('btn-ax-end').onclick = () => { axD = 0.5; document.getElementById('sl-ax-d').value = 0.5; updateAxLabels(); };
+
+function updateAxLabels() {
+  const I = 1 / 12 + axD * axD;
+  const mult = I / (1 / 12);
+  const tag = Math.abs(axD) < 0.01 ? '(Midpoint)' : (Math.abs(Math.abs(axD) - 0.5) < 0.01 ? '(End)' : '');
+  document.getElementById('val-ax-d').textContent = `${axD >= 0 ? '+' : ''}${axD.toFixed(2)} L ${tag}`;
+  document.getElementById('f-axis').textContent =
+    `I(d) = (1/12)ML² + M(${axD.toFixed(2)}L)² = ${I.toFixed(3)} ML²`;
+  document.getElementById('ro-ax-I').textContent = `${I.toFixed(3)} ML²`;
+  document.getElementById('ro-ax-x').textContent = `${mult.toFixed(2)}× ${mult < 1.02 ? '(Min!)' : ''}`;
+}
+updateAxLabels();
+
+function stepAxis(dt) {
+  const I = 1 / 12 + axD * axD;
+  // Wiggle speed scales inversely with sqrt(I) so students SEE it feels heavier at the end!
+  const wiggleFreq = 1.6 / Math.sqrt(I * 12);
+  axPhase += dt * wiggleFreq * 2.5;
+  const tilt = Math.sin(axPhase) * 0.24;
+
+  const W = cvAx.width, H = cvAx.height;
+  ctxAx.clearRect(0, 0, W, H);
+  ctxAx.fillStyle = '#080e1c';
+  ctxAx.fillRect(0, 0, W, H);
+
+  // Top half: Wiggling rod pivoted at offset axD
+  const pivX = W / 2, pivY = 128, Lpx = 360;
+  ctxAx.save();
+  ctxAx.translate(pivX, pivY);
+  ctxAx.rotate(tilt);
+  // Rod spans from (-0.5 - axD)*Lpx to (+0.5 - axD)*Lpx relative to pivot
+  const xLeft = (-0.5 - axD) * Lpx;
+  ctxAx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+  ctxAx.strokeStyle = '#38bdf8'; ctxAx.lineWidth = 3.5;
+  ctxAx.beginPath(); ctxAx.roundRect(xLeft, -12, Lpx, 24, 8); ctxAx.fill(); ctxAx.stroke();
+  // Midpoint COM dot on rod
+  const comRelX = -axD * Lpx;
+  ctxAx.fillStyle = '#34d399';
+  ctxAx.beginPath(); ctxAx.arc(comRelX, 0, 7, 0, Math.PI * 2); ctxAx.fill();
+  ctxAx.restore();
+
+  // Pivot pin
+  ctxAx.fillStyle = '#fbbf24'; ctxAx.strokeStyle = '#080e1c'; ctxAx.lineWidth = 2.5;
+  ctxAx.beginPath(); ctxAx.arc(pivX, pivY, 9, 0, Math.PI * 2); ctxAx.fill(); ctxAx.stroke();
+  ctxAx.fillStyle = '#fbbf24'; ctxAx.font = 'bold 15px sans-serif'; ctxAx.textAlign = 'center';
+  ctxAx.fillText('Pivot Axis', pivX, pivY - 26);
+
+  // Bottom half: Live parabola graph I(d) = 1/12 + d^2
+  const gx0 = 110, gx1 = 610, gy0 = 375, gh = 145;
+  ctxAx.strokeStyle = '#475569'; ctxAx.lineWidth = 2;
+  ctxAx.beginPath(); ctxAx.moveTo(gx0, gy0); ctxAx.lineTo(gx1, gy0); ctxAx.stroke();
+  ctxAx.beginPath(); ctxAx.moveTo(W / 2, gy0); ctxAx.lineTo(W / 2, gy0 - gh - 15); ctxAx.stroke();
+
+  // Parabola curve
+  ctxAx.strokeStyle = '#fbbf24'; ctxAx.lineWidth = 3.5;
+  ctxAx.beginPath();
+  for (let i = 0; i <= 60; i++) {
+    const d = -0.5 + (i / 60);
+    const val = 1 / 12 + d * d; // range 0.083 to 0.333
+    const px = W / 2 + d * (gx1 - gx0);
+    const py = gy0 - (val / 0.36) * gh;
+    if (i === 0) ctxAx.moveTo(px, py); else ctxAx.lineTo(px, py);
+  }
+  ctxAx.stroke();
+
+  // Current dot on parabola
+  const curPx = W / 2 + axD * (gx1 - gx0);
+  const curPy = gy0 - (I / 0.36) * gh;
+  ctxAx.fillStyle = '#fb7185'; ctxAx.strokeStyle = '#fff'; ctxAx.lineWidth = 2.5;
+  ctxAx.beginPath(); ctxAx.arc(curPx, curPy, 9, 0, Math.PI * 2); ctxAx.fill(); ctxAx.stroke();
+
+  ctxAx.fillStyle = '#94a3b8'; ctxAx.font = 'bold 14px sans-serif';
+  ctxAx.fillText('−L/2 (End)', gx0, gy0 + 22);
+  ctxAx.fillText('0 (COM = Min I)', W / 2, gy0 + 22);
+  ctxAx.fillText('+L/2 (End)', gx1, gy0 + 22);
+  ctxAx.textAlign = 'left';
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz69 = [
+  {
+    emoji: '⚙️',
+    title: 'If you move a point mass twice as far from the axis of rotation (r → 2r), how does its Moment of Inertia change?',
+    desc: 'Recall I = m r².',
+    opts: [
+      'It stays the same',
+      'It doubles (2×)',
+      'It quadruples (4×)',
+      'It becomes half (½×)'
+    ],
+    ans: 2,
+    exp: 'Correct! Because I = m r² depends on the square of the distance, doubling r increases I by 2² = 4 times.'
+  },
+  {
+    emoji: '🛞',
+    title: 'A thin ring, a solid disc, and a solid sphere all have the EXACT SAME mass M and radius R.',
+    desc: 'Which one has the LARGEST Moment of Inertia about its symmetry axis?',
+    opts: [
+      'Solid Sphere (⅖ MR²)',
+      'Solid Disc (½ MR²)',
+      'Thin Ring (MR²)',
+      'All three have the exact same I'
+    ],
+    ans: 2,
+    exp: 'Correct! The thin ring places 100% of its mass at the maximum distance R, giving I = MR².'
+  },
+  {
+    emoji: '🏭',
+    title: 'Why do automobile engines and steam machines use a heavy-rimmed flywheel (NCERT Section 6.9)?',
+    desc: 'Think about what a very large Moment of Inertia resists.',
+    opts: [
+      'To decrease the total mass of the engine',
+      'To create a large I that resists sudden changes in angular speed, ensuring smooth motion',
+      'To make the radius of gyration zero',
+      'To eliminate friction completely'
+    ],
+    ans: 1,
+    exp: 'Correct! A large moment of inertia resists sudden increases or decreases in rotational speed, keeping motion smooth.'
+  },
+  {
+    emoji: '🎯',
+    title: 'Does the Radius of Gyration k = √(I / M) of a uniform solid disc depend on its mass M?',
+    desc: 'Calculate k for I = ½ MR².',
+    opts: [
+      'Yes, k is proportional to M',
+      'Yes, k is proportional to √M',
+      'No — M cancels out, giving k = R / √2 (depends only on geometry & axis)',
+      'No — k is always equal to R'
+    ],
+    ans: 2,
+    exp: 'Correct! k = √((½ MR²)/M) = R/√2. Mass cancels out completely!'
+  },
+  {
+    emoji: '📏',
+    title: 'A thin uniform rod of mass M and length L has I = (1/12)ML² about its midpoint. What is its I about one end?',
+    desc: 'Remember sliding the pivot to the end in Tab 4!',
+    opts: [
+      '(1/12) ML² (same)',
+      '(1/6) ML² (2× larger)',
+      '(1/3) ML² (4× larger)',
+      'ML² (12× larger)'
+    ],
+    ans: 2,
+    exp: 'Correct! Shifting the axis by d = L/2 adds Md² = ML²/4, giving I = ML²/12 + ML²/4 = (1/3)ML² — 4 times larger!'
+  },
+  {
+    emoji: '⚡',
+    title: 'What is the rotational kinetic energy K of a body with Moment of Inertia I = 4 kg·m² spinning at ω = 3 rad/s?',
+    desc: 'Use K = ½ I ω² (NCERT Eq. 6.32).',
+    opts: [
+      '6 J',
+      '12 J',
+      '18 J',
+      '36 J'
+    ],
+    ans: 2,
+    exp: 'Correct! K = ½ × 4 × 3² = 2 × 9 = 18 J.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz69[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz69.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz69.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz69.length}`;
+      if (qIdx < quiz69.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (curTab === 1) stepRace(dt);
+  else if (curTab === 3) stepAxis(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
