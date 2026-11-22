@@ -475,6 +475,7 @@
         <div class="lane"><span><i class="dot" style="background:var(--liquid)"></i>Liquid</span><div class="bar"><i id="hb-liquid" style="background:var(--liquid)"></i></div><span class="val" id="hv-liquid">0 px</span></div>
         <div class="lane"><span><i class="dot" style="background:var(--gas)"></i>Gas</span><div class="bar"><i id="hb-gas" style="background:var(--gas)"></i></div><span class="val" id="hv-gas">0 px</span></div>
       </div>
+      <p class="small">Displacement is shown in screen pixels only. The different speeds are illustrative, not measured values or a general water-versus-air speed ranking.</p>
       <button class="btn" id="hook-pause">Pause</button>
     </div>
 
@@ -519,7 +520,7 @@
     </div>
 
     <p id="pour-caption"><b>Liquid:</b> adopts the lower part of a container and has a free surface. Its volume changes little under ordinary changes in pressure.</p>
-    <p class="small">Schematic: the container is open; the gas illustration assumes gas is present throughout the available space and can escape an open top.</p>
+    <p class="small">Schematic: the container is open, so gas can escape from the top. Escaped particles are recycled into the container only to keep the animation visible; this is not a fixed-mass simulation.</p>
 
     <p>A liquid and a gas both change shape to match their surroundings. Unlike a solid, neither can maintain a fixed shape when even a small sustained sideways (shearing) force acts.</p>
 
@@ -836,6 +837,7 @@
         <input type="range" id="rot-slider" min="0" max="360" value="0">
       </div>
 
+      <p class="small">The rotating surface stays at the same depth in a fluid at rest. The pressure <i>magnitude</i> is unchanged; the normal force on a chosen face changes direction with that face.</p>
       <p class="small">Relevant options: <b>(b)</b> normal-force magnitude per unit area; <b>(c)</b> normal component of force per unit area. The distractors confuse force with pressure or give an unrelated criterion.</p>
 
       <div class="kv-grid">
@@ -879,7 +881,7 @@
 
           <rect x="234" y="10" width="220" height="72" rx="10" fill="#f7f5ef" stroke="#e3dfd5"/>
           <text x="248" y="30" font-size="11" font-weight="800" fill="#1d2433">COEFFICIENT η (SCALAR)</text>
-          <text x="248" y="54" font-size="13" font-weight="800" fill="#1d2433">Water: η ≈ 0.001 Pa·s</text>
+          <text x="248" y="54" font-size="13" font-weight="800" fill="#1d2433">Water (20°C): η ≈ 0.001 Pa·s</text>
           <text x="248" y="72" font-size="12" fill="#677085">Magnitude only — no direction</text>
         </svg>
       </div>
@@ -904,7 +906,7 @@
       <div class="ans-bar">Answer: No. The coefficient of viscosity is a scalar.</div>
     </div>
 
-    <p class="small">Source: NCERT Exemplar — Mechanical Properties of Fluids (questions 10.7 and 10.11). The chapter record has no separate Exemplar answer PDF.</p>
+    <p class="small">Source: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep310.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar — Mechanical Properties of Fluids</a> (questions 10.7 and 10.11). The chapter record has no separate Exemplar answer PDF.</p>
   </section>
 
   <!-- =========================================================
@@ -957,7 +959,7 @@
 
   <footer>
     <div>Source alignment: NCERT Class 11 Physics, Chapter 9, Section 9.1 (“Mechanical Properties of Fluids”); roadmap checked against the chapter's section headings. Syringe and container visuals are schematic, not measured plots.</div>
-    <div><a href="#top">↑ Back to top</a></div>
+    <div><a href="https://ncert.nic.in/textbook/pdf/keph202.pdf" target="_blank" rel="noopener noreferrer">Read the NCERT chapter PDF</a> · <a href="#top">↑ Back to top</a></div>
   </footer>
 </main>
 
@@ -1197,8 +1199,8 @@
   let pourMorph = 0; // 0 = tall, 1 = wide
 
   const pourGasPts = Array.from({ length: 24 }, (_, i) => ({
-    x: 0.25 + (i % 6) * 0.1,
-    y: 0.25 + Math.floor(i / 6) * 0.16,
+    x: 0.43 + (i % 6) * 0.028, // initially inside even the narrow glass
+    y: 0.49 + Math.floor(i / 6) * 0.07, // below the rim in both containers
     vx: ((i % 2) ? 1 : -1) * (0.14 + (i % 3) * 0.06),
     vy: -0.18 - (i % 4) * 0.07
   }));
@@ -1316,8 +1318,10 @@
       pourGasPts.forEach(pt => {
         pt.x += pt.vx * dt;
         pt.y += pt.vy * dt;
-        if (pt.y < 0.08) {
-          pt.y = 0.88;
+        if (pt.y < (topY - 18) / H) {
+          // Recycle only after the particle has escaped above the open rim.
+          // This repeating illustration is explicitly not a fixed-mass model.
+          pt.y = (bottomY - 14) / H;
           pt.x = (leftX + 16 + Math.random() * (cw - 32)) / W;
         }
         const px = pt.x * W;
@@ -1482,7 +1486,7 @@
 
     // Two horizontal syringes stacked vertically
     const syrs = [
-      { label: 'BUBBLE-FREE WATER', color: '#0b7fb8', fill: 'rgba(11,127,184,0.28)', y: 52, comp: p * 0.025, isGas: false },
+      { label: 'BUBBLE-FREE WATER', color: '#0b7fb8', fill: 'rgba(11,127,184,0.28)', y: 52, comp: p * 0.004, isGas: false },
       { label: 'TRAPPED AIR', color: '#7046d8', fill: 'rgba(112,70,216,0.16)', y: 142, comp: p * 0.62, isGas: true }
     ];
 
@@ -1493,8 +1497,11 @@
       yctx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
       yctx.fillText(s.label, barrelL, s.y - 8);
 
-      const plungerX = barrelL + s.comp * (barrelW - 22);
-      const fluidW = (barrelL + barrelW) - plungerX;
+      // The fluid length is proportional to its schematic volume.
+      // Use exactly the same fractions as the on-page percentage readouts.
+      const fractionalVolumeLoss = s.comp;
+      const plungerX = barrelL + fractionalVolumeLoss * barrelW;
+      const fluidW = barrelW * (1 - fractionalVolumeLoss);
 
       // Barrel outline
       yctx.fillStyle = '#ffffff';
@@ -1617,7 +1624,9 @@
     fctx.fillRect(leftX - 30, baseY, blockW + 60, 10);
 
     if (forceMode === 'normal') {
-      const comp = (subMode === 'solid' ? 5 : subMode === 'water' ? 3 : 3) * f;
+      // Normal compression is extremely small for a liquid; do not depict
+      // large liquid compression under an ordinary pressure-like push.
+      const comp = (subMode === 'solid' ? 0.8 : 0.4) * f;
       const topY = baseY - (blockH - comp);
       fctx.fillStyle = palette.fill;
       fctx.strokeStyle = palette.main;
