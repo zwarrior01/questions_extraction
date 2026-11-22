@@ -197,7 +197,7 @@
     padding: 4px; border-radius: 12px; border: 1px solid var(--border);
   }
   .seg button {
-    flex: 1; font: inherit; font-size: 12.5px; font-weight: 800;
+    flex: 1; min-width: 0; overflow-wrap: anywhere; font: inherit; font-size: 12.5px; font-weight: 800;
     padding: 8px 6px; border-radius: 9px; border: none;
     background: transparent; color: var(--muted); cursor: pointer; min-height: 38px;
   }
@@ -293,11 +293,13 @@
   }
   .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
   .board .katex { font-size: 1.02em; }
+  .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
 
   /* Rod bars */
   .rod-list { display: grid; gap: 10px; }
   .rod-item { display: grid; gap: 4px; }
-  .rod-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+  .rod-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 8px; font-size: 13px; font-weight: 800; }
+  .rod-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .rod-track {
     height: 18px; background: #e8e3d9; border-radius: 999px;
     position: relative; overflow: hidden; display: flex; align-items: center;
@@ -438,7 +440,7 @@
       <!-- Interactive Visual Stage (always visible, responds to Watch & Slider) -->
       <div class="stage-wrap">
         <div class="stage-badge" id="lid-temp-badge">ΔT = 0 °C (Room temp)</div>
-        <div class="stage-badge right" id="lid-gap-badge">Gap: 0.000 mm</div>
+        <div class="stage-badge right" id="lid-gap-badge">Diameter clearance: 0.000 mm</div>
         <svg viewBox="0 0 360 220" aria-label="Brass ring around Pyrex glass neck model">
           <defs>
             <radialGradient id="waterGlow" cx="50%" cy="50%" r="50%">
@@ -509,11 +511,11 @@
             <span class="m-val" id="lid-glass-gain">0.011 mm</span>
           </div>
           <div class="metric good">
-            <span class="m-lbl">Extra clearance</span>
+            <span class="m-lbl">Extra diameter clearance</span>
             <span class="m-val" id="lid-clearance">0.052 mm</span>
           </div>
         </div>
-        <p class="small">Illustrative ring-and-neck model, not an accurate depiction of threads or lid seals. Expansion is exaggerated visually so you can see the clearance gap.</p>
+        <p class="small">Illustrative ring-and-neck model, not an accurate depiction of threads or lid seals. Visual expansion is exaggerated. The reported clearance is the <strong>diameter difference</strong>; the radial gap on each side is half this value.</p>
         <div class="btn-row">
           <button class="btn" id="lid-replay-btn" type="button">Replay heating</button>
           <button class="btn primary" id="hook-why-btn" type="button">See Why →</button>
@@ -708,7 +710,7 @@
           <text id="lbl-2d-da" x="232" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">Δa</text>
           <text x="45" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">b</text>
           <text id="lbl-2d-db" x="45" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">Δb</text>
-          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">Two amber strips = 2xA · Tiny rose corner = x<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4">A (negligible!)</tspan></text>
+          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">Amber = first-order · rose = small corner</text>
         </svg>
 
         <!-- 3D Cube SVG -->
@@ -725,7 +727,7 @@
             <polygon points="-52,-34 0,-8 0,50 -52,24" fill="#bfe2f4" stroke="#0b7fb8" stroke-width="1.8"/>
             <polygon points="52,-34 0,-8 0,50 52,24" fill="#9fd3ee" stroke="#0b7fb8" stroke-width="1.8"/>
           </g>
-          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">3 growing faces give ΔV/V<tspan dy="3" font-size="8.5">0</tspan><tspan dy="-3"> ≈ 3α</tspan><tspan dy="3" font-size="8.5">l</tspan><tspan dy="-3">ΔT (so α</tspan><tspan dy="3" font-size="8.5">V</tspan><tspan dy="-3"> ≈ 3α</tspan><tspan dy="3" font-size="8.5">l</tspan><tspan dy="-3">)</tspan></text>
+          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">Volume grows in all three directions</text>
         </svg>
 
         <!-- Hole in Plate SVG -->
@@ -793,7 +795,11 @@
       </div>
 
       <div class="eq-hero">
-        $$\alpha_A \approx 2\alpha_l \qquad \alpha_V = \frac{\Delta V / V_0}{\Delta T} \approx 3\alpha_l$$
+        $\begin{aligned}
+        \alpha_A &\approx 2\alpha_l \\
+        \alpha_V &= \frac{\Delta V / V_0}{\Delta T} \\
+        \alpha_V &\approx 3\alpha_l
+        \end{aligned}$
         <div class="eq-caption">NCERT Eq. 10.5 · Units of α<sub>V</sub> are K<sup>−1</sup>. For liquids and gases we measure α<sub>V</sub> directly because they have no fixed shape.</div>
       </div>
 
@@ -861,8 +867,8 @@
           <rect id="gas-p-bar" x="195" y="95" width="69" height="14" rx="7" fill="#d6345a"/>
           <text id="gas-p-txt" x="320" y="88" text-anchor="end" font-size="11.5" font-weight="800" fill="#d6345a">1.00×</text>
 
-          <text id="gas-alpha-txt" x="195" y="138" font-size="11.5" font-weight="800" fill="#0f9467">α<tspan dy="3" font-size="8">V</tspan><tspan dy="-3"> = 1/T = 3.33 × 10</tspan><tspan dy="-4" font-size="8">−3</tspan><tspan dy="4"> K</tspan><tspan dy="-4" font-size="8">−1</tspan></text>
         </svg>
+        <p class="small" id="gas-alpha-txt" aria-live="polite">α<sub>V</sub> = 1/T = 3.33 × 10<sup>−3</sup> K<sup>−1</sup></p>
       </div>
 
       <!-- EXPLAIN SECOND -->
@@ -977,7 +983,7 @@
 
       <div class="sym-grid">
         <div class="sym-card">
-          <b>Cooling from 20 °C → 4 °C</b><br>
+          <b>Cooling from 20 °C to 4 °C</b><br>
           Surface water becomes denser and sinks. Convection mixes the lake while cooling continues.
         </div>
         <div class="sym-card">
@@ -1321,14 +1327,17 @@
         <p>A rod has recorded (L, ΔT, ΔL): Row 1 (2 m, 10 °C, 4 × 10<sup>−4</sup> m); Row 2 (1 m, 10 °C, 4 × 10<sup>−4</sup> m); Row 3 (2 m, 20 °C, 2 × 10<sup>−4</sup> m); Row 4 (3 m, 10 °C, 6 × 10<sup>−4</sup> m). If Row 1 is correct, assess Rows 2–4.</p>
         <div class="board">
           <div class="board-title">Aligned steps</div>
-          $$\begin{aligned}
+          $\begin{aligned}
           \alpha &= \frac{\Delta L}{L \Delta T} \\
           \alpha &= \frac{4 \times 10^{-4}}{2 \times 10} \\
           \alpha &= 2 \times 10^{-5}\text{ K}^{-1} \\
-          \Delta L_{2,\text{expected}} &= (2 \times 10^{-5})(1)(10) = 2 \times 10^{-4}\text{ m} \\
-          \Delta L_{3,\text{expected}} &= (2 \times 10^{-5})(2)(20) = 8 \times 10^{-4}\text{ m} \\
-          \Delta L_{4,\text{expected}} &= (2 \times 10^{-5})(3)(10) = 6 \times 10^{-4}\text{ m}
-          \end{aligned}$$
+          \Delta L_{2,\text{expected}} &= (2 \times 10^{-5})(1)(10) \\
+          \Delta L_{2,\text{expected}} &= 2 \times 10^{-4}\text{ m} \\
+          \Delta L_{3,\text{expected}} &= (2 \times 10^{-5})(2)(20) \\
+          \Delta L_{3,\text{expected}} &= 8 \times 10^{-4}\text{ m} \\
+          \Delta L_{4,\text{expected}} &= (2 \times 10^{-5})(3)(10) \\
+          \Delta L_{4,\text{expected}} &= 6 \times 10^{-4}\text{ m}
+          \end{aligned}$
         </div>
         <div class="ans-box">Answer: Only Row 4 is consistent; Rows 2 and 3 are incorrect (ΔL must be proportional to both L and ΔT).</div>
       </div>
@@ -1351,7 +1360,7 @@
           \Delta I &\approx \frac{ML_0^2}{6}\,\alpha \Delta T
           \end{aligned}$$
         </div>
-        <div class="ans-box">Answer: ΔI ≈ 2I<sub>0</sub>αΔT = ML<sub>0</sub><sup>2</sup>αΔT / 6.</div>
+        <div class="ans-box">Answer: ΔI ≈ ML<sub>0</sub><sup>2</sup>αΔT / 6 to first order (equivalently twice the initial moment of inertia times αΔT).</div>
       </div>
     </details>
 
@@ -1635,7 +1644,7 @@
     lidGlow.setAttribute('opacity', Math.min(1, dt / 70).toFixed(2));
 
     lidTempBadge.textContent = dt === 0 ? 'ΔT = 0 °C (Room temp)' : 'ΔT = +' + Math.round(dt) + ' °C';
-    lidGapBadge.textContent = 'Gap: ' + gap.toFixed(3) + ' mm';
+    lidGapBadge.textContent = 'Diameter clearance: ' + gap.toFixed(3) + ' mm';
     lidDtVal.textContent = Math.round(dt) + ' °C';
     lidBrassGain.textContent = dBrass.toFixed(3) + ' mm';
     lidGlassGain.textContent = dGlass.toFixed(3) + ' mm';
@@ -1645,7 +1654,7 @@
       gapCallout.textContent = 'Tight fit at room temperature (0.000 mm clearance)';
       gapCallout.setAttribute('fill', '#677085');
     } else {
-      gapCallout.textContent = 'Brass ring pulls ahead → ' + gap.toFixed(3) + ' mm extra clearance!';
+      gapCallout.textContent = 'Brass expands more: ' + gap.toFixed(3) + ' mm diameter clearance';
       gapCallout.setAttribute('fill', '#0f9467');
     }
   }
@@ -1803,7 +1812,8 @@
     document.getElementById('lbl-2d-db').setAttribute('y', (164 + db / 2).toFixed(1));
 
     // 3D Cube scale
-    const s3 = 1 + f * 1.15;
+    // Match the original blue cube exactly at zero rise; each side expands by 1 + x.
+    const s3 = (52 / 68) * (1 + f);
     document.getElementById('cube-outer').setAttribute('transform', 'translate(170,115) scale(' + s3.toFixed(3) + ')');
 
     // Hole in Plate
@@ -1872,9 +1882,9 @@
     const alphaV = (1 / T) * 1000; // in 10^-3 K^-1
     const alphaTxt = document.getElementById('gas-alpha-txt');
     if (gasMode === 'flex') {
-      alphaTxt.innerHTML = 'α<tspan dy="3" font-size="8">V</tspan><tspan dy="-3"> = 1/T = ' + alphaV.toFixed(2) + ' × 10</tspan><tspan dy="-4" font-size="8">−3</tspan><tspan dy="4"> K</tspan><tspan dy="-4" font-size="8">−1</tspan>';
+      alphaTxt.innerHTML = 'α<sub>V</sub> = 1/T = ' + alphaV.toFixed(2) + ' × 10<sup>−3</sup> K<sup>−1</sup>';
     } else {
-      alphaTxt.textContent = 'Volume locked → pressure rises instead!';
+      alphaTxt.textContent = 'Volume fixed: temperature increases pressure instead.';
     }
   }
   gasSlider.addEventListener('input', updateGas);
@@ -1899,7 +1909,8 @@
 
   function updateWater() {
     const t = parseFloat(waterSlider.value);
-    const x = 28 + (t / 20) * 130;
+    // The plotted 4 °C minimum is at x=56; match that point exactly.
+    const x = t <= 4 ? 28 + (t / 4) * 28 : 56 + ((t - 4) / 16) * 102;
     let y;
     if (t <= 4) {
       const u = (4 - t) / 4;
@@ -1914,8 +1925,8 @@
     if (Math.abs(t - 4) < 0.26) {
       waterTVal.textContent = '4 °C (Max density!)';
       lakeIce.hidden = true;
-      lakeTopLbl.textContent = 'Surface: 4 °C (densest — sinks)';
-      lakeFlowLbl.textContent = '↓ Whole lake reaches 4 °C';
+      lakeTopLbl.textContent = 'Surface: 4 °C (densest)';
+      lakeFlowLbl.textContent = 'Convection slows when mixed';
       lakeBotLbl.textContent = 'Bottom: 4 °C liquid';
     } else if (t > 4) {
       waterTVal.textContent = t.toFixed(1) + ' °C (Normal contraction)';
@@ -1928,7 +1939,7 @@
       lakeIce.hidden = t > 0.6;
       lakeTopLbl.textContent = t <= 0.6 ? 'Ice cap at 0 °C (floats!)' : 'Surface: ' + t.toFixed(1) + ' °C (less dense, stays up)';
       lakeFlowLbl.textContent = '— No sinking; surface stays on top —';
-      lakeBotLbl.textContent = 'Bottom stays 4 °C (aquatic life safe)';
+      lakeBotLbl.textContent = 'Deep water can stay near 4 °C';
     }
   }
   waterSlider.addEventListener('input', updateWater);
@@ -1996,6 +2007,27 @@
   /* =========================================================
      8. RECALL PROGRESS COUNTER
      ========================================================= */
+  // Some math renderers skip initially collapsed <details>. Render again when opened.
+  // This also repairs formulas if the math script finished after the first rendering pass.
+  const mathOptions = {
+    delimiters: [
+      {left: '$', right: '$', display: true},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false
+  };
+  function typesetMath(root) {
+    if (typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(root, mathOptions);
+    }
+  }
+  document.querySelectorAll('details').forEach(card => {
+    card.addEventListener('toggle', () => {
+      if (card.open) typesetMath(card);
+    });
+  });
+  window.addEventListener('load', () => typesetMath(document.body));
+
   const recallCards = document.querySelectorAll('.recall-card');
   const recallCounter = document.getElementById('recall-counter');
   const seen = new Set();
