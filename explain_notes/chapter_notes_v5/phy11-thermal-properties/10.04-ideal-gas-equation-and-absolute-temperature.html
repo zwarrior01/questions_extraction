@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f6fa">
+<meta name="description" content="Class 11 Physics §10.4: Boyle's law, Charles' law, the ideal-gas equation, gas thermometers and absolute zero. With interactive gas and pressure graph, aligned worked maths and a relevant NCERT Exemplar bridge.">
+<title>10.4 Ideal-Gas Equation &amp; Absolute Temperature | NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#f1f6fa;--paper:#fff;--ink:#142e41;--muted:#526979;--line:#d8e6ed;--navy:#12334c;--blue:#0a779b;--bluebg:#e6f5fa;--warm:#c76a30;--warmbg:#fff2e5;--green:#147554;--greenbg:#e9f8f0;--purple:#6a4b9b;--purplebg:#f2edfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}main{max-width:970px;margin:auto;padding:16px 13px 58px;display:grid;gap:18px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--blue);text-underline-offset:3px}h1,h2,h3{line-height:1.23;letter-spacing:-.026em}h1{font-size:clamp(29px,6vw,48px);margin:10px 0 15px}h2{font-size:clamp(23px,4.4vw,30px);margin:5px 0 13px}h3{font-size:18px;margin:0 0 10px}p{margin:0 0 12px}p:last-child{margin-bottom:0}ul{padding-left:22px;margin:8px 0}li{margin:5px 0}math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.09em}math[display=block]{display:block;margin:12px auto;max-width:100%}math mi{color:var(--ink)}.skip{position:absolute;top:-90px;left:12px;background:white;padding:10px;z-index:100}.skip:focus{top:8px}:focus-visible{outline:3px solid #e4a449;outline-offset:3px}
+.nav{position:sticky;z-index:15;top:0;background:#f1f6faef;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.navin{max-width:970px;margin:auto;padding:9px 13px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.nav a{white-space:nowrap;text-decoration:none;color:#15374e;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.hero{background:linear-gradient(118deg,#112e48,#176080 65%,#278aa2);padding:clamp(24px,5vw,42px);border-radius:24px;color:#fff;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;right:-85px;top:-110px;width:300px;height:300px;border-radius:50%;border:1px solid #ffffff42;box-shadow:0 0 0 42px #ffffff0a,0 0 0 80px #ffffff08;pointer-events:none}.hero p{color:#e3f4f9;max-width:690px}.hero math mi{color:white}.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:var(--blue)}.hero .kicker{color:#b6ebf7}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.chips span{border:1px solid #ffffff76;padding:4px 10px;border-radius:99px;background:#ffffff16;font-size:12px;font-weight:750}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(17px,4vw,29px);box-shadow:0 7px 24px #14344b09;scroll-margin-top:69px}.lead{font-size:15px;color:var(--muted)}.eyebrow{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;font-weight:900}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{min-width:0;background:#f8fbfd;border:1px solid var(--line);border-radius:15px;padding:16px}.tile.blue{background:var(--bluebg);border-color:#c7e8f2}.tile.orange{background:var(--warmbg);border-color:#f5d9c3}.tile.green{background:var(--greenbg);border-color:#ccebd9}.tile.purple{background:var(--purplebg);border-color:#e4d9f5}.tile p,.tile li{font-size:14px}.tile h3{margin-bottom:6px}.badge{display:inline-block;font-size:11px;font-weight:850;padding:3px 8px;border-radius:99px;background:#e5f3f8;color:var(--blue)}.badge.warm{background:#ffead7;color:#ab4e1a}
+.note{border-left:4px solid var(--blue);background:#f1f9fc;padding:12px 15px;border-radius:0 12px 12px 0;font-size:14px;margin:12px 0}.note.warn{border-color:var(--warm);background:#fff6ee}.scene{margin:15px 0;padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(160deg,#fbfdff,#edf6fa);overflow:hidden}.scene svg{display:block;width:100%;height:auto}.scene svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.scene figcaption{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}.control{margin:15px 0}.control label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}.control input[type=range]{width:100%;height:36px;accent-color:var(--blue)}.scaleends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.mode{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mode button{border:1px solid #b9d7e4;color:var(--navy);background:#fff;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;min-height:43px}.mode button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.readout{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px}.readout small{display:block;color:var(--muted);font-size:12px;font-weight:750}.readout strong{font-size:clamp(18px,3.5vw,26px);line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.readout.hot strong{color:var(--warm)}.readout.gas strong{color:var(--blue)}.readout.kelvin strong{color:var(--green)}.status{background:var(--bluebg);border:1px solid #c6e4ef;padding:12px 14px;border-radius:12px;font-size:14px}.status strong{color:var(--navy)}.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.flow .mini{flex:1 1 135px;text-align:center;padding:13px;background:#f7fafc;border:1px solid var(--line);border-radius:12px}.flow .arrow{font-size:23px;color:var(--blue);font-weight:900}.mini small{display:block;font-size:12px;color:var(--muted)}
+.formula{padding:12px 15px;background:#f1f8fb;border:1px solid #cfE6f0;border-radius:13px;text-align:center;overflow-x:auto;margin:10px 0}.formula.important{background:#e9f6f1;border-color:#c3e8d5}.formula math{font-size:1.25em;white-space:nowrap}.legend{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}.legend span{font-size:12px;border-radius:99px;padding:3px 9px;background:#f0f5f8;border:1px solid var(--line)}
+.board{margin:12px 0;border-radius:14px;border:1px solid #d5e5eb;background:#f9fcfd;padding:14px;overflow-x:auto}.board .step{display:grid;grid-template-columns:minmax(max-content,1fr) 24px minmax(max-content,2fr);gap:9px;align-items:center;min-width:max-content;padding:6px 0;border-bottom:1px dashed #e3ebef}.board .step:last-child{border:0}.board .left{text-align:right}.board .equals{text-align:center;font-size:21px;font-weight:900;color:var(--blue)}.board .right{text-align:left}.board math{font-size:1.07em}.board .mathcaption{font-size:11px;font-weight:850;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}.board .step.note-step{font-size:14px}.board .step.note-step .right{white-space:normal;max-width:520px}.stepslist{display:grid;gap:8px;margin:12px 0}.stepslist .stepbox{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fafcfe}.stepbox strong{color:var(--blue)}.stepbox p{font-size:14px}.predict{border:1px solid #e5d5bd;background:#fff9f0;border-radius:13px;margin:14px 0}.predict summary{padding:12px 15px;cursor:pointer;font-size:14px;font-weight:850;color:#784415}.predict .answer{padding:0 15px 14px;font-size:14px}.predict .answer strong{color:#9a521f}.predict summary::marker{color:var(--warm)}.bridge{font-size:12px;color:var(--muted);background:#f6f8fa;border:1px solid var(--line);padding:9px 12px;border-radius:10px;margin:10px 0}.exemplar{background:#fafcff;border:1px solid #d8e6ed;border-radius:15px;padding:17px;margin:14px 0}.exemplar h3{color:var(--navy)}.stage{display:inline-block;margin-top:9px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}.exemplar .board{background:white}.quick{display:grid;gap:9px}.quick details{background:#f8fbfd;border:1px solid var(--line);border-radius:12px}.quick summary{font-weight:800;padding:12px 14px;cursor:pointer;font-size:14px}.quick .reveal{border-top:1px solid var(--line);padding:12px 14px;font-size:14px;background:#fff;border-radius:0 0 12px 12px}.footer{color:var(--muted);font-size:13px}.footer a{overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:650px){main{gap:13px;padding:12px 11px 34px}.grid2,.columns{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:last-child{grid-column:1/-1}.navin{padding:8px 10px}.card{padding:18px 15px}.scene{padding:9px}.board{padding:10px}.board .step{gap:7px}.flow{flex-direction:column;align-items:stretch}.flow .mini{flex:auto}.flow .arrow{transform:rotate(90deg);text-align:center}.mode button{flex:1 1 140px}.hero{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<nav class="nav" aria-label="Section navigation"><div class="navin">
+<a href="#hook">Try it</a><a href="#laws">Two gas laws</a><a href="#equation">The equation</a><a href="#absolute">Absolute zero</a><a href="#exemplar">Exemplar</a><a href="#recall">Quick recall</a>
+</div></nav>
+<main id="main">
+<header class="hero">
+<div class="kicker">NCERT Class 11 Physics · Chapter 10 · Section 10.4</div>
+<h1>Ideal-Gas Equation &amp;<br>Absolute Temperature</h1>
+<p>One gas, two experiments, one simple equation. Discover why gas pressure can act as a thermometer—and why physicists measure gas temperatures in kelvin.</p>
+<div class="chips"><span>8-minute concept lesson</span><span>2 live experiments</span><span>Aligned maths</span><span>Exemplar bridge</span></div>
+</header>
+
+<section id="hook" class="card">
+<div class="eyebrow">01 / Hook experiment</div>
+<h2>Warm the same gas. What changes?</h2>
+<p>Imagine a small amount of low-density gas in a frictionless piston. The gas starts at <strong>20 °C</strong>. You heat it without adding or removing molecules. Now choose what the apparatus holds fixed.</p>
+<div class="mode" role="group" aria-label="Gas experiment constraint">
+<button type="button" id="lockBtn" aria-pressed="true">🔒 Lock piston · volume fixed</button>
+<button type="button" id="freeBtn" aria-pressed="false">↔ Free piston · pressure fixed</button>
+</div>
+<div class="control">
+<label for="heat">Gas temperature: <output id="heatLabel" for="heat">20 °C</output></label>
+<input id="heat" type="range" min="20" max="100" value="20" step="5">
+<div class="scaleends"><span>20 °C · initial</span><span>100 °C · warmer</span></div>
+</div>
+<figure class="scene">
+<svg id="pistonScene" viewBox="0 0 390 194" role="img" aria-labelledby="pistonTitle pistonDesc">
+<title id="pistonTitle">A schematic cylinder of gas with a piston</title>
+<desc id="pistonDesc">Gas amount stays fixed. Locking the piston keeps volume constant and raises pressure; freeing it holds pressure constant and lets volume increase.</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#d1e6f1" stroke-width="3"/></pattern></defs>
+<rect x="35" y="34" width="306" height="108" rx="9" fill="url(#hatch)" stroke="#9fb8c6" stroke-width="2"/>
+<rect id="gasFill" x="41" y="40" width="178" height="96" rx="2" fill="#d4eff9"/>
+<g id="molecules" fill="#117ca0" stroke="#fff" stroke-width="1.5">
+<circle cx="69" cy="66" r="5"/><circle cx="100" cy="96" r="5"/><circle cx="148" cy="70" r="5"/><circle cx="181" cy="112" r="5"/><circle cx="90" cy="124" r="5"/><circle cx="196" cy="65" r="5"/><circle cx="120" cy="50" r="5"/><circle cx="159" cy="98" r="5"/><circle cx="62" cy="104" r="5"/><circle cx="129" cy="120" r="5"/><circle cx="205" cy="90" r="5"/><circle cx="107" cy="73" r="5"/>
+</g>
+<rect id="pistonBar" x="218" y="32" width="12" height="112" rx="4" fill="#576e82" stroke="#244359" stroke-width="1.5"/>
+<line id="pistonRod" x1="230" y1="89" x2="360" y2="89" stroke="#8fa2ae" stroke-width="13" stroke-linecap="round"/>
+<line x1="35" y1="147" x2="341" y2="147" stroke="#617d8f" stroke-width="3"/>
+<text x="38" y="24" fill="#3a5c70" font-size="13" font-weight="750">same 12 dots = same gas amount</text>
+<text id="pistonCaption" x="40" y="176" fill="#0f6687" font-size="14" font-weight="800">Fixed volume</text>
+</svg>
+<figcaption>Schematic, not a molecular simulation. Blue dots represent the <em>same number</em> of particles in both modes.</figcaption>
+</figure>
+<div class="readouts" aria-live="polite">
+<div class="readout hot"><small>Temperature <math><mi>T</mi></math></small><strong id="liveT">293.15 K</strong></div>
+<div class="readout gas"><small>Pressure <math><mi>P</mi></math></small><strong id="liveP">100.0 kPa</strong></div>
+<div class="readout kelvin"><small>Volume <math><mi>V</mi></math></small><strong id="liveV">1.000 L</strong></div>
+</div>
+<p class="status" id="gasInsight" aria-live="polite"><strong>Locked:</strong> With the same gas amount and fixed volume, a higher temperature produces higher pressure.</p>
+<details class="predict"><summary>Predict now: If the piston is locked and the gas warms, does its volume increase?</summary><div class="answer"><strong>No.</strong> The rigid cylinder prevents expansion. The <em>pressure</em> rises; at fixed volume and amount, pressure is proportional to absolute temperature.</div></details>
+</section>
+
+<section id="laws" class="card">
+<div class="eyebrow">02 / What experiments established</div>
+<h2>Two laws become one idea</h2>
+<p class="lead">For the <strong>same fixed amount of sufficiently dilute gas</strong>, changing just one controlled condition reveals a simple relationship.</p>
+<div class="grid2">
+<div class="tile blue">
+<span class="badge">Boyle’s law</span>
+<h3>Keep temperature fixed</h3>
+<p>Compress the gas: its pressure rises. The pressure–volume relation is an <strong>inverse</strong> one.</p>
+<div class="formula"><math display="block"><mi>P</mi><mi>V</mi><mo>=</mo><mtext>constant</mtext></math></div>
+<figure class="scene">
+<svg viewBox="0 0 310 160" role="img" aria-label="Boyle's law: pressure decreases as volume increases, at fixed temperature">
+<path d="M36 14V129H295" fill="none" stroke="#7a93a4" stroke-width="2"/>
+<path d="M50 29 C65 64 93 92 140 110 S250 123 286 126" fill="none" stroke="#0a779b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="86" cy="84" r="5" fill="#0a779b"/><circle cx="182" cy="117" r="5" fill="#0a779b"/>
+<text x="13" y="22" fill="#456276" font-size="13">P</text><text x="281" y="148" fill="#456276" font-size="13">V</text>
+<text x="144" y="37" fill="#0a779b" font-size="11">hyperbola</text>
+</svg>
+<figcaption>More volume → less pressure, not a straight line.</figcaption>
+</figure>
+</div>
+<div class="tile orange">
+<span class="badge warm">Charles’ law</span>
+<h3>Keep pressure fixed</h3>
+<p>Warm a freely moving piston: its volume rises. Volume is <strong>directly proportional to kelvin temperature</strong>.</p>
+<div class="formula"><math display="block"><mfrac><mi>V</mi><mi>T</mi></mfrac><mo>=</mo><mtext>constant</mtext></math></div>
+<figure class="scene">
+<svg viewBox="0 0 310 160" role="img" aria-label="Charles' law: volume grows linearly with Kelvin temperature, at fixed pressure">
+<path d="M36 14V129H295" fill="none" stroke="#7a93a4" stroke-width="2"/>
+<path d="M40 129 L277 24" fill="none" stroke="#c76a30" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="92" cy="106" r="5" fill="#c76a30"/><circle cx="219" cy="50" r="5" fill="#c76a30"/>
+<text x="13" y="22" fill="#456276" font-size="13">V</text><text x="279" y="148" fill="#456276" font-size="13">T</text>
+<text x="56" y="152" fill="#5f7485" font-size="10">0 K</text>
+</svg>
+<figcaption>Through the origin <em>on the idealized kelvin scale</em>.</figcaption>
+</figure>
+</div>
+</div>
+<div class="note"><strong>Assumptions matter.</strong> These are good approximations for low-density gases. For a <em>fixed</em> sample: Boyle’s law requires constant <math><mi>T</mi></math>; Charles’ law requires constant <math><mi>P</mi></math>. They are not two claims about the same unrestricted experiment.</div>
+<details class="predict"><summary>Predict: At fixed pressure, can you double a gas’s volume just by warming it from 20 °C to 40 °C?</summary><div class="answer"><strong>No.</strong> In kelvin those temperatures are 293.15 K and 313.15 K, so the ideal-gas volume increases only by about 6.8%. To double the volume from 20 °C at fixed pressure, the gas would need to reach 586.3 K, or about 313.2 °C.</div></details>
+</section>
+
+<section id="equation" class="card">
+<div class="eyebrow">03 / NCERT equations 10.2</div>
+<h2>The ideal-gas equation</h2>
+<p>Combine the experiments for a fixed amount of gas, then allow the amount to vary. The result is the <strong>ideal-gas equation</strong>.</p>
+<div class="flow" aria-label="Two experimental patterns combine into the ideal gas law">
+<div class="mini"><small>Constant temperature</small><math><mi>P</mi><mi>V</mi><mo>=</mo><mtext>constant</mtext></math></div>
+<span class="arrow" aria-hidden="true">+</span>
+<div class="mini"><small>Constant pressure</small><math><mfrac><mi>V</mi><mi>T</mi></mfrac><mo>=</mo><mtext>constant</mtext></math></div>
+<span class="arrow" aria-hidden="true">→</span>
+<div class="mini"><small>Fixed gas amount</small><math><mfrac><mrow><mi>P</mi><mi>V</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mtext>constant</mtext></math></div>
+</div>
+<div class="formula important">
+<math display="block"><mi>P</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></math>
+</div>
+<p class="lead">NCERT denotes the number of moles by <math><mi>μ</mi></math>, writing <math><mi>P</mi><mi>V</mi><mo>=</mo><mi>μ</mi><mi>R</mi><mi>T</mi></math>. The symbol <math><mi>n</mi></math> here means exactly the same thing: <strong>amount of gas in moles</strong>, not number of individual molecules.</p>
+<div class="legend"><span><math><mi>P</mi></math> · pressure (Pa)</span><span><math><mi>V</mi></math> · volume (m³)</span><span><math><mi>n</mi><mo>,</mo><mi>μ</mi></math> · moles (mol)</span><span><math><mi>T</mi></math> · absolute temperature (K)</span></div>
+<div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mn>8.31</mn><mspace width=".3em"/><mfrac><mi mathvariant="normal">J</mi><mrow><mi mathvariant="normal">mol</mi><mo>·</mo><mi mathvariant="normal">K</mi></mrow></mfrac></math></div>
+<div class="note"><strong>Units check:</strong> <math><mi>P</mi><mi>V</mi></math> has units Pa·m³ = J. So <math><mi>n</mi><mi>R</mi><mi>T</mi></math> must also give joules. Always use kelvin in a gas-law calculation, never Celsius directly.</div>
+<h3>Worked example · Find volume</h3>
+<p>What volume does <strong>1.00 mol</strong> of ideal gas occupy at <strong>300 K</strong> and <strong>1.013 × 10⁵ Pa</strong>?</p>
+<div class="stepslist">
+<div class="stepbox"><strong>Given</strong><p>Amount: 1.00 mol; temperature: 300 K; pressure: 1.013 × 10⁵ Pa.</p></div>
+<div class="stepbox"><strong>To find</strong><p>Volume in cubic metres and litres.</p></div>
+<div class="stepbox"><strong>Idea</strong><p>Rearrange the ideal-gas equation to isolate <math><mi>V</mi></math>. Substitute consistent SI units.</p></div>
+</div>
+<div class="board" aria-label="Volume solution with one aligned equals sign per step">
+<div class="mathcaption">Steps · equal signs aligned</div>
+<div class="step"><span class="left"><math><mi>P</mi><mi>V</mi></math></span><span class="equals">=</span><span class="right"><math><mi>n</mi><mi>R</mi><mi>T</mi></math></span></div>
+<div class="step"><span class="left"><math><mi>V</mi></math></span><span class="equals">=</span><span class="right"><math><mfrac><mrow><mi>n</mi><mi>R</mi><mi>T</mi></mrow><mi>P</mi></mfrac></math></span></div>
+<div class="step"><span class="left"><math><mi>V</mi></math></span><span class="equals">=</span><span class="right"><math><mfrac><mrow><mn>1.00</mn><mo>×</mo><mn>8.31</mn><mo>×</mo><mn>300</mn></mrow><mrow><mn>1.013</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup></mrow></mfrac><mspace width=".2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math></span></div>
+<div class="step"><span class="left"><math><mi>V</mi></math></span><span class="equals">=</span><span class="right"><math><mn>0.02461</mn><mspace width=".2em"/><msup><mi mathvariant="normal">m</mi><mn>3</mn></msup></math></span></div>
+<div class="step"><span class="left"><math><mi>V</mi></math></span><span class="equals">=</span><span class="right"><math><mn>24.6</mn><mspace width=".2em"/><mi mathvariant="normal">L</mi></math></span></div>
+</div>
+<p class="status"><strong>Answer:</strong> About <strong>24.6 L</strong>. This is why the convenient estimate “1 mol near room temperature and atmospheric pressure occupies roughly 24 L” works.</p>
+</section>
+
+<section id="absolute" class="card">
+<div class="eyebrow">04 / NCERT equations 10.3 · Figures 10.2–10.4</div>
+<h2>How a gas reveals absolute zero</h2>
+<p>At fixed volume and fixed gas amount, the ideal-gas equation becomes a <strong>pressure thermometer</strong>: pressure is proportional to kelvin temperature. A straight-line graph of <em>pressure versus Celsius temperature</em> extrapolates to zero pressure at −273.15 °C.</p>
+<div class="formula"><math display="block"><mfrac><mi>P</mi><mi>T</mi></mfrac><mo>=</mo><mtext>constant at fixed volume and amount</mtext></math></div>
+<div class="control">
+<label for="thermo">Change the temperature of an <em>idealized</em> constant-volume gas: <output id="thermoLabel" for="thermo">0 °C</output></label>
+<input id="thermo" type="range" min="0" max="150" value="0" step="5">
+<div class="scaleends"><span>0 °C</span><span>150 °C</span></div>
+</div>
+<div class="grid2">
+<div class="readout gas"><small>Pressure at fixed volume</small><strong id="thermoP">100.0 kPa</strong></div>
+<div class="readout kelvin"><small>Absolute temperature</small><strong id="thermoK">273.15 K</strong></div>
+</div>
+<figure class="scene">
+<svg id="graph" viewBox="0 0 560 292" role="img" aria-labelledby="graphTitle graphDesc">
+<title id="graphTitle">Constant-volume gas pressure plotted against Celsius temperature</title>
+<desc id="graphDesc">Measured-range example from zero to 150 degrees Celsius is linear. A dashed idealized extrapolation crosses zero pressure at minus 273.15 degrees Celsius. The extrapolation is not a physical claim that real gases remain gaseous to absolute zero.</desc>
+<path d="M48 30V230H527" fill="none" stroke="#58798b" stroke-width="2"/>
+<path d="M49 225L342 125" stroke="#c76a30" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+<path d="M342 125L505 69" stroke="#0a779b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M342 231V125" stroke="#bed2dd" stroke-dasharray="4 5"/>
+<path d="M458 231V85" stroke="#e5eff4" stroke-dasharray="4 5"/>
+<circle cx="49" cy="225" r="5" fill="#c76a30"/><circle cx="342" cy="125" r="4.5" fill="#0a779b"/>
+<circle id="currentDot" cx="342" cy="125" r="8" fill="#16855e" stroke="white" stroke-width="3"/>
+<path id="currentGuide" d="M342 125V231" fill="none" stroke="#16855e" stroke-dasharray="4 4" stroke-width="2"/>
+<text x="9" y="25" font-size="14" fill="#35576c" font-weight="800">P</text>
+<text x="503" y="256" font-size="13" fill="#35576c" font-weight="800">t (°C)</text>
+<text x="44" y="250" text-anchor="middle" font-size="12" fill="#a35729">−273.15</text>
+<text x="342" y="251" text-anchor="middle" font-size="12" fill="#35576c">0</text>
+<text x="456" y="251" text-anchor="middle" font-size="12" fill="#35576c">100</text>
+<text x="25" y="230" text-anchor="middle" font-size="12" fill="#35576c">0</text>
+<text x="36" y="128" text-anchor="end" font-size="12" fill="#35576c">100</text>
+<text x="47" y="278" font-size="12" fill="#a35729" font-weight="850">Extrapolation</text>
+<text x="345" y="47" font-size="12" fill="#0a779b" font-weight="850">Illustrative ideal-gas range</text>
+<text id="pointTag" x="351" y="108" font-size="12" fill="#137550" font-weight="850">0 °C</text>
+</svg>
+<figcaption><strong>Blue:</strong> ideal-gas model at ordinary temperatures. <strong>Orange dashed:</strong> extrapolation back to absolute zero; no real gas is assumed to stay gaseous all the way down.</figcaption>
+</figure>
+<div class="note warn"><strong>Important distinction:</strong> −273.15 °C is an <em>extrapolated zero-pressure intercept of the ideal-gas line</em>, not an experimental claim that every real gas can be cooled to that temperature while remaining a gas. Real gases condense, and ideal-gas behaviour fails sufficiently near condensation.</div>
+<details class="predict"><summary>Predict: Two different dilute gases are calibrated by pressure at the same fixed volume. Do they indicate different absolute-zero intercepts?</summary><div class="answer"><strong>Ideally, no.</strong> In the low-density limit, both follow the same proportionality between pressure and kelvin temperature, and their extrapolated Celsius intercept is −273.15 °C. Their slopes can differ because the gas amount and volume may differ.</div></details>
+<h3>Celsius and kelvin: same step size, different zero</h3>
+<div class="grid2">
+<div class="tile blue"><span class="badge">Celsius</span><p><strong>0 °C</strong> is the familiar ice-point reference near standard pressure. Negative values are possible.</p></div>
+<div class="tile green"><span class="badge">Kelvin</span><p><strong>0 K</strong> is absolute zero. A change of 1 K equals a change of 1 °C.</p></div>
+</div>
+<div class="formula important"><math display="block"><mi>T</mi><mo>=</mo><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>273.15</mn><mspace width=".3em"/><mi mathvariant="normal">K</mi></math></div>
+<div class="board" aria-label="Temperature reference points aligned">
+<div class="mathcaption">Same temperature, two scales</div>
+<div class="step"><span class="left"><math><mo>−</mo><mn>273.15</mn><mspace width=".2em"/><mo>°</mo><mi mathvariant="normal">C</mi></math></span><span class="equals">↔</span><span class="right"><math><mn>0</mn><mspace width=".2em"/><mi mathvariant="normal">K</mi></math></span></div>
+<div class="step"><span class="left"><math><mn>0</mn><mspace width=".2em"/><mo>°</mo><mi mathvariant="normal">C</mi></math></span><span class="equals">↔</span><span class="right"><math><mn>273.15</mn><mspace width=".2em"/><mi mathvariant="normal">K</mi></math></span></div>
+<div class="step"><span class="left"><math><mn>100</mn><mspace width=".2em"/><mo>°</mo><mi mathvariant="normal">C</mi></math></span><span class="equals">↔</span><span class="right"><math><mn>373.15</mn><mspace width=".2em"/><mi mathvariant="normal">K</mi></math></span></div>
+</div>
+<div class="note"><strong>Connection to §10.3:</strong> liquid thermometers can disagree away from calibration points because materials expand differently. A sufficiently dilute gas gives a more universal temperature reference. <strong>Coming next (§10.5):</strong> thermal expansion explains the motion of thermometer liquids, metal lids and heated gases.</div>
+</section>
+
+<section id="exemplar" class="card">
+<div class="eyebrow">05 / NCERT Exemplar connection</div>
+<h2>Apply the absolute scale</h2>
+<div class="bridge">Source check: the linked NCERT Class XI <em>Thermal Properties of Matter</em> Exemplar (Chapter 11 in that collection) contains <strong>no question specifically asking for the ideal-gas equation or zero-pressure extrapolation</strong>. Exemplar 11.16 is a clearly labelled <strong>temperature-scale bridge</strong> from §10.3, extended here into kelvin; it is not misrepresented as an ideal-gas question.</div>
+<article class="exemplar">
+<h3>Exemplar 11.16 · Equal numerical readings on Celsius and Fahrenheit scales</h3>
+<p><strong>Question:</strong> Find the temperature with the same numerical value on the Celsius and Fahrenheit scales. Then express that temperature on the absolute scale.</p>
+<span class="stage">Given</span>
+<p>For the same temperature, the Celsius and Fahrenheit numerical readings are equal. Let both equal <math><mi>x</mi></math>.</p>
+<span class="stage">To find</span>
+<p>The common reading in degrees Celsius and degrees Fahrenheit, and the equivalent kelvin temperature.</p>
+<span class="stage">Idea</span>
+<p>Use the linear scale-conversion rule from §10.3; once the Celsius reading is known, add 273.15.</p>
+<span class="stage">Steps</span>
+<div class="board" aria-label="NCERT Exemplar 11.16 solution, equals signs aligned across separate lines">
+<div class="mathcaption">Scale equation</div>
+<div class="step"><span class="left"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span class="right"><math><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></span></div>
+<div class="step"><span class="left"><math><mi>x</mi></math></span><span class="equals">=</span><span class="right"><math><mfrac><mn>9</mn><mn>5</mn></mfrac><mi>x</mi><mo>+</mo><mn>32</mn></math></span></div>
+<div class="step"><span class="left"><math><mn>5</mn><mi>x</mi></math></span><span class="equals">=</span><span class="right"><math><mn>9</mn><mi>x</mi><mo>+</mo><mn>160</mn></math></span></div>
+<div class="step"><span class="left"><math><mo>−</mo><mn>4</mn><mi>x</mi></math></span><span class="equals">=</span><span class="right"><math><mn>160</mn></math></span></div>
+<div class="step"><span class="left"><math><mi>x</mi></math></span><span class="equals">=</span><span class="right"><math><mo>−</mo><mn>40</mn></math></span></div>
+<div class="mathcaption" style="margin-top:14px">Convert to absolute temperature</div>
+<div class="step"><span class="left"><math><mi>T</mi></math></span><span class="equals">=</span><span class="right"><math><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>273.15</mn></math></span></div>
+<div class="step"><span class="left"><math><mi>T</mi></math></span><span class="equals">=</span><span class="right"><math><mo>−</mo><mn>40</mn><mo>+</mo><mn>273.15</mn></math></span></div>
+<div class="step"><span class="left"><math><mi>T</mi></math></span><span class="equals">=</span><span class="right"><math><mn>233.15</mn><mspace width=".2em"/><mi mathvariant="normal">K</mi></math></span></div>
+</div>
+<span class="stage">Answer</span>
+<p><strong>−40 °C = −40 °F</strong> numerically. On the kelvin scale it is <strong>233.15 K</strong>.</p>
+</article>
+<p class="lead">For the full Exemplar problem set see the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" rel="noopener noreferrer" target="_blank">official NCERT Exemplar PDF</a>. The linked chapter has no separate solutions PDF recorded in the source database.</p>
+</section>
+
+<section id="recall" class="card">
+<div class="eyebrow">06 / Quick recall · Tap to reveal</div>
+<h2>Five things to check in 60 seconds</h2>
+<div class="quick">
+<details><summary>1. At fixed temperature, if the volume of a dilute gas is halved, what happens to its pressure?</summary><div class="reveal">It doubles (for the same gas amount): <math><mi>P</mi><mi>V</mi><mo>=</mo><mtext>constant</mtext></math>.</div></details>
+<details><summary>2. At constant pressure, which temperature scale must be used in Charles’ law?</summary><div class="reveal">Kelvin. Volume is proportional to <em>absolute</em> temperature, not to the numerical Celsius reading.</div></details>
+<details><summary>3. What does NCERT’s μ mean in the ideal-gas equation?</summary><div class="reveal">Number of moles of gas. It is the same quantity many books denote by <math><mi>n</mi></math>.</div></details>
+<details><summary>4. Where does an ideal constant-volume pressure line extrapolate to zero pressure on the Celsius axis?</summary><div class="reveal">−273.15 °C, corresponding to 0 K. Real gases cease to behave ideally near condensation.</div></details>
+<details><summary>5. Is a rise of 20 °C also a rise of 20 K?</summary><div class="reveal">Yes. The intervals are the same size; only the zero points differ. But 20 °C is <em>293.15 K as a temperature</em>, not 20 K.</div></details>
+</div>
+</section>
+
+<footer class="card footer">
+<p><strong>Study source:</strong> NCERT Class XI Physics, Chapter 10 “Thermal Properties of Matter”, §10.4 and Figs 10.2–10.4; source chunks provided through the study app’s Supabase database. <a href="https://ncert.nic.in/textbook/pdf/keph203.pdf" target="_blank" rel="noopener noreferrer">NCERT textbook PDF</a> · <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">Exemplar problems</a>.</p>
+<p>Entire teaching page, equations, diagrams, interactions and reveal checks are included inline; no framework, external script, font or image is required.</p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var heat=document.getElementById("heat");
+var lockBtn=document.getElementById("lockBtn");
+var freeBtn=document.getElementById("freeBtn");
+var lock=true;
+var BASE_K=293.15;
+var BASE_P=100;
+var BASE_V=1;
+var positions=[[.16,.28],[.34,.58],[.61,.31],[.83,.74],[.28,.86],[.92,.29],[.48,.12],[.69,.61],[.12,.67],[.53,.83],[.94,.55],[.39,.38]];
+var particles=[].slice.call(document.querySelectorAll("#molecules circle"));
+function updateGas(){
+ var c=Number(heat.value);
+ var t=c+273.15;
+ var ratio=t/BASE_K;
+ var p=lock?BASE_P*ratio:BASE_P;
+ var v=lock?BASE_V:BASE_V*ratio;
+ var pistonX=41+178*(lock?1:ratio);
+ document.getElementById("heatLabel").textContent=c.toFixed(0)+" °C";
+ document.getElementById("liveT").textContent=t.toFixed(2)+" K";
+ document.getElementById("liveP").textContent=p.toFixed(1)+" kPa";
+ document.getElementById("liveV").textContent=v.toFixed(3)+" L";
+ document.getElementById("gasFill").setAttribute("width",(pistonX-41).toFixed(2));
+ document.getElementById("pistonBar").setAttribute("x",(pistonX-1).toFixed(2));
+ document.getElementById("pistonRod").setAttribute("x1",(pistonX+10).toFixed(2));
+ document.getElementById("pistonCaption").textContent=lock?"Locked piston · volume stays 1.000 L":"Free piston · gas expands";
+ particles.forEach(function(particle,i){
+  var f=positions[i];
+  particle.setAttribute("cx",(48+(pistonX-56)*f[0]).toFixed(1));
+  particle.setAttribute("cy",(44+83*f[1]).toFixed(1));
+ });
+ document.getElementById("gasInsight").innerHTML=lock?
+ "<strong>Locked:</strong> Volume stays at 1.000 L. Because the amount of gas is unchanged, pressure grows in proportion to kelvin temperature.":
+ "<strong>Free:</strong> Pressure stays at 100.0 kPa. Because the amount of gas is unchanged, volume grows in proportion to kelvin temperature.";
+ lockBtn.setAttribute("aria-pressed",String(lock));
+ freeBtn.setAttribute("aria-pressed",String(!lock));
+}
+lockBtn.addEventListener("click",function(){lock=true;updateGas()});
+freeBtn.addEventListener("click",function(){lock=false;updateGas()});
+heat.addEventListener("input",updateGas);
+function updateThermo(){
+ var c=Number(document.getElementById("thermo").value);
+ var k=c+273.15;
+ var p=100*k/273.15;
+ var x=342+(c/150)*163;
+ var y=225-p;
+ document.getElementById("thermoLabel").textContent=c+" °C";
+ document.getElementById("thermoP").textContent=p.toFixed(1)+" kPa";
+ document.getElementById("thermoK").textContent=k.toFixed(2)+" K";
+ document.getElementById("currentDot").setAttribute("cx",x.toFixed(1));
+ document.getElementById("currentDot").setAttribute("cy",y.toFixed(1));
+ document.getElementById("currentGuide").setAttribute("d","M"+x.toFixed(1)+" "+y.toFixed(1)+"V230");
+ var tag=document.getElementById("pointTag");
+ tag.setAttribute("x",(x>448?x-65:x+12).toFixed(1));
+ tag.setAttribute("y",(y-15).toFixed(1));
+ tag.textContent=c+" °C";
+}
+document.getElementById("thermo").addEventListener("input",updateThermo);
+updateGas();
+updateThermo();
+})();
+</script>
+</body>
+</html>
