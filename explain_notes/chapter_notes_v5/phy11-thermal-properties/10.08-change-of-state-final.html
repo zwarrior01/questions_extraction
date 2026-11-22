@@ -137,8 +137,12 @@
   .stage-wrap canvas { width: 100%; display: block; }
   .stage-badges {
     position: absolute; top: 8px; left: 8px; right: 8px;
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
     pointer-events: none; z-index: 5;
+  }
+  .stage-badges .badge {
+    min-width: 0; max-width: 60%; white-space: normal;
+    overflow-wrap: anywhere; line-height: 1.2;
   }
   .badge {
     font: 800 11.5px ui-monospace, Menlo, monospace;
@@ -477,7 +481,7 @@
     <div class="ebars">
       <div class="erow">
         <div class="lab"><span><i class="dot" style="background:var(--blue)"></i>O–A · Warm ice (−20 → 0 °C)</span><em>4.2 kJ (1.4%)</em></div>
-        <div class="ebar"><i style="width:2.5%;background:var(--blue)"></i></div>
+        <div class="ebar"><i style="width:1.4%;background:var(--blue)"></i></div>
       </div>
       <div class="erow">
         <div class="lab"><span><i class="dot" style="background:var(--amber)"></i>A–B · Melt ice at 0 °C</span><em>33.4 kJ (10.8%)</em></div>
@@ -493,7 +497,7 @@
       </div>
       <div class="erow">
         <div class="lab"><span><i class="dot" style="background:var(--violet)"></i>D–E · Warm steam (100 → 120 °C)</span><em>4.0 kJ (1.3%)</em></div>
-        <div class="ebar"><i style="width:2.5%;background:var(--violet)"></i></div>
+        <div class="ebar"><i style="width:1.3%;background:var(--violet)"></i></div>
       </div>
     </div>
 
@@ -623,7 +627,7 @@
           &= 4.0\text{ kJ}
           \end{aligned}$$
           $$\begin{aligned}
-          Q_{\text{total}} &= 4.2 + 33.4 + 41.8 + 226 + 4.0\text{ kJ} \\
+          Q_{\text{total}} &= (4.2 + 33.4 + 41.8 + 226.0 + 4.0)\text{ kJ} \\
           &= 309.4\text{ kJ}
           \end{aligned}$$
         </div>
@@ -853,7 +857,7 @@
     <h2>Three related Exemplar questions, solved</h2>
   </div>
 
-  <p class="small" style="padding:0 2px">The linked NCERT Exemplar uses the older chapter number 11 for Thermal Properties of Matter. Questions 11.11 and 11.19 cover phase behaviour, while 11.20 introduces the latent-heat energy balance developed next in §10.8.1.</p>
+  <p class="small" style="padding:0 2px">The linked NCERT Exemplar uses the older chapter number 11 for Thermal Properties of Matter. Questions 11.11 and 11.19 cover phase behaviour, while 11.20 introduces the latent-heat energy balance developed next in §10.8.1. Read the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">original NCERT Exemplar PDF</a>.</p>
 
   <!-- Exemplar 11.11 -->
   <section class="panel">
@@ -985,14 +989,26 @@
         <div style="width:12.5%;background:var(--blue)"></div>
         <div style="width:87.5%;background:var(--green)"></div>
       </div>
-      <div style="font-size:12px;color:var(--soft);text-align:center">
-        Latent heat released by $12.5\text{ g}$ freezing ($1000\text{ cal}$) $=$ Heat warming all $100\text{ g}$ from $-10\ ^\circ\text{C}$ to $0\ ^\circ\text{C}$ ($1000\text{ cal}$)
+      <p class="small" style="text-align:center;margin:2px 0">Heat released as 12.5 g freezes warms the original 100 g sample from −10 °C to 0 °C.</p>
+      <div class="math-board">
+        $$\begin{aligned}
+        Q_{\text{freeze}} &= Q_{\text{warm}} \\
+        1000\text{ cal} &= 1000\text{ cal}
+        \end{aligned}$$
       </div>
     </div>
 
     <div class="ex-block">
       <span class="lbl">Given</span>
-      <p>Initial water mass $M = 100\text{ g}$; initial temperature $-10\ ^\circ\text{C}$; specific heat of water $s_w = 1\text{ cal g}^{-1}\ ^\circ\text{C}^{-1}$; specific latent heat of fusion $L_f = 80\text{ cal g}^{-1}$. Assume an insulated system and the usual textbook approximation.</p>
+      <div class="math-board">
+        $$\begin{aligned}
+        M &= 100\text{ g} \\
+        T_{\text{initial}} &= -10\ ^\circ\text{C} \\
+        s_{\text{w}} &= 1\text{ cal g}^{-1}\, ^\circ\text{C}^{-1} \\
+        L_{\text{f}} &= 80\text{ cal g}^{-1}
+        \end{aligned}$$
+      </div>
+      <p>Assume the system is insulated and use the usual textbook approximation.</p>
     </div>
     <div class="ex-block">
       <span class="lbl">To find</span>
@@ -1019,10 +1035,9 @@
       $$\begin{aligned}
       Q_{\text{freeze}} &= m L_f \\
       m L_f &= 1000\text{ cal} \\
-      80m &= 1000 \\
-      m &= \frac{1000}{80}\text{ g} \\
-      m &= 12.5\text{ g} \\
-      m_{\text{liquid}} &= 100 - 12.5\text{ g} \\
+      m &= \frac{1000\text{ cal}}{80\text{ cal g}^{-1}} \\
+      &= 12.5\text{ g} \\
+      m_{\text{liquid}} &= 100\text{ g} - 12.5\text{ g} \\
       &= 87.5\text{ g}
       \end{aligned}$$
     </div>
@@ -1863,9 +1878,14 @@ function ptSublV(sub, u) {
 }
 function ptClassify(sub, u, v) {
   const tp = ptTriple(sub);
-  if (Math.hypot(u - tp.u, v - tp.v) < 0.055) return 'Triple point (Solid + Liquid + Gas)';
-  if (u <= tp.u && v < ptSublV(sub, u)) return 'Gas (Vapour)';
-  if (u > tp.u && v < ptVapV(sub, u)) return 'Gas (Vapour)';
+  // All positions and boundaries are qualitative schematic coordinates.
+  if (Math.hypot(u - tp.u, v - tp.v) < 0.03) return 'Triple point · all three phases coexist';
+  if (u >= 0.86 && v >= 0.88) return 'Supercritical region · no liquid/gas boundary';
+  if (u <= tp.u && Math.abs(v - ptSublV(sub, u)) < 0.014) return 'Solid + gas coexist · sublimation';
+  if (u > tp.u && u <= 0.86 && Math.abs(v - ptVapV(sub, u)) < 0.014) return 'Liquid + gas coexist · boiling';
+  if (v >= tp.v && Math.abs(u - ptFusionU(sub, v)) < 0.014) return 'Solid + liquid coexist · melting';
+  if (u <= tp.u && v < ptSublV(sub, u)) return 'Gas (vapour)';
+  if (u > tp.u && (u > 0.86 || v < ptVapV(sub, u))) return 'Gas (vapour)';
   if (v >= tp.v && u < ptFusionU(sub, v)) return 'Solid';
   if (u < tp.u && v >= ptSublV(sub, u)) return 'Solid';
   return 'Liquid';
@@ -2053,12 +2073,14 @@ function drawPTCanvas() {
     if (ptTrace.type === 'atm') {
       const u = 0.08 + ptTrace.prog * 0.84;
       ptCursor = { u, v: ptTrace.v };
+      $('pt-badge-reg').textContent = '1 atm · ' + ptClassify(ptSub, ptCursor.u, ptCursor.v);
       ctx.strokeStyle = '#c76f07';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(X(0.08), Y(ptTrace.v)); ctx.lineTo(X(u), Y(ptTrace.v)); ctx.stroke();
     } else if (ptTrace.type === 'press') {
       const v = 0.42 + ptTrace.prog * 0.46;
       ptCursor = { u: ptTrace.u, v };
+      $('pt-badge-reg').textContent = 'Increasing pressure · ' + ptClassify(ptSub, ptCursor.u, ptCursor.v);
       ctx.strokeStyle = '#0f9467';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(X(ptTrace.u), Y(0.42)); ctx.lineTo(X(ptTrace.u), Y(v)); ctx.stroke();
