@@ -1834,6 +1834,10 @@ function texToNativeMathML(tex, display) {
     while(i<tex.length&&tex[i]!==end){
       if(/\s/.test(tex[i])){i++;continue;}
       let base=atom(),low=null,high=null;
+      // TeX primes bind to the preceding symbol, e.g. \mathbf{r}'_i.
+      let primes='';
+      while(tex[i]==="'"){ i++; primes+='<mo>′</mo>'; }
+      if(primes)base='<msup>'+base+primes+'</msup>';
       while(tex[i]==='_'||tex[i]==='^'){
         const k=tex[i++],val=atom();
         if(k==='_')low=val;else high=val;
