@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8fb">
+<meta name="description" content="NCERT Class 11 Physics §10.3: measurement of temperature, interactive Celsius–Fahrenheit thermometers, calibration, aligned equations, three solved NCERT Exemplar questions, and instant predictions.">
+<title>10.3 Measurement of Temperature | Class 11 Physics</title>
+<style>
+:root{--bg:#f4f8fb;--paper:#fff;--ink:#173047;--muted:#52697a;--line:#dce7ed;--navy:#132f47;--blue:#086f9a;--bluebg:#e7f5fa;--orange:#c45c2f;--orangebg:#fff0e5;--green:#176d51;--greenbg:#e8f7ef;--violet:#7053a5;--violetbg:#f1ecfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--blue);text-underline-offset:3px}p{margin:0 0 12px}p:last-child{margin:0}h1,h2,h3{line-height:1.22;letter-spacing:-.025em}h2{font-size:clamp(22px,4.5vw,29px);margin:5px 0 13px}h3{font-size:18px;margin:9px 0}math{font-family:"Cambria Math","STIX Two Math",serif}math[display=block]{display:block;margin:10px 0}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8ac42;outline-offset:3px}
+.skip{position:absolute;top:-90px;left:12px;background:white;padding:9px 13px;z-index:100}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:#f4f8fbef;border-bottom:1px solid var(--line)}.navin{max-width:950px;margin:auto;padding:10px 13px;display:flex;gap:7px;overflow:auto;scrollbar-width:none}.nav a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;white-space:nowrap;color:var(--navy);font-size:12px;font-weight:800}
+main{max-width:950px;margin:auto;padding:15px 13px 54px;display:grid;gap:18px}section{scroll-margin-top:70px}.hero{border-radius:24px;background:linear-gradient(125deg,#132d46,#155c79 66%,#1685a1);padding:clamp(25px,5vw,42px);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;right:-75px;top:-95px;width:270px;height:270px;border:1px solid #ffffff42;border-radius:50%;box-shadow:0 0 0 37px #ffffff10,0 0 0 75px #ffffff09;pointer-events:none}.hero h1{font-size:clamp(30px,6.1vw,47px);margin:11px 0;max-width:680px}.hero p{color:#e3f2f8;max-width:660px}.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900;color:#0e7b9d}.hero .kicker{color:#bceaf6}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}.chips span{font-size:12px;border:1px solid #ffffff77;border-radius:99px;background:#ffffff12;padding:5px 11px;font-weight:740}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(18px,4.1vw,28px);box-shadow:0 7px 30px #2846610a}.lead{color:var(--muted);font-size:15px}.small{font-size:13px;color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:17px;border:1px solid var(--line);border-radius:14px;background:#fafdff;min-width:0}.tile h3{margin:0 0 8px}.tile p{font-size:14px}.tile.c{background:var(--bluebg);border-color:#cae8f1}.tile.f{background:var(--orangebg);border-color:#f1d8c8}.tile.g{background:var(--greenbg);border-color:#c6e9d7}.tile.v{background:var(--violetbg);border-color:#e3d9f3}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:900}.pill.c{color:var(--blue);background:var(--bluebg)}.pill.f{color:var(--orange);background:var(--orangebg)}
+.scene{border:1px solid var(--line);border-radius:17px;margin:16px 0;background:linear-gradient(160deg,#fcfeff,#edf6fb);padding:13px;overflow:hidden}.scene svg{display:block;width:100%;height:auto}.scene svg text{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}.scene figcaption{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
+.label{font-size:14px;font-weight:800;display:block;margin:13px 0 5px}input[type=range]{width:100%;height:36px;accent-color:var(--blue)}.scaleends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.readout{border:1px solid var(--line);background:#fcfeff;border-radius:14px;padding:13px;min-width:0}.readout small{display:block;font-size:12px;color:var(--muted);font-weight:700}.readout strong{display:block;font-size:clamp(24px,4.5vw,35px);line-height:1.35;font-variant-numeric:tabular-nums}.readout.c strong{color:var(--blue)}.readout.f strong{color:var(--orange)}.status{background:#f3f9fc;border:1px solid #cce3ed;padding:12px 14px;border-radius:12px;font-size:14px}.status strong{color:var(--navy)}
+.predict{padding:16px;border:1.5px solid #b9dacc;background:#fcfffd;border-radius:15px;margin:18px 0 3px}.predict h3{font-size:16px;margin:7px 0 10px}.options{display:grid;gap:8px}.choice{padding:10px 12px;min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;text-align:left;width:100%;line-height:1.4}.choice:hover:not(:disabled){border-color:var(--blue)}.choice.correct{border-color:var(--green);background:var(--greenbg);color:#14573f}.choice.incorrect{border-color:#c96c52;background:#fff0e9;color:#793d2d}.feedback{margin-top:11px;padding:12px 14px;border-radius:11px;background:var(--greenbg);border:1px solid #b9dfc9;font-size:14px}.feedback[hidden]{display:none}.verdict{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:900;color:var(--green);margin-bottom:4px}
+.process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}.process .step{border:1px solid var(--line);background:#fcfdfd;border-radius:13px;padding:14px;min-width:0}.process .n{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--bluebg);color:var(--blue);font-size:13px;font-weight:900}.process strong{display:block;font-size:14px;margin:9px 0 5px}.process p{font-size:13px;color:var(--muted)}.note{padding:13px 15px;background:var(--bluebg);border-left:4px solid var(--blue);border-radius:0 11px 11px 0;font-size:14px;margin:15px 0}.note.orange{background:var(--orangebg);border-color:var(--orange)}
+.board{border:1px solid #d2e1e9;background:#f5f9fb;border-radius:14px;padding:9px 12px;margin:14px 0;overflow-x:auto}.eq{display:grid;grid-template-columns:minmax(78px,1fr) 20px minmax(120px,1.3fr);align-items:center;gap:7px;min-height:44px;padding:6px 3px;border-bottom:1px solid #dfe9ef}.eq:last-child{border:0}.eq .lhs{text-align:right;white-space:nowrap}.eq .equals{color:var(--blue);font-weight:900;text-align:center}.eq math{font-size:1.05em;white-space:nowrap}.boardcap{font-size:12px;color:var(--muted);margin:7px 2px 0}.emph{font-weight:800;color:var(--navy)}
+.exemplar{padding:17px;border:1px solid var(--line);border-radius:15px;background:#fcfdfd;margin:15px 0}.exemplar h3{margin:0 0 10px}.exemplar p,.exemplar li{font-size:14px}.exemplar ol{margin:6px 0 10px;padding-left:22px}.exemplar li{margin:5px 0}.stage{display:block;font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin:13px 0 3px}.answer{padding:11px 13px;background:var(--greenbg);border:1px solid #bde0cb;border-radius:11px;color:#14563e;font-size:14px}
+.recall{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:9px 0;background:#fff}.recall summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:14px;font-weight:760;display:flex;align-items:center;justify-content:space-between;gap:8px}.recall summary::-webkit-details-marker{display:none}.recall summary:after{content:"Reveal";color:var(--blue);font-size:11px;white-space:nowrap}.recall[open] summary:after{content:"Hide"}.reveal{border-top:1px solid var(--line);padding:13px 15px;background:var(--greenbg);font-size:14px}.footer{padding-top:15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.footer a{overflow-wrap:anywhere}
+@media(max-width:620px){main{padding:11px 10px 45px;gap:13px}.card{padding:16px}.hero{padding:25px 20px}.hero h1{font-size:33px}.two,.process{grid-template-columns:1fr}.process .step{display:grid;grid-template-columns:30px 1fr;gap:0 9px}.process .step strong{margin:1px 0}.process .step p{grid-column:2}.scene{padding:6px}.board{padding:8px 7px}.eq{grid-template-columns:minmax(63px,.9fr) 15px minmax(113px,1.35fr);gap:4px}.eq math{font-size:.96em}.exemplar{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to lesson</a>
+<nav class="nav" aria-label="Lesson navigation"><div class="navin"><a href="#experiment">Try it</a><a href="#works">How it works</a><a href="#calibrate">Calibration</a><a href="#convert">Conversion</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="start">
+<header class="hero">
+<div class="kicker">NCERT · Class XI Physics · Chapter 10 · §10.3</div>
+<h1>Measurement of Temperature</h1>
+<p>One temperature. Two perfectly different numbers. How does a thermometer turn a physical change into a trustworthy reading?</p>
+<div class="chips"><span>Move a real-scale slider</span><span>Visual calibration</span><span>3 predict &amp; reveal</span><span>3 Exemplar solutions</span></div>
+</header>
+
+<section class="card" id="experiment">
+<div class="kicker">01 / Hook experiment</div>
+<h2>Same warmth, two readings</h2>
+<p class="lead">Imagine two <strong>idealised, calibrated liquid thermometers</strong> sensing the <em>same bath</em>. They show different numbers because their marks use different scales—not because one bath is warmer.</p>
+<figure class="scene" aria-label="Two scales showing the same temperature at equal liquid levels">
+<svg viewBox="0 0 640 373" role="img" aria-labelledby="thermo-title thermo-desc">
+<title id="thermo-title">Celsius and Fahrenheit thermometers</title><desc id="thermo-desc">Both calibrated columns have matching heights for the same temperature. Move the temperature slider to change the liquid level and both readings.</desc>
+<rect width="640" height="373" rx="12" fill="#f8fcff"/>
+<text x="170" y="36" text-anchor="middle" fill="#086f9a" font-size="20" font-weight="850">Celsius</text><text x="468" y="36" text-anchor="middle" fill="#c45c2f" font-size="20" font-weight="850">Fahrenheit</text>
+<g stroke="#a8c9d6" stroke-width="2" stroke-dasharray="5 6"><line x1="86" x2="556" y1="80" y2="80"/><line x1="86" x2="556" y1="190" y2="190"/><line x1="86" x2="556" y1="300" y2="300"/></g>
+<g fill="white" stroke="#91b2c3" stroke-width="3"><rect x="199" y="71" width="40" height="255" rx="20"/><rect x="397" y="71" width="40" height="255" rx="20"/></g>
+<g fill="#e7f5fa"><circle cx="219" cy="325" r="29"/></g><g fill="#fff0e5"><circle cx="417" cy="325" r="29"/></g>
+<rect x="209" y="79" width="20" height="224" rx="10" fill="#dcecf5"/><rect x="407" y="79" width="20" height="224" rx="10" fill="#f5e7dc"/>
+<rect id="c-fluid" x="209" y="300" width="20" height="0" fill="#087da9"/><rect id="f-fluid" x="407" y="300" width="20" height="0" fill="#c65b2f"/>
+<circle cx="219" cy="325" r="21" fill="#087da9"/><circle cx="417" cy="325" r="21" fill="#c65b2f"/>
+<g stroke-width="2.3"><path d="M245 80h18 M245 190h18 M245 300h18" stroke="#086f9a"/><path d="M443 80h18 M443 190h18 M443 300h18" stroke="#c45c2f"/></g>
+<g font-size="16" font-weight="830" fill="#086f9a"><text x="275" y="85">100°C</text><text x="275" y="195">50°C</text><text x="275" y="305">0°C</text></g>
+<g font-size="16" font-weight="830" fill="#c45c2f"><text x="475" y="85">212°F</text><text x="475" y="195">122°F</text><text x="475" y="305">32°F</text></g>
+<g stroke="#b9cdd8" stroke-width="1.3"><path d="M245 135h9 M245 245h9 M443 135h9 M443 245h9"/></g>
+<path id="level-guide" d="M235 300 H398" stroke="#277e9c" stroke-dasharray="4 5" stroke-width="2" opacity=".85"/>
+<circle id="c-dot" cx="219" cy="300" r="4.5" stroke="white" stroke-width="2" fill="#076b94"/><circle id="f-dot" cx="417" cy="300" r="4.5" stroke="white" stroke-width="2" fill="#b84c22"/>
+<text x="320" y="355" text-anchor="middle" font-size="12" fill="#52697a">Equal level means equal physical temperature (schematic)</text>
+</svg><figcaption>Matched, idealised expansion on the two scales: 0°C and 32°F mark the same ice point; 100°C and 212°F mark the same steam point. The columns are illustrative, not laboratory apparatus.</figcaption>
+</figure>
+<label class="label" for="temp-slider">Change the bath temperature</label>
+<input id="temp-slider" type="range" min="0" max="100" value="25" step="1" aria-describedby="bath-status">
+<div class="scaleends"><span>Ice point · 0°C</span><span>Steam point · 100°C</span></div>
+<div class="readouts" aria-live="polite"><div class="readout c"><small>Celsius reading</small><strong id="c-output">25°C</strong></div><div class="readout f"><small>Fahrenheit reading</small><strong id="f-output">77°F</strong></div></div>
+<div class="status" id="bath-status" aria-live="polite"><strong>Same bath:</strong> both liquid columns reach the same relative position between their reference marks.</div>
+<div class="predict" data-answer="b">
+<div class="kicker">Predict 01 / Use the experiment</div><h3>If the bath reaches 50°C, what should the Fahrenheit thermometer show?</h3>
+<div class="options"><button type="button" class="choice" data-choice="a">A. 50°F</button><button type="button" class="choice" data-choice="b">B. 122°F</button><button type="button" class="choice" data-choice="c">C. 90°F</button></div>
+<div class="feedback" hidden><span class="verdict"></span><p><strong>B · 122°F.</strong> Halfway from 0°C to 100°C means halfway from 32°F to 212°F. Set the slider to 50°C to see both columns reach the middle mark.</p></div>
+</div>
+</section>
+
+<section class="card" id="works">
+<div class="kicker">02 / The physical idea</div><h2>A thermometer does not sense a number. It senses a property.</h2>
+<p>Many material properties vary with temperature. A common liquid-in-glass thermometer uses the change in <strong>liquid volume</strong>: as its liquid warms, its volume generally increases, making the column rise in a narrow tube.</p>
+<div class="process" aria-label="Three stages of thermometry">
+<div class="step"><span class="n">1</span><strong>Thermal contact</strong><p>The bulb exchanges energy with the object or bath until it approaches thermal equilibrium.</p></div>
+<div class="step"><span class="n">2</span><strong>Physical change</strong><p>The thermometric liquid expands or contracts; its column moves in the capillary.</p></div>
+<div class="step"><span class="n">3</span><strong>Calibrated reading</strong><p>Fixed reference marks and divisions translate the column's height into a temperature.</p></div>
+</div>
+<div class="two">
+<div class="tile c"><h3>What changes?</h3><p>The liquid's <strong>volume</strong> (observed via column height). Traditional examples include mercury and alcohol; each has its own usable range and expansion behaviour.</p></div>
+<div class="tile v"><h3>What stays conceptually fixed?</h3><p>The scale's agreed reference points. A temperature is not defined by how tall the liquid happens to be in an uncalibrated tube.</p></div>
+</div>
+<div class="note"><strong>Connection to §10.2:</strong> a thermometer reads the body's temperature only after adequate thermal contact and (approximately) thermal equilibrium. Touch alone is unreliable.</div>
+<div class="predict" data-answer="a">
+<div class="kicker">Predict 02 / Thermometer bulb</div><h3>For a thermometer to respond to the object, should its bulb be diathermic (allows heat exchange) or ideally adiabatic (prevents heat exchange)?</h3>
+<div class="options"><button type="button" class="choice" data-choice="a">A. Diathermic</button><button type="button" class="choice" data-choice="b">B. Adiabatic</button><button type="button" class="choice" data-choice="c">C. Either, with identical response</button></div>
+<div class="feedback" hidden><span class="verdict"></span><p><strong>A · Diathermic.</strong> The bulb must permit energy exchange so the liquid can approach the object's temperature. An ideally adiabatic wall blocks that exchange and prevents the intended response.</p></div>
+</div>
+</section>
+
+<section class="card" id="calibrate">
+<div class="kicker">03 / Give the marks a meaning</div><h2>Two reference points. Two choices of scale.</h2>
+<p>NCERT uses two repeatable phase-change reference temperatures of <strong>pure water under standard atmospheric pressure</strong>: its ice point and steam point. They anchor a linear scale.</p>
+<div class="two">
+<div class="tile c"><span class="pill c">Lower fixed point</span><h3>Ice point</h3><p>Ice and liquid water in equilibrium at standard pressure.</p><p><strong>0°C</strong> on Celsius; <strong>32°F</strong> on Fahrenheit.</p></div>
+<div class="tile f"><span class="pill f">Upper fixed point</span><h3>Steam point</h3><p>Boiling pure water and its steam at standard pressure.</p><p><strong>100°C</strong> on Celsius; <strong>212°F</strong> on Fahrenheit.</p></div>
+</div>
+<figure class="scene" aria-label="Comparison of the calibrated intervals on Celsius and Fahrenheit scales">
+<svg viewBox="0 0 700 200" role="img" aria-labelledby="ruler-title ruler-desc">
+<title id="ruler-title">Equal thermal interval, different numbers of degrees</title><desc id="ruler-desc">Celsius uses one hundred equal divisions between ice and steam points. Fahrenheit uses one hundred and eighty equal divisions over the same physical temperature interval.</desc>
+<rect width="700" height="200" rx="12" fill="#f8fcff"/>
+<text x="25" y="39" font-size="16" font-weight="850" fill="#086f9a">Celsius</text><text x="25" y="126" font-size="16" font-weight="850" fill="#c45c2f">Fahrenheit</text>
+<rect x="155" y="34" width="450" height="14" rx="7" fill="#c2e7f3"/><rect x="155" y="121" width="450" height="14" rx="7" fill="#f4d5bc"/>
+<g stroke="#164b66" stroke-width="3"><path d="M155 28v27 M605 28v27 M155 115v27 M605 115v27"/></g>
+<g fill="#173047" font-size="14" font-weight="800"><text x="153" y="75" text-anchor="middle">0°C</text><text x="605" y="75" text-anchor="middle">100°C</text><text x="153" y="162" text-anchor="middle">32°F</text><text x="605" y="162" text-anchor="middle">212°F</text></g>
+<text x="380" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#086f9a">100 equal divisions</text>
+<text x="380" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#b9512c">180 equal divisions</text>
+<text x="380" y="190" text-anchor="middle" font-size="12" fill="#52697a">Same physical interval · different unit size</text>
+</svg><figcaption>These bars are not counting every individual tick; they compare the two calibrated spans.</figcaption></figure>
+<div class="note orange"><strong>NEET/JEE trap:</strong> a rise of <strong>1°C</strong> corresponds to a rise of <strong>1.8°F</strong>. But a <em>temperature reading</em> in Fahrenheit also includes the 32-degree offset.</div>
+<p class="small">Both freezing and boiling points depend on pressure and purity. Fixed-point calibration assumes specified conditions; “water always boils at 100°C” is not true at every altitude.</p>
+</section>
+
+<section class="card" id="convert">
+<div class="kicker">04 / Turn the graph into an equation</div><h2>Why the formula contains 32 and 9/5</h2>
+<p>Plot <strong>Fahrenheit vertically</strong> against <strong>Celsius horizontally</strong>. Under the linear-scale model, the two fixed-point readings lie on a straight line. Notice that the line meets the Fahrenheit axis at <strong>32°F</strong>, not 0°F.</p>
+<figure class="scene" aria-label="Celsius on horizontal axis and Fahrenheit on vertical axis">
+<svg viewBox="0 0 660 388" role="img" aria-labelledby="plot-title plot-desc">
+<title id="plot-title">Fahrenheit as a linear function of Celsius</title><desc id="plot-desc">A straight line passes through Celsius zero and Fahrenheit thirty-two, and Celsius one hundred and Fahrenheit two hundred twelve. A moving point represents the current slider temperature.</desc>
+<rect width="660" height="388" rx="12" fill="#fbfdff"/>
+<g stroke="#dce8ed" stroke-width="1.4" stroke-dasharray="4 6"><path d="M116 92H580 M116 202H580 M116 312H580 M346 92V347 M576 92V347"/></g>
+<path d="M116 42V350H604" fill="none" stroke="#5b7585" stroke-width="2.5"/><path d="M110 50L116 40L122 50M596 344L605 350L596 356" stroke="#5b7585" stroke-width="2.5" fill="none"/>
+<path d="M116 312L576 92" fill="none" stroke="#166a90" stroke-width="5" stroke-linecap="round"/>
+<g font-size="14" fill="#52697a"><text x="50" y="29">°F</text><text x="613" y="354">°C</text><text x="98" y="316" text-anchor="end">32</text><text x="98" y="96" text-anchor="end">212</text><text x="116" y="372" text-anchor="middle">0</text><text x="346" y="372" text-anchor="middle">50</text><text x="576" y="372" text-anchor="middle">100</text></g>
+<circle cx="116" cy="312" r="6" fill="#c45c2f"/><circle cx="576" cy="92" r="6" fill="#c45c2f"/>
+<text x="126" y="333" font-size="14" font-weight="800" fill="#b7552a">(0, 32)</text><text x="497" y="73" font-size="14" font-weight="800" fill="#b7552a">(100, 212)</text>
+<path id="plot-guide-v" d="M231 257V350" stroke="#b45d2b" stroke-width="1.8" stroke-dasharray="6 4"/><path id="plot-guide-h" d="M116 257H231" stroke="#b45d2b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle id="plot-dot-halo" cx="231" cy="257" r="13" fill="#fff" stroke="#087da9" stroke-width="2.5"/><circle id="plot-dot" cx="231" cy="257" r="5.5" fill="#087da9"/>
+<text id="plot-reading" x="340" y="28" text-anchor="middle" font-weight="850" fill="#173047" font-size="17">25°C ↔ 77°F</text>
+</svg><figcaption>The dot tracks the experiment slider above; the line joins the two known reference readings. Axis units have different visual scales.</figcaption></figure>
+<p>The fraction of the full interval reached must be equal on both scales:</p>
+<div class="board" role="group" aria-label="Aligned board derivation from the two fixed points">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></mrow><mrow><mn>212</mn><mo>−</mo><mn>32</mn></mrow></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mrow><msub><mi>t</mi><mi>C</mi></msub><mo>−</mo><mn>0</mn></mrow><mrow><mn>100</mn><mo>−</mo><mn>0</mn></mrow></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></mrow><mn>180</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><msub><mi>t</mi><mi>C</mi></msub><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></math></span><span class="equals">=</span><span><math><mfrac><mn>180</mn><mn>100</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></span></div>
+</div>
+<p class="small">Equation (10.1), with <math><msub><mi>t</mi><mi>C</mi></msub></math> in degrees Celsius and <math><msub><mi>t</mi><mi>F</mi></msub></math> in degrees Fahrenheit. Subscripts name the scale; they are not powers.</p>
+<div class="two">
+<div class="tile c"><h3>From °C to °F</h3><math display="block"><msub><mi>t</mi><mi>F</mi></msub><mo>=</mo><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math><p>Scale the Celsius reading, then add the offset.</p></div>
+<div class="tile f"><h3>From °F to °C</h3><math display="block"><msub><mi>t</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>(</mo><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn><mo>)</mo></math><p>Remove the offset first; then scale.</p></div>
+</div>
+<h3 style="margin-top:22px">Board example · Convert 25°C to °F</h3>
+<div class="board" role="group" aria-label="Conversion calculation showing each equals sign aligned">
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><mo>×</mo><mn>25</mn><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mn>45</mn><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mn>77</mn><mo>°F</mo></math></span></div>
+</div>
+<div class="predict" data-answer="c">
+<div class="kicker">Predict 03 / The crossing</div><h3>Could the <em>numerical readings</em> in °C and °F ever be equal?</h3>
+<div class="options"><button class="choice" type="button" data-choice="a">A. No, because the degree sizes differ</button><button class="choice" type="button" data-choice="b">B. Yes, at 0° on both scales</button><button class="choice" type="button" data-choice="c">C. Yes, at −40° on both scales</button></div>
+<div class="feedback" hidden><span class="verdict"></span><p><strong>C · −40°.</strong> The slope differs from 1 and the intercept is 32, so the two readings cross at one negative temperature. See Exemplar 11.16 below for every algebraic step; the graph shown above focuses on the 0–100°C calibration interval.</p></div>
+</div>
+<div class="note"><strong>What comes next (§10.4):</strong> different liquids may expand differently between fixed points. A low-density gas thermometer leads to an absolute scale, kelvin (K), instead of defining temperature by one arbitrary liquid.</div>
+</section>
+
+<section class="card" id="exemplar">
+<div class="kicker">05 / NCERT Exemplar · fully worked</div><h2>Three questions directly on measurement</h2>
+<p class="lead">The supplied NCERT Exemplar PDF calls this <strong>Chapter 11</strong>, while the textbook section here is <strong>Chapter 10, §10.3</strong>. We use the Exemplar's own question numbers. Questions are paraphrased; the answers below are independently worked because the database has no separate Exemplar answer PDF link.</p>
+<article class="exemplar">
+<h3>Exemplar 11.3 · Convert between scales A and B (MCQ I)</h3>
+<span class="stage">Given</span><p>The question's graph puts scale B on the horizontal axis and scale A on the vertical. It shows <strong>0°B corresponds to 30°A</strong>, and <strong>100°B corresponds to 180°A</strong>. There are 100 equal divisions on B and 150 on A between those points.</p>
+<span class="stage">To find</span><p>The matching scale-conversion equation and MCQ option.</p>
+<span class="stage">Idea</span><p>Fractions of the <em>same temperature interval</em> must match; subtract each scale's lower fixed-point reading before dividing by the number of divisions.</p>
+<span class="stage">Steps</span><ol><li>For scale A, the lower reading is 30 and the full span is 150.</li><li>For scale B, the lower reading is 0 and the full span is 100.</li><li>Write the equal fractions, then simplify.</li></ol>
+<div class="board" role="group" aria-label="Exemplar 11.3 calculation">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>A</mi></msub><mo>−</mo><mn>30</mn></mrow><mn>150</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>−</mo><mn>0</mn></mrow><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>A</mi></msub><mo>−</mo><mn>30</mn></mrow><mn>150</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><msub><mi>t</mi><mi>B</mi></msub><mn>100</mn></mfrac></math></span></div>
+</div>
+<div class="answer"><strong>Answer: option (b).</strong> The A-scale offset is 30, and its span is 150; do not blindly substitute Celsius/Fahrenheit constants into a new pair of scales.</div>
+</article>
+<article class="exemplar">
+<h3>Exemplar 11.13 · Which wall makes a thermometer work? (VSA)</h3>
+<span class="stage">Given</span><p>The bulb of a thermometer is in contact with an object whose temperature is to be measured.</p>
+<span class="stage">To find</span><p>Whether the bulb wall is diathermic or adiabatic.</p>
+<span class="stage">Idea</span><p>Reliable measurement requires heat exchange until the sensing liquid approaches the object's temperature.</p>
+<span class="stage">Steps</span><ol><li>A <strong>diathermic</strong> wall permits thermal energy exchange.</li><li>An ideally <strong>adiabatic</strong> wall does not permit heat exchange, preventing the sensing liquid from equilibrating via the wall.</li><li>Therefore the bulb needs a diathermic wall.</li></ol>
+<div class="answer"><strong>Answer: diathermic.</strong> The thermometer bulb must allow heat transfer to respond to the body's temperature.</div>
+</article>
+<article class="exemplar">
+<h3>Exemplar 11.16 · Same numerical Celsius and Fahrenheit value (VSA)</h3>
+<span class="stage">Given</span><p>The Celsius and Fahrenheit temperature readings have the same number; let it be <math><mi>x</mi></math>.</p>
+<span class="stage">To find</span><p>The temperature where the two numerical readings agree.</p>
+<span class="stage">Idea</span><p>Put both readings equal to <math><mi>x</mi></math> in the conversion equation and solve.</p>
+<span class="stage">Steps</span><p>Use a separate aligned line for every algebraic transformation.</p>
+<div class="board" role="group" aria-label="Exemplar 11.16 complete algebra">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>32</mn></mrow><mn>180</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mi>x</mi><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mn>100</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>32</mn><mo>)</mo></math></span><span class="equals">=</span><span><math><mn>180</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mn>100</mn><mi>x</mi><mo>−</mo><mn>3200</mn></math></span><span class="equals">=</span><span><math><mn>180</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mo>−</mo><mn>3200</mn></math></span><span class="equals">=</span><span><math><mn>80</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mi>x</mi></math></span><span class="equals">=</span><span><math><mo>−</mo><mn>40</mn></math></span></div>
+</div>
+<div class="answer"><strong>Answer:</strong> −40°C and −40°F are the same temperature. It is the <em>only</em> temperature with equal numerical readings on these two scales.</div>
+</article>
+<p class="small">Official source: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar, Thermal Properties of Matter, Chapter Eleven</a> (11.3, 11.13 and 11.16).</p>
+</section>
+
+<section class="card" id="recall">
+<div class="kicker">06 / Two-minute mastery check</div><h2>Quick recall · tap to reveal</h2><p class="lead">Answer aloud, then open the answer where you need it.</p>
+<details class="recall"><summary>1. What physical quantity makes liquid rise in a glass thermometer?</summary><div class="reveal">The liquid generally expands in volume as temperature increases; in the narrow capillary this usually appears as a rise in column height.</div></details>
+<details class="recall"><summary>2. What are the ice and steam points on both scales?</summary><div class="reveal">Ice: 0°C = 32°F. Steam: 100°C = 212°F, for pure water at standard atmospheric pressure.</div></details>
+<details class="recall"><summary>3. Why are there 100 Celsius divisions but 180 Fahrenheit divisions?</summary><div class="reveal">Both cover the same physical temperature interval, but the Fahrenheit degree is smaller: one Celsius-degree interval equals 1.8 Fahrenheit-degree intervals.</div></details>
+<details class="recall"><summary>4. A student gets 98.6°F. What is it in °C?</summary><div class="reveal"><math><msub><mi>t</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>(</mo><mn>98.6</mn><mo>−</mo><mn>32</mn><mo>)</mo><mo>=</mo><mn>37</mn><mo>°C</mo></math>. First subtract 32, then multiply by five ninths.</div></details>
+<details class="recall"><summary>5. Why must a thermometer bulb permit heat exchange?</summary><div class="reveal">So that the sensing material can reach approximately the same temperature as the measured body. An ideal adiabatic bulb would block the required heat flow.</div></details>
+<details class="recall"><summary>6. At what temperature do the Celsius and Fahrenheit readings have the same number?</summary><div class="reveal">−40°C = −40°F; this follows by putting the two readings equal in the conversion formula.</div></details>
+<div class="note"><strong>Next: §10.4 · Ideal-gas equation and absolute temperature.</strong> The thermometer scale here is based on two water reference points; next you will see why the kelvin scale has a fundamentally different zero.</div>
+</section>
+<footer class="footer">
+<p><strong>Source and scope:</strong> NCERT Class XI Physics, Chapter 10, §10.3, supplied through Supabase <em>textbook_chunks</em> (text, Eq. 10.1 and Fig. 10.1); and the official NCERT Exemplar Chapter Eleven PDF, questions 11.3, 11.13 and 11.16. Graphs and thermometers are original teaching schematics. Readings assume a linear calibration; real thermometer materials and measuring ranges vary.</p>
+<p>Works offline: all HTML, CSS, native MathML and JavaScript are inside this single file. No remote fonts, scripts or images required.</p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var slider=document.getElementById("temp-slider"), cOut=document.getElementById("c-output"),fOut=document.getElementById("f-output"),status=document.getElementById("bath-status");
+var cFluid=document.getElementById("c-fluid"),fFluid=document.getElementById("f-fluid"),cDot=document.getElementById("c-dot"),fDot=document.getElementById("f-dot"),level=document.getElementById("level-guide");
+var plotDot=document.getElementById("plot-dot"),plotHalo=document.getElementById("plot-dot-halo"),plotV=document.getElementById("plot-guide-v"),plotH=document.getElementById("plot-guide-h"),plotReading=document.getElementById("plot-reading");
+function updateTemperature(){
+ var c=Number(slider.value),f=(9*c/5)+32;
+ var y=300-2.2*c,h=300-y;
+ [cFluid,fFluid].forEach(function(el){el.setAttribute("y",String(y));el.setAttribute("height",String(h));});
+ cDot.setAttribute("cy",String(y));fDot.setAttribute("cy",String(y));
+ level.setAttribute("d","M235 "+y+" H398");
+ cOut.textContent=c+"°C";fOut.textContent=f+"°F";
+ var x=116+4.6*c,py=312-2.2*c;
+ plotDot.setAttribute("cx",String(x));plotDot.setAttribute("cy",String(py));
+ plotHalo.setAttribute("cx",String(x));plotHalo.setAttribute("cy",String(py));
+ plotV.setAttribute("d","M"+x+" "+py+" V350");
+ plotH.setAttribute("d","M116 "+py+" H"+x);
+ plotReading.textContent=c+"°C ↔ "+f+"°F";
+ status.innerHTML="<strong>Same bath:</strong> both thermometers indicate "+c+"°C / "+f+"°F; their columns occupy the same fraction of the ice-to-steam interval.";
+}
+slider.addEventListener("input",updateTemperature);updateTemperature();
+document.querySelectorAll(".predict").forEach(function(q){
+ var buttons=q.querySelectorAll(".choice"),feedback=q.querySelector(".feedback"),answer=q.getAttribute("data-answer");
+ buttons.forEach(function(btn){
+  btn.addEventListener("click",function(){
+   if(q.dataset.answered==="true")return;
+   q.dataset.answered="true";
+   var correct=btn.dataset.choice===answer;
+   buttons.forEach(function(item){
+    item.disabled=true;
+    if(item.dataset.choice===answer)item.classList.add("correct");
+    if(item===btn&&!correct)item.classList.add("incorrect");
+   });
+   feedback.hidden=false;
+   feedback.querySelector(".verdict").textContent=correct?"Correct — check the explanation":"Answer revealed — compare the highlighted option";
+  });
+ });
+});
+})();
+</script>
+</body>
+</html>
