@@ -757,7 +757,7 @@
         <div class="viz-frame">
           <canvas id="rodCanvas" width="720" height="230" aria-label="1D insulated conducting rod simulation"></canvas>
         </div>
-        <div class="viz-caption">Changing material or dimensions changes the heat current, but the linear profile is unchanged when both end temperatures are fixed, \(K\) is uniform, and the sides are insulated.</div>
+        <div class="viz-caption">Changing material or dimensions changes the heat current, but the linear profile is unchanged when both end temperatures are fixed, \(K\) is uniform, and the sides are insulated. Moving white dots represent energy transfer, not atoms travelling along the solid rod.</div>
 
         <div class="btn-row" id="matButtons">
           <button class="btn cond active" data-k="385" data-name="Copper">Copper · 385 W m<sup>−1</sup> K<sup>−1</sup></button>
@@ -1869,7 +1869,7 @@
           const f = t / 0.35;
           x = 170 + f * 380;
           y = 160;
-          warm = !isDay;
+          warm = false; // Surface flow brings cooler air from the cool side, by day or night.
         } else if (t < 0.5) { // right edge
           const f = (t - 0.35) / 0.15;
           x = 550;
@@ -1879,7 +1879,7 @@
           const f = (t - 0.5) / 0.35;
           x = 550 - f * 380;
           y = 68;
-          warm = isDay;
+          warm = true; // Upper return flow brings air warmed over the rising side.
         } else { // left edge
           const f = (t - 0.85) / 0.15;
           x = 170;
