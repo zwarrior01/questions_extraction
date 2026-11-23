@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>11.8 Thermodynamic Processes | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --iso-t: #0284c7;
+  --iso-t-bg: #e0f2fe;
+  --adi-q: #ea580c;
+  --adi-q-bg: #ffedd5;
+  --iso-p: #16a34a;
+  --iso-p-bg: #dcfce7;
+  --iso-v: #7c3aed;
+  --iso-v-bg: #ede9fe;
+  --cycle: #db2777;
+  --cycle-bg: #fce7f3;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 16px;
+}
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(248, 250, 252, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.top-nav-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  scrollbar-width: none;
+}
+.top-nav-inner::-webkit-scrollbar { display: none; }
+.top-nav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  transition: 0.15s ease;
+}
+.top-nav a:hover, .top-nav a:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: #bfdbfe;
+}
+.page-wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 16px 14px 56px;
+}
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 22px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+  font-size: 15.5px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.info-chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+.sec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 58px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.sec-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 4.2vw, 24px);
+  line-height: 1.25;
+}
+.sec-card h3 {
+  margin: 14px 0 6px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.lead {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+.stage-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.stage-badge {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+canvas.sim-canvas {
+  width: 100%;
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+.ctrl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill-btn, .tab-btn, .reveal-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 13px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: 0.15s ease;
+}
+.pill-btn:hover, .tab-btn:hover, .reveal-btn:hover {
+  border-color: #93c5fd;
+  background: var(--accent-soft);
+}
+.pill-btn.active, .tab-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+.pill-btn[data-proc="isoT"].active { background: var(--iso-t); border-color: var(--iso-t); }
+.pill-btn[data-proc="adiQ"].active { background: var(--adi-q); border-color: var(--adi-q); }
+.pill-btn[data-proc="isoP"].active { background: var(--iso-p); border-color: var(--iso-p); }
+.pill-btn[data-proc="isoV"].active { background: var(--iso-v); border-color: var(--iso-v); }
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (min-width: 600px) {
+  .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.metric-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.metric-lbl {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.metric-val {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.pww-box {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.pww-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.pww-q {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.pred-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pred-opt {
+  text-align: left;
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+.pred-opt:hover { border-color: #93c5fd; background: var(--accent-soft); }
+.pred-opt.chosen-right {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: #14532d;
+  font-weight: 600;
+}
+.pred-opt.chosen-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: #7f1d1d;
+}
+.why-box {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border-left: 4px solid var(--ok);
+  border-radius: 8px;
+  font-size: 14.5px;
+}
+.why-box.open { display: block; }
+.board-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin: 12px 0;
+}
+.board-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  margin: 8px 0;
+  max-width: 100%;
+}
+.proc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+@media (min-width: 680px) {
+  .proc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.proc-card {
+  border: 1px solid var(--border);
+  border-top-width: 4px;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+}
+.proc-card[data-proc="isoT"] { border-top-color: var(--iso-t); }
+.proc-card[data-proc="adiQ"] { border-top-color: var(--adi-q); }
+.proc-card[data-proc="isoV"] { border-top-color: var(--iso-v); }
+.proc-card[data-proc="isoP"] { border-top-color: var(--iso-p); }
+.callout-trap {
+  background: var(--warn-bg);
+  border: 1px solid #fcd34d;
+  border-left: 4px solid var(--warn);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 14.5px;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+table.rev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 560px;
+}
+table.rev-table th, table.rev-table td {
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+table.rev-table th {
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 13px;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.ex-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.ex-head {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 0;
+  padding: 13px 14px;
+  min-height: 48px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.ex-head:hover { background: var(--surface-2); }
+.ex-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ex-body {
+  display: none;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+  background: #fcfdff;
+  font-size: 14.5px;
+}
+.ex-body.open { display: block; }
+.ex-step-row { margin-bottom: 8px; }
+.ex-label {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-right: 6px;
+}
+.recall-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  background: var(--surface);
+}
+.recall-q {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.recall-a {
+  display: none;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  color: #14532d;
+  font-size: 14.5px;
+}
+.recall-a.open { display: block; }
+.page-footer {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 14px 14px 32px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+</style>
+<script>
+window.TP = (function () {
+  var katexOpts = {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  };
+  var rendering = false;
+
+  function renderMath(root) {
+    if (rendering) return;
+    if (typeof window.renderMathInElement !== "function") return;
+    rendering = true;
+    try {
+      window.renderMathInElement(root || document.body, katexOpts);
+    } finally {
+      rendering = false;
+    }
+  }
+
+  function setHTML(el, html) {
+    if (!el) return;
+    el.innerHTML = html;
+    renderMath(el);
+  }
+
+  function setupCanvas(canvas, aspectRatio) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(300, Math.floor(rect.width || canvas.parentElement.clientWidth || 340));
+    var h = Math.round(w * (aspectRatio || 0.56));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.height = h + "px";
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function createLoop(stepFn) {
+    var rafId = null;
+    var last = 0;
+    function frame(ts) {
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+      last = ts;
+      stepFn(dt, ts / 1000);
+      rafId = requestAnimationFrame(frame);
+    }
+    return {
+      start: function () {
+        if (!rafId) { last = 0; rafId = requestAnimationFrame(frame); }
+      },
+      stop: function () {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      }
+    };
+  }
+
+  function bindSlider(slider, onChange) {
+    if (!slider) return;
+    var handler = function () { onChange(parseFloat(slider.value)); };
+    slider.addEventListener("input", handler);
+    handler();
+  }
+
+  function initInteractive(root) {
+    var scope = root || document;
+    scope.querySelectorAll(".pww-box").forEach(function (box) {
+      if (box.dataset.bound) return;
+      box.dataset.bound = "1";
+      var why = box.querySelector(".why-box");
+      var opts = box.querySelectorAll(".pred-opt");
+      opts.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var isRight = btn.dataset.correct === "true";
+          opts.forEach(function (b) {
+            b.classList.remove("chosen-right", "chosen-wrong");
+            if (b.dataset.correct === "true") b.classList.add("chosen-right");
+          });
+          if (!isRight) btn.classList.add("chosen-wrong");
+          if (why) { why.classList.add("open"); renderMath(why); }
+          if (btn.dataset.trigger) {
+            var target = document.querySelector(btn.dataset.trigger);
+            if (target) target.click();
+          }
+        });
+      });
+    });
+
+    scope.querySelectorAll("[data-reveal-target]").forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.dataset.revealTarget) || btn.nextElementSibling;
+        if (!target) return;
+        var open = target.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (btn.dataset.openLabel && btn.dataset.closeLabel) {
+          btn.textContent = open ? btn.dataset.closeLabel : btn.dataset.openLabel;
+        }
+        if (open) renderMath(target);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMath(document.body);
+    initInteractive(document.body);
+    var obs = new MutationObserver(function (mutations) {
+      if (rendering) return;
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var node = added[j];
+          if (node.nodeType === 1 && !node.classList.contains("katex")) {
+            renderMath(node);
+            initInteractive(node);
+          }
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+
+  window.addEventListener("load", function () { renderMath(document.body); });
+
+  return {
+    renderMath: renderMath,
+    setHTML: setHTML,
+    setupCanvas: setupCanvas,
+    createLoop: createLoop,
+    bindSlider: bindSlider,
+    initInteractive: initInteractive
+  };
+})();
+</script>
+</head>
+<body>
+<nav class="top-nav" aria-label="Section navigation">
+  <div class="top-nav-inner">
+    <a href="#hook">Watch</a>
+    <a href="#state-path">Big idea</a>
+    <a href="#pv-lab">P–V lab</a>
+    <a href="#processes">Four processes</a>
+    <a href="#cycles">Cycles</a>
+    <a href="#table">Summary</a>
+    <a href="#exemplar">Exemplar</a>
+    <a href="#recall">Recall</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+  <header class="hero">
+    <span class="kicker">Class 11 Physics · Thermodynamics · NCERT §11.8</span>
+    <h1>Thermodynamic Processes</h1>
+    <p>Two gases can start from the same state and expand by the same amount — yet absorb different amounts of heat, perform different work, and finish at different temperatures. The path is the missing piece.</p>
+    <div class="chip-row">
+      <span class="info-chip">Moving-piston experiment</span>
+      <span class="info-chip">Interactive \(P\)–\(V\) curves</span>
+      <span class="info-chip">5+ board derivations</span>
+      <span class="info-chip">NCERT Exemplar solutions</span>
+    </div>
+  </header>
+
+  <section class="sec-card" id="hook">
+    <div class="eyebrow">01 · Observe first · Hook experiment</div>
+    <h2>Lift a weight. What does the gas do?</h2>
+    <p class="lead">Picture a cylinder initially in mechanical and thermal equilibrium with its surroundings. The two ways of reducing the external load look identical at the endpoints — but not in between.</p>
+
+    <div class="pww-box">
+      <span class="pww-tag">1 · Predict</span>
+      <p class="pww-q">If the heavy top weight is removed abruptly, can we draw one accurate gas pressure \(P\) at every intermediate moment?</p>
+      <div class="pred-options">
+        <button type="button" class="pred-opt" data-correct="false" data-trigger="#hook-mode-sudden">Yes — \(PV = nRT\) assigns a single pressure \(P\) to the gas at every instant.</button>
+        <button type="button" class="pred-opt" data-correct="true" data-trigger="#hook-mode-sudden">No — rapid piston motion creates pressure waves and gradients, so no single \(P\) exists mid-motion.</button>
+        <button type="button" class="pred-opt" data-correct="false" data-trigger="#hook-mode-sudden">Yes — as long as the cylinder base touches a heat reservoir.</button>
+      </div>
+
+      <div class="stage-wrap" style="margin-top:12px;">
+        <div class="stage-head">
+          <span>2 · Watch · Movable piston &amp; live \(P\)–\(V\) trace</span>
+          <span class="stage-badge" id="hook-status">Equilibrium: uniform \(P_1\)</span>
+        </div>
+        <canvas id="hook-canvas" class="sim-canvas" aria-label="Interactive piston animation comparing sudden weight removal and slow quasi-static expansion"></canvas>
+        <div class="ctrl-bar" role="group" aria-label="Piston experiment mode">
+          <button type="button" class="pill-btn active" id="hook-mode-eq" data-mode="eq">Initially balanced</button>
+          <button type="button" class="pill-btn" id="hook-mode-sudden" data-mode="sudden">Sudden weight removal</button>
+          <button type="button" class="pill-btn" id="hook-mode-slow" data-mode="slow">Tiny changes, slowly</button>
+          <button type="button" class="pill-btn" id="hook-replay">Replay</button>
+        </div>
+      </div>
+
+      <div class="why-box" id="hook-why">
+        <span class="pww-tag" style="background:#dcfce7;color:#14532d;">3 · Why</span>
+        <p style="margin:6px 0 0;"><strong>No.</strong> Initially there is no net pressure force on the piston and no temperature difference across the thermal boundary, so the gas has a well-defined equilibrium state \((P_1, V_1, T_1)\). When a heavy weight is snatched away abruptly, the gas accelerates upward, creating local pressure waves and gradients — so a single intermediate equilibrium pressure \(P\) does not exist (the dashed region on the \(P\)–\(V\) plot). Removing tiny grains slowly keeps the system near equilibrium at every step, tracing a solid \(P\)–\(V\) curve.</p>
+      </div>
+    </div>
+  </section>
+
+<section id="part-2" class="sec-card">
+  <span id="state-path"></span>
+  <div class="eyebrow">02 · Connect to §11.7 · Big idea</div>
+  <h2>State is an address. Process is a journey.</h2>
+  <p class="lead">Two different paths between the exact same equilibrium endpoints share the same internal-energy change \(\Delta U\), yet sweep out different areas under the \(P\)–\(V\) curve — giving different work \(W\) and heat \(Q\).</p>
+
+  <div class="stage-wrap">
+    <div class="stage-head">
+      <span>1 · Explore · Sweep \(dW = P\,dV\) along different paths</span>
+      <span class="stage-badge" id="p2-badge">Path A · High-pressure route</span>
+    </div>
+    <canvas id="p2-canvas" class="sim-canvas" aria-label="Interactive P-V graph comparing work area along two paths between the same states"></canvas>
+
+    <div class="ctrl-bar" role="group" aria-label="Select path between State 1 and State 2">
+      <button type="button" class="pill-btn active" data-p2path="A" id="p2-btn-a">Path A (Upper)</button>
+      <button type="button" class="pill-btn" data-p2path="C" id="p2-btn-c">Path C (Diagonal)</button>
+      <button type="button" class="pill-btn" data-p2path="B" id="p2-btn-b">Path B (Lower)</button>
+      <button type="button" class="pill-btn" data-p2path="ALL" id="p2-btn-all">Compare A vs B</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-top">
+        <span>2 · Sweep volume \(V\) from \(V_1 = 2.0\,\text{L}\) to \(V_2 = 6.0\,\text{L}\)</span>
+        <span id="p2-vol-readout">\(V = 6.0\,\text{L}\)</span>
+      </div>
+      <input type="range" id="p2-vol-slider" min="2.0" max="6.0" step="0.1" value="6.0" aria-label="Volume sweep from 2.0 L to 6.0 L" />
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile">
+        <div class="metric-lbl">Endpoint \(\Delta U = U_2 - U_1\)</div>
+        <div class="metric-val" id="p2-m-du">\(+450\,\text{J}\) (fixed)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Work \(W = \int P\,dV\)</div>
+        <div class="metric-val" id="p2-m-w">\(+1200\,\text{J}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Heat \(Q = \Delta U + W\)</div>
+        <div class="metric-val" id="p2-m-q">\(+1650\,\text{J}\)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proc-grid">
+    <div class="proc-card" data-proc="isoT">
+      <h3 style="margin-top:0;">State variables (the address)</h3>
+      <p style="margin:0 0 8px;">Starting and ending equilibrium states are specified by \(P, V, T\) for a fixed amount of ideal gas:</p>
+      \[PV = nRT\]
+      <p style="margin:0;color:var(--ink-muted);font-size:14.5px;">The equation of state tells you <strong>where you are</strong>.</p>
+    </div>
+
+    <div class="proc-card" data-proc="adiQ">
+      <h3 style="margin-top:0;">Path &amp; energy transfer (the journey)</h3>
+      <p style="margin:0 0 8px;">A process tells you <strong>how you get there</strong>. Heat \(Q\) and work \(W\) depend on the path, while \(\Delta U\) depends only on the endpoints:</p>
+      \[\Delta U = Q - W\]
+      <p style="margin:0;color:var(--ink-muted);font-size:14.5px;">Here \(W\) is the <strong>work done by the gas</strong>.</p>
+    </div>
+  </div>
+
+  <p style="margin:10px 0;"><strong>Quasi-static process:</strong> a succession of nearly equilibrium states produced by making pressure and temperature differences infinitesimally small so the system adjusts after each tiny change. Only a quasi-static path can be plotted as a well-defined curve on a \(P\)–\(V\) graph. <em>Slow alone does not guarantee reversibility</em> if friction or another dissipative effect is present.</p>
+
+  <div class="pww-box">
+    <span class="pww-tag">Predict · Check your intuition</span>
+    <p class="pww-q">Two quasi-static paths start at the same equilibrium state \((P_1, V_1, T_1)\) and finish at the same equilibrium state \((P_2, V_2, T_2)\). Must their heat \(Q\) and work \(W\) be equal?</p>
+    <div class="pred-options">
+      <button type="button" class="pred-opt" data-correct="false">Yes — identical initial and final states fix \(P, V, T\), so \(Q\) and \(W\) must both match.</button>
+      <button type="button" class="pred-opt" data-correct="true" data-trigger="#p2-btn-all">No — only \(\Delta U\) must match; different under-curve areas give different \(W\), so \(Q = \Delta U + W\) differs too.</button>
+      <button type="button" class="pred-opt" data-correct="false">Work \(W\) must be equal, while heat \(Q\) can differ.</button>
+    </div>
+    <div class="why-box">
+      <span class="pww-tag" style="background:#dcfce7;color:#14532d;">Why</span>
+      <p style="margin:6px 0 0;"><strong>No.</strong> Internal energy \(U\) is a state function, so \(\Delta U = U_2 - U_1\) is identical for every path connecting the same endpoints (\(+450\,\text{J}\) in the graph above). However, \(W = \int_{V_1}^{V_2} P\,dV\) equals the area under the specific \(P\)–\(V\) curve — Path A sweeps \(1200\,\text{J}\) while Path B sweeps \(600\,\text{J}\). By the first law, \(Q = \Delta U + W\) must also differ (\(1650\,\text{J}\) vs \(1050\,\text{J}\)).</p>
+    </div>
+  </div>
+
+  <div class="board-box">
+    <div class="board-title">Board derivation · Where mechanical work comes from</div>
+    <p style="margin:0 0 6px;">When gas at equilibrium pressure \(P\) pushes a piston of area \(A\) through an infinitesimal displacement \(dx\):</p>
+    \[\begin{aligned}
+    dW &= F\,dx \\[5pt]
+       &= PA\,dx \\[5pt]
+       &= P\,dV \\[8pt]
+    W  &= \int_{V_1}^{V_2} P\,dV
+    \end{aligned}\]
+    <p style="margin:6px 0 0;font-size:14px;color:#78350f;"><strong>Boundary rule:</strong> This integral uses the gas's equilibrium pressure along a quasi-static path. For fast non-equilibrium piston motion, use the external pressure at the moving boundary instead — do not assume the same \(P(V)\) curve exists.</p>
+  </div>
+
+  <script>
+  (function () {
+    var canvas = document.getElementById("p2-canvas");
+    var slider = document.getElementById("p2-vol-slider");
+    var badgeEl = document.getElementById("p2-badge");
+    var volReadout = document.getElementById("p2-vol-readout");
+    var mDu = document.getElementById("p2-m-du");
+    var mW = document.getElementById("p2-m-w");
+    var mQ = document.getElementById("p2-m-q");
+    if (!canvas || !slider) return;
+
+    var activePath = "A";
+    var currentV = 6.0;
+    // Monatomic ideal gas (n = 1 mol): State 1 (2.0 L, 300 kPa), State 2 (6.0 L, 150 kPa)
+    // dU = 1.5 * (P2*V2 - P1*V1) = 1.5 * (900 - 600) = +450 J
+    var V1 = 2.0, V2 = 6.0, P1 = 300, P2 = 150, dU = 450;
+
+    function sweptWork(path, v) {
+      var dv = Math.max(0, Math.min(V2 - V1, v - V1));
+      if (path === "A") return P1 * dv;
+      if (path === "B") return P2 * dv;
+      // Linear path C: P(V) = P1 - ((P1 - P2)/(V2 - V1))*(V - V1)
+      var pAtV = P1 - ((P1 - P2) / (V2 - V1)) * dv;
+      return 0.5 * (P1 + pAtV) * dv;
+    }
+
+    function updateMetrics() {
+      TP.setHTML(volReadout, "\\(V = " + currentV.toFixed(1) + "\\,\\text{L}\\)");
+      if (activePath === "ALL") {
+        TP.setHTML(badgeEl, "Compare · Path A vs Path B");
+        TP.setHTML(mDu, "\\(+450\,\text{J}\\) (both)");
+        TP.setHTML(mW, "\\(W_A = 1200\\,\\text{J},\\; W_B = 600\\,\\text{J}\\)");
+        TP.setHTML(mQ, "\\(Q_A = 1650\\,\\text{J},\\; Q_B = 1050\\,\\text{J}\\)");
+      } else {
+        var names = { A: "Path A · Upper route", B: "Path B · Lower route", C: "Path C · Straight line" };
+        TP.setHTML(badgeEl, names[activePath]);
+        var wVal = Math.round(sweptWork(activePath, currentV));
+        var isFull = currentV >= V2 - 0.01;
+        TP.setHTML(mDu, "\\(+450\\,\\text{J}\\) (endpoints)");
+        TP.setHTML(mW, (isFull ? "\\(+" : "Swept: \\(+") + wVal + "\\,\\text{J}\\)");
+        if (isFull) {
+          TP.setHTML(mQ, "\\(+" + (dU + wVal) + "\\,\\text{J}\\)");
+        } else {
+          TP.setHTML(mQ, "Slide to \\(V_2\\) for total \\(Q\\)");
+        }
+      }
+    }
+
+    function draw() {
+      var view = TP.setupCanvas(canvas, 0.54);
+      var ctx = view.ctx, w = view.w, h = view.h;
+      ctx.clearRect(0, 0, w, h);
+
+      var gx0 = 52, gx1 = w - 22, gy0 = 22, gy1 = h - 34;
+      var gw = gx1 - gx0, gh = gy1 - gy0;
+
+      function mapX(v) { return gx0 + (v / 7.0) * gw; }
+      function mapY(p) { return gy1 - (p / 360) * gh; }
+
+      // Light horizontal gridlines
+      ctx.strokeStyle = "#f1f5f9";
+      ctx.lineWidth = 1;
+      [100, 150, 200, 300].forEach(function (pv) {
+        var yy = mapY(pv);
+        ctx.beginPath();
+        ctx.moveTo(gx0, yy);
+        ctx.lineTo(gx1, yy);
+        ctx.stroke();
+      });
+
+      // Axes
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(gx0, gy0);
+      ctx.lineTo(gx0, gy1);
+      ctx.lineTo(gx1, gy1);
+      ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("P (kPa)", gx0 - 6, gy0 + 6);
+      ctx.fillText("300", gx0 - 6, mapY(300) + 4);
+      ctx.fillText("150", gx0 - 6, mapY(150) + 4);
+
+      ctx.textAlign = "center";
+      ctx.fillText("V (L)", gx1 - 6, gy1 + 22);
+      ctx.fillText("2.0", mapX(2.0), gy1 + 16);
+      ctx.fillText("6.0", mapX(6.0), gy1 + 16);
+
+      var x1 = mapX(V1), y1 = mapY(P1);
+      var x2 = mapX(V2), y2 = mapY(P2);
+      var xCur = mapX(currentV);
+
+      if (activePath === "ALL") {
+        // Fill Path A (light blue) and Path B (light green)
+        ctx.fillStyle = "rgba(2, 132, 199, 0.14)";
+        ctx.fillRect(x1, y1, x2 - x1, gy1 - y1);
+
+        ctx.fillStyle = "rgba(22, 163, 74, 0.22)";
+        ctx.fillRect(x1, y2, x2 - x1, gy1 - y2);
+
+        // Path A line
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Path B line
+        ctx.strokeStyle = "#16a34a";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, y2);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#0369a1";
+        ctx.font = "700 11px sans-serif";
+        ctx.fillText("Path A (W = 1200 J)", (x1 + x2) / 2, y1 - 8);
+        ctx.fillStyle = "#15803d";
+        ctx.fillText("Path B (W = 600 J)", (x1 + x2) / 2, y2 + 15);
+      } else {
+        var color = activePath === "A" ? "#0284c7" : (activePath === "B" ? "#16a34a" : "#7c3aed");
+        var fillCol = activePath === "A" ? "rgba(2,132,199,0.18)" : (activePath === "B" ? "rgba(22,163,74,0.18)" : "rgba(124,58,237,0.18)");
+
+        // Shaded swept area from V1 to currentV
+        ctx.fillStyle = fillCol;
+        ctx.beginPath();
+        ctx.moveTo(x1, gy1);
+        if (activePath === "A") {
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(xCur, y1);
+          ctx.lineTo(xCur, gy1);
+        } else if (activePath === "B") {
+          ctx.lineTo(x1, y2);
+          ctx.lineTo(xCur, y2);
+          ctx.lineTo(xCur, gy1);
+        } else {
+          var pCur = P1 - ((P1 - P2) / (V2 - V1)) * (currentV - V1);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(xCur, mapY(pCur));
+          ctx.lineTo(xCur, gy1);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Thin vertical strip dW = P dV at leading edge
+        if (currentV > V1 + 0.15) {
+          var stripW = Math.min(10, (xCur - x1) * 0.14);
+          var topY = activePath === "A" ? y1 : (activePath === "B" ? y2 : mapY(P1 - ((P1 - P2) / (V2 - V1)) * (currentV - V1)));
+          ctx.fillStyle = "rgba(234, 88, 12, 0.35)";
+          ctx.fillRect(xCur - stripW, topY, stripW, gy1 - topY);
+          ctx.fillStyle = "#c2410c";
+          ctx.font = "700 10px sans-serif";
+          ctx.fillText("dW = P dV", Math.min(gx1 - 24, xCur + 22), (topY + gy1) / 2);
+        }
+
+        // Full path stroke
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        if (activePath === "A") {
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y1);
+          ctx.lineTo(x2, y2);
+        } else if (activePath === "B") {
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x1, y2);
+          ctx.lineTo(x2, y2);
+        } else {
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+        }
+        ctx.stroke();
+      }
+
+      // Dashed guide lines to axes
+      ctx.strokeStyle = "#94a3b8";
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1); ctx.lineTo(x1, gy1);
+      ctx.moveTo(x2, y2); ctx.lineTo(x2, gy1);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // State 1 & State 2 points
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(x1, y1, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "left";
+      ctx.fillText("State 1 (P₁, V₁)", x1 + 7, y1 - 6);
+
+      ctx.beginPath(); ctx.arc(x2, y2, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "right";
+      ctx.fillText("State 2 (P₂, V₂)", x2 - 7, y2 - 7);
+    }
+
+    document.querySelectorAll("#part-2 [data-p2path]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activePath = btn.dataset.p2path;
+        document.querySelectorAll("#part-2 [data-p2path]").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.p2path === activePath);
+        });
+        updateMetrics();
+        draw();
+      });
+    });
+
+    TP.bindSlider(slider, function (val) {
+      currentV = val;
+      updateMetrics();
+      draw();
+    });
+
+    window.addEventListener("resize", draw);
+    setTimeout(draw, 40);
+  })();
+  </script>
+</section>
+<section id="part-3" class="sec-card">
+  <span id="pv-lab"></span>
+  <div class="eyebrow">03 · The interactive lab · \(P\)–\(V\) simulator</div>
+  <h2>One starting point. Four different paths.</h2>
+  <p class="lead">Idealised one-mole monatomic ideal gas. At the common starting state, \(T_1 = 300\,\mathrm{K}\) and \(V_1 = 20\,\mathrm{L}\). Select the process, then change the end-state factor. Read \(W, Q, \Delta U\) using the first law.</p>
+
+  <div class="stage-wrap">
+    <div class="stage-head">
+      <span>Compare on the same \(P\)–\(V\) axes · Calculated from gas laws</span>
+      <span class="stage-badge" id="p3-badge">Isothermal · \(T = \text{constant}\)</span>
+    </div>
+
+    <canvas id="p3-canvas" class="sim-canvas" aria-label="Interactive P-V diagram comparing isothermal, adiabatic, isobaric, and isochoric paths from a common state"></canvas>
+
+    <div class="ctrl-bar" role="group" aria-label="Select thermodynamic process">
+      <button type="button" class="pill-btn active" data-proc="isoT" id="p3-proc-isoT">Isothermal</button>
+      <button type="button" class="pill-btn" data-proc="adiQ" id="p3-proc-adiQ">Adiabatic</button>
+      <button type="button" class="pill-btn" data-proc="isoP" id="p3-proc-isoP">Isobaric</button>
+      <button type="button" class="pill-btn" data-proc="isoV" id="p3-proc-isoV">Isochoric</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-top">
+        <span id="p3-factor-label">End-state factor (\(V_2 / V_1\))</span>
+        <span id="p3-factor-val">\(1.50\times\)</span>
+      </div>
+      <input type="range" id="p3-factor-slider" min="0.50" max="2.00" step="0.05" value="1.50" aria-label="End-state factor slider" />
+      <div class="ctrl-bar" style="margin-top:4px;" role="group" aria-label="Quick end-state factor presets">
+        <button type="button" class="pill-btn active" data-preset="1.50">\(1.50\times\) (Expand)</button>
+        <button type="button" class="pill-btn" data-preset="0.60">\(0.60\times\) (Compress)</button>
+        <button type="button" class="pill-btn" data-preset="1.80">\(1.80\times\) (Wide expand)</button>
+      </div>
+    </div>
+
+    <div id="p3-note" style="margin-top:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--iso-t);border-radius:10px;font-size:14px;">
+      <strong>Keep this in mind:</strong> Temperature stays at \(300\,\mathrm{K}\). During expansion, heat enters to replace the energy spent on work.
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile">
+        <div class="metric-lbl">End pressure \(P_2\)</div>
+        <div class="metric-val" id="p3-m-p2">\(83.1\,\mathrm{kPa}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">End temperature \(T_2\)</div>
+        <div class="metric-val" id="p3-m-t2">\(300\,\mathrm{K}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">End volume \(V_2\)</div>
+        <div class="metric-val" id="p3-m-v2">\(30.0\,\mathrm{L}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Work by gas \(W\)</div>
+        <div class="metric-val" id="p3-m-w">\(+1011\,\mathrm{J}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Internal energy \(\Delta U\)</div>
+        <div class="metric-val" id="p3-m-du">\(0\,\mathrm{J}\)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Heat into gas \(Q\)</div>
+        <div class="metric-val" id="p3-m-q">\(+1011\,\mathrm{J}\)</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin:10px 0 14px;font-size:13.5px;color:var(--ink-muted);"><strong>Model:</strong> \(n = 1\,\mathrm{mol}\), \(C_V = \tfrac{3}{2}R\), \(\gamma = \tfrac{5}{3}\), ideal-gas reversible/quasi-static paths starting at \(P_1 = 124.7\,\mathrm{kPa}\), \(V_1 = 20\,\mathrm{L}\), \(T_1 = 300\,\mathrm{K}\). The end-state factor means \(V_2 / V_1\) except at fixed volume, where it means \(T_2 / T_1\). Positive heat enters the gas; positive work is done by the gas. Graph axes are held fixed for comparison.</p>
+
+  <button type="button" id="p3-trigger-adi-150" style="display:none;" aria-hidden="true"></button>
+
+  <div class="pww-box">
+    <span class="pww-tag">Predict · Compare slopes</span>
+    <p class="pww-q">Expand both gases from \(20\,\mathrm{L}\) to \(30\,\mathrm{L}\) (factor \(1.50\times\)). Which curve falls faster in pressure?</p>
+    <div class="pred-options">
+      <button type="button" class="pred-opt" data-correct="false" data-trigger="#p3-trigger-adi-150">Isothermal — keeping \(T\) fixed forces pressure to drop faster.</button>
+      <button type="button" class="pred-opt" data-correct="true" data-trigger="#p3-trigger-adi-150">Adiabatic — the gas supplies work from its own internal energy, cools down, and pressure falls faster.</button>
+      <button type="button" class="pred-opt" data-correct="false" data-trigger="#p3-trigger-adi-150">Both fall along the exact same \(P\)–\(V\) curve because \(\Delta V = 10\,\mathrm{L}\) for both.</button>
+    </div>
+    <div class="why-box">
+      <span class="pww-tag" style="background:#dcfce7;color:#14532d;">Why</span>
+      <p style="margin:6px 0 0;"><strong>Adiabatic.</strong> Because \(Q = 0\), the gas pays for its expansion work out of its own internal energy (\(\Delta U = -W = -886\,\mathrm{J}\)), cooling from \(300\,\mathrm{K}\) to \(229\,\mathrm{K}\). That drop in temperature makes pressure fall faster (\(124.7\,\mathrm{kPa} \to 63.5\,\mathrm{kPa}\)). The isothermal gas absorbs compensating heat (\(Q = +1011\,\mathrm{J}\)) to stay at \(300\,\mathrm{K}\), so its pressure falls more gently (\(124.7\,\mathrm{kPa} \to 83.1\,\mathrm{kPa}\)).</p>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var canvas = document.getElementById("p3-canvas");
+    var slider = document.getElementById("p3-factor-slider");
+    var badgeEl = document.getElementById("p3-badge");
+    var factorLabelEl = document.getElementById("p3-factor-label");
+    var factorValEl = document.getElementById("p3-factor-val");
+    var noteEl = document.getElementById("p3-note");
+    var mP2 = document.getElementById("p3-m-p2");
+    var mT2 = document.getElementById("p3-m-t2");
+    var mV2 = document.getElementById("p3-m-v2");
+    var mW = document.getElementById("p3-m-w");
+    var mDU = document.getElementById("p3-m-du");
+    var mQ = document.getElementById("p3-m-q");
+    if (!canvas || !slider) return;
+
+    var R = 8.314;
+    var T1 = 300;
+    var V1 = 20; // L
+    var P1 = (1 * R * T1) / 0.020 / 1000; // 124.71 kPa
+    var gamma = 5 / 3;
+    var proc = "isoT";
+    var factor = 1.50;
+
+    var meta = {
+      isoT: {
+        badge: "Isothermal · \\(T = \\text{constant}\\)",
+        color: "#0284c7",
+        fill: "rgba(2, 132, 199, 0.14)",
+        note: "<strong>Keep this in mind:</strong> Temperature stays at \\(300\\,\\mathrm{K}\\) (\\(\\Delta U = 0\\)). During expansion, heat enters (\\(Q = W > 0\\)) to replace the energy spent on work."
+      },
+      adiQ: {
+        badge: "Adiabatic · \\(Q = 0\\)",
+        color: "#ea580c",
+        fill: "rgba(234, 88, 12, 0.14)",
+        note: "<strong>Keep this in mind:</strong> No heat crosses the insulated wall (\\(Q = 0\\)). Expansion spends internal energy (\\(\\Delta U = -W\\)), cooling the gas and dropping pressure steeply."
+      },
+      isoP: {
+        badge: "Isobaric · \\(P = \\text{constant}\\)",
+        color: "#16a34a",
+        fill: "rgba(22, 163, 74, 0.14)",
+        note: "<strong>Keep this in mind:</strong> Pressure stays fixed at \\(124.7\\,\\mathrm{kPa}\\). Heat added both raises internal energy (\\(\\Delta U\\)) and pushes the loaded piston (\\(W = P_1\\Delta V\\))."
+      },
+      isoV: {
+        badge: "Isochoric · \\(V = \\text{constant}\\)",
+        color: "#7c3aed",
+        fill: "rgba(124, 58, 237, 0.14)",
+        note: "<strong>Keep this in mind:</strong> Volume is locked at \\(20\\,\\mathrm{L}\\) (\\(W = 0\\)). Every joule of heat changes internal energy (\\(Q = \\Delta U\\)), moving vertically on the \\(P\\)–\\(V\\) plot."
+      }
+    };
+
+    function compute(pType, f) {
+      var P2, T2, V2, W, dU, Q;
+      if (pType === "isoT") {
+        V2 = f * V1;
+        T2 = T1;
+        P2 = P1 / f;
+        W = R * T1 * Math.log(f);
+        dU = 0;
+        Q = W;
+      } else if (pType === "adiQ") {
+        V2 = f * V1;
+        T2 = T1 * Math.pow(f, 1 - gamma);
+        P2 = P1 * Math.pow(f, -gamma);
+        W = 1.5 * R * (T1 - T2);
+        dU = -W;
+        Q = 0;
+      } else if (pType === "isoP") {
+        V2 = f * V1;
+        P2 = P1;
+        T2 = f * T1;
+        W = R * T1 * (f - 1);
+        dU = 1.5 * R * (T2 - T1);
+        Q = dU + W;
+      } else {
+        V2 = V1;
+        T2 = f * T1;
+        P2 = f * P1;
+        W = 0;
+        dU = 1.5 * R * (T2 - T1);
+        Q = dU;
+      }
+      return { P2: P2, T2: T2, V2: V2, W: W, dU: dU, Q: Q };
+    }
+
+    function fmtJ(val) {
+      var r = Math.round(val);
+      if (r === 0) return "\\(0\\,\\mathrm{J}\\)";
+      return (r > 0 ? "\\(+" : "\\(") + r + "\\,\\mathrm{J}\\)";
+    }
+
+    function updateUI() {
+      var info = meta[proc];
+      var res = compute(proc, factor);
+
+      TP.setHTML(badgeEl, info.badge);
+      TP.setHTML(factorLabelEl, proc === "isoV" ? "End-state factor (\\(T_2 / T_1\\))" : "End-state factor (\\(V_2 / V_1\\))");
+      TP.setHTML(factorValEl, "\\(" + factor.toFixed(2) + "\\times\\)");
+      noteEl.style.borderLeftColor = info.color;
+      TP.setHTML(noteEl, info.note);
+
+      TP.setHTML(mP2, "\\(" + res.P2.toFixed(1) + "\\,\\mathrm{kPa}\\)");
+      TP.setHTML(mT2, "\\(" + Math.round(res.T2) + "\\,\\mathrm{K}\\)");
+      TP.setHTML(mV2, "\\(" + res.V2.toFixed(1) + "\\,\\mathrm{L}\\)");
+      TP.setHTML(mW, fmtJ(res.W));
+      TP.setHTML(mDU, fmtJ(res.dU));
+      TP.setHTML(mQ, fmtJ(res.Q));
+
+      document.querySelectorAll("#part-3 [data-proc]").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.proc === proc);
+      });
+      document.querySelectorAll("#part-3 [data-preset]").forEach(function (b) {
+        b.classList.toggle("active", Math.abs(parseFloat(b.dataset.preset) - factor) < 0.005);
+      });
+
+      draw(res);
+    }
+
+    function draw(res) {
+      var view = TP.setupCanvas(canvas, 0.58);
+      var ctx = view.ctx, w = view.w, h = view.h;
+      ctx.clearRect(0, 0, w, h);
+
+      var gx0 = 54, gx1 = w - 20, gy0 = 20, gy1 = h - 34;
+      var gw = gx1 - gx0, gh = gy1 - gy0;
+      var vMax = 44, pMax = 420;
+
+      function mapX(v) { return gx0 + (v / vMax) * gw; }
+      function mapY(p) { return gy1 - (p / pMax) * gh; }
+
+      // Grid lines
+      ctx.strokeStyle = "#f1f5f9";
+      ctx.lineWidth = 1;
+      [100, 200, 300, 400].forEach(function (pv) {
+        var yy = mapY(pv);
+        ctx.beginPath(); ctx.moveTo(gx0, yy); ctx.lineTo(gx1, yy); ctx.stroke();
+      });
+      [10, 20, 30, 40].forEach(function (vv) {
+        var xx = mapX(vv);
+        ctx.beginPath(); ctx.moveTo(xx, gy0); ctx.lineTo(xx, gy1); ctx.stroke();
+      });
+
+      // Axes
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(gx0, gy0);
+      ctx.lineTo(gx0, gy1);
+      ctx.lineTo(gx1, gy1);
+      ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("P (kPa)", gx0 - 6, gy0 + 8);
+      [100, 200, 300, 400].forEach(function (pv) {
+        ctx.fillText(String(pv), gx0 - 6, mapY(pv) + 4);
+      });
+
+      ctx.textAlign = "center";
+      ctx.fillText("V (L)", gx1 - 6, gy1 + 23);
+      [10, 20, 30, 40].forEach(function (vv) {
+        ctx.fillText(String(vv), mapX(vv), gy1 + 15);
+      });
+
+      // Faint background guide curves for all 4 processes across full range (10 L to 40 L)
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.2;
+
+      // Isobaric guide
+      ctx.strokeStyle = "rgba(22, 163, 74, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(mapX(10), mapY(P1));
+      ctx.lineTo(mapX(40), mapY(P1));
+      ctx.stroke();
+
+      // Isochoric guide
+      ctx.strokeStyle = "rgba(124, 58, 237, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(mapX(V1), mapY(50));
+      ctx.lineTo(mapX(V1), mapY(390));
+      ctx.stroke();
+
+      // Isothermal guide
+      ctx.strokeStyle = "rgba(2, 132, 199, 0.35)";
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++) {
+        var vv = 10 + (i / 40) * 30;
+        var pp = P1 * (V1 / vv);
+        if (i === 0) ctx.moveTo(mapX(vv), mapY(pp)); else ctx.lineTo(mapX(vv), mapY(pp));
+      }
+      ctx.stroke();
+
+      // Adiabatic guide
+      ctx.strokeStyle = "rgba(234, 88, 12, 0.35)";
+      ctx.beginPath();
+      for (var j = 0; j <= 40; j++) {
+        var vv2 = 10 + (j / 40) * 30;
+        var pp2 = P1 * Math.pow(V1 / vv2, gamma);
+        if (j === 0) ctx.moveTo(mapX(vv2), mapY(pp2)); else ctx.lineTo(mapX(vv2), mapY(pp2));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Shaded work area under active path (when V2 != V1)
+      if (proc !== "isoV" && Math.abs(res.V2 - V1) > 0.05) {
+        ctx.fillStyle = meta[proc].fill;
+        ctx.beginPath();
+        ctx.moveTo(mapX(V1), gy1);
+        var steps = 36;
+        for (var s = 0; s <= steps; s++) {
+          var vStep = V1 + (s / steps) * (res.V2 - V1);
+          var pStep = proc === "isoP" ? P1 : (proc === "isoT" ? P1 * (V1 / vStep) : P1 * Math.pow(V1 / vStep, gamma));
+          ctx.lineTo(mapX(vStep), mapY(pStep));
+        }
+        ctx.lineTo(mapX(res.V2), gy1);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Active path bold stroke
+      ctx.strokeStyle = meta[proc].color;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      if (proc === "isoV") {
+        ctx.moveTo(mapX(V1), mapY(P1));
+        ctx.lineTo(mapX(V1), mapY(res.P2));
+      } else {
+        var segs = 36;
+        for (var k = 0; k <= segs; k++) {
+          var vk = V1 + (k / segs) * (res.V2 - V1);
+          var pk = proc === "isoP" ? P1 : (proc === "isoT" ? P1 * (V1 / vk) : P1 * Math.pow(V1 / vk, gamma));
+          if (k === 0) ctx.moveTo(mapX(vk), mapY(pk)); else ctx.lineTo(mapX(vk), mapY(pk));
+        }
+      }
+      ctx.stroke();
+
+      // Guide curve labels on right
+      ctx.font = "600 10px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#15803d"; ctx.fillText("Isobar", mapX(40) + 3, mapY(P1) + 3);
+      ctx.fillStyle = "#0369a1"; ctx.fillText("Isotherm", mapX(34), mapY(P1 * (V1 / 34)) - 6);
+      ctx.fillStyle = "#c2410c"; ctx.fillText("Adiabat", mapX(33), mapY(P1 * Math.pow(V1 / 33, gamma)) + 12);
+      ctx.fillStyle = "#6d28d9"; ctx.fillText("Isochore", mapX(V1) + 5, mapY(365));
+
+      // Start and End points
+      var sx = mapX(V1), sy = mapY(P1);
+      var ex = mapX(res.V2), ey = mapY(res.P2);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "right";
+      ctx.fillText("Start (20 L, 300 K)", sx - 7, sy - 6);
+
+      ctx.fillStyle = meta[proc].color;
+      ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = ex > gx1 - 65 ? "right" : "left";
+      ctx.fillText("End (" + res.V2.toFixed(0) + " L, " + Math.round(res.T2) + " K)", ex + (ex > gx1 - 65 ? -8 : 8), ey - 7);
+    }
+
+    document.querySelectorAll("#part-3 [data-proc]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        proc = btn.dataset.proc;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll("#part-3 [data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        factor = parseFloat(btn.dataset.preset);
+        slider.value = factor.toFixed(2);
+        updateUI();
+      });
+    });
+
+    document.getElementById("p3-trigger-adi-150").addEventListener("click", function () {
+      proc = "adiQ";
+      factor = 1.50;
+      slider.value = "1.50";
+      updateUI();
+    });
+
+    TP.bindSlider(slider, function (val) {
+      factor = val;
+      updateUI();
+    });
+
+    window.addEventListener("resize", function () { draw(compute(proc, factor)); });
+  })();
+  </script>
+</section>
+<section id="part-4" class="sec-card">
+  <span id="processes"></span>
+  <div class="eyebrow">04 · The four standard idealised processes</div>
+  <h2>What stays fixed changes everything</h2>
+  <p class="lead">Inspect each cylinder boundary first: what can cross the walls (heat or piston motion) determines which variable stays constant and what path appears on the \(P\)–\(V\) plane.</p>
+
+  <div class="stage-wrap">
+    <div class="stage-head">
+      <span>1 · Watch · Boundary rules for the four processes</span>
+      <span class="stage-badge" id="p4-setup-badge">Isothermal · Diathermal base + slow load</span>
+    </div>
+    <canvas id="p4-setup-canvas" class="sim-canvas" aria-label="Animated cylinder and P-V schematic for the four thermodynamic processes"></canvas>
+    <div class="ctrl-bar" role="group" aria-label="Choose standard process boundary">
+      <button type="button" class="pill-btn active" data-proc="isoT">01 Isothermal</button>
+      <button type="button" class="pill-btn" data-proc="adiQ">02 Adiabatic</button>
+      <button type="button" class="pill-btn" data-proc="isoV">03 Isochoric</button>
+      <button type="button" class="pill-btn" data-proc="isoP">04 Isobaric</button>
+    </div>
+  </div>
+
+  <div class="proc-grid">
+    <div class="proc-card" data-proc="isoT">
+      <div class="eyebrow" style="color:var(--iso-t);">01 · Heat exchange permitted</div>
+      <h3 style="margin-top:2px;">Isothermal · \(T = \text{constant}\)</h3>
+      <p style="margin:6px 0;">Very slow expansion with a thermal reservoir keeping the gas at the same temperature. Boyle's law applies to a fixed amount of ideal gas.</p>
+      \[P_1V_1 = P_2V_2\]
+      \[\begin{aligned}
+      \Delta U &= nC_V\Delta T \\[5pt]
+               &= 0 \\[7pt]
+      Q        &= W
+      \end{aligned}\]
+      <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">For expansion: \(W &gt; 0\), \(Q &gt; 0\).</p>
+    </div>
+
+    <div class="proc-card" data-proc="adiQ">
+      <div class="eyebrow" style="color:var(--adi-q);">02 · Heat-insulated boundary</div>
+      <h3 style="margin-top:2px;">Adiabatic · \(Q = 0\)</h3>
+      <p style="margin:6px 0;">No heat enters or leaves. Expansion costs internal energy; the gas cools. For a reversible ideal-gas adiabatic path:</p>
+      \[\begin{aligned}
+      PV^\gamma &= \text{constant} \\[5pt]
+      \gamma    &= \frac{C_P}{C_V} &gt; 1
+      \end{aligned}\]
+      \[\begin{aligned}
+      \Delta U &= -W \\[5pt]
+      T_2      &= T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}
+      \end{aligned}\]
+      <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">For expansion: \(W &gt; 0\), \(\Delta U &lt; 0\), \(T_2 &lt; T_1\).</p>
+    </div>
+
+    <div class="proc-card" data-proc="isoV">
+      <div class="eyebrow" style="color:var(--iso-v);">03 · Rigid container</div>
+      <h3 style="margin-top:2px;">Isochoric · \(V = \text{constant}\)</h3>
+      <p style="margin:6px 0;">Volume cannot change: no boundary displacement and therefore no \(P\,dV\) work.</p>
+      \[\begin{aligned}
+      W &= \int P\,dV \\[5pt]
+        &= 0 \\[7pt]
+      Q &= \Delta U \\[5pt]
+        &= nC_V(T_2 - T_1)
+      \end{aligned}\]
+      <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">Heat raises (or lowers) the gas temperature at fixed volume. The \(P\)–\(V\) line is vertical.</p>
+    </div>
+
+    <div class="proc-card" data-proc="isoP">
+      <div class="eyebrow" style="color:var(--iso-p);">04 · Freely moving loaded piston</div>
+      <h3 style="margin-top:2px;">Isobaric · \(P = \text{constant}\)</h3>
+      <p style="margin:6px 0;">As the gas heats, the piston moves so pressure stays fixed. Heat both raises internal energy and moves the piston.</p>
+      \[\begin{aligned}
+      W &= P(V_2 - V_1) \\[5pt]
+        &= nR(T_2 - T_1) \\[7pt]
+      Q &= nC_P(T_2 - T_1)
+      \end{aligned}\]
+      <p style="margin:6px 0 0;font-size:14px;color:var(--ink-muted);">The \(P\)–\(V\) line is horizontal. \(C_P &gt; C_V\) for an ideal gas.</p>
+    </div>
+  </div>
+
+  <div class="pww-box">
+    <span class="pww-tag">Predict · Real-world check</span>
+    <p class="pww-q">You pump a bicycle tyre quickly. The barrel and air feel warmer. Is this because heat flowed into the gas from outside?</p>
+    <div class="pred-options">
+      <button type="button" class="pred-opt" data-correct="false">Yes — friction only heats the metal, while outside room air conducts heat into the compressed gas.</button>
+      <button type="button" class="pred-opt" data-correct="true">Not necessarily — rapid compression approximates an adiabatic stroke (\(Q \approx 0\)), where work done on the gas raises \(U\) and \(T\).</button>
+      <button type="button" class="pred-opt" data-correct="false">No — compressing an ideal gas keeps \(T\) constant by Boyle's law.</button>
+    </div>
+    <div class="why-box">
+      <span class="pww-tag" style="background:#dcfce7;color:#14532d;">Why</span>
+      <p style="margin:6px 0 0;"><strong>Not necessarily.</strong> Rapid compression leaves little time for heat exchange, so it approximates an adiabatic process (\(Q \approx 0\)). Mechanical work is done <em>on</em> the gas (\(W &lt; 0\)), raising internal energy \(\Delta U = -W &gt; 0\) and temperature \(T\) even with negligible heat input. (A real pump is not perfectly adiabatic or quasi-static.)</p>
+    </div>
+  </div>
+
+  <div class="board-box">
+    <div class="board-title">Board derivation · Isothermal work (NCERT Eq. 11.12)</div>
+    <p style="margin:0 0 6px;">Use the ideal-gas equation \(P = nRT/V\) at every intermediate equilibrium state with \(T\) constant:</p>
+    \[\begin{aligned}
+    W &= \int_{V_1}^{V_2} P\,dV \\[6pt]
+      &= \int_{V_1}^{V_2} \frac{nRT}{V}\,dV \\[6pt]
+      &= nRT \int_{V_1}^{V_2} \frac{dV}{V} \\[6pt]
+      &= \boxed{nRT \ln\!\left(\frac{V_2}{V_1}\right)}
+    \end{aligned}\]
+  </div>
+
+  <div class="board-box">
+    <div class="board-title">Board derivation · Adiabatic work (NCERT Eqs. 11.13–11.16)</div>
+    <p style="margin:0 0 6px;">NCERT states \(PV^\gamma = K\) without deriving it. Integrate that relation for a reversible ideal-gas adiabat (using \(K = P_1V_1^\gamma = P_2V_2^\gamma\)):</p>
+    \[\begin{aligned}
+    W &= \int_{V_1}^{V_2} P\,dV \\[6pt]
+      &= K \int_{V_1}^{V_2} V^{-\gamma}\,dV \\[6pt]
+      &= \frac{K}{1 - \gamma}\left[V^{1-\gamma}\right]_{V_1}^{V_2} \\[6pt]
+      &= \frac{P_1V_1 - P_2V_2}{\gamma - 1} \\[6pt]
+      &= \boxed{\frac{nR(T_1 - T_2)}{\gamma - 1}} \\[6pt]
+      &= nC_V(T_1 - T_2)
+    \end{aligned}\]
+  </div>
+
+  <div class="callout-trap">
+    <strong>NEET / JEE trap:</strong> Adiabatic does <em>not</em> mean constant temperature (\(Q = 0\), \(T\) changes); isothermal does <em>not</em> mean zero heat flow (\(\Delta T = 0\), \(Q = W\)). Also, \(PV^\gamma = \text{constant}\) is not a general rule for every adiabatic change — use it only for the ideal-gas reversible/quasi-static case.
+  </div>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:22px 0;" />
+
+  <span id="cycles"></span>
+  <div class="eyebrow">05 · Closed paths and energy</div>
+  <h2>In a full cycle, the gas returns home</h2>
+  <p class="lead">Compare the top expansion leg with the bottom compression leg on the \(P\)–\(V\) plane: whichever leg sits at higher pressure dominates the net work.</p>
+
+  <div class="stage-wrap">
+    <div class="stage-head">
+      <span>1 · Watch · Enclosed loop area &amp; net work sign</span>
+      <span class="stage-badge" id="p4-cyc-badge">Clockwise · \(W_{\text{net}} &gt; 0\)</span>
+    </div>
+    <canvas id="p4-cycle-canvas" class="sim-canvas" aria-label="Interactive P-V loop showing clockwise positive net work versus anticlockwise negative net work"></canvas>
+    <div class="ctrl-bar" role="group" aria-label="Cycle orientation">
+      <button type="button" class="pill-btn active" id="p4-cyc-cw" data-dir="cw">Clockwise loop (\(A \to B \to C \to D \to A\))</button>
+      <button type="button" class="pill-btn" id="p4-cyc-ccw" data-dir="ccw">Anticlockwise loop (\(A \to D \to C \to B \to A\))</button>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-tile">
+        <div class="metric-lbl">Cycle \(\Delta U_{\text{cycle}}\)</div>
+        <div class="metric-val">\(0\,\mathrm{J}\) (state function)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Net work \(W_{\text{net}} = \oint P\,dV\)</div>
+        <div class="metric-val" id="p4-cyc-w">\(+600\,\mathrm{J}\) (by gas)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-lbl">Net heat \(Q_{\text{net}}\)</div>
+        <div class="metric-val" id="p4-cyc-q">\(+600\,\mathrm{J}\) (absorbed)</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin:10px 0;">Internal energy \(U\) is a state function. Once the final state matches the initial state, the net change \(\Delta U_{\text{cycle}}\) is zero, although the gas exchanges net heat and performs net work around the loop:</p>
+
+  <div class="proc-grid">
+    <div class="proc-card" data-proc="isoP">
+      <h3 style="margin-top:0;">A clockwise loop</h3>
+      <p style="margin:0;">Net work \(W_{\text{net}}\) by the gas is <strong>positive</strong>: expansion occurs at higher pressure than compression.</p>
+    </div>
+    <div class="proc-card" data-proc="adiQ">
+      <h3 style="margin-top:0;">An anticlockwise loop</h3>
+      <p style="margin:0;">Net work \(W_{\text{net}}\) by the gas is <strong>negative</strong>: compression occurs at higher pressure, so net work is done <em>on</em> the gas.</p>
+    </div>
+  </div>
+
+  \[\begin{aligned}
+  \Delta U_{\text{cycle}} &= 0 \\[5pt]
+  Q_{\text{net}}          &= W_{\text{net}} \\[5pt]
+  W_{\text{net}}          &= \oint P\,dV
+  \end{aligned}\]
+
+  <div class="pww-box">
+    <span class="pww-tag">Predict · Cycle energy balance</span>
+    <p class="pww-q">Can an ideal gas return to its exact initial temperature after one complete cycle and still do positive net work?</p>
+    <div class="pred-options">
+      <button type="button" class="pred-opt" data-correct="false">No — returning to \(T_1\) means \(\Delta U = 0\), which forces \(W_{\text{net}} = 0\).</button>
+      <button type="button" class="pred-opt" data-correct="true" data-trigger="#p4-cyc-cw">Yes — \(\Delta U_{\text{cycle}} = 0\), while \(Q_{\text{net}} = W_{\text{net}} &gt; 0\) whenever the clockwise \(P\)–\(V\) loop encloses nonzero area.</button>
+      <button type="button" class="pred-opt" data-correct="false">Only if no heat enters or leaves during any leg of the cycle.</button>
+    </div>
+    <div class="why-box">
+      <span class="pww-tag" style="background:#dcfce7;color:#14532d;">Why</span>
+      <p style="margin:6px 0 0;"><strong>Yes.</strong> Because \(U\) depends only on state, returning to the starting temperature gives \(\Delta U_{\text{cycle}} = 0\). By the first law, \(Q_{\text{net}} = W_{\text{net}} = \oint P\,dV\), which equals the enclosed area of the \(P\)–\(V\) loop and is nonzero for any non-degenerate cycle.</p>
+    </div>
+  </div>
+
+  <p style="margin:10px 0;padding:11px 13px;background:var(--surface-2);border-radius:10px;font-size:14.5px;"><strong>What comes next?</strong> The first law balances energy. Sections 11.9–11.11 ask which cycles are possible, which changes are reversible, and why a heat engine cannot convert all the heat taken from one reservoir into work in a complete cycle.</p>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:22px 0;" />
+
+  <span id="table"></span>
+  <div class="eyebrow">06 · Revision table</div>
+  <h2>Compare in 20 seconds</h2>
+  <div class="table-wrap">
+    <table class="rev-table">
+      <thead>
+        <tr>
+          <th>Process</th>
+          <th>Held fixed</th>
+          <th>Ideal-gas path relation</th>
+          <th>Work by gas \(W\)</th>
+          <th>Heat relation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Isothermal</strong></td>
+          <td>\(T\)</td>
+          <td>\(PV = nRT\)</td>
+          <td>\(nRT\ln(V_2/V_1)\)</td>
+          <td>\(Q = W\)</td>
+        </tr>
+        <tr>
+          <td><strong>Adiabatic (reversible)</strong></td>
+          <td>\(Q = 0\)</td>
+          <td>\(PV^\gamma = K\)</td>
+          <td>\(\dfrac{nR(T_1 - T_2)}{\gamma - 1}\)</td>
+          <td>\(\Delta U = -W\)</td>
+        </tr>
+        <tr>
+          <td><strong>Isochoric</strong></td>
+          <td>\(V\)</td>
+          <td>\(P/T = K\)</td>
+          <td>\(0\)</td>
+          <td>\(Q = nC_V\Delta T\)</td>
+        </tr>
+        <tr>
+          <td><strong>Isobaric</strong></td>
+          <td>\(P\)</td>
+          <td>\(V/T = K\)</td>
+          <td>\(P(V_2 - V_1)\)</td>
+          <td>\(Q = nC_P\Delta T\)</td>
+        </tr>
+        <tr>
+          <td><strong>Complete cycle</strong></td>
+          <td>Same final state</td>
+          <td>Closed path</td>
+          <td>\(\oint P\,dV\)</td>
+          <td>\(Q_{\text{net}} = W_{\text{net}}\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-muted);">Constants \(K\) refer to a particular path for a fixed quantity of ideal gas. All \(T\) values in gas laws are absolute temperatures in kelvin; \(W &gt; 0\) denotes work done by the gas.</p>
+
+  <script>
+  (function () {
+    // 1) Setup visual for the 4 standard processes
+    var sCanvas = document.getElementById("p4-setup-canvas");
+    var sBadge = document.getElementById("p4-setup-badge");
+    var sProc = "isoT";
+    var sPhase = 0;
+
+    var sInfo = {
+      isoT: { badge: "Isothermal · Conducting base + constant T₁", color: "#0284c7", title: "Thermal bath keeps T constant" },
+      adiQ: { badge: "Adiabatic · Insulated walls (Q = 0)", color: "#ea580c", title: "No heat crosses insulated walls" },
+      isoV: { badge: "Isochoric · Pinned rigid piston (V fixed)", color: "#7c3aed", title: "Locked piston: dV = 0, so W = 0" },
+      isoP: { badge: "Isobaric · Free piston under constant load", color: "#16a34a", title: "Constant weight holds P fixed" }
+    };
+
+    var sLoop = TP.createLoop(function (dt) {
+      sPhase += dt;
+      if (!sCanvas) return;
+      var view = TP.setupCanvas(sCanvas, 0.44);
+      var ctx = view.ctx, w = view.w, h = view.h;
+      ctx.clearRect(0, 0, w, h);
+
+      var u = 0.5 - 0.5 * Math.cos(sPhase * 1.4); // smooth 0..1 oscillation
+      var split = Math.round(w * 0.48);
+      var cx = Math.round(split * 0.24), cw = Math.round(split * 0.54);
+      var cTop = 22, cBot = h - 24, cH = cBot - cTop;
+      var frac = sProc === "isoV" ? 0.48 : (0.36 + 0.36 * u);
+      var py = cBot - frac * cH;
+
+      // Gas fill color shifts with temperature
+      var gasAlpha = 0.16;
+      var gasCol = "rgba(2, 132, 199, 0.16)";
+      if (sProc === "adiQ") {
+        gasCol = u > 0.5 ? "rgba(56, 189, 248, 0.18)" : "rgba(249, 115, 22, 0.24)";
+      } else if (sProc === "isoV" || sProc === "isoP") {
+        gasCol = "rgba(239, 68, 68, " + (0.12 + 0.16 * u) + ")";
+      }
+      ctx.fillStyle = gasCol;
+      ctx.fillRect(cx, py, cw, cBot - py);
+
+      // Walls: thick insulating jacket for adiabatic, conducting base otherwise
+      if (sProc === "adiQ") {
+        ctx.strokeStyle = "#ea580c";
+        ctx.lineWidth = 7;
+        ctx.strokeRect(cx - 3, cTop + 4, cw + 6, cH - 2);
+      } else {
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx, cTop); ctx.lineTo(cx, cBot); ctx.lineTo(cx + cw, cBot); ctx.lineTo(cx + cw, cTop);
+        ctx.stroke();
+      }
+
+      // Heat arrows Q
+      if (sProc !== "adiQ") {
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        var bob = Math.sin(sPhase * 4) * 3;
+        ctx.fillText("↑ Q ↑", cx + cw / 2, cBot + 14 + bob * 0.4);
+      } else {
+        ctx.fillStyle = "#c2410c";
+        ctx.font = "700 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Q = 0 (insulated)", cx + cw / 2, cBot + 15);
+      }
+
+      // Piston
+      ctx.fillStyle = "#64748b";
+      ctx.fillRect(cx + 2, py - 8, cw - 4, 8);
+
+      if (sProc === "isoV") {
+        // Locking pins
+        ctx.fillStyle = "#7c3aed";
+        ctx.fillRect(cx - 8, py - 6, 10, 4);
+        ctx.fillRect(cx + cw - 2, py - 6, 10, 4);
+      } else if (sProc === "isoP") {
+        // Constant weight block
+        ctx.fillStyle = "#16a34a";
+        ctx.fillRect(cx + cw * 0.22, py - 21, cw * 0.56, 12);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 9.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Const P", cx + cw / 2, py - 12);
+      }
+
+      // Right mini P-V signature
+      var gx0 = split + 28, gx1 = w - 18, gy0 = 24, gy1 = h - 26;
+      var gw = gx1 - gx0, gh = gy1 - gy0;
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("P", gx0 - 10, gy0 + 8);
+      ctx.fillText("V", gx1 - 4, gy1 + 15);
+
+      ctx.strokeStyle = sInfo[sProc].color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      var xA = gx0 + gw * 0.24, yA = gy0 + gh * 0.32;
+      var xB = gx0 + gw * 0.80, yB = gy0 + gh * 0.72;
+      if (sProc === "isoP") {
+        ctx.moveTo(xA, yA); ctx.lineTo(xB, yA);
+      } else if (sProc === "isoV") {
+        ctx.moveTo(gx0 + gw * 0.48, gy0 + gh * 0.76);
+        ctx.lineTo(gx0 + gw * 0.48, gy0 + gh * 0.22);
+      } else if (sProc === "isoT") {
+        for (var i = 0; i <= 24; i++) {
+          var t = i / 24;
+          var vx = xA + t * (xB - xA);
+          var vy = gy1 - (gy1 - yA) / (1 + t * 1.1);
+          if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+      } else {
+        for (var j = 0; j <= 24; j++) {
+          var t2 = j / 24;
+          var vx2 = xA + t2 * (xB - xA);
+          var vy2 = gy1 - (gy1 - yA) / Math.pow(1 + t2 * 1.1, 1.67);
+          if (j === 0) ctx.moveTo(vx2, vy2); else ctx.lineTo(vx2, vy2);
+        }
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = sInfo[sProc].color;
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(sInfo[sProc].title, (gx0 + gx1) / 2, gy0 - 6);
+    });
+    sLoop.start();
+
+    document.querySelectorAll("#part-4 [data-proc]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sProc = btn.dataset.proc;
+        document.querySelectorAll("#part-4 [data-proc].pill-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.proc === sProc);
+        });
+        TP.setHTML(sBadge, sInfo[sProc].badge);
+      });
+    });
+
+    // 2) Closed cycle interactive visual
+    var cCanvas = document.getElementById("p4-cycle-canvas");
+    var cBadge = document.getElementById("p4-cyc-badge");
+    var cW = document.getElementById("p4-cyc-w");
+    var cQ = document.getElementById("p4-cyc-q");
+    var dir = "cw";
+    var cPhase = 0;
+
+    function setDir(nextDir) {
+      dir = nextDir;
+      document.querySelectorAll("#part-4 [data-dir]").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.dir === dir);
+      });
+      if (dir === "cw") {
+        TP.setHTML(cBadge, "Clockwise · \\(W_{\\text{net}} &gt; 0\\)");
+        TP.setHTML(cW, "\\(+600\\,\\mathrm{J}\\) (by gas)");
+        TP.setHTML(cQ, "\\(+600\\,\\mathrm{J}\\) (absorbed)");
+      } else {
+        TP.setHTML(cBadge, "Anticlockwise · \\(W_{\\text{net}} &lt; 0\\)");
+        TP.setHTML(cW, "\\(-600\\,\\mathrm{J}\\) (on gas)");
+        TP.setHTML(cQ, "\\(-600\\,\\mathrm{J}\\) (rejected)");
+      }
+    }
+
+    document.querySelectorAll("#part-4 [data-dir]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setDir(btn.dataset.dir); });
+    });
+
+    var cLoop = TP.createLoop(function (dt) {
+      cPhase = (cPhase + dt * 0.28) % 1;
+      if (!cCanvas) return;
+      var view = TP.setupCanvas(cCanvas, 0.48);
+      var ctx = view.ctx, w = view.w, h = view.h;
+      ctx.clearRect(0, 0, w, h);
+
+      var gx0 = 50, gx1 = w - 24, gy0 = 22, gy1 = h - 30;
+      var gw = gx1 - gx0, gh = gy1 - gy0;
+
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("P", gx0 - 8, gy0 + 8);
+      ctx.textAlign = "center";
+      ctx.fillText("V", gx1 - 4, gy1 + 18);
+
+      var xL = gx0 + gw * 0.24, xR = gx0 + gw * 0.78;
+      var yT = gy0 + gh * 0.24, yB = gy0 + gh * 0.68;
+
+      // Enclosed area shading
+      ctx.fillStyle = dir === "cw" ? "rgba(22, 163, 74, 0.16)" : "rgba(234, 88, 12, 0.16)";
+      ctx.fillRect(xL, yT, xR - xL, yB - yT);
+
+      // Cycle rectangle
+      ctx.strokeStyle = dir === "cw" ? "#16a34a" : "#ea580c";
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(xL, yT, xR - xL, yB - yT);
+
+      // Corner labels A, B, C, D
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 11px sans-serif";
+      ctx.textAlign = "right"; ctx.fillText("A", xL - 6, yT + 4);
+      ctx.textAlign = "left";  ctx.fillText("B", xR + 6, yT + 4);
+      ctx.textAlign = "left";  ctx.fillText("C", xR + 6, yB + 4);
+      ctx.textAlign = "right"; ctx.fillText("D", xL - 6, yB + 4);
+
+      // Center label
+      ctx.fillStyle = dir === "cw" ? "#15803d" : "#c2410c";
+      ctx.font = "700 11.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(dir === "cw" ? "Enclosed area = +Wₙₑₜ" : "Enclosed area = −|Wₙₑₜ|", (xL + xR) / 2, (yT + yB) / 2 + 4);
+
+      // Moving state dot along perimeter
+      var seg = Math.floor(cPhase * 4);
+      var f = (cPhase * 4) - seg;
+      var px, py;
+      if (dir === "cw") {
+        if (seg === 0) { px = xL + f * (xR - xL); py = yT; }
+        else if (seg === 1) { px = xR; py = yT + f * (yB - yT); }
+        else if (seg === 2) { px = xR - f * (xR - xL); py = yB; }
+        else { px = xL; py = yB - f * (yB - yT); }
+      } else {
+        if (seg === 0) { px = xL; py = yT + f * (yB - yT); }
+        else if (seg === 1) { px = xL + f * (xR - xL); py = yB; }
+        else if (seg === 2) { px = xR; py = yB - f * (yB - yT); }
+        else { px = xR - f * (xR - xL); py = yT; }
+      }
+
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+    cLoop.start();
+  })();
+  </script>
+</section>
+<section id="part-5">
+  <div class="sec-card" id="exemplar">
+    <div class="eyebrow">07 · Official NCERT Exemplar · Ch 12</div>
+    <h2>Apply it, then reveal the full solution</h2>
+    <p class="lead">In NCERT's Exemplar PDF, Thermodynamics questions are numbered 12.x though this textbook section is 11.8. Each solution follows Given → To find → Idea → Steps → Answer. Open one or compare several.</p>
+    <div class="filter-bar">
+      <button type="button" class="pill-btn active" data-f="all">All (17)</button>
+      <button type="button" class="pill-btn" data-f="mcq">Concept MCQs</button>
+      <button type="button" class="pill-btn" data-f="path">Path/work</button>
+      <button type="button" class="pill-btn" data-f="cyc">Advanced cycles</button>
+      <button type="button" class="pill-btn" data-f="app">Applications</button>
+    </div>
+    <div id="p5-ex"></div>
+    <div class="why-box"><strong>Scope:</strong> Process-focused Exemplar problems. Irreversible changes, the second law, Carnot devices, and refrigerators belong to §§11.9–11.11. Compare source PDF figures for Q12.1, Q12.3–4, Q12.9, and Q12.24–25.</div>
+  </div>
+
+  <div class="sec-card" id="recall">
+    <div class="eyebrow">08 · Fast recall · no peeking</div>
+    <h2>Tap to reveal your answer</h2>
+    <div id="p5-rc"></div>
+    <div class="why-box"><strong>One sentence to remember:</strong> The state sets \(\Delta U\); the path sets \(Q\) and \(W\). Different paths are different energy stories.</div>
+  </div>
+
+  <footer class="page-footer">
+    <strong>Source notes:</strong> Primary: NCERT Class XI Physics, Ch. 11, §11.8, pp. 233–236 (2026–27 reprint). Practice: NCERT Exemplar Physics Ch. 12. Figures are referenced, not reproduced; charts and piston diagrams are original conceptual illustrations. Math uses KaTeX via CDN. Standalone page; no database or credentials.
+  </footer>
+
+  <script>
+  (() => {
+    const root = document.getElementById('part-5');
+    if (!root) return;
+    const R = String.raw;
+    const put = (el, h) => (typeof setHTML === 'function' ? setHTML(el, h) : (el.innerHTML = h));
+
+    const EX = [
+      ['mcq', '12.1 · MCQ', R`Which numbered \(P\)–\(V\) curve is adiabatic?`,
+        'Four paths from one state: 1 vertical, 4 horizontal, 2 and 3 downward.',
+        'The adiabatic path.',
+        'At a common state, the reversible adiabat has the steeper negative slope.',
+        R`\[\begin{aligned}\left.\frac{dP}{dV}\right|_T&=-\frac{P}{V}\\[4pt]\left.\frac{dP}{dV}\right|_Q&=-\gamma\frac{P}{V}\end{aligned}\]Since \(\gamma\gt 1\), curve 2 drops faster than 3; 1 is isochoric, 4 is isobaric.`,
+        'Option (c): curve 2.'],
+
+      ['mcq', '12.3 · MCQ', R`Convert the isotherm to a \(T\)–\(P\) plot.`,
+        R`\(PV=\text{const}\) from state 1 (higher \(P\)) to state 2 (lower \(P\)).`,
+        R`Correct \(T\)–\(P\) graph.`,
+        R`Fixed \(n\) with Boyle's law keeps \(T\) constant.`,
+        R`\[\begin{aligned}PV&=nRT\\[4pt]T&=\frac{PV}{nR}=\text{const}\end{aligned}\]Horizontal \(T\)–\(P\) segment with state 2 to the left of state 1.`,
+        'Option (c): diagram (iii).'],
+
+      ['mcq path cyc', '12.4 · MCQ', R`Work in rectangular cycle \(ABCDA\).`,
+        R`Anticlockwise rectangle: \(V_0\to 3V_0\), \(P_0\to 2P_0\).`,
+        'Net work by the gas.',
+        R`Loop area on \(P\)–\(V\) plot; negative when anticlockwise.`,
+        R`\[\begin{aligned}|W_{\rm net}|&=(3V_0-V_0)(2P_0-P_0)=2P_0V_0\\[4pt]W_{\rm net}&=-2P_0V_0\end{aligned}\]`,
+        R`Option (b): \(\boxed{-2P_0V_0}\).`],
+
+      ['mcq path', '12.5 · MCQ', 'Isothermal vs adiabatic compression to half-volume.',
+        R`Start at \(P_0,V_0,T_0\); end at \(V_0/2\). A isothermal, B reversible adiabatic.`,
+        R`Ratio \(P_B/P_A\).`,
+        "Boyle's law for A; Poisson's law for B.",
+        R`\[\begin{aligned}P_A&=2P_0,\quad P_B=P_0\left(\frac{V_0}{V_0/2}\right)^\gamma=2^\gamma P_0\\[4pt]\frac{P_B}{P_A}&=\frac{2^\gamma P_0}{2P_0}=\boxed{2^{\gamma-1}}\end{aligned}\]`,
+        R`Option (a): \(2^{\gamma-1}\gt 1\). Adiabatic gas is hotter with higher pressure.`],
+
+      ['mcq', '12.8 · Multi', 'What holds for an isothermal ideal gas?',
+        R`Isothermal change; options involve \(dU,dQ,dW\).`,
+        'All universally valid relations.',
+        R`\(U\) depends only on \(T\); apply the first law.`,
+        R`\[\begin{aligned}dT&=0\implies dU=nC_V\,dT=0\\[4pt]dQ&=dU+dW=dW\end{aligned}\]`,
+        R`Options (a) and (d): \(dU=0\), \(dQ=dW\). Heat is generally nonzero.`],
+
+      ['mcq path', '12.9 · Multi', 'Four paths from A to B.',
+        'Paths I–IV share endpoints A, B; path I lies highest during expansion.',
+        R`True claims about \(\Delta U\) and \(W\).`,
+        R`\(\Delta U\) is state-dependent; \(W\) is area under \(P(V)\).`,
+        R`\[\begin{aligned}\Delta U_I&=\Delta U_{II}=\Delta U_{III}=\Delta U_{IV}=U_B-U_A\\[4pt]W_I&=\int_{V_A}^{V_B}P_I(V)\,dV\end{aligned}\]Path I has the highest intermediate \(P\), giving maximum area and work.`,
+        R`Options (b) and (c): equal \(\Delta U\) for all; greatest work along I.`],
+
+      ['path', '12.12 · V. Short', 'Can heat enter at constant temperature?',
+        'System receives heat without temperature rise.',
+        'Possibility and example.',
+        'In slow isothermal expansion, heat supplies work.',
+        R`\[\begin{aligned}\Delta T&=0\implies\Delta U=0\\[4pt]Q&=W\end{aligned}\]Also occurs in constant-pressure phase changes (latent heat).`,
+        R`Yes—e.g. isothermal expansion absorbs heat without raising \(T\).`],
+
+      ['path', '12.13 · V. Short', 'Two paths: find heat for path 2.',
+        R`Same endpoints P, Q; \(Q_1=1000\,\mathrm J\), \(W_1-W_2=100\,\mathrm J\).`,
+        R`\(Q_2\).`,
+        R`\(\Delta U\) is path-independent.`,
+        R`\[\begin{aligned}Q_1-W_1&=Q_2-W_2\\[4pt]Q_2&=Q_1-(W_1-W_2)=1000-100=\boxed{900\,\mathrm J}\end{aligned}\]`,
+        'The system absorbs 900 J along path 2.'],
+
+      ['path app', '12.15 · V. Short', 'Heat-free temperature rise?',
+        'Ideal gas compressed adiabatically (no heat input).',
+        'Can temperature rise?',
+        'Work done on the gas makes work by the gas negative.',
+        R`\[\begin{aligned}Q&=0,\quad\Delta U=-W\gt 0\\[4pt]nC_V\Delta T&=\Delta U\gt 0\end{aligned}\]`,
+        R`Yes. Adiabatic compression raises \(T\) with \(Q=0\).`],
+
+      ['app', '12.16 · V. Short', 'Why does tyre pressure rise after driving?',
+        'Driving warms tyre air at nearly fixed volume.',
+        'Cause of pressure rise.',
+        R`At constant \(n,V\), \(P\propto T\) (kelvin).`,
+        R`\[\begin{aligned}PV&=nRT\implies\frac{P_2}{P_1}\approx\frac{T_2}{T_1}\end{aligned}\]`,
+        'Warmer enclosed air exerts higher pressure (nearly isochoric heating; use kelvin).'],
+
+      ['app path', '12.19 · Adv.', 'Idealised adiabatic tyre-pump work.',
+        R`Fixed tyre volume \(V\); tiny adiabatic strokes raise \(P_1\to P_2\) with constant \(\gamma\).`,
+        'Total pump work in this model.',
+        R`Relate incoming equivalent volume \(dV_{\rm in}\) to \(dP\) via \(PV^\gamma=\text{const}\).`,
+        R`\[\begin{aligned}P(V+dV_{\rm in})^\gamma&=(P+dP)V^\gamma\implies\gamma\frac{dV_{\rm in}}{V}=\frac{dP}{P}\\[4pt]dW_{\rm on}&=P\,dV_{\rm in}=\frac{V}{\gamma}\,dP\\[4pt]W_{\rm on}&=\frac{V}{\gamma}\int_{P_1}^{P_2}dP=\boxed{\frac{V(P_2-P_1)}{\gamma}}\end{aligned}\]`,
+        R`\(V(P_2-P_1)/\gamma\) (idealised Exemplar result; real pumping is an open-flow process).`],
+
+      ['path', '12.22 · Short', 'Which expansion does more work?',
+        R`Same \((P_i,V_i,T_i)\) to \(V_f\gt V_i\): A isothermal, B isobaric.`,
+        'Path with larger work by gas.',
+        'Constant-pressure line sits above the falling isotherm.',
+        R`\[\begin{aligned}W_{\rm isoB}&=P_i(V_f-V_i),\quad W_{\rm isoT}=P_iV_i\ln\!\left(\frac{V_f}{V_i}\right)\\[4pt]x&=\frac{V_f}{V_i}\gt 1\implies x-1\gt\ln x\end{aligned}\]`,
+        'Isobaric expansion does more work (greater area under the horizontal line).'],
+
+      ['path', '12.23 · Long', R`Path \(PV^{1/2}=K\): work, \(T_1/T_2\), heat.`,
+        R`1 mol ideal gas; \(P\sqrt V=K\), \(V_2=2V_1\), \(U=\tfrac32RT\).`,
+        R`(a) \(W\), (b) \(T_1/T_2\), (c) \(Q\).`,
+        R`Integrate \(P(V)\), use \(PV=RT\), then first law.`,
+        R`\[\begin{aligned}W&=K\int_{V_1}^{V_2}V^{-1/2}\,dV=2K(\sqrt{V_2}-\sqrt{V_1})=2P_1V_1(\sqrt2-1)\\[4pt]RT&=K\sqrt V\implies\frac{T_1}{T_2}=\sqrt{\frac{V_1}{V_2}}=\frac1{\sqrt2}\\[4pt]\Delta U&=\frac32R(T_2-T_1)=\frac32P_1V_1(\sqrt2-1)\\[4pt]Q&=\Delta U+W=\boxed{\frac72P_1V_1(\sqrt2-1)}\end{aligned}\]`,
+        R`\(W=2P_1V_1(\sqrt2-1)\), \(T_1/T_2=1/\sqrt2\), \(Q=\tfrac72P_1V_1(\sqrt2-1)\).`],
+
+      ['cyc', '12.24 · Cycle', 'Two isochores and two adiabats.',
+        R`1 mol: A→B isochoric heat, B→C adiabatic expand, C→D isochoric cool, D→A adiabatic compress; \(V_C=2V_A\), \(\gamma=5/3\), \(C_V=3R/2\).`,
+        'Heat legs, net work, efficiency.',
+        'Heat flows only on isochores; link pressures via adiabats.',
+        R`\[\begin{aligned}P_C&=2^{-\gamma}P_B,\quad P_D=2^{-\gamma}P_A\\[4pt]Q_{\rm in}&=\frac32(P_B-P_A)V_A,\quad |Q_{\rm out}|=\frac32(P_B-P_A)V_A\,2^{1-\gamma}\\[4pt]W_{\rm net}&=Q_{\rm in}-|Q_{\rm out}|=\frac32(P_B-P_A)V_A(1-2^{-2/3})\\[4pt]\eta&=\frac{W_{\rm net}}{Q_{\rm in}}=\boxed{1-2^{-2/3}}\end{aligned}\]`,
+        R`Heat in A→B, out C→D; \(W_{\rm net}=\tfrac32(P_B-P_A)V_A(1-2^{-2/3})\); \(\eta\approx 37.0\%\).`],
+
+      ['cyc', '12.25 · Cycle', 'Heat on each leg of a four-step loop.',
+        R`1 mol: AB isochoric, BC isobaric, CD adiabatic, DA isobaric; \(C_V=\tfrac32R\).`,
+        'Heat exchanged in all four legs.',
+        R`Use \(C_P=5R/2\) and \(RT=PV\).`,
+        R`\[\begin{aligned}Q_{AB}&=\frac32(P_BV_B-P_AV_A),\quad Q_{BC}=\frac52P_B(V_C-V_B)\\[4pt]Q_{CD}&=0,\quad Q_{DA}=\frac52P_A(V_A-V_D)\end{aligned}\]`,
+        'Signs follow temperature change: BC absorbs, DA rejects, AB follows fixed-V pressure shift, CD is zero.'],
+
+      ['path cyc', '12.26 · Slope', 'When does an expanding gas absorb heat?',
+        R`\(n\) mol expands along \(P=f(V)\) through \((V_0,P_0)\).`,
+        R`Condition for \(dQ\gt 0\) on expansion.`,
+        R`Differentiate \(PV=nRT\); use first law and \(R=(\gamma-1)C_V\).`,
+        R`\[\begin{aligned}\frac{dQ}{dV}&=\frac{C_V}{R}\left(P+V\frac{dP}{dV}\right)+P=\frac{\gamma P+V\frac{dP}{dV}}{\gamma-1}\\[4pt]\left.\frac{dQ}{dV}\right|_0&\gt 0\implies\left.\frac{dP}{dV}\right|_0\gt-\gamma\frac{P_0}{V_0}=\left.\frac{dP}{dV}\right|_{\rm ad,0}\end{aligned}\]`,
+        "Process slope must be greater (less negative) than the adiabat's slope at that point."],
+
+      ['app path', '12.27 · Piston', 'Heating a gas against a spring.',
+        R`Unit-area frictionless piston, outside pressure \(P_a\), unstretched spring \(k\), volume \(V_0\to V_1\).`,
+        'Initial/final pressures and heat relation.',
+        R`Unit area gives \(x=V-V_0\); gas works against \(P_a\) and spring.`,
+        R`\[\begin{aligned}P_0&=P_a,\quad P_1=P_a+k(V_1-V_0)\\[4pt]W&=\int_{V_0}^{V_1}\!\left[P_a+k(V-V_0)\right]dV=P_a(V_1-V_0)+\frac12k(V_1-V_0)^2\\[4pt]Q&=\boxed{\Delta U+P_a(V_1-V_0)+\frac12k(V_1-V_0)^2}\end{aligned}\]`,
+        R`\(P_0=P_a\), \(P_1=P_a+k(V_1-V_0)\); heat covers \(\Delta U\), atmospheric work, and spring energy (SI unit area).`]
+    ];
+
+    const RC = [
+      ['1 · Is heat zero in an isothermal ideal-gas expansion?',
+        R`No. \(Q=W\gt 0\) for quasi-static expansion even though \(\Delta T=0\).`],
+      ['2 · In an adiabatic expansion, what happens to gas temperature?',
+        R`Temperature falls for an ideal gas doing positive work with no heat: \(Q=0\), \(\Delta U=-W\lt 0\).`],
+      [R`3 · Which process draws a vertical line on a \(P\)–\(V\) plot?`,
+        R`Isochoric: \(V\) is constant and \(W=0\).`],
+      ['4 · At constant pressure, where does heat go?',
+        R`Part raises internal energy and part does work: \(Q=\Delta U+P\Delta V\).`],
+      ['5 · Are quasi-static and reversible exactly the same?',
+        'No. Quasi-static means near-equilibrium throughout; friction or dissipation can still make a slow process irreversible.'],
+      [R`6 · What does a clockwise closed \(P\)–\(V\) loop tell you?`,
+        R`Positive net work by the gas equal to the enclosed area; \(\Delta U_{\rm cycle}=0\), so \(Q_{\rm net}=W_{\rm net}\).`]
+    ];
+
+    const L = ['Given', 'To find', 'Idea', 'Steps', 'Answer'];
+    const exEl = root.querySelector('#p5-ex');
+    put(exEl, EX.map(([c, b, q, ...r]) =>
+      `<div class="ex-card" data-c="${c}"><button type="button" class="ex-head" aria-expanded="false"><span class="ex-badge">${b}</span><span>${q}</span></button><div class="ex-body">${r.map((v, i) => `<div class="ex-step-row"><span class="ex-label">${L[i]}</span><div>${v}</div></div>`).join('')}</div></div>`
+    ).join(''));
+
+    const rcEl = root.querySelector('#p5-rc');
+    put(rcEl, RC.map(([q, a]) =>
+      `<div class="recall-card"><div class="recall-q">${q}</div><button type="button" class="reveal-btn" aria-expanded="false">Reveal answer</button><div class="recall-a">${a}</div></div>`
+    ).join(''));
+
+    const cards = [...exEl.querySelectorAll('.ex-card')];
+    const btns = [...root.querySelectorAll('.filter-bar .pill-btn')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      cards.forEach(c => { c.style.display = f === 'all' || c.dataset.c.split(' ').includes(f) ? '' : 'none'; });
+    }));
+
+    exEl.addEventListener('click', e => {
+      const h = e.target.closest('.ex-head');
+      if (!h) return;
+      h.setAttribute('aria-expanded', String(h.closest('.ex-card').classList.toggle('open')));
+    });
+
+    rcEl.addEventListener('click', e => {
+      const c = e.target.closest('.recall-card');
+      if (!c) return;
+      const o = c.classList.toggle('open');
+      const b = c.querySelector('.reveal-btn');
+      if (b) { b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Hide answer' : 'Reveal answer'; }
+    });
+
+    if (typeof renderMath === 'function') renderMath(root);
+  })();
+  </script>
+</section>
+</main>
+
+<footer class="page-footer">
+  <strong>One sentence to remember:</strong> The state sets \(\Delta U\); the path sets \(Q\) and \(W\). Different paths are different energy stories.<br />
+  <span style="font-size:12px;">Primary: NCERT Class XI Physics, Ch 11, §11.8 (pp. 233–236). Practice: NCERT Exemplar Physics Ch 12.</span>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById("hook-canvas");
+  var statusEl = document.getElementById("hook-status");
+  if (!canvas) return;
+
+  var mode = "eq";
+  var tMode = 0;
+  var grainsRemoved = 0;
+  var totalGrains = 10;
+  var particles = [];
+  for (var i = 0; i < 34; i++) {
+    particles.push({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.4
+    });
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    tMode = 0;
+    grainsRemoved = 0;
+    document.querySelectorAll("#hook [data-mode]").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    if (mode === "eq") {
+      TP.setHTML(statusEl, "Equilibrium: uniform \\(P_1, V_1, T_1\\)");
+    } else if (mode === "sudden") {
+      TP.setHTML(statusEl, "Non-equilibrium: pressure waves (\\(P\\) undefined)");
+    } else {
+      TP.setHTML(statusEl, "Quasi-static: smooth curve on \\(P\\)–\\(V\\) plot");
+    }
+  }
+
+  document.querySelectorAll("#hook [data-mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () { setMode(btn.dataset.mode); });
+  });
+  document.getElementById("hook-replay").addEventListener("click", function () {
+    setMode(mode);
+  });
+
+  var loop = TP.createLoop(function (dt) {
+    tMode += dt;
+    var view = TP.setupCanvas(canvas, 0.56);
+    var ctx = view.ctx, w = view.w, h = view.h;
+    ctx.clearRect(0, 0, w, h);
+
+    // Layout: left 50% cylinder, right 50% P-V plot
+    var split = Math.round(w * 0.48);
+    var cylX = Math.round(split * 0.22);
+    var cylW = Math.round(split * 0.58);
+    var cylTop = 26;
+    var cylBot = h - 28;
+    var cylH = cylBot - cylTop;
+
+    // Piston height fraction (0 = bottom, 1 = top); initial equilibrium = 0.42
+    var frac = 0.42;
+    var waveAmp = 0;
+    var progress = 0;
+
+    if (mode === "sudden") {
+      // Rapid overshoot + damped oscillation to 0.76
+      var k = Math.min(tMode, 6);
+      var settle = 1 - Math.exp(-1.5 * k) * Math.cos(6.2 * k);
+      frac = 0.42 + 0.34 * settle;
+      waveAmp = Math.exp(-0.9 * k) * Math.sin(11 * k);
+      progress = Math.min(1, tMode / 3.2);
+    } else if (mode === "slow") {
+      progress = Math.min(1, tMode / 5.5);
+      grainsRemoved = Math.min(totalGrains, Math.floor(progress * (totalGrains + 0.99)));
+      frac = 0.42 + 0.34 * progress;
+    }
+
+    var pistonY = cylBot - frac * cylH;
+
+    // Gas background (uniform vs wavy pressure bands)
+    if (mode === "sudden" && Math.abs(waveAmp) > 0.04) {
+      var bands = 14;
+      var gasH = cylBot - pistonY;
+      for (var b = 0; b < bands; b++) {
+        var by = pistonY + (b / bands) * gasH;
+        var bh = gasH / bands + 1;
+        var localWave = Math.sin((b / bands) * Math.PI * 2.5 - tMode * 12) * waveAmp;
+        var alpha = Math.max(0.08, Math.min(0.45, 0.22 + localWave * 0.2));
+        ctx.fillStyle = localWave > 0 ? "rgba(234,88,12," + alpha + ")" : "rgba(2,132,199," + alpha + ")";
+        ctx.fillRect(cylX, by, cylW, bh);
+      }
+    } else {
+      ctx.fillStyle = "rgba(2, 132, 199, 0.14)";
+      ctx.fillRect(cylX, pistonY, cylW, cylBot - pistonY);
+    }
+
+    // Gas particles
+    var speedScale = mode === "sudden" ? 1.5 : 1.0;
+    ctx.fillStyle = "#0369a1";
+    for (var p = 0; p < particles.length; p++) {
+      var pt = particles[p];
+      pt.x += pt.vx * dt * speedScale;
+      pt.y += pt.vy * dt * speedScale;
+      if (pt.x < 0.05) { pt.x = 0.05; pt.vx *= -1; }
+      if (pt.x > 0.95) { pt.x = 0.95; pt.vx *= -1; }
+      if (pt.y < 0.05) { pt.y = 0.05; pt.vy *= -1; }
+      if (pt.y > 0.95) { pt.y = 0.95; pt.vy *= -1; }
+      var px = cylX + pt.x * cylW;
+      var py = pistonY + 4 + pt.y * Math.max(12, cylBot - pistonY - 8);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Cylinder walls & thermal base
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cylX, cylTop);
+    ctx.lineTo(cylX, cylBot);
+    ctx.lineTo(cylX + cylW, cylBot);
+    ctx.lineTo(cylX + cylW, cylTop);
+    ctx.stroke();
+
+    // Thermal reservoir strip at bottom
+    ctx.fillStyle = "#fef3c7";
+    ctx.fillRect(cylX - 4, cylBot + 2, cylW + 8, 10);
+    ctx.fillStyle = "#92400e";
+    ctx.font = "600 10px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Thermal bath (T₁)", cylX + cylW / 2, cylBot + 22);
+
+    // Piston head
+    ctx.fillStyle = "#64748b";
+    ctx.fillRect(cylX + 2, pistonY - 8, cylW - 4, 8);
+
+    // Weights on piston
+    if (mode === "eq") {
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(cylX + cylW * 0.2, pistonY - 22, cylW * 0.6, 13);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 10px sans-serif";
+      ctx.fillText("Load M", cylX + cylW / 2, pistonY - 12);
+    } else if (mode === "sudden") {
+      // Snatched weight flying off to upper left
+      var fly = Math.min(1, tMode * 1.4);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - fly * 0.85);
+      ctx.fillStyle = "#ea580c";
+      ctx.fillRect(cylX + cylW * 0.2 - fly * 24, pistonY - 24 - fly * 28, cylW * 0.6, 13);
+      ctx.restore();
+    } else {
+      // Tiny grains remaining
+      var rem = totalGrains - grainsRemoved;
+      for (var g = 0; g < rem; g++) {
+        var gx = cylX + 10 + (g % 5) * ((cylW - 24) / 4);
+        var gy = pistonY - 13 - Math.floor(g / 5) * 6;
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(gx, gy, 7, 4);
+      }
+    }
+
+    // Right panel: P-V diagram
+    var gx0 = split + 34;
+    var gx1 = w - 18;
+    var gy0 = 24;
+    var gy1 = h - 32;
+    var gw = gx1 - gx0;
+    var gh = gy1 - gy0;
+
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(gx0, gy0);
+    ctx.lineTo(gx0, gy1);
+    ctx.lineTo(gx1, gy1);
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "700 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("P", gx0 - 12, gy0 + 8);
+    ctx.fillText("V", gx1 - 4, gy1 + 16);
+
+    // State 1 (V1, P1) and State 2 (V2, P2)
+    var p1x = gx0 + gw * 0.22, p1y = gy0 + gh * 0.24;
+    var p2x = gx0 + gw * 0.80, p2y = gy0 + gh * 0.68;
+
+    // Reference faint isotherm
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (var s = 0; s <= 30; s++) {
+      var u = s / 30;
+      var vx = p1x + u * (p2x - p1x);
+      var vRatio = 1 + u * 0.8;
+      var py = gy1 - (gy1 - p1y) / vRatio;
+      if (s === 0) ctx.moveTo(vx, py); else ctx.lineTo(vx, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (mode === "sudden") {
+      // Shaded cloud of uncertainty between endpoints
+      ctx.fillStyle = "rgba(234, 88, 12, 0.14)";
+      ctx.beginPath();
+      ctx.ellipse((p1x + p2x) / 2, (p1y + p2y) / 2, gw * 0.27, gh * 0.16, 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#c2410c";
+      ctx.font = "600 10.5px sans-serif";
+      ctx.fillText("No single P(V) curve", (p1x + p2x) / 2, (p1y + p2y) / 2 - 4);
+      ctx.fillText("mid-expansion", (p1x + p2x) / 2, (p1y + p2y) / 2 + 10);
+    } else if (mode === "slow") {
+      // Crisp solid curve traced up to progress
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      var steps = Math.max(1, Math.round(36 * progress));
+      var curX = p1x, curY = p1y;
+      for (var st = 0; st <= steps; st++) {
+        var u2 = st / 36;
+        curX = p1x + u2 * (p2x - p1x);
+        var vRat2 = 1 + u2 * 0.8;
+        curY = gy1 - (gy1 - p1y) / vRat2;
+        if (st === 0) ctx.moveTo(curX, curY); else ctx.lineTo(curX, curY);
+      }
+      ctx.stroke();
+      ctx.fillStyle = "#0284c7";
+      ctx.beginPath();
+      ctx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Endpoint markers
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(p1x, p1y, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText("(V₁, P₁)", p1x + 4, p1y - 8);
+
+    if (mode !== "eq") {
+      ctx.fillStyle = progress > 0.92 ? "#15803d" : "#94a3b8";
+      ctx.beginPath();
+      ctx.arc(p2x, p2y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText("(V₂, P₂)", p2x - 4, p2y + 15);
+    }
+  });
+
+  loop.start();
+})();
+</script>
+
+<!--PLAN
+2: State vs. Path & Work Integral (§11.7 to §11.8) | Interactive two-path P-V canvas comparing area under the curve, board derivation of dW = P dV, and path-dependence prediction check
+3: Interactive P-V Lab (One Starting Point, Four Paths) | Multi-curve P-V simulator for n = 1 mol monatomic gas (T1 = 300 K, V1 = 20 L) with end-state factor slider, live W/Q/ΔU metrics, and 20 L to 30 L expansion prediction
+4: Four Standard Processes, Board Derivations, Closed Cycles & 20s Revision Table | Visual process cards (Isothermal, Adiabatic, Isochoric, Isobaric), aligned board derivations for Eqs. 11.12-11.16, bicycle-pump prediction, clockwise vs anticlockwise cycle canvas, and comparison table
+5: Official NCERT Exemplar Solutions (Ch 12) & Fast Recall Check | Filterable accordion solutions for all 17 Exemplar problems (Given, To find, Idea, aligned Steps, Answer) and 6 tap-to-reveal recall cards
+-->
+</body>
+</html>
