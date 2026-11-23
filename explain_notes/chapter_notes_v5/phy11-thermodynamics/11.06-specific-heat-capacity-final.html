@@ -586,7 +586,21 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
-    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    .process-note { font-size: 0.88rem; margin: 0 0 5px; }
+    .process-math { max-width:100%; overflow-x:auto; font-size:0.86rem; }
+    .compact-board { padding: 8px 10px; }
+    .canvas-scroll { max-width:100%; overflow-x:auto; border-radius:12px; }
+    .pan-hint { display:none; font-size:0.76rem; color:var(--muted); margin:4px 0 8px; }
+    @media (max-width: 520px) {
+      .canvas-scroll > canvas.sim-canvas { width:760px; max-width:none; height:auto; }
+      .pan-hint { display:block; }
+      .lab-card, .exemplar-card { padding:12px; min-width:0; }
+      .board { padding:10px 8px; }
+      .bar-head > span { min-width:0; overflow-wrap:anywhere; }
+      .process-math { font-size:0.8rem; }
+      .slider-label { gap:10px; }
+    }
   </style>
 </head>
 <body>
@@ -639,7 +653,10 @@
           <button class="choice-btn" data-choice="equal" type="button">Both rise equally</button>
         </div>
 
-        <canvas id="hookCanvas" class="sim-canvas" width="760" height="270" aria-label="Animated burner heating 1 kg of water and 1 kg of copper"></canvas>
+        <div class="canvas-scroll" role="region" aria-label="Scrollable hook illustration" tabindex="0">
+          <canvas id="hookCanvas" class="sim-canvas" width="760" height="270" aria-label="Animated burner heating 1 kg of water and 1 kg of copper"></canvas>
+        </div>
+        <p class="pan-hint">Swipe the illustration sideways to inspect all labels.</p>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
           <button id="hookRunBtn" class="btn-primary" type="button" disabled>Pick a prediction first</button>
@@ -682,7 +699,10 @@
           <button id="mass1Btn" class="btn-secondary active" type="button">1 kg Copper (15.7 mol)</button>
           <button id="mass2Btn" class="btn-secondary" type="button">2 kg Copper (31.5 mol)</button>
         </div>
-        <canvas id="capCanvas" class="sim-canvas" width="760" height="190" aria-label="Visual comparison of S, s, and C when mass doubles"></canvas>
+        <div class="canvas-scroll" role="region" aria-label="Scrollable cap illustration" tabindex="0">
+          <canvas id="capCanvas" class="sim-canvas" width="760" height="190" aria-label="Visual comparison of S, s, and C when mass doubles"></canvas>
+        </div>
+        <p class="pan-hint">Swipe the illustration sideways to inspect all labels.</p>
         <p id="capCaption" style="font-size:0.88rem; color:var(--muted); margin:10px 0 0;">
           At <strong>1 kg</strong>: raising temperature by 1 K needs <strong>386.4 J</strong>. Notice how <i>S</i> scales with mass, while <i>s</i> and <i>C</i> stay fixed for copper.
         </p>
@@ -831,7 +851,11 @@
           <strong>Microscopic view: Atom vibrating in 3D</strong>
           <span class="lab-badge">Live oscillator preview</span>
         </div>
-        <canvas id="solidCanvas" class="sim-canvas" width="760" height="200" aria-label="Animated atom vibrating along x, y, and z axes with kinetic and potential energy"></canvas>
+        <div class="canvas-scroll" role="region" aria-label="Scrollable solid illustration" tabindex="0">
+          <canvas id="solidCanvas" class="sim-canvas" width="760" height="200" aria-label="Two-dimensional projection of atom motion in three directions, with kinetic and potential energy exchanging for one oscillator"></canvas>
+        </div>
+        <p class="pan-hint">Swipe the illustration sideways to inspect all labels.</p>
+        <p style="font-size:0.82rem; color:var(--muted); margin:8px 0 0;">The projected motion represents vibration along three axes. The changing bars show the <strong>instantaneous</strong> energy split for one harmonic-oscillator direction; the <strong>time averages</strong> are each \(\tfrac12k_{\mathrm B}T\), as shown below.</p>
         <div class="grid-3" style="margin:10px 0 0;">
           <div class="mini-card" style="padding:10px;">
             <strong style="color:var(--accent);">½ <i>k</i><sub>B</sub><i>T</i></strong>
@@ -875,7 +899,10 @@
           <strong>NCERT Table 11.1 · Visualised</strong>
           <span class="lab-badge">Dashed line = 3<i>R</i> (24.9 J mol<sup>&minus;1</sup> K<sup>&minus;1</sup>)</span>
         </div>
-        <canvas id="tableCanvas" class="sim-canvas" width="760" height="220" aria-label="Bar chart comparing molar heat capacity C of solids against 3R"></canvas>
+        <div class="canvas-scroll" role="region" aria-label="Scrollable table illustration" tabindex="0">
+          <canvas id="tableCanvas" class="sim-canvas" width="760" height="220" aria-label="Bar chart comparing molar heat capacity C of solids against 3R"></canvas>
+        </div>
+        <p class="pan-hint">Swipe the illustration sideways to inspect all labels.</p>
       </div>
 
       <div class="table-wrap">
@@ -918,7 +945,7 @@
           <line x1="70" y1="170" x2="660" y2="170" stroke="#94a3b8" stroke-width="1.5" />
           <line x1="70" y1="138" x2="660" y2="138" stroke="#cbd5e1" stroke-dasharray="4 4" />
           <!-- Curve dipping near 40 C (x = 306) -->
-          <path d="M 75 58 Q 180 125 306 138 T 650 70" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+          <path d="M 75 58 C 165 115 235 138 306 138 C 406 138 530 91 650 70" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" />
           <!-- Minimum marker -->
           <circle cx="306" cy="138" r="6" fill="#059669" />
           <line x1="306" y1="138" x2="306" y2="170" stroke="#059669" stroke-dasharray="4 4" />
@@ -956,7 +983,10 @@
           <span class="lab-badge">1 mole · ideal monatomic gas example</span>
         </div>
 
-        <canvas id="gasCanvas" class="sim-canvas" width="760" height="230" aria-label="Side by side animation of constant volume rigid container and constant pressure moving piston"></canvas>
+        <div class="canvas-scroll" role="region" aria-label="Scrollable gas illustration" tabindex="0">
+          <canvas id="gasCanvas" class="sim-canvas" width="760" height="230" aria-label="Side by side animation of constant volume rigid container and constant pressure moving piston"></canvas>
+        </div>
+        <p class="pan-hint">Swipe the illustration sideways to inspect all labels.</p>
 
         <div class="slider-group" style="margin-top:14px;">
           <div class="slider-label">
@@ -1005,7 +1035,17 @@
           To raise the temperature by 20 K, each route stores about 249.4 J. The moving-piston route needs about 166.3 J extra to perform expansion work.
         </p>
         <p style="font-size:0.8rem; color:var(--muted); margin:6px 0 0;">
-          Here we take the monatomic-model values \(C_v=\tfrac32R\), \(C_p=\tfrac52R\), \(R=8.314\ \mathrm{J\,mol^{-1}K^{-1}}\). All bars share one scale at a given slider setting: Heat in equals energy stored plus work done by the gas.
+          This simulation uses a one-mole ideal monatomic gas. The heat capacities and gas constant are:
+        </p>
+        <div class="board compact-board">
+          \[\begin{aligned}
+          C_v&=\tfrac32R\\[6pt]
+          C_p&=\tfrac52R\\[6pt]
+          R&=8.314\ \mathrm{J\,mol^{-1}K^{-1}}
+          \end{aligned}\]
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted); margin:6px 0 0;">
+          All energy bars share one scale at each setting: heat supplied equals energy stored plus work done. The piston motion starts at 300 K and obeys \(V\propto T\) at constant pressure; the particle drawing is schematic.
         </p>
       </div>
 
@@ -1015,20 +1055,26 @@
         <div class="mini-card" style="border-left:4px solid var(--gas-v);">
           <div class="mini-tag" style="color:var(--gas-v);">Process A · Rigid container</div>
           <h3>Constant volume \(C_v\)</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Heat supplied: \(\Delta Q_v=\mu C_v\Delta T\)<br />
-            Work by gas: \(W_v=0\)<br />
-            Internal energy: \(\Delta U=\mu C_v\Delta T\)
-          </p>
+          <p class="process-note">No boundary motion, so all supplied heat becomes internal energy.</p>
+          <div class="process-math">
+            \[\begin{aligned}
+            \Delta Q_v&=\mu C_v\Delta T\\[6pt]
+            W_v&=0\\[6pt]
+            \Delta U&=\mu C_v\Delta T
+            \end{aligned}\]
+          </div>
         </div>
         <div class="mini-card" style="border-left:4px solid var(--gas-p);">
           <div class="mini-tag" style="color:var(--gas-p);">Process B · Weighted piston</div>
           <h3>Constant pressure \(C_p\)</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Heat supplied: \(\Delta Q_p=\mu C_p\Delta T\)<br />
-            Work by gas: \(W_p=P\Delta V\)<br />
-            Internal energy: same \(\Delta U\) for the same \(\Delta T\) (ideal gas)
-          </p>
+          <p class="process-note">Some heat produces expansion work. At the same temperature rise, an ideal gas stores the same internal energy.</p>
+          <div class="process-math">
+            \[\begin{aligned}
+            \Delta Q_p&=\mu C_p\Delta T\\[6pt]
+            W_p&=P\Delta V\\[6pt]
+            \Delta U&=\mu C_v\Delta T
+            \end{aligned}\]
+          </div>
         </div>
       </div>
 
@@ -1076,8 +1122,15 @@
       <div class="sec-tag">06 · One short numerical</div>
       <h2>How much heat warms water by 10 K?</h2>
       <div class="card">
-        <p><strong>Given:</strong> \(m=0.20\ \mathrm{kg}\), \(s=4186\ \mathrm{J\,kg^{-1}K^{-1}}\), \(\Delta T=10\ \mathrm K\).<br />
-        <strong>To find:</strong> heat supplied, assuming \(s\) remains approximately constant and no phase change occurs.</p>
+        <p><strong>Given:</strong> Water stays in one phase and its specific heat is approximately constant.</p>
+        <div class="board compact-board">
+          \[\begin{aligned}
+          m&=0.20\ \mathrm{kg}\\[6pt]
+          s&=4186\ \mathrm{J\,kg^{-1}K^{-1}}\\[6pt]
+          \Delta T&=10\ \mathrm K
+          \end{aligned}\]
+        </div>
+        <p><strong>To find:</strong> Heat supplied.</p>
 
         <div class="board" style="margin-bottom:10px;">
           <div class="board-title">Working</div>
@@ -1190,7 +1243,7 @@
       <!-- Exemplar 12.23(c) -->
       <article class="exemplar-card">
         <span class="ex-meta">Exemplar 12.23(c) · Optional challenge · First law + ideal-gas heat</span>
-        <h3>For one mole with \(PV^{1/2}=\mathrm{constant}\), \(V_2=2V_1\), and \(U=\tfrac32RT\), find heat supplied.</h3>
+        <h3>Find the heat supplied along a specified ideal-gas expansion path.</h3>
 
         <!-- Visual P-V curve -->
         <svg viewBox="0 0 680 175" style="width:100%; height:auto; display:block; margin:10px 0; background:#f8fafc; border-radius:10px; border:1px solid var(--border);" role="img" aria-label="P-V graph showing curve P V to the half equals constant from V1 to 2V1 with shaded work area">
@@ -1212,7 +1265,16 @@
         </svg>
 
         <div class="ex-sub">Given</div>
-        <p>One mole of ideal gas; path \(PV^{1/2}=\text{constant}\); \(V_2=2V_1\); \(U=\tfrac32RT\). The original problem contains earlier work and temperature-ratio parts.</p>
+        <p>One mole of ideal gas follows the path below.</p>
+        <div class="board compact-board">
+          \[\begin{aligned}
+          \mu&=1\ \mathrm{mol}\\[6pt]
+          PV^{1/2}&=\text{constant}\\[6pt]
+          V_2&=2V_1\\[6pt]
+          U&=\tfrac32RT
+          \end{aligned}\]
+        </div>
+        <p>The original problem also asks about work and the temperature ratio in earlier parts.</p>
 
         <div class="ex-sub">To find</div>
         <p>The heat \(Q\) absorbed between states 1 and 2.</p>
@@ -1244,7 +1306,8 @@
         </div>
 
         <div class="ex-sub">Answer</div>
-        <p style="margin-bottom:0;">\(\boxed{Q=\tfrac72P_1V_1(\sqrt2-1) &gt; 0}\). Heat is absorbed. Extension: this requires integration along a non-constant-pressure path, which is developed further in later gas-process sections; it is not needed to establish \(C_p-C_v=R\).</p>
+        \[\boxed{Q=\tfrac72P_1V_1(\sqrt2-1)>0}\]
+        <p style="margin-bottom:0;">The gas absorbs heat. This problem requires integration along a non-constant-pressure path, a method developed further in later gas-process sections. It is not necessary to establish \(C_p-C_v=R\).</p>
       </article>
 
       <p style="font-size:0.86rem; color:var(--muted);">Engine, refrigerator and Carnot-cycle problems in the same Exemplar chapter are reserved for the later sections where those processes are taught.</p>
@@ -1278,7 +1341,13 @@
 
         <details class="recall-card">
           <summary>5. Three equal-mass copper blocks start at 30, 60 and 90 °C. Their final temperature?</summary>
-          <div class="recall-ans">\(T=(30+60+90)/3=60\ ^\circ\mathrm C\), neglecting heat loss and temperature-dependence of \(s\). Equal mass makes the weighted mean an ordinary mean.</div>
+          <div class="recall-ans">
+            \[\begin{aligned}
+            T&=\frac{30+60+90}{3}\ ^\circ\mathrm C\\[6pt]
+            &=60\ ^\circ\mathrm C
+            \end{aligned}\]
+            Equal masses make the weighted mean an ordinary mean. We neglect heat loss and changes in \(s\).
+          </div>
         </details>
 
         <details class="recall-card">
@@ -1295,8 +1364,8 @@
     <footer class="source-note">
       <strong>Source &amp; syllabus note:</strong> Aligned to NCERT Class XI Physics, Chapter 11, §11.6, equations (11.4)–(11.11), Table 11.1 and Fig. 11.5. Exemplar IDs follow the chapter's older numbering (Chapter 12). Values and illustrations are pedagogical approximations with the conditions stated.
       <ul style="margin:6px 0 0; padding-left:18px;">
-        <li>NCERT Thermodynamics chapter PDF (textbook mirror)</li>
-        <li>NCERT Physics Exemplar: Thermodynamics (official PDF)</li>
+        <li><a href="https://cdn1.byjus.com/wp-content/uploads/2023/04/ncert-textbook-for-class-11-physics-part-2-chapter-4.pdf" target="_blank" rel="noopener noreferrer">NCERT Thermodynamics chapter PDF (textbook mirror)</a></li>
+        <li><a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Exemplar: Thermodynamics (official PDF)</a></li>
       </ul>
     </footer>
   </main>
@@ -1512,8 +1581,7 @@
         // Metric bars on right
         const metrics = [
           { label: 'Heat capacity S', val: (386.4 * kg).toFixed(1) + ' J K⁻¹', frac: kg / 2, color: '#e11d48', note: kg === 2 ? 'DOUBLED' : 'Base' },
-          { label: 'Specific heat s', val: '386.
-4 J kg⁻¹ K⁻¹', frac: 0.5, color: '#0284c7', note: 'UNCHANGED' },
+          { label: 'Specific heat s', val: '386.4 J kg⁻¹ K⁻¹', frac: 0.5, color: '#0284c7', note: 'UNCHANGED' },
           { label: 'Molar heat C', val: '24.5 J mol⁻¹ K⁻¹', frac: 0.5, color: '#059669', note: 'UNCHANGED' }
         ];
 
@@ -1614,8 +1682,12 @@
         ctx.clearRect(0, 0, w, h);
 
         const cx = 210, cy = 105;
-        const dx = Math.sin(t * 0.005) * 26;
-        const dy = Math.cos(t * 0.0063) * 18;
+        // Project independent x, y and z oscillations into the canvas plane.
+        const xMotion = 25 * Math.sin(t * 0.005);
+        const yMotion = 18 * Math.sin(t * 0.0063 + 0.6);
+        const zMotion = 14 * Math.sin(t * 0.0071 + 1.2);
+        const dx = xMotion + 0.65 * zMotion;
+        const dy = yMotion - 0.55 * zMotion;
 
         // Axes
         ctx.strokeStyle = '#cbd5e1';
@@ -1660,19 +1732,13 @@
         ctx.fillText('Energy swaps between KE and PE', 380, 42);
 
         const bars = [
-          { prefix: 'Kinetic energy (avg ½ k', suffix: 'T per axis)', f: keFrac, color: '#0284c7', y: 72 },
-          { prefix: 'Potential energy (avg ½ k', suffix: 'T per axis)', f: peFrac, color: '#d97706', y: 128 }
+          { label: 'Kinetic energy · instantaneous', f: keFrac, color: '#0284c7', y: 72 },
+          { label: 'Potential energy · instantaneous', f: peFrac, color: '#d97706', y: 128 }
         ];
         bars.forEach((b) => {
           ctx.fillStyle = '#334155';
           ctx.font = '13px -apple-system, sans-serif';
-          ctx.fillText(b.prefix, 380, b.y);
-          const w1 = ctx.measureText(b.prefix).width;
-          ctx.font = '9px -apple-system, sans-serif';
-          ctx.fillText('B', 380 + w1, b.y + 3);
-          const w2 = ctx.measureText('B').width;
-          ctx.font = '13px -apple-system, sans-serif';
-          ctx.fillText(b.suffix, 380 + w1 + w2, b.y);
+          ctx.fillText(b.label, 380, b.y);
 
           ctx.fillStyle = '#e2e8f0';
           ctx.beginPath();
@@ -1788,8 +1854,11 @@
         const w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
-        const speedScale = 0.7 + (dT / 50) * 1.6;
-        const expandPx = ((dT - 5) / 45) * 48; // piston rises up to 48 px
+        // At fixed pressure V/T is constant; from 300 K, ΔV/V₀ = ΔT/300.
+        // Particle speeds scale with sqrt(absolute temperature), not ΔT alone.
+        const initialT = 300;
+        const speedScale = Math.sqrt((initialT + dT) / initialT);
+        const expandPx = (200 - 95) * dT / initialT;
 
         const cyls = [
           { x: 110, title: 'Constant Volume (Rigid)', color: '#7c3aed', bg: '#ede9fe', topY: 95, locked: true },
