@@ -1466,7 +1466,8 @@ function stepHookSim(dt) {
   if (hook.state === 'ready' || hook.state === 'finished' || hook.paused) return;
   hook.timer += dt;
   if (hook.state === 'phase1') {
-    transferWithC(dt);
+    // In the early-swap trial, contact time is deliberately too brief to settle.
+    transferWithC(dt * (hook.scen === 'early' ? 0.12 : 1));
     if (hook.scen === 'early' && hook.timer >= 0.85) {
       hook.state = 'phase2';
       hook.swapped = true;
