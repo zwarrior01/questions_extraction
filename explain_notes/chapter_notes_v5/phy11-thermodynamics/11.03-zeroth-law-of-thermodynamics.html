@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103548">
+<meta name="description" content="NCERT Class 11 Physics section 11.3 Zeroth Law: interactive three-system wall swap, thermometer logic, aligned derivation, Exemplar 12.6 and instant recall.">
+<title>11.3 Zeroth Law of Thermodynamics | NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#f1f6f8;--paper:#fff;--ink:#173346;--muted:#526c7c;--line:#d4e5e9;--navy:#113448;--teal:#117d83;--tealsoft:#e7f7f4;--hot:#bc5a35;--hotsoft:#fff1e9;--cool:#206e97;--coolsoft:#e8f3fc;--violet:#7550a2;--violetsoft:#f3eefb;--green:#197150;--greensoft:#ebf8ef;--gold:#926a1e;--goldsoft:#fff9e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.63 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.23}h1{font-size:clamp(32px,6.3vw,53px);margin:9px 0 14px}h2{font-size:clamp(23px,4.2vw,30px);margin:6px 0 13px}h3{font-size:17px;margin:4px 0 8px}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}ul,ol{padding-left:21px;margin:7px 0}li{margin:6px 0}a{color:#116e8f;text-underline-offset:3px}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #edb348;outline-offset:3px}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.27em}sup{top:-.48em}
+[hidden]{display:none!important}
+.skip{position:absolute;left:10px;top:-100px;background:white;padding:10px;z-index:80}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:20;background:#f1f6f8ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{max-width:950px;margin:auto;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px 12px}
+.nav a{text-decoration:none;flex:none;white-space:nowrap;border:1px solid var(--line);background:white;color:#2a596b;border-radius:100px;font-size:12px;font-weight:850;padding:7px 11px}
+main{max-width:950px;margin:auto;padding:15px 13px 47px;display:grid;gap:18px;min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:clamp(24px,5vw,43px);color:#fff;background:radial-gradient(circle at 94% 8%,#247f87 0%,#18586c 36%,#123548 85%)}
+.hero:after{content:"";position:absolute;right:-115px;top:-105px;width:290px;height:290px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 0 44px #ffffff0d,0 0 0 85px #ffffff08;z-index:-1}
+.hero p{max-width:680px;color:#e1f0f1}.eyebrow{font-size:11px;font-weight:920;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}.hero .eyebrow{color:#b2f5e9}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.chips span{font-size:12px;font-weight:800;padding:5px 10px;border:1px solid #ffffff56;background:#ffffff15;border-radius:100px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:0 7px 21px #163e500b;padding:clamp(18px,4vw,29px);scroll-margin-top:74px;min-width:0}
+.lead{font-size:15px;color:var(--muted)}.mini{font-size:12px;color:var(--muted)}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{background:#f8fbfc;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.tile p,.tile li{font-size:14px}
+.tile.hot{background:var(--hotsoft);border-color:#ebcebf}.tile.cool{background:var(--coolsoft);border-color:#c9dff2}.tile.violet{background:var(--violetsoft);border-color:#ded1ef}.tile.teal{background:var(--tealsoft);border-color:#bce3df}
+.callout{border-left:4px solid var(--teal);background:#edf8f8;border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px;margin:14px 0}
+.callout.warn{border-color:#d9a23d;background:var(--goldsoft)}
+.lab{background:#f8fbfd;border:1px solid var(--line);border-radius:17px;padding:clamp(12px,3vw,18px);margin:15px 0}
+.labhead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:11px}.labhead strong{font-size:16px}.tag{font-size:11px;font-weight:850;background:#e3f3f4;border:1px solid #bee0e3;padding:5px 9px;border-radius:100px;color:#27596b}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.steps button{min-height:50px;text-align:left;background:white;border:1.5px solid #cbdfe5;color:#2e5365;border-radius:12px;padding:9px 11px;font-weight:800;font-size:13px}
+.steps button[aria-pressed=true]{background:#156e78;border-color:#156e78;color:white}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.control{min-width:0}
+.control label{display:block;font-size:13px;color:#31566a;font-weight:850}.control output{font-weight:900;color:var(--ink)}.control input{width:100%;accent-color:var(--teal);height:30px}
+.rangeends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.scene{max-width:520px;margin:14px auto 10px;padding:13px;background:white;border:1px solid var(--line);border-radius:15px}
+.system{min-width:0;min-height:100px;border:1px solid #a8ccd4;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:9px;gap:3px;text-align:center;transition:background .2s}
+.system strong{font-size:14px}.system .degree{font-variant-numeric:tabular-nums;font-size:clamp(22px,4.5vw,32px);font-weight:950;line-height:1.2}
+.system.c{background:#e5f3ef;color:#156e60}.system.a{background:#fff0e7;color:#a74d2e}.system.b{background:#e8f3fc;color:#1c6c98}
+.wallbar{min-height:19px;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.04em;font-weight:900;font-size:10px;text-align:center}
+.wallbar.conduct{background:#c1e7dd;color:#176d59}.wallbar.block{background:repeating-linear-gradient(45deg,#c8d3da 0 8px,#e8eef1 8px 16px);color:#455e69}
+.bottomsystem{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);min-width:0}
+.verticalwall{writing-mode:vertical-rl;min-height:100px;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.sceneCaption{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.readout{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px;min-width:0}
+.readout small{font-size:11px;color:var(--muted);font-weight:850;display:block;line-height:1.3}
+.readout strong{font-size:clamp(15px,2.4vw,21px);display:block;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.status{font-size:14px;background:#e8f7f3;border:1px solid #bde3d9;border-radius:12px;padding:12px 13px;margin-top:12px}
+.predict{border:1px solid #ead9b6;background:#fffaf0;border-radius:12px;margin:13px 0;overflow:hidden}
+.predict summary{padding:12px 14px;color:#77531b;font-weight:850;cursor:pointer;font-size:14px}.predict .reveal{font-size:14px;padding:0 14px 13px}
+.figpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+.figcard{border:1px solid var(--line);background:#fbfdfe;padding:12px;border-radius:14px;min-width:0}.figcard h3{font-size:14px;text-align:center}.figcard p{font-size:12px;color:var(--muted);margin-top:8px}
+.microdiagram{border:1px solid #d5e5e9;background:#fff;border-radius:10px;padding:10px;margin:10px 0}
+.microdiagram .system{min-height:59px}.microdiagram .verticalwall{min-height:59px}.microdiagram .system .degree{font-size:13px}.microdiagram .bottomsystem{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}
+.swatch{display:inline-block;vertical-align:middle;width:16px;height:10px;margin-right:4px;border-radius:2px}.swatch.conduct{background:#85cbbb}.swatch.block{background:repeating-linear-gradient(45deg,#aabac4 0 3px,#e0e8ec 3px 6px)}
+.formula{margin:14px 0;border:1px solid #cde5e6;border-radius:13px;padding:14px 12px;text-align:center;background:#eff9fa;overflow-x:auto}
+.formula math{font-size:1.27em;font-family:"Cambria Math","STIX Two Math",serif;max-width:100%}.formula small{display:block;color:var(--muted);font-size:12px;margin-top:9px}
+.board{margin:13px 0;border:1px solid var(--line);border-radius:13px;background:#fbfdfe;overflow:hidden;min-width:0}
+.boardhead{background:#eaf4f8;padding:8px 12px;color:#285d70;font-size:12px;font-weight:920}
+.eqrow{border-top:1px solid #e3edf1;display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.25fr);gap:6px;align-items:center;min-width:0;padding:11px 12px;font-size:15px}
+.eqrow .lhs{text-align:right;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.eqrow .equals{text-align:center;font-weight:950;color:var(--teal)}
+.eqrow .rhs{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.eqrow math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.04em}
+.stage{color:var(--teal);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:920;margin:13px 0 5px}
+.problem{border:1px solid var(--line);border-radius:15px;margin:14px 0;padding:clamp(14px,3vw,19px);min-width:0}.problem p{font-size:14px}
+.stem{font-size:14px;background:#f0f7fa;border-radius:11px;padding:12px 13px}
+.answer{background:var(--greensoft);border:1px solid #c5e4d0;color:#155a40;border-radius:12px;font-size:14px;padding:12px 13px;margin-top:13px}
+.recall details{border:1px solid var(--line);border-radius:12px;background:#fbfefe;margin:9px 0}.recall summary{font-weight:850;font-size:14px;padding:12px 14px;cursor:pointer}
+.recall details>div{border-top:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--greensoft);padding:12px 14px;font-size:14px}
+.footer{text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.grid2,.grid3,.figpair{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){main{padding:11px 10px 39px;gap:13px}.hero{border-radius:18px;padding:24px 18px}.card{border-radius:16px;padding:16px}.lab{padding:11px}.scene{padding:9px}.steps button{font-size:12px;padding:9px}.eqrow{font-size:12px;grid-template-columns:minmax(0,.8fr) 13px minmax(0,1.4fr);gap:4px;padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<nav class="nav" aria-label="Page sections"><div class="navinner"><a href="#experiment">Experiment</a><a href="#law">The law</a><a href="#thermometer">Thermometers</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="main">
+<header class="hero">
+<div class="eyebrow">NCERT · Class XI Physics · Thermodynamics · 11.3</div>
+<h1>Can two bodies have the same temperature <em>without touching?</em></h1>
+<p>Meet A, B and C. A and B never meet—but both meet C. From this simple experiment, we discover the <strong>Zeroth Law</strong> and why thermometers can work.</p>
+<div class="chips"><span>Try the wall swap</span><span>NCERT Fig. 11.2</span><span>Board-style proof</span><span>Exemplar 12.6 solved</span><span>Reveal-to-recall</span></div>
+</header>
+
+<section class="card" id="experiment">
+<div class="eyebrow">01 / Hook · thermal detective</div>
+<h2>Three containers. Change the walls. Predict what happens.</h2>
+<p>Imagine A, B and C are identical, well-stirred bodies in an <strong>insulated overall enclosure</strong>. Each has the same heat capacity. A and B are separated by an insulating wall, but each can exchange heat with C through a conducting wall. Only the wall arrangement changes—not the amount of matter.</p>
+<div class="lab">
+<div class="labhead"><strong>Interactive wall-swap experiment</strong><span class="tag">Equal-heat-capacity thought model</span></div>
+<div class="controls">
+<div class="control"><label for="initialA">A starts at <output id="initialAValue" for="initialA">70 °C</output></label><input id="initialA" type="range" min="0" max="100" step="5" value="70"><div class="rangeends"><span>0 °C</span><span>100 °C</span></div></div>
+<div class="control"><label for="initialB">B starts at <output id="initialBValue" for="initialB">20 °C</output></label><input id="initialB" type="range" min="0" max="100" step="5" value="20"><div class="rangeends"><span>0 °C</span><span>100 °C</span></div></div>
+<div class="control"><label for="initialC">C starts at <output id="initialCValue" for="initialC">40 °C</output></label><input id="initialC" type="range" min="0" max="100" step="5" value="40"><div class="rangeends"><span>0 °C</span><span>100 °C</span></div></div>
+</div>
+<div class="steps" role="group" aria-label="Select a stage of the experiment">
+<button type="button" id="stageStart" aria-pressed="true">1 · First contact</button>
+<button type="button" id="stageEqual" aria-pressed="false">2 · Wait for equilibrium</button>
+<button type="button" id="stageSwap" aria-pressed="false">3 · Swap the walls</button>
+<button type="button" id="stageEarly" aria-pressed="false">Try · Swap too early</button>
+</div>
+<div class="scene" aria-label="Diagram with C above A and B, with conducting or insulating partitions">
+<div class="system c"><strong>System C</strong><span class="degree" id="tempC">40.0 °C</span></div>
+<div class="wallbar conduct" id="upperWall">Conducting: C ↔ A and C ↔ B</div>
+<div class="bottomsystem">
+<div class="system a"><strong>System A</strong><span class="degree" id="tempA">70.0 °C</span></div>
+<div class="wallbar block verticalwall" id="middleWall">Insulating</div>
+<div class="system b"><strong>System B</strong><span class="degree" id="tempB">20.0 °C</span></div>
+</div>
+<div class="sceneCaption" id="sceneCaption">At first contact: both A and B can exchange heat with C, but not directly with each other.</div>
+</div>
+<div class="readouts">
+<div class="readout"><small>Is A in thermal equilibrium with C?</small><strong id="matchAC">No</strong></div>
+<div class="readout"><small>Is B in thermal equilibrium with C?</small><strong id="matchBC">No</strong></div>
+<div class="readout"><small>When A and B can exchange heat?</small><strong id="flowAB">Not in contact</strong></div>
+</div>
+<p class="status" role="status" aria-live="polite" id="stageMessage">At first, their temperatures differ. Heat starts flowing across the conducting C–A and C–B walls. A and B cannot exchange heat directly.</p>
+<p class="mini">Model assumptions: equal constant heat capacities, fixed volumes, perfect mixing, no work or heat exchange with the outside. “Wait” advances to the exact energy-conserving final state; it is <strong>not</strong> a time-resolved heat-flow simulation. A conducting wall permits energy transfer but does not make temperatures equal instantly.</p>
+</div>
+<details class="predict"><summary>Predict here: Once A and B have each settled into equilibrium with C, what happens if we insulate C and let A touch B through a conductor?</summary><div class="reveal"><strong>Nothing changes macroscopically.</strong> Both A and B already have C's temperature, so A and B also have equal temperatures. There is no <em>net</em> heat flow between them. Press step 3 above to test.</div></details>
+<details class="predict"><summary>Predict here: What if you swap the walls <em>before</em> both A and B equilibrate with C?</summary><div class="reveal"><strong>A and B generally exchange heat.</strong> There is no guarantee their temperatures match. Use “Swap too early”: the two bodies would relax toward a new common temperature. The premise of the Zeroth Law has not been met.</div></details>
+<div class="legend"><span><i class="swatch conduct"></i>Conducting/diathermic: heat may pass</span><span><i class="swatch block"></i>Insulating/adiabatic: no heat passes</span></div>
+<div class="figpair">
+<div class="figcard">
+<h3>NCERT Fig. 11.2(a) · Before swap</h3>
+<div class="microdiagram" aria-label="C connected conductively to A and B, with A B insulation">
+<div class="system c"><strong>C</strong><span class="degree">Thermal contact</span></div>
+<div class="wallbar conduct">Conducting</div>
+<div class="bottomsystem"><div class="system a"><strong>A</strong></div><div class="wallbar block verticalwall">Insulating</div><div class="system b"><strong>B</strong></div></div>
+</div>
+<p>A and B each come into thermal equilibrium with C. Their shared C contact is the bridge; A and B are insulated from one another.</p>
+</div>
+<div class="figcard">
+<h3>NCERT Fig. 11.2(b) · After swap</h3>
+<div class="microdiagram" aria-label="C insulated from A and B, while A B conducting">
+<div class="system c"><strong>C</strong><span class="degree">Now insulated</span></div>
+<div class="wallbar block">Insulating</div>
+<div class="bottomsystem"><div class="system a"><strong>A</strong></div><div class="wallbar conduct verticalwall">Conducting</div><div class="system b"><strong>B</strong></div></div>
+</div>
+<p>Make the A–B wall conducting and insulate C. If both equilibrated with the same C state, there is <strong>no further change</strong> in A or B.</p>
+</div>
+</div>
+</section>
+
+<section class="card" id="law">
+<div class="eyebrow">02 / What the experiment proves</div>
+<h2>Zeroth Law: equilibrium is transitive</h2>
+<div class="callout"><strong>NCERT law:</strong> If two systems are separately in thermal equilibrium with a third system, they are in thermal equilibrium with each other.</div>
+<p>Why is that powerful? It means there exists a common physical property whose value matches whenever two systems are in thermal equilibrium. We call that property <strong>temperature</strong>.</p>
+<div class="board" aria-label="Three separately aligned steps showing equal temperatures">
+<div class="boardhead">On the board · one equality per line</div>
+<div class="eqrow"><span class="lhs"><i>T</i><sub>A</sub></span><span class="equals">=</span><span class="rhs"><i>T</i><sub>C</sub> <span class="mini">(A with C)</span></span></div>
+<div class="eqrow"><span class="lhs"><i>T</i><sub>B</sub></span><span class="equals">=</span><span class="rhs"><i>T</i><sub>C</sub> <span class="mini">(B with C)</span></span></div>
+<div class="eqrow"><span class="lhs"><i>T</i><sub>A</sub></span><span class="equals">=</span><span class="rhs"><i>T</i><sub>B</sub> <span class="mini">(therefore A with B)</span></span></div>
+</div>
+<div class="formula">
+<math display="block" aria-label="Equal temperature with C implies A and B have equal temperatures"><semantics><mrow><msub><mi>T</mi><mi>A</mi></msub><mo>=</mo><msub><mi>T</mi><mi>C</mi></msub><mspace width=".6em"/><mtext>and</mtext><mspace width=".6em"/><msub><mi>T</mi><mi>B</mi></msub><mo>=</mo><msub><mi>T</mi><mi>C</mi></msub><mo>⟹</mo><msub><mi>T</mi><mi>A</mi></msub><mo>=</mo><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">T_A=T_C\quad\text{and}\quad T_B=T_C\implies T_A=T_B</annotation></semantics></math>
+<small>Equal temperatures mean zero <strong>net</strong> thermal-energy transfer when contact is allowed; molecules still exchange energy microscopically.</small>
+</div>
+<div class="grid2">
+<div class="tile teal"><h3>What the law says</h3><p>Same temperature is a reliable test for mutual thermal equilibrium, even if the two bodies have never touched each other.</p></div>
+<div class="tile violet"><h3>What it does <em>not</em> say</h3><p>Equal temperature does not mean equal mass, pressure, internal energy or total heat capacity. It also does not mean equilibration was instantaneous.</p></div>
+</div>
+<details class="predict"><summary>Predict here: A metal block and a large bowl of water are both at 30 °C. Must they contain equal internal energies?</summary><div class="reveal"><strong>No.</strong> Temperature determines thermal equilibrium, but internal energy also depends on the amount and nature of the material. A large mass may store much more energy at the same temperature.</div></details>
+<p class="mini">History: R. H. Fowler formulated the law in 1931, after the first and second laws had been named. It was numbered <em>zeroth</em> because this logical foundation comes before them.</p>
+</section>
+
+<section class="card" id="thermometer">
+<div class="eyebrow">03 / Real-world application</div>
+<h2>A thermometer is system C</h2>
+<p>Bring the same calibrated thermometer into thermal equilibrium with two different bodies. If its <strong>settled</strong> reading matches for each, you can infer that the bodies have the same temperature—even without direct A–B contact.</p>
+<div class="grid3">
+<div class="tile hot"><h3>First: A with C</h3><p>Wait for the thermometer to settle. Its stable reading represents A's temperature.</p><strong>A ↔ C</strong></div>
+<div class="tile cool"><h3>Next: B with C</h3><p>Let the thermometer settle again. Compare this stable reading with the first.</p><strong>B ↔ C</strong></div>
+<div class="tile teal"><h3>Conclusion</h3><p>If the readings match, A and B are at the same temperature without touching.</p><strong>A ↔ B</strong></div>
+</div>
+<div class="callout warn"><strong>Subtle but essential:</strong> The law compares both with C in the <em>same equilibrium state</em>. With a thermometer used sequentially, allow proper equilibration each time and avoid significantly altering either body's temperature. Two different states of C do not establish transitivity.</div>
+<details class="predict"><summary>Predict here: A thermometer briefly reads 35 °C in hot water, then 35 °C while cooling in room air. Does this prove that the room and water are equally hot?</summary><div class="reveal"><strong>No.</strong> The second reading is a transient reading, not an equilibrium temperature. Wait for stable readings before applying the law.</div></details>
+<div class="grid2">
+<div class="tile"><h3>Connect backward · §11.2</h3><p>A <strong>diathermic wall</strong> allows heat exchange; an <strong>adiabatic wall</strong> blocks it. Thermal equilibrium means no further macroscopic change and no net heat transfer.</p></div>
+<div class="tile"><h3>Connect forward · §11.4</h3><p>Temperature tells you the direction of spontaneous heat transfer in ordinary contact. Next come heat, internal energy and work—not the misconception that “heat” is stored like a substance.</p></div>
+</div>
+</section>
+
+<section class="card" id="exemplar">
+<div class="eyebrow">04 / NCERT Exemplar · relevant application</div>
+<h2>Exemplar 12.6 · Three copper blocks</h2>
+<p class="lead">The Physics Exemplar PDF labels Thermodynamics Chapter 12, although this textbook chapter is numbered 11. This question bridges §11.2 thermal equilibrium, §11.3's common temperature and Chapter 10 calorimetry.</p>
+<article class="problem">
+<h3>Official MCQ 12.6 · Find the common temperature</h3>
+<div class="stem">Copper blocks with masses <i>M</i><sub>1</sub>, <i>M</i><sub>2</sub> and <i>M</i><sub>3</sub> start at temperatures <i>T</i><sub>1</sub> &gt; <i>T</i><sub>2</sub> &gt; <i>T</i><sub>3</sub>. They are brought into thermal contact until equilibrium. No heat is lost to the surroundings; every block has specific heat <i>s</i>. Find the final common temperature <i>T</i>.</div>
+<div class="stage">Given</div><p>Masses <i>M</i><sub>1</sub>, <i>M</i><sub>2</sub>, <i>M</i><sub>3</sub>; initial temperatures <i>T</i><sub>1</sub>, <i>T</i><sub>2</sub>, <i>T</i><sub>3</sub>; the same material with specific heat <i>s</i>; no external heat loss.</p>
+<div class="stage">To find</div><p>The single equilibrium temperature <i>T</i> all three reach, so no net heat flows between them.</p>
+<div class="stage">Idea</div><p>Combine the <strong>Zeroth Law's equal final temperature</strong> with conservation of energy. For each block, signed energy change is <i>Q</i><sub>i</sub> = <i>M</i><sub>i</sub><i>s</i>(<i>T</i> − <i>T</i><sub>i</sub>). Sum the changes and set the result to zero.</p>
+<div class="stage">Steps · equal signs aligned</div>
+<div class="board">
+<div class="boardhead">Conservation of energy · signed heat balance</div>
+<div class="eqrow"><span class="lhs"><i>Q</i><sub>1</sub> + <i>Q</i><sub>2</sub> + <i>Q</i><sub>3</sub></span><span class="equals">=</span><span class="rhs">0</span></div>
+<div class="eqrow"><span class="lhs"><math><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>M</mi><mi>i</mi></msub><mi>s</mi><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>i</mi></msub><mo>)</mo></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{3}M_i s(T-T_i)</annotation></semantics></math></span><span class="equals">=</span><span class="rhs">0</span></div>
+<div class="eqrow"><span class="lhs"><math><semantics><mrow><mi>T</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>M</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">T\sum_{i=1}^{3}M_i</annotation></semantics></math></span><span class="equals">=</span><span class="rhs"><math><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><msub><mi>M</mi><mi>i</mi></msub><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{i=1}^{3}M_iT_i</annotation></semantics></math></span></div>
+<div class="eqrow"><span class="lhs"><i>T</i></span><span class="equals">=</span><span class="rhs"><math><semantics><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><msub><mi>T</mi><mn>1</mn></msub><mo>+</mo><msub><mi>M</mi><mn>2</mn></msub><msub><mi>T</mi><mn>2</mn></msub><mo>+</mo><msub><mi>M</mi><mn>3</mn></msub><msub><mi>T</mi><mn>3</mn></msub></mrow><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>+</mo><msub><mi>M</mi><mn>2</mn></msub><mo>+</mo><msub><mi>M</mi><mn>3</mn></msub></mrow></mfrac><annotation encoding="application/x-tex">\frac{M_1T_1+M_2T_2+M_3T_3}{M_1+M_2+M_3}</annotation></semantics></math></span></div>
+</div>
+<div class="stage">Answer</div><div class="answer"><strong>Option (b).</strong> The equilibrium temperature is the <strong>mass-weighted mean</strong>. The copper specific heat <i>s</i> cancels, because it is the same for every block. A plain mean works only when the masses are equal.</div>
+<p class="mini">Why others fail: (a) ignores unequal masses; (c) introduces an extraneous factor of three; (d) leaves an uncancelled specific-heat factor in the numerator and is dimensionally inconsistent.</p>
+</article>
+<article class="problem">
+<h3>Test the formula · additional NEET-style example</h3>
+<div class="stem">Copper blocks with masses 1 kg, 2 kg and 3 kg begin at 80 °C, 50 °C and 20 °C. Find their final temperature in an insulated setup. This numerical is added practice, not a separate NCERT Exemplar question.</div>
+<div class="stage">Given</div><p>Masses 1, 2, 3 kg and temperatures 80, 50, 20 °C; same material and negligible heat loss.</p>
+<div class="stage">To find</div><p>The final equilibrium temperature.</p>
+<div class="stage">Idea</div><p>Mass-weight each temperature, not just its reading.</p>
+<div class="stage">Steps · equal signs aligned</div>
+<div class="board">
+<div class="boardhead">Numerical substitution</div>
+<div class="eqrow"><span class="lhs"><i>T</i></span><span class="equals">=</span><span class="rhs"><math><semantics><mfrac><mrow><mn>1</mn><mo>×</mo><mn>80</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>50</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>20</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn></mrow></mfrac><annotation encoding="application/x-tex">\frac{1\times80+2\times50+3\times20}{1+2+3}</annotation></semantics></math> °C</span></div>
+<div class="eqrow"><span class="lhs"><i>T</i></span><span class="equals">=</span><span class="rhs"><math><mfrac><mn>240</mn><mn>6</mn></mfrac></math> °C</span></div>
+<div class="eqrow"><span class="lhs"><i>T</i></span><span class="equals">=</span><span class="rhs">40 °C</span></div>
+</div>
+<div class="stage">Answer</div><div class="answer"><strong>40 °C.</strong> The largest block starts coolest, so the final temperature is below the simple mean of 50 °C.</div>
+</article>
+<p class="mini">Exemplar boundary: Question 12.7(b) also starts with heat exchange, but it asks about <em>irreversibility</em>, studied later in this chapter. It is not directly a Zeroth Law problem.</p>
+</section>
+
+<section class="card recall" id="recall">
+<div class="eyebrow">05 / Quick recall · tap to reveal</div>
+<h2>Six checks before moving on</h2>
+<details><summary>1. State the Zeroth Law without using a formula.</summary><div>Two systems in thermal equilibrium with the same third system, separately, are in thermal equilibrium with each other.</div></details>
+<details><summary>2. In Fig. 11.2(a), which walls conduct heat?</summary><div>C–A and C–B conduct heat. The A–B partition is adiabatic, so it blocks direct heat transfer.</div></details>
+<details><summary>3. What happens after Fig. 11.2(b)'s wall swap, if full equilibrium has been reached?</summary><div>No further macroscopic change. A and B share one temperature and no net heat passes between them.</div></details>
+<details><summary>4. If bodies have equal temperatures, must their pressures or internal energies be equal?</summary><div>No. This law establishes temperature equality, not equality of pressure, mass, heat capacity or internal energy.</div></details>
+<details><summary>5. Why can a thermometer compare two bodies that never touch?</summary><div>It acts as the third system C. If it separately equilibrates with each body at the same temperature, the two bodies are at the same temperature.</div></details>
+<details><summary>6. Same-material blocks with different masses: plain mean or weighted mean?</summary><div>Mass-weighted mean: thermal-energy change is proportional to mass times specific heat times temperature change.</div></details>
+</section>
+<p class="footer">NCERT Physics Class XI Thermodynamics §11.3 · <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener">NCERT chapter PDF</a> · <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener">NCERT Exemplar PDF</a>. The interactive equal-heat-capacity model illustrates Fig. 11.2; it is not measured data.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var get=function(id){return document.getElementById(id);};
+var phase="start",stages=["start","equal","swap","early"];
+var buttons={start:get("stageStart"),equal:get("stageEqual"),swap:get("stageSwap"),early:get("stageEarly")};
+function fmt(x){return x.toFixed(1)+" °C";}
+function equal(x,y){return Math.abs(x-y)<0.0000001;}
+function update(){
+var a=Number(get("initialA").value),b=Number(get("initialB").value),c=Number(get("initialC").value);
+var teq=(a+b+c)/3,ab=(a+b)/2,settled=(phase==="equal"||phase==="swap");
+var ta=settled?teq:a,tb=settled?teq:b,tc=settled?teq:c;
+get("initialAValue").textContent=a+" °C";
+get("initialBValue").textContent=b+" °C";
+get("initialCValue").textContent=c+" °C";
+get("tempA").textContent=fmt(ta);
+get("tempB").textContent=fmt(tb);
+get("tempC").textContent=fmt(tc);
+var swapped=(phase==="swap"||phase==="early");
+get("upperWall").className="wallbar "+(swapped?"block":"conduct");
+get("middleWall").className="wallbar verticalwall "+(swapped?"conduct":"block");
+get("upperWall").textContent=swapped?"Insulating: C isolated":"Conducting: C ↔ A and C ↔ B";
+get("middleWall").textContent=swapped?"Conducting":"Insulating";
+get("matchAC").textContent=equal(ta,tc)?"Yes":"No";
+get("matchBC").textContent=equal(tb,tc)?"Yes":"No";
+var heat="Not in direct contact";
+if(phase==="swap")heat="No net heat flow";
+if(phase==="early")heat=equal(a,b)?"No net heat flow":a>b?"A to B":"B to A";
+get("flowAB").textContent=heat;
+var caption="",message="";
+if(phase==="start"){
+caption="First contact: A–C and B–C conducting; A–B insulating.";
+message="Initial readings at the moment contact begins. Different temperatures across a conducting wall cause heat exchange. Press step 2 to wait until all three equilibrate.";
+}else if(phase==="equal"){
+caption="After waiting: all three share one temperature; A–B is still insulated.";
+message="All three reach "+fmt(teq)+". In this equal-heat-capacity isolated model, the final temperature is their starting arithmetic mean. A and B are separately in thermal equilibrium with C.";
+}else if(phase==="swap"){
+caption="C insulated, A–B conducting. Both already read the same temperature.";
+message="No further change: A and B remain at "+fmt(teq)+". This is the Zeroth Law in action. They never had to touch directly while equilibrating with C.";
+}else{
+caption="Premature swap: C insulated, A–B conducting before equilibrium.";
+message=equal(a,b)?"A and B happened to start at the same temperature, so they have no net heat exchange even without waiting.":"A and B have different temperatures. Heat flows "+(a>b?"from A to B":"from B to A")+"; they would reach "+fmt(ab)+" if left to equilibrate with each other, while isolated C stays at "+fmt(c)+". The law's premise was not met.";
+}
+get("sceneCaption").textContent=caption;
+get("stageMessage").textContent=message;
+stages.forEach(function(k){buttons[k].setAttribute("aria-pressed",String(phase===k));});
+}
+stages.forEach(function(k){buttons[k].addEventListener("click",function(){phase=k;update();});});
+["initialA","initialB","initialC"].forEach(function(k){get(k).addEventListener("input",update);});
+update();
+})();
+</script>
+</body>
+</html>
