@@ -164,6 +164,10 @@
     color: var(--text); pointer-events: none;
   }
 
+  /* Keep opposite-side captions from overlapping at 390px. */
+  .badge-tl, .badge-tr { max-width: calc(50% - 12px); overflow-wrap: anywhere; line-height: 1.3; }
+  .map-svg-box svg { max-width: 100%; height: auto; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
   /* Buttons & Segmented Controls */
   .btn {
     font: inherit; min-height: 46px; padding: 10px 14px;
@@ -430,11 +434,11 @@
       <div class="sec-tag">Step 3 · Why? &amp; Interactive Energy Lab</div>
       <div class="verdict" id="hook-verdict"></div>
 
-      <p class="small">Now switch between the two opposite directions and move the sliders. These are idealised energy-accounting models—not measurements of real hands or a real engine.</p>
+      <p class="small">Now switch between the two opposite directions and move the sliders. These are idealised energy-accounting models—not measurements of real hands or a real engine. The illustrative warmed contact region is assigned an effective heat capacity of 240 J/K; the displayed palm temperature is not a measurement or prediction for actual hands.</p>
 
       <div class="seg" id="lab-mode-seg">
         <button data-mode="palms" class="on">✋ Rubbing palms (W → U)</button>
-        <button data-mode="steam">⚙ Steam engine (Q → W)</button>
+        <button data-mode="steam">⚙ Steam engine (heat → work + rejected heat)</button>
       </div>
 
       <div class="sl">
@@ -466,7 +470,6 @@
         <button class="btn soft-btn" id="hook-replay">↺ Replay hook</button>
         <button class="btn work" id="hook-try-steam">Switch to Steam engine →</button>
       </div>
-    </div>
 
     <!-- Prediction right after Steam Engine concept -->
     <div class="panel" id="steam-pred-card">
@@ -479,6 +482,9 @@
       </div>
       <div class="verdict" id="quiz-steam-fb" hidden></div>
     </div>
+    </div>
+
+
   </section>
 
   <!-- =========================================================
@@ -498,13 +504,13 @@
     </div>
 
     <div class="panel">
-      <p class="small">Tap the buttons to send <strong>heat (Q)</strong> across the boundary or let the gas do <strong>work (W)</strong> by moving the piston. Watch how the gas’s <strong>internal energy (U)</strong> responds.</p>
+      <p class="small">Tap the buttons to transfer <strong>heat (Q)</strong> across the boundary or make the gas do <strong>work (W)</strong> by moving the piston. Readouts show net transfers accumulated relative to a starting state. The particles are schematic; watch the resulting change in <strong>internal energy (U)</strong>.</p>
       <div class="row2">
         <button class="btn heat" id="btn-add-q">+50 J Heat in (+Q)</button>
-        <button class="btn work" id="btn-do-w">+35 J Gas pushes (+W)</button>
+        <button class="btn work" id="btn-do-w">+35 J Gas does work (+W)</button>
       </div>
       <div class="row2">
-        <button class="btn soft-btn" id="btn-sub-q">−50 J Cool gas (−Q)</button>
+        <button class="btn soft-btn" id="btn-sub-q">−50 J Heat leaves (−Q)</button>
         <button class="btn soft-btn" id="btn-reset-qwu">Reset (Q = 200 J, W = 70 J)</button>
       </div>
       <div class="readouts">
@@ -542,7 +548,7 @@
       <div class="board-math" id="first-law-board">
         $$\begin{aligned}
         \Delta U &= Q - W \\
-        \Delta U &= 200 - 70\text{ J} \\
+        \Delta U &= 200\,\mathrm{J} - 70\,\mathrm{J} \\
         \Delta U &= 130\text{ J}
         \end{aligned}$$
       </div>
@@ -577,6 +583,7 @@
         <div class="minmax"><span>200 K (cool)</span><span>500 K (hot)</span></div>
       </div>
 
+      <p class="small">Ideal-gas illustration: fixed 1 mol and volume about 24.6 L; the absolute pressure increases with kelvin temperature. The pressure dial and particle speeds are schematic.</p>
       <p>Thermodynamics is a <strong>macroscopic science</strong>: it describes a whole sample of gas without tracking every molecule. The dots are a conceptual microscopic picture; thermodynamics chiefly needs bulk variables such as pressure (\(p\)), volume (\(V\)), temperature (\(T\)), mass and composition.</p>
 
       <div class="row2">
@@ -629,13 +636,13 @@
       <div class="ebar">
         <div id="rumford-bar" style="width:0%; background:linear-gradient(90deg, var(--work), var(--internal), var(--heat));"></div>
       </div>
-      <p class="small" id="rumford-status">Tap “Turn Drill” to bore the submerged brass cannon. As long as mechanical work continues, water warms—all the way to boiling at 100 °C!</p>
+      <p class="small" id="rumford-status">Tap “Turn Drill” to bore the water-surrounded cannon. In this illustrative model with negligible losses, work can warm water to boiling at approximately 1 atm.</p>
 
       <div class="row2">
         <div class="tcard heat">
           <span class="tag" style="color:var(--heat)">Old, incorrect model</span>
           <h3>“Caloric” as a fluid</h3>
-          <p class="small">Some scientists once imagined heat as an invisible material fluid. This could not explain how sustained mechanical work produces endless warming.</p>
+          <p class="small">Some scientists once imagined heat as an invisible material fluid. Continued boring challenged that picture: fresh mechanical work supplied more energy, rather than uncovering a finite store of caloric.</p>
         </div>
         <div class="tcard" style="border-left-color:var(--green)">
           <span class="tag" style="color:var(--green)">1798 · Experiment</span>
@@ -713,7 +720,7 @@
       <h3>Can heat enter without a temperature rise?</h3>
 
       <div class="stage-wrap mini">
-        <div class="badge-tl" id="ex1-badge">Boiling Water · T = 100 °C fixed</div>
+        <div class="badge-tl" id="ex1-badge">Boiling at 1 atm · 100 °C</div>
         <canvas id="ex1-canvas"></canvas>
       </div>
       <div class="seg" id="ex1-seg">
@@ -721,6 +728,7 @@
         <button data-ex1="iso">Isothermal gas expansion</button>
       </div>
 
+      <button type="button" class="btn soft-btn" id="ex1-replay" hidden>↺ Replay one-way expansion</button>
       <p><strong>Question (paraphrased):</strong> Can a system be supplied heat while its temperature remains constant?</p>
       <div class="ex-meta">
         <div><b>Given:</b> Heat is supplied to a system; temperature need not behave like a direct meter of the transferred energy.</div>
@@ -741,7 +749,7 @@
       <h3>Can a gas get hotter without heat entering?</h3>
 
       <div class="stage-wrap mini">
-        <div class="badge-tl">Insulated Cylinder (Q = 0)</div>
+        <div class="badge-tl">Insulated gas (Q = 0)</div>
         <div class="badge-tr" id="ex2-temp">T = 300 K</div>
         <canvas id="ex2-canvas"></canvas>
       </div>
@@ -750,6 +758,7 @@
         <button class="btn soft-btn" id="ex2-reset">↺ Reset Piston</button>
       </div>
 
+      <p class="small">Illustrative temperature readout uses an ideal diatomic gas with \(\gamma \approx 1.4\) and a reversible adiabatic relation. Actual rapid compression need not match the numerical value.</p>
       <p><strong>Question (paraphrased):</strong> Is it possible to increase the temperature of a gas without supplying heat to it?</p>
       <div class="ex-meta">
         <div><b>Given:</b> A gas receives no heat transfer; assume its internal energy increases with temperature (as for an ideal gas).</div>
@@ -778,7 +787,7 @@
 
       <div class="stage-wrap mini">
         <div class="badge-tl" id="ex3-state">Parked · V ≈ constant</div>
-        <div class="badge-tr" id="ex3-gauge">p = 2.20 bar · T = 300 K</div>
+        <div class="badge-tr" id="ex3-gauge">Gauge: 2.20 bar · 300 K</div>
         <canvas id="ex3-canvas"></canvas>
       </div>
       <div class="row2">
@@ -805,7 +814,14 @@
         p_2 &= p_1 \frac{T_2}{T_1}
         \end{aligned}$$
       </div>
-      <p class="small">Use kelvin for temperature and absolute pressure in these equations. Real tyres also change volume slightly, so the proportionality is approximate.</p>
+      <p class="small">The animation starts at <strong>2.20 bar gauge pressure</strong>. With an assumed 1.00 bar atmospheric pressure, the initial absolute pressure is 3.20 bar. Use <strong>absolute pressure</strong> and kelvin in the gas-law equations; the gauge reading subtracts 1.00 bar from the calculated absolute pressure. Real tyre volume and ambient pressure can vary.</p>
+      <div class="board-math">
+        $\begin{aligned}
+        p_{\mathrm{abs},1} &= 2.20\,\mathrm{bar} + 1.00\,\mathrm{bar} \\
+        p_{\mathrm{abs},1} &= 3.20\,\mathrm{bar} \\
+        p_{\mathrm{gauge},2} &= p_{\mathrm{abs},2} - p_{\mathrm{atm}}
+        \end{aligned}$
+      </div>
       <div class="ex-ans"><strong>Answer:</strong> Air warms during driving and, with roughly fixed volume, its pressure rises. This connects macroscopic \(p\) and \(T\) to real energy transfers.</div>
     </article>
   </section>
@@ -920,6 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let hookRunning = false, hookProgress = 0;
   let labInput = 120, labEff = 30;
   let hookPhase = 0;
+  const palmTemperature = progress => (28 + labInput * progress / 240).toFixed(1);
 
   const hp = [null, document.getElementById('hp1'), document.getElementById('hp2'), document.getElementById('hp3')];
   const hookStepBtns = [...document.querySelectorAll('#hook-steps button')];
@@ -1013,7 +1030,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const workOut = Math.round(labInput * labEff / 100);
       const heatSink = labInput - workOut;
       badgeL.textContent = '⚙ Steam Engine (Q → W + sink)';
-      badgeR.textContent = `Q = ${labInput} J → W = ${workOut} J`;
+      badgeR.textContent = `Heat ${labInput} J · work ${workOut} J`;
       document.getElementById('lr1-lbl').textContent = 'Heat input';
       document.getElementById('lr1-val').textContent = labInput + ' J';
       document.getElementById('lr1-val').style.color = 'var(--heat)';
@@ -1046,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hookRunning) {
       hookProgress = Math.min(1, hookProgress + dt * 0.36);
       const curJ = Math.round(labInput * hookProgress);
-      const temp = (28 + hookProgress * 9.5).toFixed(1);
+      const temp = palmTemperature(hookProgress);
       document.getElementById('hook-watch-bar').style.width = (hookProgress * 100) + '%';
       document.getElementById('hw-w').textContent = curJ + ' J';
       document.getElementById('hw-u').textContent = curJ + ' J';
@@ -1060,7 +1077,8 @@ document.addEventListener('DOMContentLoaded', () => {
     hookPhase += dt * (active ? (4.5 + labInput / 55) : 1.0);
 
     if (hookMode === 'palms') {
-      const warmth = hookRunning ? hookProgress : (hookStep === 3 ? (labInput - 50) / 250 * 0.75 + 0.25 : 0.08);
+      const fraction = hookRunning ? hookProgress : (hookStep === 3 ? 1 : 0);
+      const warmth = 0.08 + fraction * (labInput / 300) * 0.85;
       const osc = active ? Math.sin(hookPhase * 2.4) * 16 : 0;
       const cx = w * 0.44, cy = h * 0.56;
 
@@ -1074,14 +1092,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Left palm
       ctx.save();
-      ctx.translate(cx - 24, cy + osc);
+      ctx.translate(cx - 10, cy + osc);
       ctx.fillStyle = '#f3c6a5'; ctx.strokeStyle = '#9e6b4b'; ctx.lineWidth = 2;
       roundRect(ctx, -20, -44, 34, 88, 15); ctx.fill(); ctx.stroke();
       ctx.restore();
 
       // Right palm
       ctx.save();
-      ctx.translate(cx + 24, cy - osc);
+      ctx.translate(cx + 10, cy - osc);
       ctx.fillStyle = '#eab894'; ctx.strokeStyle = '#9e6b4b'; ctx.lineWidth = 2;
       roundRect(ctx, -14, -44, 34, 88, 15); ctx.fill(); ctx.stroke();
       ctx.restore();
@@ -1114,7 +1132,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath(); ctx.arc(tx, ty + th + 6, 10, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#1d2433'; ctx.font = '800 11.5px ui-monospace, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText((28 + warmth * 12).toFixed(1) + ' °C', tx, ty - 8);
+      ctx.fillText(palmTemperature(fraction) + ' °C', tx, ty - 8);
       ctx.fillStyle = '#c76f07'; ctx.font = '700 11px sans-serif';
       ctx.fillText('ΔU rises', tx, ty + th + 32);
       ctx.textAlign = 'left';
@@ -1122,8 +1140,12 @@ document.addEventListener('DOMContentLoaded', () => {
       // STEAM ENGINE VISUAL
       const cy = h * 0.54;
       const cylX = w * 0.16, cylW = w * 0.44, cylH = 84;
-      const pistonFrac = 0.32 + 0.44 * (0.5 + 0.5 * Math.sin(hookPhase * 1.4));
-      const pistonX = cylX + 26 + pistonFrac * (cylW - 44);
+      // A fixed-length rod connects the piston to the rotating crank.
+      const crankAngle = hookPhase * 1.4, wheelX = w * 0.80;
+      const crankRadius = 18, rodLength = w * 0.25;
+      const crankX = wheelX + Math.cos(crankAngle) * crankRadius;
+      const crankY = cy + Math.sin(crankAngle) * crankRadius;
+      const pistonX = crankX - Math.sqrt(rodLength * rodLength - Math.pow(crankY - cy, 2)) - 14;
 
       // Boiler heat glow below cylinder
       const flame = 0.65 + 0.35 * Math.sin(hookPhase * 6);
@@ -1149,9 +1171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Piston + connecting rod + flywheel
       ctx.fillStyle = '#0b7fb8';
       ctx.fillRect(pistonX, cy - cylH / 2 + 4, 14, cylH - 8);
-      const wheelX = w * 0.80, wheelR = 34;
-      const crankX = wheelX + Math.cos(hookPhase * 1.4) * 18;
-      const crankY = cy + Math.sin(hookPhase * 1.4) * 18;
+      const wheelR = 34;
       ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(pistonX + 14, cy); ctx.lineTo(crankX, crankY); ctx.stroke();
 
@@ -1324,7 +1344,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillStyle = '#7046d8'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('Bulk Gas System', bx + bw / 2, by + bh / 2 - 4);
       ctx.fillStyle = '#3b4456'; ctx.font = '600 11.5px sans-serif';
-      ctx.fillText('V = 1.0 L · n = 1 mol', bx + bw / 2, by + bh / 2 + 16);
+      ctx.fillText('V ≈ 24.6 L · n = 1 mol', bx + bw / 2, by + bh / 2 + 16);
       ctx.textAlign = 'left';
     }
 
@@ -1370,10 +1390,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('rumford-temp').textContent = `Water: ${Math.round(rumTemp)} °C` + (rumTemp >= 99.5 ? ' (BOILING!)' : '');
     document.getElementById('rumford-bar').style.width = (frac * 100).toFixed(1) + '%';
     document.getElementById('rumford-status').textContent = rumTemp >= 99.5
-      ? 'Water is boiling! Continued mechanical work keeps raising internal energy without any stored “caloric” running out.'
+      ? 'At approximately 1 atm, boiling water stays near 100 °C while added energy can vaporise more liquid (in this idealised model).'
       : drilling
         ? 'Drill is turning against the brass barrel — mechanical work is continuously converting into internal energy.'
-        : 'Tap “Turn Drill” to bore the submerged brass cannon. As long as mechanical work continues, water warms—all the way to boiling at 100 °C!';
+        : 'Tap “Turn Drill” to bore the water-surrounded cannon. In this illustrative model with negligible losses, work can warm water to boiling at approximately 1 atm.';
 
     // Water tank
     const tx = w * 0.28, ty = 56, tw = w * 0.52, th = h - 82;
@@ -1406,7 +1426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Steam bubbles when hot
-    if (rumTemp > 65) {
+    if (rumTemp > 98) {
       const nBub = rumTemp > 95 ? 14 : 6;
       for (let i = 0; i < nBub; i++) {
         const bx = tx + 28 + ((i * 31) % (tw - 56));
@@ -1589,14 +1609,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   // Exemplar 12.12
   const ex1C = setupCanvas('ex1-canvas');
-  let ex1Mode = 'boil', ex1Phase = 0;
+  let ex1Mode = 'boil', ex1Phase = 0, ex1Progress = 0;
+  document.getElementById('ex1-replay').addEventListener('click', () => { ex1Progress = 0; });
   document.querySelectorAll('#ex1-seg button').forEach(b => {
     b.addEventListener('click', () => {
       ex1Mode = b.dataset.ex1;
       document.querySelectorAll('#ex1-seg button').forEach(x => x.classList.toggle('on', x === b));
+      ex1Progress = 0;
+      document.getElementById('ex1-replay').hidden = ex1Mode !== 'iso';
       document.getElementById('ex1-badge').textContent = ex1Mode === 'boil'
-        ? 'Boiling Water · T = 100 °C fixed'
-        : 'Isothermal Gas · Q enters = W out';
+        ? 'Boiling at 1 atm · 100 °C'
+        : 'Isothermal gas · heat in = work out';
     });
   });
 
@@ -1625,12 +1648,13 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillText('Heat Q entering (latent heat)', bx + bw / 2, by + bh + 18);
       // Fixed thermometer
       ctx.fillStyle = '#d6345a';
-      ctx.fillText('T = 100 °C (steady)', w * 0.82, h * 0.56);
+      ctx.textAlign = 'right'; ctx.fillText('100 °C steady', w - 12, h * 0.56);
       ctx.textAlign = 'left';
     } else {
       const bx = w * 0.16, bw = w * 0.54, by = 54, bh = 74;
-      const expand = (ex1Phase * 0.22) % 1;
-      const px = bx + 44 + expand * (bw - 64);
+      // Expand once rather than teleporting a heat-absorbing piston backwards.
+      ex1Progress = Math.min(1, ex1Progress + dt * 0.18);
+      const px = bx + 44 + ex1Progress * (bw - 64);
       ctx.fillStyle = 'rgba(199,111,7,0.16)';
       ctx.fillRect(bx + 2, by + 2, px - bx, bh - 4);
       ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2.5;
@@ -1660,11 +1684,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.clearRect(0, 0, w, h);
     ex2Comp += (ex2Target - ex2Comp) * Math.min(1, dt * 5);
 
-    const T = Math.round(300 + ex2Comp * 180);
-    document.getElementById('ex2-temp').textContent = `T = ${T} K`;
-
     const bx = w * 0.25, bw = w * 0.50, by = 44, bh = h - 62;
     const topY = by + 16 + ex2Comp * (bh * 0.46);
+    const initialDepth = bh - 16, depth = by + bh - topY;
+    const T = Math.round(300 * Math.pow(initialDepth / depth, 0.4));
+    document.getElementById('ex2-temp').textContent = `T = ${T} K`;
 
     // Thick insulating walls
     ctx.fillStyle = '#e5dfd2';
@@ -1691,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#0b7fb8';
     ctx.fillRect(bx, topY - 11, bw, 11);
     ctx.fillStyle = '#1d2433'; ctx.font = '700 10.5px sans-serif';
-    ctx.fillText('Insulated (Q = 0)', bx + bw + 16, by + bh * 0.6);
+    ctx.fillText('Q = 0', bx + bw + 8, by + bh * 0.6);
   }
 
   // Exemplar 12.16 (Car tyre pressure)
@@ -1715,9 +1739,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ex3Heat = Math.min(1, ex3Heat + dt * 0.25);
     }
     const T = Math.round(300 + ex3Heat * 45);
-    const P = (2.20 * (T / 300)).toFixed(2);
-    document.getElementById('ex3-state').textContent = ex3Driving ? 'Driving · tyre flexing' : 'Parked · V ≈ constant';
-    document.getElementById('ex3-gauge').textContent = `p = ${P} bar · T = ${T} K`;
+    // Apply the ideal-gas law to absolute pressure, then convert back to gauge.
+    const gaugePressure = (3.20 * T / 300 - 1.00).toFixed(2);
+    document.getElementById('ex3-state').textContent = ex3Driving ? 'Driving · tyre flexing' : (ex3Heat > 0 ? 'Stopped · still warm' : 'Parked · V ≈ constant');
+    document.getElementById('ex3-gauge').textContent = `Gauge: ${gaugePressure} bar · ${T} K`;
 
     const cx = w * 0.36, cy = h * 0.56, r = 42;
     // Road
