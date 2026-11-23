@@ -680,6 +680,26 @@
     color: var(--muted);
     line-height: 1.5;
   }
+
+  /* Long KaTeX expressions scroll locally on narrow screens; options stack. */
+  .math-board, .mcq-opt, .meta-item > span:last-child { min-width:0; }
+  .math-board .katex-display { overflow-x:auto; overflow-y:hidden; }
+  .mcq-opt { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .mcq-opt .katex { white-space:nowrap; }
+  @media(max-width:550px) {
+    .mcq-opts { grid-template-columns:minmax(0,1fr); }
+    .mcq-opt { display:block; }
+    .mcq-opt b { margin-right:6px; }
+  }
+  @media(max-width:390px) {
+    .math-board { padding:10px 8px; }
+    .math-board .katex { font-size:.92em; }
+    .row-3 .btn { padding:8px 5px; font-size:12px; }
+    .stage-pill { font-size:10px; padding:4px 6px; }
+    .stage-pill.right { top:37px; }
+    .recall-head { align-items:flex-start; gap:8px; }
+    .recall-pill { white-space:nowrap; font-size:10px; }
+  }
 </style>
 </head>
 <body>
@@ -853,7 +873,7 @@
             <!-- Conducting A-B -->
             <rect x="101" y="70" width="8" height="48" rx="3" fill="#f59e0b"/>
           </svg>
-          <p>Insulate C and make A–B conducting. No further change occurs in A or B.</p>
+          <p>After A and B each equilibrate with C, insulate C and make A–B conducting. No further change occurs in A or B.</p>
         </div>
       </div>
     </div>
@@ -1246,13 +1266,13 @@ const HOOK_SCEN = {
     text: 'We let A, B and C touch through C for only a brief moment—not long enough to settle—then immediately insulate C and open the A–B wall. What happens between A and B?',
     opts: [
       { id: 'none', text: 'Still no heat flows between A and B.' },
-      { id: 'flow', text: 'A and B exchange heat and relax toward a new common temperature.' },
+      { id: 'flow', text: 'A and B exchange heat if their temperatures differ, reaching a common temperature.' },
       { id: 'freeze', text: 'Both temperatures immediately jump to C’s temperature.' }
     ],
     correct: 'flow',
     why: `
-      <p><b>1. Premise not met.</b> Because we swapped the walls too early, A was still warmer than C and B was still cooler than C.</p>
-      <p><b>2. Direct A–B equilibration.</b> Once C is insulated and A–B becomes conducting, heat flows directly from A to B until A and B settle at their own new common temperature—different from C’s trapped temperature.</p>
+      <p><b>1. Premise not met.</b> Because we swapped the walls before full equilibrium, A and B need not share a temperature.</p>
+      <p><b>2. Direct A–B equilibration.</b> Once C is insulated and A–B becomes conducting, heat flows from the hotter body to the cooler body (if they differ) until A and B settle at their own new common temperature—different from C’s trapped temperature (unless A and B happen to have equal temperatures).</p>
       <p class="rule">The Zeroth Law requires true thermal equilibrium with C first. A conducting wall does not equalize temperatures instantly.</p>`
   }
 };
@@ -1351,8 +1371,8 @@ function updateHookBars() {
     $('hbar-' + k).style.width = Math.max(2, Math.min(100, val)) + '%';
     $('hval-' + k).textContent = val.toFixed(1) + ' °C';
   });
-  const acEq = Math.abs(hook.T.A - hook.T.C) < 0.25;
-  const bcEq = Math.abs(hook.T.B - hook.T.C) < 0.25;
+  const acEq = Math.abs(hook.T.A - hook.T.C) < 0.02;
+  const bcEq = Math.abs(hook.T.B - hook.T.C) < 0.02;
   $('hst-ac').textContent = acEq ? 'Yes' : 'No';
   $('hst-ac').className = 'v ' + (acEq ? 'yes' : 'no');
   $('hst-bc').textContent = bcEq ? 'Yes' : 'No';
@@ -1372,7 +1392,7 @@ function finishHook() {
       `All three settled at <b>${eq} °C</b>. After swapping the walls, A and B stayed at ${eq} °C with zero net heat flow.`;
   } else {
     $('hook-verdict').innerHTML = (right ? '<b>Spot on!</b> ' : '<b>Not quite — watch what happened:</b> ') +
-      `Swapping too early trapped C at <b>${hook.T.C.toFixed(1)} °C</b> while A and B exchanged heat directly to settle at <b>${hook.T.A.toFixed(1)} °C</b>.`;
+      `Swapping early trapped C at <b>${hook.T.C.toFixed(1)} °C</b>; A and B ${Math.abs(hook.T.A-hook.initT.A)<0.02?'could already be equal, or':'could exchange energy and'} reached <b>${hook.T.A.toFixed(1)} °C</b>.`;
   }
   $('hook-explain').innerHTML = sc.why;
   const eqEl = $('hk-eq-val');
@@ -1426,113 +1446,348 @@ $('hook-btn-whatif').onclick = () => { renderHookWhatIfs(); setHookStep(4); };
   };
 });
 
+// The model has equal constant heat capacities. Every step conserves
+// A+B+C during the initial C contacts, then A+B after C is insulated.
+// Time is illustrative (not a calibrated physical relaxation time).
+function hookCommonTemperature() {
+  return (hook.initT.A + hook.initT.B + hook.initT.C) / 3;
+}
+function transferWithC(dt) {
+  const rate = 1.65;
+  const aToC = (hook.T.C - hook.T.A) * rate * dt;
+  const bToC = (hook.T.C - hook.T.B) * rate * dt;
+  hook.T.A += aToC;
+  hook.T.B += bToC;
+  hook.T.C -= aToC + bToC;
+}
 function stepHookSim(dt) {
   if (hook.state === 'ready' || hook.state === 'finished' || hook.paused) return;
   hook.timer += dt;
-
-  if (hook
-.state === 'casting') {
-    hook.progress = Math.min(1, hook.timer / 0.6);
-    if (hook.progress >= 1) {
-      hook.state = 'waiting';
+  if (hook.state === 'phase1') {
+    transferWithC(dt);
+    if (hook.scen === 'early' && hook.timer >= 0.85) {
+      hook.state = 'phase2';
+      hook.swapped = true;
       hook.timer = 0;
-      hook.biteDelay = 1.2 + Math.random() * 2.0;
-    }
-  } else if (hook.state === 'waiting') {
-    if (hook.timer >= hook.biteDelay) {
-      hook.state = 'biting';
-      hook.timer = 0;
-      hook.window = 1.1;
-    }
-  } else if (hook.state === 'biting') {
-    if (hook.timer >= hook.window) {
+      $('hook-phase-pill').textContent = 'Phase 2: Early wall swap';
+      $('hook-flow-pill').textContent = 'C: Insulated · A–B: Conducting';
+      $('hook-watch-msg').textContent =
+        'C is now insulated at its current temperature. Only A and B exchange heat; their combined thermal energy stays constant.';
+    } else if (hook.scen === 'main' && hook.timer >= 5.8) {
+      const t = hookCommonTemperature();
+      hook.T.A = hook.T.B = hook.T.C = t; // exact energy-conserving limit
+      hook.swapped = true;
       hook.state = 'finished';
-      hook.result = 'missed';
-      updateHookStatus('Missed the bite! Try again.');
+      $('hook-phase-pill').textContent = 'Phase 2: Swap · Equilibrium';
+      $('hook-flow-pill').textContent = 'C: Insulated · A–B: Conducting';
+      $('hook-watch-msg').textContent =
+        'After full equilibrium, C is insulated and A–B becomes conducting. No further temperature change or net heat flow occurs.';
+      updateHookBars();
+      finishHook();
     }
-  } else if (hook.state === 'reeling') {
-    hook.tension = Math.max(0, Math.min(100, hook.tension + (hook.pulling ? 38 : -28) * dt));
-    hook.distance = Math.max(0, hook.distance - (hook.pulling ? 18 : 4) * dt);
-
-    if (hook.tension >= 100) {
+  } else if (hook.state === 'phase2') {
+    const midpoint = (hook.T.A + hook.T.B) / 2;
+    const change = Math.min(1, 1.5 * dt);
+    hook.T.A += (midpoint - hook.T.A) * change;
+    hook.T.B += (midpoint - hook.T.B) * change;
+    if (hook.timer >= 5.2) {
+      hook.T.A = hook.T.B = midpoint;
       hook.state = 'finished';
-      hook.result = 'snapped';
-      updateHookStatus('Line snapped! Ease off the tension.');
-    } else if (hook.distance <= 0) {
-      hook.state = 'finished';
-      hook.result = 'caught';
-      updateHookStatus('Catch landed!');
+      updateHookBars();
+      finishHook();
     }
   }
+  updateHookBars();
 }
-
-function updateHookStatus(msg) {
-  const el = document.getElementById('hook-status');
-  if (el) el.textContent = msg;
+function roundedTemp(t) { return t.toFixed(1) + ' °C'; }
+function drawBox(ctx,x,y,w,h,fill,stroke,title,temperature) {
+  ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.roundRect(x,y,w,h,10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=stroke; ctx.textAlign='center'; ctx.font='800 13px system-ui';
+  ctx.fillText(title,x+w/2,y+23);
+  ctx.font='800 19px system-ui';
+  ctx.fillText(roundedTemp(temperature),x+w/2,y+52);
 }
-
 function renderHookSim() {
-  const canvas = document.getElementById('hook-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-
-  ctx.clearRect(0, 0, w, h);
-
-  // Water backdrop
-  ctx.fillStyle = '#0f2942';
-  ctx.fillRect(0, h * 0.35, w, h * 0.65);
-
-  // Surface line
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, h * 0.35);
-  ctx.lineTo(w, h * 0.35);
-  ctx.stroke();
-
-  // Bobber / hook position
-  const bobberX = w * (0.2 + 0.6 * (hook.distance != null ? hook.distance / 100 : hook.progress || 0));
-  const bobberY = h * 0.35 + (hook.state === 'biting' ? Math.sin(hook.timer * 28) * 6 : 0);
-
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(w * 0.1, h * 0.2);
-  ctx.lineTo(bobberX, bobberY);
-  ctx.stroke();
-
-  ctx.fillStyle = hook.state === 'biting' ? '#ef4444' : '#f97316';
-  ctx.beginPath();
-  ctx.arc(bobberX, bobberY, 7, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Tension bar
-  if (hook.state === 'reeling') {
-    const barW = 180;
-    const barH = 12;
-    const bx = (w - barW) / 2;
-    const by = 18;
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(bx, by, barW, barH);
-    ctx.fillStyle = hook.tension > 80 ? '#ef4444' : '#22c55e';
-    ctx.fillRect(bx, by, (barW * hook.tension) / 100, barH);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.strokeRect(bx, by, barW, barH);
+  const view=setupCanvas($('hook-canvas')); const ctx=view.ctx,w=view.w,h=view.h;
+  ctx.clearRect(0,0,w,h);
+  const margin=24, gap=16, half=(w-2*margin-gap)/2;
+  const cX=w/2-half/2, cY=54, y=155;
+  drawBox(ctx,cX,cY,half,71,'#f2edfd','#7046d8','System C',hook.T.C);
+  drawBox(ctx,margin,y,half,71,'#fdecef','#d6345a','System A',hook.T.A);
+  drawBox(ctx,margin+half+gap,y,half,71,'#e8f5fc','#0b7fb8','System B',hook.T.B);
+  if (!hook.swapped) {
+    drawCondWall(ctx,margin,135,w-2*margin,9,Math.abs(hook.T.A-hook.T.C)/65);
+    drawHatchWall(ctx,w/2-5,y,10,71);
+    if (hook.state==='phase1') {
+      drawHeatArrow(ctx,margin+half*.44,
+        hook.T.A>hook.T.C?154:125,
+        margin+half*.44,hook.T.A>hook.T.C?126:153,
+        Math.min(1,Math.abs(hook.T.A-hook.T.C)/22));
+      drawHeatArrow(ctx,w-margin-half*.44,
+        hook.T.B>hook.T.C?154:125,
+        w-margin-half*.44,hook.T.B>hook.T.C?126:153,
+        Math.min(1,Math.abs(hook.T.B-hook.T.C)/22));
+    }
+  } else {
+    drawHatchWall(ctx,margin,135,w-2*margin,9);
+    drawCondWall(ctx,w/2-5,y,10,71,Math.abs(hook.T.A-hook.T.B)/45);
+    if(Math.abs(hook.T.A-hook.T.B)>0.25) {
+      drawHeatArrow(ctx,hook.T.A>hook.T.B?w/2-34:w/2+34,194,
+        hook.T.A>hook.T.B?w/2+34:w/2-34,194,0.8);
+    }
+  }
+  ctx.fillStyle='#475569';ctx.font='700 11px system-ui';ctx.textAlign='center';
+  ctx.fillText(hook.swapped?'C–A / C–B: insulating':'C–A / C–B: conducting',w/2,249);
+}
+function renderLaw() {
+  const v=setupCanvas($('law-canvas')),c=v.ctx,w=v.w;
+  c.clearRect(0,0,w,v.h);
+  const pos=[[w*.20,105],[w*.50,93],[w*.80,105]];
+  c.strokeStyle='#d97706'; c.lineWidth=4;
+  c.beginPath();c.moveTo(pos[0][0]+24,100);c.lineTo(pos[1][0]-28,89);
+  c.moveTo(pos[1][0]+28,89);c.lineTo(pos[2][0]-24,100);c.stroke();
+  c.strokeStyle='#0f9467';c.setLineDash([6,5]);c.lineWidth=3;
+  c.beginPath();c.moveTo(pos[0][0]+27,139);c.lineTo(pos[2][0]-27,139);c.stroke();
+  c.setLineDash([]);
+  const cols=['#d6345a','#7046d8','#0b7fb8'];
+  ['A','C','B'].forEach((name,i)=>{
+    c.fillStyle='#fff';c.strokeStyle=cols[i];c.lineWidth=3;
+    c.beginPath();c.arc(pos[i][0],pos[i][1],26,0,Math.PI*2);c.fill();c.stroke();
+    c.textAlign='center';c.font='800 17px system-ui';c.fillStyle=cols[i];
+    c.fillText(name,pos[i][0],pos[i][1]+6);
+  });
+  c.fillStyle='#0d6a4d';c.font='800 12px system-ui';c.textAlign='center';
+  c.fillText('Same temperature · No net A–B heat transfer',w/2,171);
+}
+function renderEnergy() {
+  const v=setupCanvas($('energy-canvas')),c=v.ctx,w=v.w;
+  c.clearRect(0,0,w,v.h);
+  const left=w*.27,right=w*.75;
+  c.fillStyle='#d6d7d9';c.strokeStyle='#64748b';c.lineWidth=2;
+  c.fillRect(left-26,60,52,55);c.strokeRect(left-26,60,52,55);
+  c.fillStyle='#b8e5fa';c.beginPath();c.ellipse(right,97,51,32,0,0,Math.PI*2);c.fill();
+  c.strokeStyle='#0b7fb8';c.stroke();
+  c.fillStyle='#1d2433';c.textAlign='center';c.font='800 13px system-ui';
+  c.fillText('30 °C',left,45);c.fillText('30 °C',right,45);
+  c.font='700 11px system-ui';c.fillText('Small metal block',left,143);
+  c.fillText('Large bowl of water',right,143);
+  c.fillStyle='#64748b';c.fillText('Same T does not require equal U',w/2,163);
+}
+const thermo={body:'room',reading:25,target:25,bTemp:60,aRead:null,bRead:null,readRecorded:false};
+function setThermoBody(which) {
+  thermo.body=which;
+  thermo.target=which==='A'?60:which==='B'?thermo.bTemp:25;
+  thermo.readRecorded=false;
+  $('th-status').textContent='Thermometer is responding in '+
+    (which==='A'?'A':which==='B'?'B':'room air')+
+    '. Wait until the reading stabilizes before comparing.';
+}
+$('th-dip-a').onclick=()=>setThermoBody('A');
+$('th-dip-b').onclick=()=>setThermoBody('B');
+$('th-toggle-b').onclick=()=>{
+  thermo.bTemp=thermo.bTemp===60?35:60; thermo.bRead=null;
+  $('th-b-leg').textContent=thermo.bTemp+' °C';
+  $('th-read-b').textContent='—'; $('th-concl').textContent='Measure B again';
+  if(thermo.body==='B')setThermoBody('B');
+  else $('th-status').textContent='Beaker B is now '+thermo.bTemp+' °C. Dip the thermometer in B again and let it settle.';
+};
+function updateThermo(dt){
+  if(Math.abs(thermo.reading-thermo.target)>0.01) {
+    thermo.reading += (thermo.target-thermo.reading)*Math.min(1,2.2*dt);
+    if(Math.abs(thermo.reading-thermo.target)<0.09) thermo.reading=thermo.target;
+  }
+  if(thermo.reading===thermo.target && !thermo.readRecorded && thermo.body!=='room') {
+    thermo.readRecorded=true;
+    if(thermo.body==='A'){thermo.aRead=thermo.target;$('th-read-a').textContent=roundedTemp(thermo.aRead);}
+    else {thermo.bRead=thermo.target;$('th-read-b').textContent=roundedTemp(thermo.bRead);}
+    if(thermo.aRead!==null && thermo.bRead!==null){
+      const same=thermo.aRead===thermo.bRead;
+      $('th-concl').textContent=same?'Same temperature':'Different temperatures';
+      $('th-status').textContent=same?
+        'Both settled readings match: the Zeroth Law establishes that A and B are in thermal equilibrium.':
+        'The settled readings differ: A and B are not in thermal equilibrium.';
+    } else $('th-status').textContent='Stable '+roundedTemp(thermo.target)+' reading recorded. Now compare the other body.';
   }
 }
-
-let lastHookTime = performance.now();
-function hookLoop(now) {
-  const dt = Math.min(0.05, (now - lastHookTime) / 1000);
-  lastHookTime = now;
-  stepHookSim(dt);
-  renderHookSim();
-  requestAnimationFrame(hookLoop);
+function renderThermo(){
+  const v=setupCanvas($('therm-canvas')),c=v.ctx,w=v.w,h=v.h;
+  c.clearRect(0,0,w,h);
+  const xs=[w*.24,w*.76], temps=[60,thermo.bTemp];
+  xs.forEach((x,i)=>{
+    c.fillStyle=i?'#e8f5fc':'#fdecef';c.strokeStyle=i?'#0b7fb8':'#d6345a';
+    c.lineWidth=2;c.beginPath();c.roundRect(x-55,73,110,113,9);c.fill();c.stroke();
+    c.fillStyle='#1d2433';c.textAlign='center';c.font='800 14px system-ui';
+    c.fillText(i?'B':'A',x,97);c.fillText(roundedTemp(temps[i]),x,143);
+  });
+  const x=w/2;
+  c.fillStyle='#fff';c.strokeStyle='#7046d8';c.lineWidth=3;
+  c.beginPath();c.roundRect(x-13,64,26,126,12);c.fill();c.stroke();
+  c.fillStyle='#7046d8';c.fillRect(x-4,177-(thermo.reading/100)*91,8,(thermo.reading/100)*91);
+  c.beginPath();c.arc(x,178,10,0,Math.PI*2);c.fill();
+  c.textAlign='center';c.font='800 12px system-ui';c.fillStyle='#7046d8';
+  c.fillText(roundedTemp(thermo.reading),x,210);
+  c.fillStyle='#64748b';c.font='700 10px system-ui';c.fillText(
+    'C: '+(thermo.body==='room'?'room': 'in '+thermo.body),x,231);
 }
-
-requestAnimationFrame(hookLoop);
+function bindPrediction(containerId,resultId,correct,feedback,onChoose) {
+  const buttons=Array.from($(containerId).querySelectorAll('.pbtn'));
+  buttons.forEach(btn=>btn.onclick=()=>{
+    const yes=btn.dataset.ans===correct;
+    buttons.forEach(b=>{
+      b.disabled=true;
+      b.classList.toggle('correct',b.dataset.ans===correct);
+      b.classList.toggle('wrong',b===btn&&!yes);
+    });
+    const result=$(resultId);result.hidden=false;result.className='verdict '+(yes?'ok':'bad');
+    result.textContent=(yes?'Correct. ':'Not quite. ')+feedback;
+    if(onChoose)onChoose();
+  });
+}
+bindPrediction('energy-pred','energy-result','no',
+  'Equal temperature does not guarantee equal internal energy. It also depends on amount and nature of matter.');
+const transient={active:false,elapsed:0};
+bindPrediction('trans-pred','trans-result','no',
+  'A 35 °C reading during cooling is transient. Equilibrium requires the thermometer to settle; room air can be 25 °C.',
+  ()=>{transient.active=true;transient.elapsed=0;});
+function renderTransient(){
+  const v=setupCanvas($('trans-canvas')),c=v.ctx,w=v.w,h=v.h;
+  c.clearRect(0,0,w,h);
+  const x0=35,x1=w-17,y0=h-30,y1=32;
+  c.strokeStyle='#94a3b8';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(x0,y1);c.lineTo(x0,y0);c.lineTo(x1,y0);c.stroke();
+  const yy=t=>y0-(t-20)/(65-20)*(y0-y1);
+  c.strokeStyle='#d97706';c.setLineDash([5,4]);
+  c.beginPath();c.moveTo(x0,yy(35));c.lineTo(x1,yy(35));c.stroke();c.setLineDash([]);
+  c.fillStyle='#b45309';c.font='700 11px system-ui';c.textAlign='right';
+  c.fillText('35 °C',x0-4,yy(35)+3);
+  c.strokeStyle='#0b7fb8';c.lineWidth=3;c.beginPath();
+  const maxT=2.5;
+  const progress=transient.active?Math.min(1,transient.elapsed/3):0.02;
+  for(let i=0;i<=100*progress;i++){
+    const t=i/100*maxT, temp=25+35*Math.exp(-1.5*t);
+    const px=x0+(x1-x0)*i/100;
+    if(i===0)c.moveTo(px,yy(temp));else c.lineTo(px,yy(temp));
+  }
+  c.stroke();
+  c.fillStyle='#1d2433';c.textAlign='center';c.font='700 11px system-ui';
+  c.fillText('Cooling thermometer (time →)',w/2,h-7);
+  if(progress>=1) $('tr-pill').textContent='35 °C was passed, not maintained';
+}
+const copper={m:[1,2,3],start:[80,50,20],temps:[80,50,20],progress:0,running:false};
+function copperEq(){
+  let sum=0,total=0;
+  copper.m.forEach((m,i)=>{sum+=m*copper.start[i];total+=m;});
+  return sum/total;
+}
+function updateCopperSummary(){
+  const eq=copperEq();
+  $('cu-summary').textContent='Mass-weighted final temperature: '+roundedTemp(eq)+
+   '; unweighted mean: 50.0 °C. Heavier blocks contribute more to the energy balance.';
+}
+[['cu-m1','cu-v1',0],['cu-m2','cu-v2',1],['cu-m3','cu-v3',2]].forEach(a=>{
+  $(a[0]).oninput=e=>{
+    copper.m[a[2]]=+e.target.value;
+    $(a[1]).textContent=e.target.value+' kg';
+    copper.running=false;copper.progress=0;copper.temps=[...copper.start];
+    $('cu-pill').textContent='Separated blocks · Tap to bring in contact';
+    updateCopperSummary();
+  };
+});
+$('cu-run').onclick=()=>{
+  copper.running=true;copper.progress=0;copper.temps=[...copper.start];
+  $('cu-pill').textContent='Thermal contact · Energy conserved';
+};
+$('cu-reset').onclick=()=>{
+  copper.running=false;copper.progress=0;copper.temps=[...copper.start];
+  $('cu-pill').textContent='Separated blocks · Tap to bring in contact';
+};
+function updateCopper(dt){
+  if(!copper.running)return;
+  copper.progress=Math.min(1,copper.progress+dt/4);
+  const eq=copperEq(), fraction=1-Math.exp(-7*copper.progress);
+  copper.temps=copper.start.map(t=>eq+(t-eq)*fraction);
+  if(copper.progress>=1){
+    copper.temps=[eq,eq,eq]; copper.running=false;
+    $('cu-pill').textContent='Equilibrium · All at '+roundedTemp(eq);
+  }
+}
+function renderCopper(){
+  const v=setupCanvas($('copper-canvas')),c=v.ctx,w=v.w,h=v.h;
+  c.clearRect(0,0,w,h);
+  const gap=12,margin=18,bw=(w-2*margin-2*gap)/3;
+  copper.temps.forEach((t,i)=>{
+    const x=margin+i*(bw+gap), bh=46+copper.m[i]*12,y=172-bh;
+    c.fillStyle=['#fdecef','#fdf0e1','#e8f5fc'][i];
+    c.strokeStyle=['#d6345a','#c76f07','#0b7fb8'][i];c.lineWidth=2;
+    c.beginPath();c.roundRect(x,y,bw,bh,9);c.fill();c.stroke();
+    c.fillStyle='#1d2433';c.textAlign='center';
+    c.font='800 12px system-ui';c.fillText('Block '+(i+1),x+bw/2,y+22);
+    c.font='800 15px system-ui';c.fillText(roundedTemp(t),x+bw/2,y+43);
+    c.font='700 11px system-ui';c.fillText(copper.m[i]+' kg',x+bw/2,191);
+  });
+  c.fillStyle='#475569';c.textAlign='center';c.font='700 11px system-ui';
+  c.fillText('Same specific heat · Insulated from surroundings',w/2,215);
+}
+const recall=[
+ ['State the Zeroth Law without using a formula.',
+  'Two systems separately in thermal equilibrium with the same third system are in thermal equilibrium with each other.'],
+ ['In Fig. 11.2(a), which walls conduct heat?',
+  'C–A and C–B conduct heat. The A–B partition is adiabatic, so it blocks direct heat transfer.'],
+ ["What happens after Fig. 11.2(b)'s wall swap, if full equilibrium has been reached?",
+  'No further macroscopic change. A and B share one temperature and no net heat passes between them.'],
+ ['If bodies have equal temperatures, must their pressures or internal energies be equal?',
+  'No. The law establishes temperature equality, not equality of pressure, mass, heat capacity or internal energy.'],
+ ['Why can a thermometer compare two bodies that never touch?',
+  'The thermometer acts as C. If it separately settles to the same temperature with A and B, those bodies have equal temperatures.'],
+ ['Same-material blocks with different masses: plain mean or weighted mean?',
+  'Mass-weighted mean: thermal-energy change depends on mass × specific heat × temperature change.']
+];
+const revealed=new Set();
+$('recall-list').innerHTML=recall.map((it,i)=>
+  '<div class="rcard" id="recall-'+i+'"><button type="button" aria-expanded="false" aria-controls="recall-answer-'+i+'">'+
+  '<span class="rnum">'+(i+1)+'</span><span>'+it[0]+'</span><span class="rchev">Reveal</span></button>'+
+  '<div class="rans" id="recall-answer-'+i+'" hidden>'+it[1]+'</div></div>').join('');
+$('recall-list').querySelectorAll('.rcard').forEach((card,i)=>{
+  card.querySelector('button').onclick=()=>{
+    const answer=card.querySelector('.rans'),nowHidden=!answer.hidden;
+    answer.hidden=nowHidden;card.classList.toggle('revealed',!nowHidden);
+    card.querySelector('button').setAttribute('aria-expanded',String(!nowHidden));
+    card.querySelector('.rchev').textContent=nowHidden?'Reveal':'Hide';
+    if(!nowHidden)revealed.add(i);
+    $('recall-count').textContent=revealed.size+' / 6 checked';
+  };
+});
+// Dynamic text must be real HTML or passed through KaTeX; never show raw TeX markers.
+function renderLessonMath(){
+  if (typeof renderMathInElement!=='function') return;
+  renderMathInElement(document.body,{
+    delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'\\(',right:'\\)',display:false},
+      {left:'\\[',right:'\\]',display:true}
+    ],
+    throwOnError:false,
+    strict:'warn'
+  });
+}
+window.addEventListener('load',renderLessonMath,{once:true});
+if(document.readyState==='complete') renderLessonMath();
+function drawFrame(){
+  renderHookSim();renderLaw();renderEnergy();renderThermo();
+  renderTransient();renderCopper();
+}
+loadHookScenario('main');
+updateCopperSummary();
+let previous=performance.now();
+function lessonLoop(now){
+  const dt=Math.min(0.05,Math.max(0,(now-previous)/1000));previous=now;
+  stepHookSim(dt);updateThermo(dt);updateCopper(dt);
+  if(transient.active)transient.elapsed=Math.min(3,transient.elapsed+dt);
+  drawFrame();
+  requestAnimationFrame(lessonLoop);
+}
+requestAnimationFrame(lessonLoop);
 </script>
 </body>
 </html>
