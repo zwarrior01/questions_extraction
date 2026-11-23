@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143f50">
+<meta name="description" content="NCERT Class XI Physics 11.9 Second Law of Thermodynamics: discover why energy conservation is not enough, test a heat engine, understand refrigerators and solve relevant Exemplar problems.">
+<title>11.9 Second Law of Thermodynamics | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--navy:#143f50;--ink:#1a3946;--muted:#516b77;--line:#d8e6e9;--bg:#f2f7f8;--hot:#c55c35;--cold:#277baa;--work:#8660a7;--green:#107b6b;--gold:#9b671b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.23;letter-spacing:-.028em}h1{font-size:clamp(32px,6vw,52px);margin:10px 0 13px}h2{font-size:clamp(23px,4vw,31px);margin:4px 0 12px}h3{font-size:18px;margin:4px 0 9px}h4{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#516c77;margin:12px 0 4px}
+p{margin:0 0 11px}p:last-child{margin-bottom:0}ul{padding-left:21px;margin:10px 0}li{margin:6px 0}
+a{color:#176e8c;text-underline-offset:3px;overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e6ad42;outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:#f2f7f8f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navinner{max-width:1030px;margin:auto;display:flex;gap:7px;overflow-x:auto;padding:8px 13px;scrollbar-width:none}.navinner a{flex:none;font-size:12px;font-weight:800;background:white;border:1px solid var(--line);padding:6px 10px;border-radius:25px;text-decoration:none;color:#365e69}
+main{max-width:1030px;padding:16px 13px 64px;margin:auto;display:grid;gap:17px;min-width:0}.hero{border-radius:25px;padding:clamp(27px,5vw,45px);background:radial-gradient(circle at 95% 0%,#367f86,#1d6070 40%,#143f50 87%);color:white}.hero p{max-width:720px;color:#e3f4f2}.hero .eyebrow{color:#b9f4e4}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.chips span{border:1px solid #ffffff50;background:#ffffff1b;color:#e9fcfa;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:800}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3.5vw,28px);box-shadow:0 10px 26px #224d5f09;min-width:0;scroll-margin-top:70px}.eyebrow{font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--green)}.lead{color:var(--muted);font-size:15px}.small{font-size:14px}.tiny{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{min-width:0;background:#f9fcfd;border:1px solid var(--line);border-radius:15px;padding:15px}.tile p{font-size:14px}.hot{background:#fff1ea;border-color:#edc9b8}.cold{background:#eaf5fc;border-color:#bfdbed}.work{background:#f4effa;border-color:#d9cce9}.good{background:#eaf7f2;border-color:#b9dfce}.warn{background:#fff6e9;border-color:#ecd6b4}.hotink{color:var(--hot)}.coldink{color:var(--cold)}.workink{color:var(--work)}
+.callout{margin:13px 0;padding:12px 14px;font-size:14px;border-left:4px solid var(--green);border-radius:0 11px 11px 0;background:#eaf8f2}.callout.caution{background:#fff7e8;border-left-color:var(--gold)}.callout.connect{background:#edf5ff;border-left-color:var(--cold)}
+.formula,.board{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 11px;overflow-x:auto;background:#f6fafb;margin:11px 0}.formula{border-left:5px solid var(--green)}.board .katex-display,.formula .katex-display{margin:.32em 0;text-align:left}.board .katex-display>.katex,.formula .katex-display>.katex{text-align:left;white-space:nowrap}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.predict,.exsol{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;background:#fcfefe}.predict summary,.exsol summary{list-style:none;display:flex;gap:9px;align-items:baseline;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:850;padding:12px 14px}.predict summary::-webkit-details-marker,.exsol summary::-webkit-details-marker{display:none}.predict summary:after,.exsol summary:after{content:"Reveal +";color:#14765f;flex:none;font-size:11px}.exsol summary:after{content:"Steps +"} .predict[open] summary:after,.exsol[open] summary:after{content:"Hide −"}.reveal,.solution{padding:13px 15px;background:#f0faf5;border-top:1px solid var(--line);font-size:14px}.solution{background:white}.answer{border-left:4px solid var(--green);background:#eaf8ee;border-radius:0 9px 9px 0;padding:11px 13px;margin-top:11px;font-weight:750}.qid{font-weight:900;font-size:11px;color:var(--green)}
+.lab{border:1px solid #c5dee1;background:#f6fbfc;border-radius:17px;padding:clamp(12px,3vw,19px);margin:13px 0}.labtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.tag{border-radius:18px;background:#dff2e9;padding:3px 9px;color:#24775f;font-size:11px;font-weight:850}.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seg button{border:1px solid #bad5d9;border-radius:10px;padding:8px 12px;background:white;font-size:12px;color:#345a69;font-weight:850;min-height:42px}.seg button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}.svgscene{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:white}.svgscene text{font-family:system-ui,Arial,sans-serif}.status{background:#eaf8f2;border-left:4px solid var(--green);padding:11px 13px;margin-top:11px;border-radius:0 9px 9px 0;font-size:14px}.status.danger{background:#fff0e9;border-left-color:var(--hot)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.control{padding:12px;border:1px solid var(--line);background:white;border-radius:12px}.control label{font-weight:850;font-size:13px;display:block}.control output{display:block;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.control input{width:100%;height:34px;accent-color:var(--green)}.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0}.stat{min-width:0;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:white;border-top:4px solid var(--green)}.stat small{font-size:11px;display:block;font-weight:850;color:var(--muted)}.stat strong{font-size:clamp(14px,2vw,20px);display:block;font-variant-numeric:tabular-nums}.stat.in{border-top-color:var(--hot)}.stat.out{border-top-color:var(--cold)}.stat.w{border-top-color:var(--work)}
+.diagram{width:100%;display:block;height:auto;background:white;border:1px solid var(--line);border-radius:13px}.diagram text{font:700 13px system-ui,Arial,sans-serif;fill:#294853}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
+.step{display:flex;gap:12px;align-items:flex-start;margin:9px 0}.bubble{flex:0 0 28px;border-radius:50%;background:#d7efec;text-align:center;font-weight:900;color:#17675d;font-size:14px}.step p{font-size:14px;flex:1}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.data{border-collapse:collapse;width:100%;min-width:540px;font-size:13px}.data th,.data td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.data th{background:#edf6f7;color:#376273;font-size:12px}.data tr:last-child td{border-bottom:0}
+@media(max-width:720px){.two,.three,.controls{grid-template-columns:1fr}.card{padding:18px 14px}.stats{gap:6px}.stat{padding:9px 7px}.stat small{font-size:10px}.board,.formula{font-size:14px}.diagram text{font-size:12px}.exsol summary{flex-wrap:wrap}}
+@media(max-width:390px){.card{padding:16px 12px}.hero{padding:26px 19px}.board,.formula{padding:10px 6px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Lesson navigation"><div class="navinner"><a href="#hook">Watch</a><a href="#first">Two laws</a><a href="#engine">Engine lab</a><a href="#kelvin">Kelvin–Planck</a><a href="#clausius">Clausius</a><a href="#practice">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main>
+<header class="hero"><div class="eyebrow">Class XI Physics · Chapter 11 · NCERT §11.9</div><h1>Second Law of <span style="color:#bdf8e9">Thermodynamics</span></h1><p>Energy is never lost. So why can a warm table not launch a book upward by cooling itself? Why does a fridge need electricity? One law explains what nature <strong>allows</strong>—not just what energy adds up to.</p><div class="chips"><span>Thought experiment</span><span>Live engine simulator</span><span>Two equivalent statements</span><span>Exemplar worked solutions</span><span>Tap-to-reveal recall</span></div></header>
+
+<section class="card" id="hook"><div class="eyebrow">01 · Try to catch nature breaking the rules</div><h2>Can a book jump up all by itself?</h2><p class="lead">NCERT's opening thought experiment: imagine a book resting on a warm table. Tap to test two possible energy transfers.</p>
+<div class="lab"><div class="labtop"><strong>Where does the table's internal energy go?</strong><span class="tag">Model of a thought experiment</span></div>
+<div class="seg" role="group" aria-label="Choose book scenario"><button type="button" data-book="ordinary" aria-pressed="true">A · Book stays</button><button type="button" data-book="jump" aria-pressed="false">B · Book jumps itself</button></div>
+<svg class="svgscene" id="bookScene" viewBox="0 0 620 230" role="img" aria-label="Book on a warm table; optional hypothetical book jump is marked as forbidden">
+<defs><pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#aa846d" opacity=".4"/></pattern></defs>
+<rect x="16" y="12" width="588" height="204" rx="12" fill="#f7fbfc"/><rect x="58" y="144" width="303" height="20" rx="3" fill="#bd9778"/><rect x="73" y="164" width="16" height="45" fill="#ac876b"/><rect x="329" y="164" width="16" height="45" fill="#ac876b"/>
+<path d="M72 136 Q90 120 106 135 M140 135 Q158 120 175 135 M210 135 Q228 120 246 135 M280 135 Q298 120 314 135" fill="none" stroke="#d58b53" stroke-width="3" opacity=".6"/>
+<g id="bookShape"><rect x="170" y="115" width="82" height="27" rx="3" fill="#267baa"/><rect x="171" y="132" width="80" height="6" rx="2" fill="#e2eff7"/><text x="212" y="129" text-anchor="middle" fill="white" font-size="12" font-weight="900">BOOK</text></g>
+<path id="jumpLine" d="M215 112 L215 38" stroke="#c55c35" stroke-width="3" stroke-dasharray="6 4" fill="none" visibility="hidden"/><text id="jumpBadge" x="285" y="56" fill="#c55c35" font-size="13" font-weight="900" visibility="hidden">Not spontaneous</text>
+<text x="395" y="55" font-weight="850" font-size="13">Energy accounting</text><text id="bookEnergy" x="395" y="82" font-size="13">No energy transfer</text><text id="bookDirection" x="395" y="105" font-size="13">Nothing moves</text><text id="bookVerdict" x="395" y="149" font-weight="900" font-size="13" fill="#16765b">✓ Allowed</text><text x="394" y="183" font-size="12">Illustration, not to scale</text>
+</svg><div class="status" id="bookStatus" role="status">A resting book remains at rest. Conservation of energy and the second law both allow this ordinary outcome.</div></div>
+<details class="predict"><summary>Predict: If the table lost exactly as much energy as the book gained, would the book's spontaneous jump be allowed?</summary><div class="reveal"><strong>No.</strong> Energy conservation would balance, but the sole effect would be extracting thermal energy from a body and turning it into organised mechanical energy without another change. The second law rules that out.</div></details>
+</section>
+
+<section class="card" id="first"><div class="eyebrow">02 · Connect to §§11.4, 11.5 and 11.8</div><h2>First law counts energy. Second law gives direction.</h2>
+<div class="two"><div class="tile good"><h3>First law: energy balance</h3><div class="formula">\[\Delta U=Q-W\]</div><p>Heat entering a system becomes internal-energy change and/or work done <strong>by</strong> the system. It cannot distinguish every possible process from an impossible one.</p></div><div class="tile hot"><h3>Second law: possible processes</h3><p>Even an energy-balanced proposal may fail. There are limits on converting reservoir heat into cyclic work and on transferring heat from cold to hot without any other effect.</p><p><strong>Ask a second question:</strong> is this direction of change physically possible?</p></div></div>
+<div class="callout connect"><strong>Earlier section §11.8:</strong> a cyclic engine returns to its initial state, so \(\Delta U_{\mathrm{cycle}}=0\). The first law then says \(Q_{\mathrm{net}}=W_{\mathrm{net}}\). It does <em>not</em> say all heat drawn from a single reservoir can become cyclic work.</div>
+<details class="predict"><summary>Predict: If 600 J of work is converted entirely into heat by friction, does the second law forbid it?</summary><div class="reveal"><strong>No.</strong> Complete conversion of <em>work into heat</em> is possible (think of brakes). The restricted direction is complete conversion of heat extracted from <em>one reservoir</em> into work as the <em>only result</em> of a cyclic device.</div></details>
+</section>
+
+<section class="card" id="engine"><div class="eyebrow">03 · Move the slider and see the limit</div><h2>A heat engine is not a magic heat-to-work box.</h2><p class="lead">An engine operates in a <strong>cycle</strong>: takes heat from a hot reservoir, delivers useful work, and discharges some heat to a colder reservoir. Try demanding 100% conversion.</p>
+<div class="lab"><div class="labtop"><strong>One cycle · fixed heat supplied</strong><span class="tag">Idealised energy-flow model</span></div>
+<div class="controls">
+<div class="control"><label for="eta">Requested efficiency \(\eta\)</label><input id="eta" type="range" min="5" max="100" step="5" value="35"><div class="ends"><span>5%</span><span>100%</span></div><output for="eta" id="etaOutput">35%</output></div>
+<div class="control"><label>Heat taken from hot reservoir</label><output>\(Q_{\mathrm H}=1000\,\mathrm J\)</output><p class="tiny">Positive quantities represent magnitudes; rejected heat is shown as \(Q_{\mathrm C}>0\).</p></div></div>
+<svg class="diagram" id="engineSvg" viewBox="0 0 710 255" role="img" aria-label="Heat flows from a hot reservoir to an engine. Engine supplies work and rejects heat to a cold reservoir.">
+<defs><marker id="mh" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#c55c35"/></marker><marker id="mc" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#277baa"/></marker><marker id="mw" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#8660a7"/></marker></defs>
+<rect x="31" y="68" width="154" height="86" rx="13" fill="#fff0e7" stroke="#e0aa91" stroke-width="2"/><text x="108" y="96" text-anchor="middle">HOT reservoir</text><text x="108" y="122" text-anchor="middle" font-size="17" fill="#c55c35">Heat source</text>
+<rect x="277" y="68" width="153" height="86" rx="13" fill="#f1f6f7" stroke="#7798a4" stroke-width="2"/><text x="354" y="95" text-anchor="middle">HEAT ENGINE</text><text x="354" y="122" text-anchor="middle">cycle</text>
+<rect x="534" y="149" width="149" height="77" rx="13" fill="#e7f4fc" stroke="#9ac5e1" stroke-width="2"/><text x="609" y="178" text-anchor="middle">COLD reservoir</text><text x="609" y="203" text-anchor="middle">Heat sink</text>
+<path d="M188 106H269" stroke="#c55c35" stroke-width="10" marker-end="url(#mh)"/><text x="228" y="88" text-anchor="middle" font-size="12" fill="#c55c35" id="inFlow">1000 J</text>
+<path id="workArrow" d="M358 62V20" stroke="#8660a7" stroke-width="9" marker-end="url(#mw)"/><text id="workFlow" x="422" y="30" font-size="12" fill="#8660a7">350 J work</text>
+<path id="rejectArrow" d="M437 115H506V184H526" stroke="#277baa" stroke-width="10" fill="none" marker-end="url(#mc)"/><text id="rejectFlow" x="462" y="104" font-size="12" fill="#277baa">650 J</text>
+<text x="36" y="208" font-size="11" fill="#59717b">Arrows show direction, not speed</text>
+</svg>
+<div class="stats"><div class="stat in"><small>Heat supplied</small><strong id="inVal">1000 J</strong></div><div class="stat w"><small>Work out</small><strong id="workVal">350 J</strong></div><div class="stat out"><small>Heat rejected</small><strong id="rejectVal">650 J</strong></div></div>
+<div class="status" id="engineStatus" role="status">35% is consistent with energy conservation. Whether a real engine reaches it depends on the reservoir temperatures and losses; §11.11 gives the stronger limit.</div></div>
+<div class="board"><div class="eyebrow">Boardwork · first law for one cycle</div>
+\[\begin{aligned}
+\Delta U_{\mathrm{cycle}}&=0\\[6pt]
+Q_{\mathrm H}-Q_{\mathrm C}&=W_{\mathrm{out}}\\[6pt]
+W_{\mathrm{out}}&=Q_{\mathrm H}-Q_{\mathrm C}\\[7pt]
+\eta&=\frac{W_{\mathrm{out}}}{Q_{\mathrm H}}\\[5pt]
+&=1-\frac{Q_{\mathrm C}}{Q_{\mathrm H}}
+\end{aligned}\]</div>
+<p class="small">With one hot and one cold reservoir at different positive absolute temperatures, a cyclic engine cannot achieve \(\eta=1\). The first law alone would accept \(Q_{\mathrm C}=0\); the second law does not.</p>
+<details class="predict"><summary>Predict: If an engine receives 1000 J and rejects 300 J, how much work is produced?</summary><div class="reveal"><div class="board">\[\begin{aligned}W_{\mathrm{out}}&=Q_{\mathrm H}-Q_{\mathrm C}\\[5pt]&=1000-300\\[5pt]&=\boxed{700\ \mathrm J}\end{aligned}\]</div>The efficiency is \(70\%\) by energy accounting alone. To decide if that is thermally feasible, we also need the reservoir temperatures.</div></details>
+</section>
+
+<section class="card" id="kelvin"><div class="eyebrow">04 · Kelvin–Planck statement</div><h2>One heat reservoir cannot power a perfect cyclic engine.</h2>
+<div class="two"><div class="tile hot"><h3>Forbidden sole outcome</h3><p>An engine takes heat from <strong>just one reservoir</strong>, completes a cycle, and delivers precisely the same amount as work, without leaving any other change.</p><div class="formula">\[\begin{aligned}Q_{\mathrm C}&=0\\[5pt]W_{\mathrm{out}}&=Q_{\mathrm H}\end{aligned}\]</div><p><strong>Impossible</strong> as the sole result for a cyclic heat engine.</p></div><div class="tile good"><h3>What is allowed?</h3><p>Engines may convert <em>part</em> of the incoming heat into work and transfer the rest to a cooler sink.</p><div class="formula">\[\begin{aligned}0&<W_{\mathrm{out}}<Q_{\mathrm H}\\[5pt]Q_{\mathrm C}&>0\end{aligned}\]</div><p>These are necessary conditions for an ordinary work-producing cyclic engine, not a guarantee that any chosen efficiency is achievable.</p></div></div>
+<div class="callout caution"><strong>Read the words “sole result” carefully.</strong> In a one-off <em>isothermal expansion</em> of an ideal gas, it is possible to have \(Q=W>0\), but the gas ends at a different volume. It is <em>not</em> a complete cycle, so it is not a Kelvin–Planck counterexample.</div>
+<details class="predict"><summary>Predict: Does a 100%-efficient electric heater violate this statement?</summary><div class="reveal"><strong>No.</strong> It converts electricity (work) into heat, not heat extracted from one reservoir into pure cyclic work. The converse direction is not constrained in the same way.</div></details>
+</section>
+
+<section class="card" id="clausius"><div class="eyebrow">05 · Clausius statement</div><h2>Heat can travel uphill in temperature—but it needs help.</h2><p class="lead">Left: heat spontaneously goes from hot to cold. Right: a fridge deliberately removes heat from the cold interior and dumps it into warmer room air, but it must consume work.</p>
+<div class="two"><div class="tile hot"><h3>Natural flow</h3>
+<svg class="diagram" viewBox="0 0 320 155" role="img" aria-label="Heat spontaneously flows from a hot cup into cooler room air"><rect x="14" y="39" width="109" height="65" rx="13" fill="#ffece3" stroke="#d88b67"/><rect x="201" y="39" width="105" height="65" rx="13" fill="#e8f5ff" stroke="#8dbbda"/><path d="M133 71H192" stroke="#c55c35" stroke-width="9"/><path d="M188 60L201 71 188 82Z" fill="#c55c35"/><text x="69" y="61" text-anchor="middle">HOT</text><text x="69" y="82" text-anchor="middle">tea</text><text x="253" y="61" text-anchor="middle">COOL</text><text x="253" y="82" text-anchor="middle">room</text><text x="160" y="29" text-anchor="middle" font-size="11">heat</text><text x="160" y="134" text-anchor="middle" font-size="12">Spontaneous ✓</text></svg>
+<p>Heat travels from a higher temperature body to a lower temperature body until thermal equilibrium (as in §11.2).</p></div>
+<div class="tile cold"><h3>Refrigerator flow</h3>
+<svg class="diagram" viewBox="0 0 320 155" role="img" aria-label="A refrigerator uses work input to remove heat from a cold interior and reject it to the warmer room"><rect x="9" y="48" width="89" height="55" rx="10" fill="#e9f5ff" stroke="#8abbd7"/><rect x="119" y="48" width="83" height="55" rx="10" fill="#f3eefb" stroke="#a897c4"/><rect x="226" y="48" width="85" height="55" rx="10" fill="#ffece3" stroke="#d88b67"/><path d="M98 75H119M202 75H225" stroke="#277baa" stroke-width="7"/><path d="M112 67L119 75 112 83M217 67L225 75 217 83" fill="#277baa"/><path d="M160 10V42" stroke="#8660a7" stroke-width="6"/><path d="M153 34L160 44 167 34" fill="#8660a7"/><text x="52" y="70" text-anchor="middle" font-size="11">COLD</text><text x="52" y="88" text-anchor="middle" font-size="11">inside</text><text x="160" y="71" text-anchor="middle" font-size="11">FRIDGE</text><text x="160" y="89" text-anchor="middle" font-size="11">motor</text><text x="269" y="70" text-anchor="middle" font-size="11">WARM</text><text x="269" y="88" text-anchor="middle" font-size="11">room</text><text x="191" y="22" font-size="11" fill="#8660a7">work in</text><text x="161" y="134" text-anchor="middle" font-size="12">Needs external work ✓</text></svg><p>Clausius forbids cold-to-hot heat transfer as the <em>sole</em> result. It is allowed when the machine also consumes external work.</p></div></div>
+<div class="board"><div class="eyebrow">Boardwork · refrigerator energy balance</div>\[\begin{aligned}
+\Delta U_{\mathrm{cycle}}&=0\\[5pt]
+Q_{\mathrm H}&=Q_{\mathrm C}+W_{\mathrm{in}}\\[8pt]
+\beta&=\frac{Q_{\mathrm C}}{W_{\mathrm{in}}}\\[5pt]
+&=\frac{Q_{\mathrm C}}{Q_{\mathrm H}-Q_{\mathrm C}}
+\end{aligned}\]</div>
+<p class="small">\(\beta\) is the refrigerator's coefficient of performance (COP), not a percentage efficiency. It may exceed 1 because the machine <em>moves</em> heat rather than creating it. For a prescribed nonzero temperature difference, its maximum is finite; §11.11 supplies the ideal bound.</p>
+<details class="predict"><summary>Predict: With the refrigerator door open in a closed room, is the room cooled?</summary><div class="reveal"><strong>No—on balance, it becomes warmer.</strong> The same room supplies the evaporator's absorbed heat and receives the condenser's rejected heat <em>plus</em> the motor's work, which ultimately ends up as heat in the room.</div></details></section>
+
+<section class="card" id="equivalence"><div class="eyebrow">06 · Why are the two statements equivalent?</div><h2>Two ways of catching the same impossible machine.</h2>
+<div class="two"><div class="tile"><h3>Kelvin–Planck violation → Clausius violation</h3><div class="step"><span class="bubble">1</span><p>Imagine an impossible cyclic engine making work from heat drawn from <em>one</em> reservoir, with no other outcome.</p></div><div class="step"><span class="bubble">2</span><p>Use exactly that work to drive a normal refrigerator.</p></div><div class="step"><span class="bubble">3</span><p>The combined arrangement needs <strong>no external work</strong>, yet moves heat from cold to hot. That contradicts Clausius.</p></div></div><div class="tile"><h3>Clausius violation → Kelvin–Planck violation</h3><div class="step"><span class="bubble">1</span><p>Imagine a magical device carrying heat from cold to hot with <strong>no work input</strong>.</p></div><div class="step"><span class="bubble">2</span><p>Couple it to an ordinary engine, transferring back exactly the heat that the engine rejects to the cold bath.</p></div><div class="step"><span class="bubble">3</span><p>The cold bath has no net change. Net heat comes from just the hot reservoir and emerges entirely as work—violating Kelvin–Planck.</p></div></div></div>
+<div class="callout"><strong>Key idea:</strong> If you could break either statement, you could construct a machine that breaks the other. That is why they express the <strong>same</strong> second law.</div>
+</section>
+
+<section class="card" id="compare"><div class="eyebrow">07 · Exam-ready distinctions</div><h2>Spot what the examiner changed.</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Claim</th><th>Allowed?</th><th>Why?</th></tr></thead><tbody>
+<tr><td>All work becomes heat by friction</td><td>Yes</td><td>Not a cyclic heat-from-reservoir to work machine.</td></tr>
+<tr><td>Heat flows spontaneously from hot tea to a cooler room</td><td>Yes</td><td>Natural direction of heat flow.</td></tr>
+<tr><td>Fridge pumps heat cold → hot and uses electricity</td><td>Yes</td><td>Work input is an additional effect.</td></tr>
+<tr><td>Fridge pumps heat cold → hot without energy input or any other change</td><td>No</td><td>Clausius statement.</td></tr>
+<tr><td>Engine turns heat from one reservoir wholly into work and returns to the same state</td><td>No</td><td>Kelvin–Planck statement.</td></tr>
+<tr><td>Gas absorbs heat and does equal work in a non-cyclic isothermal expansion</td><td>Yes</td><td>The system does not return to its initial state.</td></tr>
+</tbody></table></div>
+<div class="callout connect"><strong>Next: §§11.10–11.11.</strong> Reversibility explains why actual engines have losses; the Carnot engine puts a numerical temperature-dependent ceiling on efficiency. The second law is the reason that ceiling exists.</div>
+</section>
+
+<section class="card" id="practice"><div class="eyebrow">08 · Official NCERT Exemplar · chapter 12</div><h2>Apply the second law, step by step.</h2><p class="lead">Problems selected for this section's core ideas (engine cycles, work and heat direction, refrigerator limits). The Exemplar numbers are from <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Physics, chapter 12</a>. Their “12” numbering differs from the current textbook's chapter 11.</p>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.10 · MCQ II</span> Why can't a cycle contain one isotherm and two adiabats as drawn?</span></summary><div class="solution"><h4>Given</h4><p>Cycle \(1\to2\) is isothermal, \(2\to3\) and \(3\to1\) are adiabatic, with the illustrated engine orientation.</p><h4>To find</h4><p>Why the proposed cycle cannot be realised; choose all correct reasons.</p><h4>Idea</h4><p>A cyclic engine's net heat equals net work. Also, a given equilibrium state has just one ideal-gas adiabat \(PV^\gamma=K\) for fixed amount and heat-capacity ratio.</p><h4>Steps</h4>
+<div class="board">\[\begin{aligned}
+\Delta U_{\mathrm{cycle}}&=0\\[5pt]
+Q_{23}&=0\\[5pt]
+Q_{31}&=0\\[5pt]
+Q_{\mathrm{net}}&=Q_{12}\\[5pt]
+W_{\mathrm{net}}&=Q_{\mathrm{net}}
+\end{aligned}\]</div>
+<p>If the engine draws heat on the single isothermal heat-input leg and produces positive net work, there is no separate heat-rejection leg: Kelvin–Planck forbids that sole result. Independently, two distinct adiabatic curves of the same ideal gas cannot pass through the same equilibrium state.</p>
+<div class="board">\[\begin{aligned}
+PV^\gamma&=K\\[5pt]
+K_{\mathrm{through\ state}\,1}&=P_1V_1^\gamma
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer">Options <strong>(a) and (c)</strong>. Not (b): complete conversion of mechanical work into heat is possible. Not (d): an isotherm and an adiabat <em>can</em> cross at a state.</div></div></details>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.11 · MCQ II</span> Heat supplied to a hot bath, heat removed from a cold bath, and positive work input.</span></summary><div class="solution"><h4>Given</h4><p>In the Exemplar device diagram, \(Q_1\) is heat delivered to the hot bath, \(Q_2\) is heat extracted from the cold bath, and \(W>0\) is work <strong>done on</strong> the cyclic machine. In the options, the \(Q\) variables are signed.</p><h4>To find</h4><p>Possible orderings of \(Q_1\) and \(Q_2\).</p><h4>Idea</h4><p>Use the complete-cycle balance, then test signs instead of assuming both heats must be positive.</p><h4>Steps</h4><div class="board">\[\begin{aligned}
+Q_1&=Q_2+W\\[5pt]
+W&=Q_1-Q_2\\[5pt]
+W&>0\\[5pt]
+Q_1&>Q_2
+\end{aligned}\]</div><p>Both positive with \(Q_1>Q_2\) satisfies the algebra; both negative with \(Q_2<Q_1\) also satisfies it. A normal refrigerator uses the positive case.</p><h4>Answer</h4><div class="answer">Options <strong>(a) \(Q_1>Q_2>0\)</strong> and <strong>(c) \(Q_2<Q_1<0\)</strong>. Both are compatible with the stated signed energy balance; this is not a claim that both represent an ordinary operating refrigerator.</div></div></details>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.14 · Very short answer</span> What if a refrigerator door stays open?</span></summary><div class="solution"><h4>Given</h4><p>A refrigerator operates continuously with its door open in the same room.</p><h4>To find</h4><p>Whether the room gets cooler or warmer overall.</p><h4>Idea</h4><p>Both the absorbed and rejected heat ultimately concern the same room, while the compressor adds electrical work.</p><h4>Steps</h4><div class="board">\[\begin{aligned}
+Q_{\mathrm{released}}&=Q_{\mathrm{absorbed}}+W_{\mathrm{in}}\\[5pt]
+Q_{\mathrm{room,net}}&=Q_{\mathrm{released}}-Q_{\mathrm{absorbed}}\\[5pt]
+&=W_{\mathrm{in}}\\[5pt]
+&>0
+\end{aligned}\]</div><h4>Answer</h4><div class="answer">The room becomes <strong>warmer overall</strong>, not cooler (assuming it is effectively closed apart from the fridge's usual interaction with the room).</div></div></details>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.17 · Bridge to §11.11</span> Carnot engine, two reservoir temperatures and 1 kJ work.</span></summary><div class="solution"><h4>Given</h4><p>\(T_{\mathrm H}=500\,\mathrm K,\ T_{\mathrm C}=300\,\mathrm K,\ W_{\mathrm{out}}=1.0\,\mathrm{kJ}\).</p><h4>To find</h4><p>Heat taken from the hot source and rejected to the cold sink each cycle.</p><h4>Idea</h4><p>A reversible Carnot engine has the maximum efficiency for the two temperatures; this formula is derived in §11.11.</p><h4>Steps</h4><div class="board">\[\begin{aligned}
+\eta_{\mathrm C}&=1-\frac{T_{\mathrm C}}{T_{\mathrm H}}\\[5pt]
+&=1-\frac{300}{500}\\[5pt]
+&=0.40\\[8pt]
+Q_{\mathrm H}&=\frac{W_{\mathrm{out}}}{\eta_{\mathrm C}}\\[5pt]
+&=\frac{1.0}{0.40}\\[5pt]
+&=2.5\ \mathrm{kJ}
+\end{aligned}\]</div><div class="board">\[\begin{aligned}
+Q_{\mathrm C}&=Q_{\mathrm H}-W_{\mathrm{out}}\\[5pt]
+&=2.5-1.0\\[5pt]
+&=1.5\ \mathrm{kJ}
+\end{aligned}\]</div><h4>Answer</h4><div class="answer">The hot reservoir supplies <strong>2.5 kJ</strong>; the cold reservoir receives <strong>1.5 kJ</strong> per cycle. The engine delivers 1.0 kJ work.</div></div></details>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.20 · Critical reading</span> Fridge between −3 °C and 27 °C, powered by 1 kW.</span></summary><div class="solution"><h4>Given</h4><p>\(T_{\mathrm C}=270\,\mathrm K,\ T_{\mathrm H}=300\,\mathrm K,\ \dot W=1\,\mathrm{kW}\). The question describes performance as “50% of a perfect engine”—ambiguous for a refrigerator.</p><h4>To find</h4><p>Physically consistent cooling rate under the usual assumption of <strong>50% of a reversible refrigerator's COP</strong>; identify the wording trap.</p><h4>Idea</h4><p>Refrigerators are compared using COP, not heat-engine efficiency. A Carnot refrigerator's COP bounds every real refrigerator at the same reservoir temperatures.</p><h4>Steps</h4><div class="board">\[\begin{aligned}
+\beta_{\mathrm{Carnot}}&=\frac{T_{\mathrm C}}{T_{\mathrm H}-T_{\mathrm C}}\\[5pt]
+&=\frac{270}{300-270}\\[5pt]
+&=9\\[8pt]
+\beta_{\mathrm{actual}}&=0.50\,\beta_{\mathrm{Carnot}}\\[5pt]
+&=4.5\\[8pt]
+\dot Q_{\mathrm C}&=\beta_{\mathrm{actual}}\,\dot W\\[5pt]
+&=4.5(1\ \mathrm{kW})\\[5pt]
+&=4.5\ \mathrm{kJ\,s^{-1}}
+\end{aligned}\]</div><h4>Answer</h4><div class="answer">Under the <strong>50%-of-ideal-COP interpretation</strong>, cooling rate is <strong>4.5 kJ/s</strong>. Some published worked answers obtain 19 kJ/s by halving the heat-engine efficiency and converting it into refrigerator COP. That gives \(\beta=19>9\), exceeding the Carnot limit and thus cannot describe a physical refrigerator operating between these temperatures. The original wording is ambiguous; the correct physical interpretation should be stated.</div></div></details>
+<details class="exsol"><summary><span><span class="qid">Exemplar 12.21 · Bridge to §11.11</span> Fridge COP 5, outside 27 °C. Find inside temperature.</span></summary><div class="solution"><h4>Given</h4><p>\(\beta=5,\ T_{\mathrm H}=300\,\mathrm K\).</p><h4>To find</h4><p>The cold-side temperature <strong>for an ideal reversible refrigerator</strong>.</p><h4>Idea</h4><p>Use the Carnot COP relation (from next section) in kelvin. For a nonideal machine COP alone does not uniquely fix the temperature.</p><h4>Steps</h4><div class="board">\[\begin{aligned}
+\beta&=\frac{T_{\mathrm C}}{T_{\mathrm H}-T_{\mathrm C}}\\[5pt]
+5&=\frac{T_{\mathrm C}}{300-T_{\mathrm C}}\\[5pt]
+1500-5T_{\mathrm C}&=T_{\mathrm C}\\[5pt]
+6T_{\mathrm C}&=1500\\[5pt]
+T_{\mathrm C}&=250\ \mathrm K\\[7pt]
+t_{\mathrm C}&=250-273\\[5pt]
+&\approx-23\,^\circ\mathrm C
+\end{aligned}\]</div><h4>Answer</h4><div class="answer">Ideal reversible model: <strong>250 K (approximately −23 °C)</strong>. For a real refrigerator of COP 5 at room temperature 300 K, the second-law bound only requires \(T_{\mathrm C}\ge250\,\mathrm K\); equality is the ideal limit.</div></div></details>
+<div class="callout caution"><strong>Source and scope:</strong> Exemplar problems 12.7 and the detailed origin of irreversibility are covered in §11.10; Carnot derivations and temperature-dependent bounds are developed in §11.11. The refrigerator numerical questions above are included as bridges because they test the second-law restriction.</div></section>
+
+<section class="card" id="recall"><div class="eyebrow">09 · Quick recall · tap to reveal</div><h2>Can you say it without looking?</h2>
+<details class="predict"><summary>1 · What does the first law tell us that the second law does not?</summary><div class="reveal">The <strong>energy balance</strong>: \(\Delta U=Q-W\). The second law supplies direction and possibility limits.</div></details>
+<details class="predict"><summary>2 · What exactly is forbidden by Kelvin–Planck?</summary><div class="reveal">A <strong>cyclic</strong> device with no sole outcome other than extracting heat from one reservoir and converting all of it into work.</div></details>
+<details class="predict"><summary>3 · Is cold-to-hot heat transfer impossible?</summary><div class="reveal">Not if another effect occurs. A refrigerator accomplishes it by <strong>consuming work</strong>.</div></details>
+<details class="predict"><summary>4 · Can heat be completely converted into work in a single isothermal expansion?</summary><div class="reveal"><strong>Yes</strong> for an ideal gas with \(\Delta U=0\). But the gas ends in a different state; the process is not an engine cycle.</div></details>
+<details class="predict"><summary>5 · Why is refrigerator COP allowed to exceed 1?</summary><div class="reveal">Because the fridge <em>transfers</em> heat. \(\beta=Q_{\mathrm C}/W_{\mathrm{in}}\) compares heat moved with the work invested; the numerator need not be energy created by that work.</div></details>
+<details class="predict"><summary>6 · One reversible engine gets 800 J from hot and rejects 240 J cold. Work and efficiency?</summary><div class="reveal"><div class="board">\[\begin{aligned}W_{\mathrm{out}}&=800-240\\[5pt]&=560\ \mathrm J\\[7pt]\eta&=\frac{560}{800}\\[5pt]&=0.70=70\%\end{aligned}\]</div></div></details>
+<div class="callout"><strong>One sentence:</strong> Conservation of energy says what adds up; the second law says which energy transfers can happen as the sole effect.</div></section>
+<footer class="card"><div class="eyebrow">Sources and teaching notes</div><p class="small">Primary: <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Class XI Physics, Chapter 11, §11.9 (p. 236; 2026–27 reprint)</a>. Practice: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Physics, Chapter 12</a>. The illustrations, simulations and explanations are original, not PDF image reproductions. The Physics chapter's <code>textbook_chunks</code> were unavailable in the connected database, so this page follows the linked official primary text instead. KaTeX is loaded from a pinned CDN; mathematical typesetting requires a network connection.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function put(id,s){$(id).textContent=s;}
+var bookStates={
+ ordinary:{y:0,line:false,energy:"No energy transfer",direction:"Nothing moves",verdict:"✓ Allowed",status:"A resting book remains at rest. Conservation of energy and the second law both allow this ordinary outcome."},
+ jump:{y:-66,line:true,energy:"Table loses heat energy",direction:"Book gains potential energy",verdict:"✕ Forbidden as sole effect",status:"Hypothetical spontaneous jump: the heat lost by the table equals the mechanical energy gained by the book, so the first-law balance works. But the proposed sole effect violates the second law."}
+};
+document.querySelectorAll("[data-book]").forEach(function(b){b.addEventListener("click",function(){
+var s=bookStates[b.getAttribute("data-book")];
+document.querySelectorAll("[data-book]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+$("bookShape").setAttribute("transform","translate(0,"+s.y+")");$("jumpLine").setAttribute("visibility",s.line?"visible":"hidden");$("jumpBadge").setAttribute("visibility",s.line?"visible":"hidden");
+put("bookEnergy",s.energy);put("bookDirection",s.direction);put("bookVerdict",s.verdict);put("bookStatus",s.status);
+$("bookStatus").classList.toggle("danger",s.line);
+});});
+function updateEngine(){
+var percent=Number($("eta").value),hot=1000,work=hot*percent/100,reject=hot-work;
+put("etaOutput",percent+"%");put("inVal",hot+" J");put("workVal",work+" J");put("rejectVal",reject+" J");
+put("workFlow",work+" J work");put("rejectFlow",reject+" J");$("workArrow").setAttribute("stroke-width",String(4+percent/12));$("rejectArrow").setAttribute("stroke-width",String(4+(100-percent)/12));
+$("rejectArrow").setAttribute("visibility",reject===0?"hidden":"visible");
+var impossible=percent===100;
+$("engineStatus").classList.toggle("danger",impossible);
+put("engineStatus",impossible?"100% requested: energy still balances (1000 J in, 1000 J work out), but this cyclic heat engine has no heat rejection. That sole result violates Kelvin–Planck. The second law says NO.":percent+"% is consistent with energy conservation, but not automatically achievable. For a specified pair of reservoir temperatures, the Carnot limit (next section) sets the maximum.");
+}
+$("eta").addEventListener("input",updateEngine);updateEngine();
+window.addEventListener("load",function(){if(window.renderMathInElement){window.renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,ignoredTags:["script","style","pre","code","textarea"]});}});
+})();
+</script>
+</body>
+</html>
