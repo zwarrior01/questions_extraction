@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103949">
+<meta name="description" content="NCERT Class 11 Physics §11.6 Specific Heat Capacity: heat capacity, mass and molar heat, the 3R solid rule, Mayer relation, interactive comparisons and solved Exemplar problems.">
+<title>11.6 Specific Heat Capacity | Physics Class 11</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f2f7f8;--paper:#fff;--ink:#193547;--muted:#536b78;--line:#d7e5e8;--teal:#127c78;--tealsoft:#e9f7f4;--heat:#c35f38;--heatsoft:#fff1e9;--work:#2673a1;--worksoft:#edf5fd;--store:#7657a4;--storesoft:#f3effb;--good:#197456;--goodsoft:#eaf8ef;--gold:#bd8438;--navy:#103949}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}h1,h2,h3{letter-spacing:-.028em;line-height:1.24}h1{font-size:clamp(32px,6vw,53px);margin:6px 0 12px}h2{font-size:clamp(23px,3.5vw,30px);margin:5px 0 13px}h3{font-size:17px;margin:0 0 8px}p{margin:0 0 12px}p:last-child{margin-bottom:0}ul,ol{padding-left:22px;margin:9px 0}li{margin:5px 0}a{color:#126c88;text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e4ac48;outline-offset:3px}[hidden]{display:none!important}sub,sup{line-height:0;font-size:.73em}
+.skip{position:absolute;left:12px;top:-90px;background:white;padding:8px 12px;z-index:200}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:40;background:#f2f7f8ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.navlinks{max-width:1000px;display:flex;gap:7px;padding:9px 13px;margin:auto;overflow-x:auto;scrollbar-width:none}.nav a{text-decoration:none;white-space:nowrap;border-radius:30px;border:1px solid var(--line);background:white;color:#31576a;padding:6px 12px;font-size:12px;font-weight:850}
+main{max-width:1000px;padding:16px 13px 65px;margin:auto;display:grid;gap:19px;min-width:0}.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(circle at 92% 12%,#317c84 0,#1e6171 33%,#113849 88%);color:white;border-radius:25px;padding:clamp(26px,5vw,47px)}.hero::before{content:"";position:absolute;right:-130px;top:-125px;width:330px;height:330px;border-radius:50%;border:1px solid #ffffff33;box-shadow:0 0 0 48px #ffffff0b,0 0 0 95px #ffffff08;z-index:-1}.hero p{color:#e5f2f3;max-width:660px}.hero .eyebrow{color:#b4f2e5}.chips{margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}.chips span{font-size:12px;font-weight:800;padding:5px 10px;border:1px solid #ffffff55;border-radius:22px;background:#ffffff17}
+.card{scroll-margin-top:69px;border:1px solid var(--line);border-radius:21px;padding:clamp(18px,3.3vw,30px);background:var(--paper);box-shadow:0 8px 27px #19435c09;min-width:0}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}.lead{color:var(--muted);font-size:15px}.mini{font-size:12px;color:var(--muted)}.small{font-size:14px}.label{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#506c78}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{padding:15px;border:1px solid var(--line);border-radius:14px;background:#f8fbfc;min-width:0}.tile p,.tile li{font-size:14px}.hot{border-color:#efd3c3;background:var(--heatsoft)}.cool{border-color:#b9dcd9;background:var(--tealsoft)}.work{border-color:#c6dfea;background:var(--worksoft)}.store{border-color:#d9d0e9;background:var(--storesoft)}.ok{border-color:#bce1cd;background:var(--goodsoft)}.inkheat{color:var(--heat)}.inkwork{color:var(--work)}.inkstore{color:var(--store)}.inkteal{color:var(--teal)}.callout{padding:12px 14px;background:#edf9f4;border-left:4px solid var(--good);border-radius:0 10px 10px 0;font-size:14px;margin:13px 0}.callout.warn{background:#fff8eb;border-left-color:var(--gold)}
+.formula,.board{margin:11px 0;padding:14px 12px;border-radius:13px;border:1px solid var(--line);background:#f6fafb;overflow-x:auto;min-width:0}.formula{border-left:5px solid var(--teal)}.board .katex-display,.formula .katex-display{margin:.42em 0;text-align:left}.board .katex-display>.katex,.formula .katex-display>.katex{text-align:left;white-space:nowrap}.katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0}.board .katex{font-size:1.07em}.caption{font-size:12px;color:var(--muted);margin:7px 0 0}.mathkey{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.mathkey span{font-size:12px;padding:5px 9px;background:#f3f8fa;border:1px solid var(--line);border-radius:10px}
+.predict,.solutionbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:13px 0;background:#fcfefe}.predict summary,.solutionbox summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:850}.predict summary::-webkit-details-marker,.solutionbox summary::-webkit-details-marker{display:none}.predict summary:after{content:"Reveal +";flex:none;font-size:11px;color:var(--good)}.predict[open] summary:after{content:"Hide −"}.solutionbox summary:after{content:"Steps +";flex:none;font-size:11px;color:var(--good)}.solutionbox[open] summary:after{content:"Hide −"}.reveal,.solution{padding:14px 15px;border-top:1px solid var(--line);font-size:14px;background:#f5fbf8}.solution{background:white}.solution h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 4px;color:#4e6976}.solution h4:first-child{margin-top:0}.answer{margin:11px 0 0;padding:12px 14px;border-left:4px solid var(--good);border-radius:0 9px 9px 0;background:var(--goodsoft)}.qid{font-size:11px;color:var(--teal);font-weight:900}
+.puzzle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px}.puzzle .tile{text-align:center}.puzzle .symbol{font-size:30px;color:var(--teal);font-weight:900}
+.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:13px}.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:450px}.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px;border-bottom:1px solid var(--line)}.tbl th{background:#f1f8f9;color:#3c6170;font-size:12px}.tbl tr:last-child td{border-bottom:0}.tbl td:first-child{font-weight:750}
+.lab{margin:14px 0;border:1px solid #c9dfe4;background:#f7fbfc;padding:clamp(13px,3vw,22px);border-radius:17px}.labheading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.microtag{font-size:11px;color:#20767b;background:#e0f3f1;border-radius:18px;padding:5px 9px;font-weight:850}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.control{border:1px solid var(--line);border-radius:12px;padding:12px;background:white}.control label{font-size:13px;font-weight:850;display:flex;align-items:baseline;justify-content:space-between;gap:7px}.control output{font-variant-numeric:tabular-nums}.control input{width:100%;height:32px;accent-color:var(--teal)}.ends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.bars{display:grid;gap:10px}.material{border:1px solid var(--line);border-radius:12px;background:white;padding:12px}.materialtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.materialtop b{font-size:14px}.materialtop output{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}.bartrack{height:16px;background:#e9eff1;border-radius:20px;margin:9px 0;overflow:hidden}.barfill{height:100%;border-radius:20px;transition:width .22s ease}.barfill.copper{background:#bc6142}.barfill.aluminium{background:#7299b7}.barfill.water{background:#208a8e}.barcaption{display:flex;gap:8px;justify-content:space-between;font-size:11px;color:#536b78}.labstatus{padding:12px 13px;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:#eaf6f5;font-size:14px;margin:12px 0 0}
+.watergraph{width:100%;max-width:520px;display:block;background:#f9fcfc;border:1px solid var(--line);border-radius:14px;margin:10px auto}
+.energyfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.process{border-radius:15px;border:1px solid var(--line);background:#fbfdfe;padding:15px;min-width:0}.process svg{display:block;width:100%;height:165px;margin:2px auto 11px}.process h3{color:var(--navy)}.process .sum{border-top:1px dashed #c7d6dc;padding-top:11px;margin-top:10px}.process .sum p{font-size:13px}.heatrow{display:grid;grid-template-columns:65px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:9px 0;font-size:12px;font-weight:800}.heatrow .meter{height:13px;background:#e8edf1;border-radius:20px;overflow:hidden}.heatrow .fill{height:100%;width:0;border-radius:20px;transition:width .25s}.heatrow .fill.heatfill{background:var(--heat)}.heatrow .fill.workfill{background:var(--work)}.heatrow .fill.storefill{background:var(--store)}.heatrow output{text-align:right;font-variant-numeric:tabular-nums}
+.molecule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}.molecule .tile{text-align:center}.molecule .num{font-size:25px;display:block;color:var(--store);font-weight:900}.numbers{font-variant-numeric:tabular-nums}.sources li{font-size:13px}.checktitle{display:flex;gap:8px;align-items:center}
+@media(max-width:700px){.two,.three,.energyfig,.molecule{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.card{padding:18px 14px}.puzzle .tile{padding:11px 7px}.puzzle .symbol{font-size:24px}.board,.formula{font-size:14px}.energyfig{gap:10px}.process svg{height:142px}.mathkey{gap:5px}.solutionbox summary{flex-wrap:wrap}.heatrow{grid-template-columns:59px minmax(0,1fr) 62px}}
+@media(max-width:380px){.tbl{min-width:410px}.barcaption{font-size:10px}.materialtop output{font-size:14px}.card{padding:15px 12px}.board,.formula{padding:12px 8px}.hero{padding:26px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<nav class="nav" aria-label="Study page navigation"><div class="navlinks">
+<a href="#hook">Start</a><a href="#definitions">Three capacities</a><a href="#lab">Heat lab</a><a href="#solids">Solids &amp; water</a><a href="#gas">Gas processes</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a>
+</div></nav>
+<main id="main">
+<header class="hero">
+<div class="eyebrow">Class 11 Physics · Chapter 11 · NCERT §11.6</div>
+<h1>Specific Heat <span style="color:#bff5e7">Capacity</span></h1>
+<p>Give two bodies the <strong>same heat</strong>. Why does one get much hotter? And why does a gas need <strong>more heat</strong> when its piston can move?</p>
+<div class="chips"><span>Everyday intuition</span><span>Live heat lab</span><span>Solid-state \(3R\)</span><span>Mayer's relation</span><span>NCERT Exemplar</span></div>
+</header>
+
+<section class="card" id="hook">
+<div class="eyebrow">01 · Hook / imagine the experiment</div>
+<h2>Same burner. Different temperature rise.</h2>
+<p>Place 1 kg of water and 1 kg of copper at the same initial temperature. Supply 6,000 J of heat to each, assuming negligible losses and a temperature range where the heat capacities are approximately constant.</p>
+<div class="two">
+<div class="tile cool"><div class="label">1 kg water</div><h3 style="color:var(--teal)">Harder to warm</h3><p>Much of the energy increases the thermal energy of a material with a <strong>large specific heat</strong>.</p></div>
+<div class="tile hot"><div class="label">1 kg copper</div><h3 class="inkheat">Easier to warm</h3><p>The same added energy produces a <strong>larger rise in temperature</strong>.</p></div>
+</div>
+<details class="predict"><summary>Predict: Which has a bigger temperature rise?</summary><div class="reveal"><strong>Copper.</strong> For the same supplied heat and mass, temperature rise is inversely proportional to specific heat. Using NCERT's room-temperature values: water warms by about <strong>1.43 K</strong>, while copper warms by about <strong>15.5 K</strong>. The live experiment below makes this visible.</div></details>
+<div class="callout">Bridge from §11.5: heat supplied does not automatically mean the same temperature rise for every material. To connect heat input with temperature change, we need the material's <strong>heat capacity</strong> and the <strong>conditions of heating</strong>.</div>
+</section>
+
+<section class="card" id="definitions">
+<div class="eyebrow">02 · Build the idea in three levels</div>
+<h2>Capacity of the body, per kilogram, per mole</h2>
+<p>Start with a small temperature interval and no phase change. Think of how many joules must be supplied to raise the temperature by 1 K.</p>
+<div class="three">
+<div class="tile"><div class="label">Whole body</div><h3>Heat capacity \(S\)</h3><div class="formula">\[S=\frac{\Delta Q}{\Delta T}\]</div><p>Depends on <strong>how much</strong> substance there is.</p><div class="mini">Unit: \(\mathrm{J\,K^{-1}}\) · NCERT (11.4)</div></div>
+<div class="tile cool"><div class="label">Per unit mass</div><h3>Specific heat \(s\)</h3><div class="formula">\[s=\frac{1}{m}\frac{\Delta Q}{\Delta T}\]</div><p>Compares materials <strong>per kilogram</strong>, rather than bodies of different masses.</p><div class="mini">Unit: \(\mathrm{J\,kg^{-1}K^{-1}}\) · (11.5)</div></div>
+<div class="tile store"><div class="label">Per mole</div><h3>Molar heat \(C\)</h3><div class="formula">\[C=\frac{1}{\mu}\frac{\Delta Q}{\Delta T}\]</div><p>Compares the heating requirement for an equal <strong>number of moles</strong>.</p><div class="mini">Unit: \(\mathrm{J\,mol^{-1}K^{-1}}\) · (11.6)</div></div>
+</div>
+<div class="mathkey"><span>\(\Delta Q\): heat supplied</span><span>\(\Delta T\): temperature change</span><span>\(m\): mass in kg</span><span>\(\mu\): number of moles</span></div>
+<div class="board"><div class="label">On the board · connect the definitions</div>
+\[\begin{aligned}
+S&=\frac{\Delta Q}{\Delta T}\\[6pt]
+s&=\frac{S}{m}\\[6pt]
+C&=\frac{S}{\mu}\\[6pt]
+C&=Ms
+\end{aligned}\]
+<p class="caption">Here \(M=m/\mu\) is molar mass in \(\mathrm{kg\,mol^{-1}}\). The last relation compares the same substance under the same heating conditions.</p></div>
+<div class="callout warn"><strong>Exam guardrail:</strong> \(s\) and \(C\) can depend on temperature and on the process. For a finite temperature interval, \(Q=ms\Delta T\) is an approximation if \(s\) is nearly constant. During melting or boiling, heat may enter with \(\Delta T=0\); do <strong>not</strong> divide by zero and call it an ordinary finite heat capacity.</div>
+<details class="predict"><summary>Predict: If you double the mass of the same substance, which capacity doubles?</summary><div class="reveal"><strong>Total heat capacity \(S\) doubles</strong>, assuming the same conditions. Specific heat \(s\) and molar heat \(C\) remain material properties at that temperature and process. Two kilograms need twice the heat of one kilogram for the same temperature rise.</div></details>
+</section>
+
+<section class="card" id="lab">
+<div class="eyebrow">03 · Interactive experiment</div><h2>Heat the same mass of three materials</h2>
+<p class="lead">Change heat input and mass. Watch how the <em>same heat</em> produces different temperature rises in copper, aluminium, and water. All start at 20 °C.</p>
+<div class="lab">
+<div class="labheading"><strong>Temperature-rise lab</strong><span class="microtag">Idealised · no losses / phase change</span></div>
+<div class="controls">
+<div class="control"><label for="qSlider">Heat added <output id="qOut">6,000 J</output></label><input type="range" id="qSlider" min="1000" max="12000" step="1000" value="6000"><div class="ends"><span>1,000 J</span><span>12,000 J</span></div></div>
+<div class="control"><label for="mSlider">Mass of each sample <output id="mOut">1.0 kg</output></label><input type="range" id="mSlider" min="0.5" max="2" step="0.5" value="1"><div class="ends"><span>0.5 kg</span><span>2.0 kg</span></div></div>
+</div>
+<div class="bars">
+<div class="material"><div class="materialtop"><b>🟠 Copper <span class="mini">\(s=386.4\ \mathrm{J\,kg^{-1}K^{-1}}\)</span></b><output id="copperRise">+15.53 K</output></div><div class="bartrack"><div class="barfill copper" id="copperBar" style="width:22.19%"></div></div><div class="barcaption"><span id="copperTemp">Final: 35.53 °C</span><span>Warms most</span></div></div>
+<div class="material"><div class="materialtop"><b>🔵 Aluminium <span class="mini">\(s=900\ \mathrm{J\,kg^{-1}K^{-1}}\)</span></b><output id="aluminiumRise">+6.67 K</output></div><div class="bartrack"><div class="barfill aluminium" id="aluminiumBar" style="width:9.52%"></div></div><div class="barcaption"><span id="aluminiumTemp">Final: 26.67 °C</span><span>Middle</span></div></div>
+<div class="material"><div class="materialtop"><b>🟢 Water <span class="mini">\(s=4186\ \mathrm{J\,kg^{-1}K^{-1}}\)</span></b><output id="waterRise">+1.43 K</output></div><div class="bartrack"><div class="barfill water" id="waterBar" style="width:2.05%"></div></div><div class="barcaption"><span id="waterTemp">Final: 21.43 °C</span><span>Warms least</span></div></div>
+</div>
+<div class="labstatus" id="heatStatus" role="status">With 6,000 J added to each 1 kg sample, copper warms far more than water. All three receive the same heat; their temperature responses differ.</div>
+<div class="caption">Bar lengths share one scale (0–70 K). Values are calculated from \( \Delta T=\Delta Q/(ms)\); numerical readouts are the authoritative results. The material values are NCERT room-temperature approximations, not temperature-independent constants.</div>
+</div>
+<div class="board"><div class="label">On the board · the copper sample at the initial settings</div>
+\[\begin{aligned}
+\Delta T&=\frac{\Delta Q}{ms}\\[6pt]
+&=\frac{6000\ \mathrm J}{(1\ \mathrm{kg})(386.4\ \mathrm{J\,kg^{-1}K^{-1}})}\\[6pt]
+&\approx 15.53\ \mathrm K
+\end{aligned}\]
+</div>
+<details class="predict"><summary>Predict: To get the same rise, will water or copper need more heat?</summary><div class="reveal"><strong>Water.</strong> For equal masses and equal temperature rise, \(\Delta Q=ms\Delta T\). Because water has the larger \(s\), it needs the larger input. This is one reason water is useful for cooling systems and why coastal temperatures tend to vary less than inland desert temperatures (other factors matter too).</div></details>
+</section>
+
+<section class="card" id="solids">
+<div class="eyebrow">04 · What NCERT finds in solids</div><h2>Why many solids have molar heat near \(3R\)</h2>
+<p>Earlier you met heat capacity empirically. The next chapter's kinetic theory supplies a microscopic explanation, previewed by NCERT here: atoms in a solid vibrate around equilibrium positions.</p>
+<div class="molecule">
+<div class="tile store"><span class="num">½</span><b>\(k_{\mathrm B}T\)</b><p>Mean kinetic energy per one-dimensional harmonic oscillator</p></div>
+<div class="tile store"><span class="num">½</span><b>\(k_{\mathrm B}T\)</b><p>Mean potential energy per one-dimensional harmonic oscillator</p></div>
+<div class="tile cool"><span class="num">3</span><b>Spatial directions</b><p>Each atom vibrates in three dimensions</p></div>
+</div>
+<div class="board"><div class="label">Derive it · each equality gets its own line</div>
+\[\begin{aligned}
+\langle E_{\mathrm{1D}}\rangle&=\tfrac12 k_{\mathrm B}T+\tfrac12 k_{\mathrm B}T\\[6pt]
+&=k_{\mathrm B}T\\[6pt]
+\langle E_{\mathrm{atom}}\rangle&=3k_{\mathrm B}T\\[6pt]
+U_{\mathrm{one\,mole}}&=3N_{\mathrm A}k_{\mathrm B}T\\[6pt]
+&=3RT
+\end{aligned}\]
+\[\begin{aligned}
+\Delta Q&=\Delta U+P\Delta V\\[6pt]
+&\simeq\Delta U\qquad (\text{tiny solid expansion})\\[6pt]
+C&\simeq\frac{\Delta U}{\Delta T}\\[6pt]
+&\simeq\boxed{3R}\\[6pt]
+&\simeq 24.9\ \mathrm{J\,mol^{-1}K^{-1}}
+\end{aligned}\]
+<p class="caption">The classical Dulong–Petit approximation. \(R=N_{\mathrm A}k_{\mathrm B}\); \(P\Delta V\) is negligible compared with \(\Delta U\) for many solids at ordinary conditions.</p></div>
+<div class="table-scroll"><table class="tbl"><thead><tr><th>Solid</th><th>\(s\) (J kg\(^{-1}\) K\(^{-1}\))</th><th>\(C\) (J mol\(^{-1}\) K\(^{-1}\))</th></tr></thead><tbody>
+<tr><td>Aluminium</td><td>900.0</td><td>24.4</td></tr><tr><td>Copper</td><td>386.4</td><td>24.5</td></tr><tr><td>Lead</td><td>127.7</td><td>26.5</td></tr><tr><td>Silver</td><td>236.1</td><td>25.5</td></tr><tr><td>Tungsten</td><td>134.4</td><td>24.9</td></tr><tr><td>Carbon</td><td>506.5</td><td>6.1</td></tr>
+</tbody></table></div>
+<p class="caption">Data: NCERT Table 11.1 (room temperature, atmospheric pressure). Near-\(3R\) agreement is not universal: carbon is a strong exception, and the classical prediction breaks down at low temperatures.</p>
+<details class="predict"><summary>Predict: Lead's mass-specific heat is small. How can its molar heat be near \(3R\)?</summary><div class="reveal">A <strong>mole</strong> of lead has much more mass than a mole of aluminium. Dividing heat by kilograms and dividing by moles are different comparisons. For many solids, the molar heat is near \(3R\) although their per-kilogram heats vary widely.</div></details>
+<div class="two" style="margin-top:14px">
+<div class="tile cool"><h3>Water has an unusually large specific heat</h3><p>NCERT gives \(s_{\mathrm{water}}\approx4186\ \mathrm{J\,kg^{-1}K^{-1}}\). One traditional calorie is the energy needed to warm 1 g of water from 14.5 °C to 15.5 °C.</p><div class="formula">\[1\ \mathrm{cal}=4.186\ \mathrm J\]</div></div>
+<div class="tile"><h3>Even water's \(s\) changes slightly with temperature</h3><p>The graph is shallow, not flat: \(s\) decreases to a minimum near 40 °C and then rises. For precision, we cannot assume one number applies at every temperature.</p></div>
+</div>
+<svg class="watergraph" viewBox="0 0 500 188" role="img" aria-label="Qualitative U-shaped water specific heat curve across 0 to 100 degrees Celsius, shallow minimum near 40 degrees.">
+<path d="M60 16 V148 H475" fill="none" stroke="#5b7f8b" stroke-width="2"/>
+<path d="M61 38 C122 105 173 130 225 133 C290 138 362 116 470 37" fill="none" stroke="#168481" stroke-width="4" stroke-linecap="round"/>
+<path d="M226 135 V148" stroke="#168481" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="10" y="21" fill="#446b76" font-size="12">s (relative)</text><text x="50" y="166" fill="#446b76" font-size="12">0</text><text x="215" y="166" fill="#446b76" font-size="12">40</text><text x="455" y="166" fill="#446b76" font-size="12">100</text><text x="311" y="182" fill="#446b76" font-size="12">Temperature (°C)</text><text x="238" y="123" fill="#167f7a" font-size="12" font-weight="bold">minimum ≈ 40 °C</text></svg>
+<p class="caption">Schematic of NCERT Fig. 11.5, not a digitisation; vertical variation is exaggerated to show the trend.</p>
+</section>
+
+<section class="card" id="gas">
+<div class="eyebrow">05 · The important gas comparison</div>
+<h2>Same gas, same temperature rise. Why is \(C_p>C_v\)?</h2>
+<p>Imagine heating <strong>one mole of ideal gas</strong> by the same temperature difference in two ways. Under fixed volume the gas cannot push a boundary. Under fixed pressure it expands, doing work while warming. This is the reason for two distinct molar heat capacities.</p>
+<div class="energyfig">
+<div class="process">
+<div class="label">Process A · rigid container</div><h3>Constant volume \(C_v\)</h3>
+<svg viewBox="0 0 340 170" role="img" aria-label="Gas in a rigid sealed container with stationary walls; a heat arrow points into the gas. No boundary work.">
+<defs><pattern id="dotsv" width="32" height="26" patternUnits="userSpaceOnUse"><circle cx="9" cy="10" r="3.5" fill="#5ca9bb"/><circle cx="24" cy="21" r="3.2" fill="#dea16f"/></pattern></defs>
+<rect x="83" y="22" width="163" height="121" rx="12" fill="url(#dotsv)" stroke="#607f8f" stroke-width="8"/>
+<path d="M21 82 H78" stroke="#c35f38" stroke-width="5" stroke-linecap="round"/><path d="M64 70 L80 82 L64 94" fill="none" stroke="#c35f38" stroke-width="5"/><text x="21" y="62" font-size="13" fill="#b45231" font-weight="bold">Heat in</text>
+<text x="159" y="87" text-anchor="middle" font-size="18" fill="#1a617a" font-weight="bold">GAS</text><text x="164" y="162" text-anchor="middle" font-size="12" fill="#526e7d">Wall stays fixed</text>
+</svg>
+<div class="sum"><p><strong class="inkheat">Heat supplied:</strong> \(\Delta Q_v=\mu C_v\Delta T\)</p><p><strong class="inkwork">Work by gas:</strong> \(W_v=0\)</p><p><strong class="inkstore">Internal energy:</strong> \(\Delta U=\mu C_v\Delta T\)</p></div>
+</div>
+<div class="process">
+<div class="label">Process B · weighted piston</div><h3>Constant pressure \(C_p\)</h3>
+<svg viewBox="0 0 340 170" role="img" aria-label="Ideal gas in a cylinder with a movable piston rising while pressure stays constant; heat enters and the gas does expansion work.">
+<defs><pattern id="dotsp" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="9" cy="10" r="3.4" fill="#5ca9bb"/><circle cx="23" cy="21" r="3.1" fill="#dea16f"/></pattern></defs>
+<path d="M105 15 V145 Q105 154 115 154 H228 Q238 154 238 145 V15" fill="#f5fbfd" stroke="#7796a3" stroke-width="7"/>
+<rect x="110" y="58" width="123" height="91" fill="url(#dotsp)"/><rect x="99" y="50" width="146" height="19" rx="6" fill="#b4c8d1" stroke="#4f7080" stroke-width="3"/>
+<rect x="166" y="15" width="11" height="35" rx="4" fill="#829fa9"/>
+<path d="M270 111 V42" fill="none" stroke="#2673a1" stroke-width="5"/><path d="M257 56 L270 40 L283 56" fill="none" stroke="#2673a1" stroke-width="5"/>
+<text x="257" y="127" font-size="12" fill="#2673a1" font-weight="bold">Work</text>
+<path d="M30 104 H101" fill="none" stroke="#c35f38" stroke-width="5"/><path d="M86 92 L102 104 L86 116" fill="none" stroke="#c35f38" stroke-width="5"/><text x="21" y="85" font-size="13" fill="#b45231" font-weight="bold">Heat in</text>
+<text x="170" y="114" text-anchor="middle" font-size="18" fill="#1a617a" font-weight="bold">GAS</text><text x="247" y="27" font-size="12" fill="#526e7d">P fixed</text>
+</svg>
+<div class="sum"><p><strong class="inkheat">Heat supplied:</strong> \(\Delta Q_p=\mu C_p\Delta T\)</p><p><strong class="inkwork">Work by gas:</strong> \(W_p=P\Delta V\)</p><p><strong class="inkstore">Internal energy:</strong> same \(\Delta U\) for the same \(\Delta T\) (ideal gas)</p></div>
+</div>
+</div>
+<div class="callout"><strong>Do not confuse:</strong> \(C_p\) and \(C_v\) are defined <em>per mole</em>, not per kilogram. Both are for a gas and refer to different processes. In the piston experiment, <strong>constant pressure does not mean constant volume</strong>.</div>
+<details class="predict"><summary>Predict: Which heating route consumes more heat for the same \(\Delta T\)?</summary><div class="reveal"><strong>Constant pressure.</strong> Both routes cause the same internal-energy change in an ideal gas. The constant-pressure route additionally needs energy for the work done by the expanding gas. Therefore \(C_p>C_v\).</div></details>
+<div class="board"><div class="label">Derive Mayer's relation · for 1 mole of ideal gas</div>
+<p class="small">We assume only pressure–volume work, and use quasi-static constant-pressure heating. Start from the first law in NCERT's sign convention.</p>
+\[\begin{aligned}
+\Delta Q&=\Delta U+P\Delta V\\[6pt]
+C_v&=\frac{\Delta U}{\Delta T}\\[6pt]
+\Delta Q_p&=\Delta U+P\Delta V\\[6pt]
+C_p&=\frac{\Delta U}{\Delta T}+P\frac{\Delta V}{\Delta T}\\[6pt]
+PV&=RT\\[6pt]
+P\Delta V&=R\Delta T\qquad(P\text{ constant})\\[6pt]
+C_p&=C_v+R\\[6pt]
+\boxed{C_p-C_v}&=\boxed{R}
+\end{aligned}\]
+<p class="caption">NCERT Eqs. (11.8)–(11.11). The step \(C_v=\Delta U/\Delta T\) uses the ideal-gas property that \(U\) depends only on \(T\). For \(\mu\) moles the heat and work both scale with \(\mu\); the molar difference is still \(R\).</p></div>
+<div class="lab">
+<div class="labheading"><strong>See the energy split</strong><span class="microtag">1 mole · ideal monatomic gas example</span></div>
+<p class="small">Here we take the monatomic-model values \(C_v=\tfrac32R\), \(C_p=\tfrac52R\), \(R=8.314\ \mathrm{J\,mol^{-1}K^{-1}}\). These values preview kinetic theory; the relation \(C_p-C_v=R\) holds for any ideal gas.</p>
+<div class="control"><label for="gasT">Same rise in temperature in both routes <output id="gasTOut">20 K</output></label><input id="gasT" type="range" min="5" max="50" step="5" value="20"><div class="ends"><span>5 K</span><span>50 K</span></div></div>
+<div class="two">
+<div class="tile"><h3>Rigid container</h3><div class="heatrow"><span class="inkheat">Heat in</span><div class="meter"><div class="fill heatfill" id="vHeatBar"></div></div><output id="vHeat">249.4 J</output></div><div class="heatrow"><span class="inkstore">Stored</span><div class="meter"><div class="fill storefill" id="vStoreBar"></div></div><output id="vStore">249.4 J</output></div><div class="heatrow"><span class="inkwork">Work out</span><div class="meter"><div class="fill workfill" id="vWorkBar"></div></div><output id="vWork">0.0 J</output></div></div>
+<div class="tile"><h3>Moving piston</h3><div class="heatrow"><span class="inkheat">Heat in</span><div class="meter"><div class="fill heatfill" id="pHeatBar"></div></div><output id="pHeat">415.7 J</output></div><div class="heatrow"><span class="inkstore">Stored</span><div class="meter"><div class="fill storefill" id="pStoreBar"></div></div><output id="pStore">249.4 J</output></div><div class="heatrow"><span class="inkwork">Work out</span><div class="meter"><div class="fill workfill" id="pWorkBar"></div></div><output id="pWork">166.3 J</output></div></div>
+</div>
+<div class="labstatus" id="gasStatus" role="status">To raise the temperature by 20 K, each route stores about 249.4 J. The moving-piston route needs about 166.3 J extra to perform expansion work.</div>
+<div class="caption">All bars use the same scale at a given slider setting: the larger constant-pressure heat input fills its bar completely. Heat in equals energy stored plus work done by the gas.</div>
+</div>
+<details class="predict"><summary>Predict: Does \(C_p-C_v=R\) mean a gas always absorbs heat during expansion?</summary><div class="reveal"><strong>No.</strong> It compares two special <em>heating paths</em> with the same temperature rise. A gas can expand adiabatically with zero heat input and cool, or expand isothermally while absorbing heat. The actual heat depends on the path.</div></details>
+<div class="callout">What comes next: §11.7 treats state variables and the equation of state. Later gas processes use the heat-capacity ratio \(\gamma=C_p/C_v\) in adiabatic relations. Today's \(C_p\)–\(C_v\) distinction makes those formulas understandable instead of memorised.</div>
+</section>
+
+<section class="card" id="example">
+<div class="eyebrow">06 · One short numerical</div><h2>How much heat warms water by 10 K?</h2>
+<p><strong>Given:</strong> \(m=0.20\ \mathrm{kg}\), \(s=4186\ \mathrm{J\,kg^{-1}K^{-1}}\), \(\Delta T=10\ \mathrm K\). <strong>To find:</strong> heat supplied, assuming \(s\) remains approximately constant and no phase change occurs.</p>
+<div class="board"><div class="label">Working</div>
+\[\begin{aligned}
+\Delta Q&=ms\Delta T\\[6pt]
+&=(0.20)(4186)(10)\ \mathrm J\\[6pt]
+&=8372\ \mathrm J\\[6pt]
+&=8.372\ \mathrm{kJ}
+\end{aligned}\]</div>
+<div class="callout"><strong>Sense check:</strong> Doubling the water mass would double the required heat for the same rise; doubling the rise would also double the heat in this approximation.</div>
+</section>
+
+<section class="card" id="exemplar">
+<div class="eyebrow">07 · NCERT Exemplar · with full working</div><h2>Questions tied to this section</h2>
+<p class="lead">The Exemplar PDF associated with this chapter is titled <strong>Chapter 12: Thermodynamics</strong> even though the current textbook lesson is Chapter 11. Exemplar 12.6 is the direct specific-heat problem. Two neighbouring questions are useful bridges and are labelled accordingly.</p>
+<details class="solutionbox" open><summary><span><span class="qid">Exemplar 12.6 · MCQ I · direct application</span><br>Three copper blocks of different masses come to thermal equilibrium. Find the final temperature.</span></summary>
+<div class="solution"><h4>Given</h4><p>Copper masses \(M_1,M_2,M_3\); initial temperatures \(T_1>T_2>T_3\). Their common specific heat is \(s\). No heat is lost to the surroundings.</p>
+<h4>To find</h4><p>Common equilibrium temperature \(T\) and the correct MCQ choice.</p>
+<h4>Idea</h4><p>Heat lost by hotter blocks equals heat gained by cooler blocks. Each block contributes a <em>signed</em> heat change \(Q_i=M_i s(T-T_i)\). The sum is zero for an insulated group.</p>
+<h4>Steps</h4>
+<div class="board">\[\begin{aligned}
+\sum_i Q_i&=0\\[6pt]
+M_1s(T-T_1)+M_2s(T-T_2)+M_3s(T-T_3)&=0\\[6pt]
+M_1(T-T_1)+M_2(T-T_2)+M_3(T-T_3)&=0\\[6pt]
+T(M_1+M_2+M_3)&=M_1T_1+M_2T_2+M_3T_3\\[6pt]
+\boxed{T}&=\boxed{\frac{M_1T_1+M_2T_2+M_3T_3}{M_1+M_2+M_3}}
+\end{aligned}\]</div>
+<p>Notice the copper specific heat <strong>cancels</strong> because the material is the same in all three blocks. If the blocks were made of different materials, the heat-capacity weights \(M_i s_i\) would matter.</p>
+<div class="board"><div class="label">Optional numerical check · 1 kg, 2 kg, 3 kg at 90 °C, 60 °C, 30 °C</div>
+\[\begin{aligned}
+T&=\frac{(1)(90)+(2)(60)+(3)(30)}{1+2+3}\ ^\circ\mathrm C\\[6pt]
+&=\frac{300}{6}\ ^\circ\mathrm C\\[6pt]
+&=50\ ^\circ\mathrm C
+\end{aligned}\]
+</div><h4>Answer</h4><div class="answer"><strong>Option (b): the mass-weighted mean temperature.</strong> An ordinary average works only if the three masses are equal. The equilibrium temperature is between the lowest and highest initial temperatures.</div></div></details>
+
+<details class="solutionbox"><summary><span><span class="qid">Exemplar 12.12 · VSA · conceptual bridge</span><br>Can a system absorb heat while its temperature remains constant?</span></summary>
+<div class="solution"><h4>Given</h4><p>Heat is transferred into a system, yet the measured temperature does not rise.</p><h4>To find</h4><p>Whether such a process can occur.</p><h4>Idea</h4><p>Heat can change phase or do expansion work without increasing temperature. Heat capacity formulas based on a temperature rise must be interpreted with care.</p><h4>Steps</h4><p>For one possible case, an ideal gas expands isothermally:</p>
+<div class="board">\[\begin{aligned}
+\Delta T&=0\\[6pt]
+\Delta U&=0\\[6pt]
+\Delta Q&=\Delta U+\Delta W\\[6pt]
+&=\Delta W
+\end{aligned}\]</div>
+<p>During melting or boiling at constant pressure, incoming heat changes the phase while temperature remains approximately constant.</p><h4>Answer</h4><div class="answer"><strong>Yes.</strong> A phase change, or isothermal expansion of an ideal gas, provides a counterexample to “heat added always raises temperature.” The quotient \(\Delta Q/\Delta T\) is not a finite ordinary heat capacity for such a zero-temperature-change interval.</div></div></details>
+
+<details class="solutionbox"><summary><span><span class="qid">Exemplar 12.23(c) · optional challenge · first law + ideal-gas heat</span><br>For one mole with \(PV^{1/2}=\mathrm{constant}\), \(V_2=2V_1\), and \(U=\tfrac32RT\), find heat supplied.</span></summary>
+<div class="solution"><h4>Given</h4><p>One mole of ideal gas; path \(PV^{1/2}=\text{constant}\); \(V_2=2V_1\); \(U=\tfrac32RT\). The original problem contains earlier work and temperature-ratio parts.</p><h4>To find</h4><p>The heat \(Q\) absorbed between states 1 and 2.</p><h4>Idea</h4><p>For this specified \(P\)-\(V\) path, compute boundary work from the area under the curve. Use the given internal-energy formula (which corresponds to \(C_v=\tfrac32R\)); then apply the first law.</p>
+<h4>Steps</h4><div class="board">
+\[\begin{aligned}
+P(V)&=P_1\sqrt{\frac{V_1}{V}}\\[6pt]
+W&=\int_{V_1}^{2V_1}P(V)\,dV\\[6pt]
+&=2P_1\sqrt{V_1}\,(\sqrt{2V_1}-\sqrt{V_1})\\[6pt]
+&=2P_1V_1(\sqrt2-1)
+\end{aligned}\]</div>
+<div class="board">
+\[\begin{aligned}
+P_2&=\frac{P_1}{\sqrt2}\\[6pt]
+RT_2&=P_2V_2\\[6pt]
+&=\sqrt2\,P_1V_1\\[6pt]
+R(T_2-T_1)&=P_1V_1(\sqrt2-1)\\[6pt]
+\Delta U&=\frac32R(T_2-T_1)\\[6pt]
+&=\frac32P_1V_1(\sqrt2-1)
+\end{aligned}\]</div>
+<div class="board">
+\[\begin{aligned}
+Q&=\Delta U+W\\[6pt]
+&=\frac32P_1V_1(\sqrt2-1)+2P_1V_1(\sqrt2-1)\\[6pt]
+&=\boxed{\frac72P_1V_1(\sqrt2-1)}
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer">\( \boxed{Q=\tfrac72P_1V_1(\sqrt2-1)>0} \). Heat is absorbed. <strong>Extension:</strong> this requires integration along a non-constant-pressure path, which is developed further in later gas-process sections; it is not needed to establish \(C_p-C_v=R\).</div></div></details>
+<p class="mini">Engine, refrigerator and Carnot-cycle problems in the same Exemplar chapter are reserved for the later sections where those processes are taught.</p>
+</section>
+
+<section class="card" id="recall">
+<div class="eyebrow">08 · Close your notes · tap to recall</div><h2>Can you retrieve the idea without looking?</h2>
+<details class="predict"><summary>1. Which changes on doubling the amount: \(S\), \(s\), or \(C\)?</summary><div class="reveal">The <strong>whole-body heat capacity \(S\)</strong> doubles; the material's specific and molar heat capacities stay the same at the same temperature and process.</div></details>
+<details class="predict"><summary>2. Give the SI units of \(s\) and \(C\).</summary><div class="reveal">\(s:\ \mathrm{J\,kg^{-1}K^{-1}}\). \(C:\ \mathrm{J\,mol^{-1}K^{-1}}\).</div></details>
+<details class="predict"><summary>3. Why does one mole of a typical room-temperature solid often have \(C\approx3R\)?</summary><div class="reveal">Three-dimensional harmonic vibrations carry approximately \(3k_{\mathrm B}T\) per atom, or \(3RT\) per mole. Solid expansion work is small, so \(C\approx3R\) classically; there are exceptions, especially at low temperature.</div></details>
+<details class="predict"><summary>4. Why is the ideal-gas molar \(C_p\) larger than \(C_v\)?</summary><div class="reveal">At constant pressure, heating also makes the gas expand and do work. At fixed volume there is no boundary work. For an ideal gas, \(C_p-C_v=R\).</div></details>
+<details class="predict"><summary>5. Three equal-mass copper blocks start at 30, 60 and 90 °C. Their final temperature?</summary><div class="reveal">\(T=(30+60+90)/3=60\ ^\circ\mathrm C\), neglecting heat loss and temperature-dependence of \(s\). Equal mass makes the weighted mean an ordinary mean.</div></details>
+<details class="predict"><summary>6. Is \(Q=ms\Delta T\) safe across a phase transition?</summary><div class="reveal"><strong>No.</strong> Latent heat may enter while temperature stays constant. The simple relation assumes a single phase and approximately constant \(s\) over the interval.</div></details>
+<div class="callout">One-line takeaway: <strong>Specific heat tells how strongly temperature responds to supplied heat; for a gas, the path matters because some energy can leave as work.</strong></div>
+</section>
+
+<footer class="card">
+<div class="eyebrow">Source &amp; syllabus note</div>
+<p class="small">Aligned to NCERT Class XI Physics, Chapter 11, §11.6, equations (11.4)–(11.11), Table 11.1 and Fig. 11.5. Exemplar IDs follow the chapter's older numbering (Chapter 12). Values and illustrations are pedagogical approximations with the conditions stated.</p>
+<ul class="sources"><li><a href="https://cdn1.byjus.com/wp-content/uploads/2023/04/ncert-textbook-for-class-11-physics-part-2-chapter-4.pdf" target="_blank" rel="noopener noreferrer">NCERT Thermodynamics chapter PDF (textbook mirror)</a></li><li><a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Exemplar: Thermodynamics (official PDF)</a></li></ul>
+<p class="mini">Note for content maintainers: the Physics Thermodynamics chapter in the connected Supabase database presently has no textbook_chunks records; this page was grounded directly in the NCERT chapter PDF and the Exemplar PDF. No database content was changed.</p>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+function fmt(x,d){return Number(x).toFixed(d)}
+function spaced(x){return Math.round(x).toLocaleString("en-IN")}
+function render(){
+if(typeof renderMathInElement==="function"){
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,strict:"ignore"});
+}
+}
+function heatLab(){
+var q=Number(el("qSlider").value),m=Number(el("mSlider").value);
+el("qOut").textContent=spaced(q)+" J";el("mOut").textContent=fmt(m,1)+" kg";
+var a=[["copper",386.4],["aluminium",900],["water",4186]];
+a.forEach(function(z){
+var dt=q/(m*z[1]);
+el(z[0]+"Rise").textContent="+"+fmt(dt,2)+" K";
+el(z[0]+"Temp").textContent="Final: "+fmt(20+dt,2)+" °C";
+el(z[0]+"Bar").style.width=Math.min(100,dt/70*100)+"%";
+});
+el("heatStatus").textContent="The same "+spaced(q)+" J enters each "+fmt(m,1)+" kg sample. Copper rises "+fmt(q/(m*386.4),2)+" K; water rises only "+fmt(q/(m*4186),2)+" K. Smaller specific heat means a larger temperature change.";
+}
+function gasLab(){
+var dt=Number(el("gasT").value),R=8.314,du=1.5*R*dt,w=R*dt,qp=du+w;
+el("gasTOut").textContent=dt+" K";
+var values={vHeat:du,vStore:du,vWork:0,pHeat:qp,pStore:du,pWork:w};
+Object.keys(values).forEach(function(id){
+el(id).textContent=fmt(values[id],1)+" J";
+el(id+"Bar").style.width=(100*values[id]/qp)+"%";
+});
+el("gasStatus").textContent="Both one-mole samples store "+fmt(du,1)+" J for a "+dt+" K rise. The moving-piston process needs "+fmt(w,1)+" J extra for expansion work: "+fmt(qp,1)+" J in total.";
+}
+document.addEventListener("DOMContentLoaded",function(){
+render();
+["qSlider","mSlider"].forEach(function(id){el(id).addEventListener("input",heatLab)});
+el("gasT").addEventListener("input",gasLab);
+heatLab();gasLab();
+});
+})();
+</script>
+</body>
+</html>
