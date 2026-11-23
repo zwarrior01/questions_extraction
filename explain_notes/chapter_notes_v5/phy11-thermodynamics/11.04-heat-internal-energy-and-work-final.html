@@ -491,6 +491,19 @@
     border-radius: var(--radius); padding: 18px 16px;
   }
   footer.sources h3 { font-size: 0.92rem; color: var(--ink); margin-bottom: 8px; }
+  .stage-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 560px) {
+    /* Keep diagram text legible instead of shrinking a 760px canvas to ~300px. */
+    .visual-stage { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .visual-stage::before {
+      content: "Swipe sideways to explore the full diagram";
+      display: block; font-size: 0.75rem; color: var(--muted);
+      margin-bottom: 6px;
+    }
+    canvas.sim-canvas { width: 680px; max-width: none; }
+    .ledger-grid { gap: 5px; }
+    .ledger-val { font-size: 1rem; }
+  }
 </style>
 </head>
 <body>
@@ -586,6 +599,7 @@
           <span class="chip" id="macroKeTag">Box KE<sub>COM</sub>: 0 J</span>
         </div>
       </div>
+      <p class="stage-note">This illustration assumes a 2 kg box for the displayed whole-box kinetic energy. Translation on screen is qualitative, not to scale.</p>
     </div>
 
     <!-- EXPLAIN SECOND -->
@@ -784,21 +798,25 @@
       <div class="mini-card">
         <h3 style="margin-top:0;">Path A</h3>
         <div class="math-board" style="margin:8px 0 0;">
-          $$\begin{aligned}
+          $\begin{aligned}
           Q_A &= 200\text{ J} \\
           W_{\text{by},A} &= 50\text{ J} \\
-          \Delta U &= 150\text{ J}
-          \end{aligned}$$
+          \Delta U_A &= Q_A - W_{\text{by},A} \\
+          &= (200 - 50)\text{ J} \\
+          &= 150\text{ J}
+          \end{aligned}$
         </div>
       </div>
       <div class="mini-card">
         <h3 style="margin-top:0;">Path B</h3>
         <div class="math-board" style="margin:8px 0 0;">
-          $$\begin{aligned}
+          $\begin{aligned}
           Q_B &= 100\text{ J} \\
           W_{\text{by},B} &= -50\text{ J} \\
-          \Delta U &= 150\text{ J}
-          \end{aligned}$$
+          \Delta U_B &= Q_B - W_{\text{by},B} \\
+          &= (100 - (-50))\text{ J} \\
+          &= 150\text{ J}
+          \end{aligned}$
         </div>
       </div>
     </div>
@@ -960,8 +978,9 @@
           \Delta U &= Q_1 - W_1 \\
           \Delta U &= Q_2 - W_2 \\
           Q_2 &= Q_1 - W_1 + W_2 \\
-          Q_2 &= 1000\text{ J} - 100\text{ J} \\
-          Q_2 &= 900\text{ J}
+          &= 1000\text{ J} - (W_2 + 100\text{ J}) + W_2 \\
+          &= 1000\text{ J} - 100\text{ J} \\
+          &= 900\text{ J}
           \end{aligned}$$
         </div>
         <div class="ex-ans"><strong>Answer:</strong> $900\text{ J}$ of heat is supplied on path 2. More work done by the gas along path 1 requires more heat for the same change in stored energy.</div>
@@ -1136,9 +1155,9 @@ function drawHook() {
   ctx.fillRect(70, 212, 200, 14);
   ctx.fillStyle = '#0f172a';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('A · Hot plate (Conducting wall)', 52, 34);
+  ctx.fillText('A · Hot plate (conducting)', 52, 23);
   ctx.fillStyle = heatColor;
-  ctx.fillText(`Gas: ${tempC} °C`, 220, 34);
+  ctx.fillText(`Gas: ${tempC} °C`, 52, 42);
 
   if (hookProgress > 0.05) {
     ctx.fillStyle = '#ea580c';
@@ -1172,13 +1191,11 @@ function drawHook() {
   ctx.fillStyle = '#334155';
   ctx.fillRect(552, 18, 16, pistonY - 18);
 
-  ctx.fillStyle = '#0f
-JavaScript
-172a';
+  ctx.fillStyle = '#0f172a';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('B · Piston (Insulated wall)', 438, 34);
+  ctx.fillText('B · Piston (insulated)', 438, 23);
   ctx.fillStyle = heatColor;
-  ctx.fillText(`Gas: ${tempC} °C`, 612, 34);
+  ctx.fillText(`Gas: ${tempC} °C`, 438, 42);
 
   if (hookProgress > 0.05) {
     ctx.fillStyle = '#059669';
@@ -1553,10 +1570,10 @@ function drawPaths() {
   // Labels
   ctx.font = 'bold 13px sans-serif';
   ctx.fillStyle = pathView === 'B' ? '#94a3b8' : '#ea580c';
-  ctx.fillText('Path A: Q = 200 J, W(by) = 50 J  →  ΔU = 150 J', 250, 48);
+  ctx.fillText('Path A · 200 J heat in, 50 J work out', 255, 47);
 
   ctx.fillStyle = pathView === 'A' ? '#94a3b8' : '#059669';
-  ctx.fillText('Path B: Q = 100 J, W(by) = −50 J  →  ΔU = 150 J', 245, 178);
+  ctx.fillText('Path B · 100 J heat in, 50 J work in', 255, 178);
 
   // State A & State B nodes
   [[140, 145, 'State A'], [620, 75, 'State B']].forEach(([x, y, lbl]) => {
