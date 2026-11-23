@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113649">
+<meta name="description" content="NCERT Class 11 Physics §11.5 — First Law of Thermodynamics, interactive energy ledger, carefully signed worked examples and NCERT Exemplar solutions.">
+<title>11.5 First Law of Thermodynamics | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f1f6f8;--paper:#fff;--ink:#173345;--muted:#536c7a;--line:#d6e3e9;--heat:#c35532;--heatsoft:#fff1e9;--work:#226b9a;--worksoft:#eaf4fc;--energy:#7153a5;--energysoft:#f2effa;--green:#16765d;--greensoft:#e8f7ef;--navy:#123b50}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.66 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:#126b89;text-underline-offset:3px}h1,h2,h3{letter-spacing:-.027em;line-height:1.21}h1{font-size:clamp(34px,6vw,51px);margin:8px 0 13px}h2{font-size:clamp(23px,3.6vw,29px);margin:4px 0 13px}h3{font-size:17px;margin:3px 0 9px}p{margin:0 0 12px}p:last-child{margin:0}ul,ol{margin:8px 0;padding-left:23px}li{margin:5px 0}sub,sup{line-height:0;font-size:.72em}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e4aa4a;outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-120px;left:10px;padding:10px;background:#fff;z-index:200}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:45;background:#f4f8faee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.navinner{max-width:980px;margin:auto;display:flex;gap:7px;padding:9px 13px;overflow-x:auto;scrollbar-width:none}.nav a{text-decoration:none;color:#27566b;flex:none;border:1px solid var(--line);background:white;border-radius:24px;padding:6px 11px;font-size:12px;font-weight:800}
+main{max-width:980px;margin:auto;padding:15px 13px 55px;display:grid;gap:18px;min-width:0}.hero{border-radius:24px;padding:clamp(25px,5vw,46px);background:radial-gradient(circle at 93% 10%,#2b7b83 0,#205669 38%,#103548 88%);color:#fff;position:relative;isolation:isolate;overflow:hidden}.hero:before{content:"";border:1px solid #ffffff2b;width:280px;height:280px;position:absolute;right:-91px;top:-131px;border-radius:50%;box-shadow:0 0 0 46px #ffffff10,0 0 0 88px #ffffff08;z-index:-1}.hero p{max-width:680px;color:#e1f1f3}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.hero .eyebrow{color:#b5f4e9}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.pills span{border:1px solid #ffffff55;border-radius:30px;background:#ffffff14;padding:5px 10px;font-size:12px;font-weight:780}
+.card{padding:clamp(17px,3.3vw,29px);border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 7px 25px #18405008;min-width:0;scroll-margin-top:69px}.lead{color:var(--muted);font-size:15px}.tiny{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:#f8fbfc;border:1px solid var(--line);padding:15px;border-radius:14px;min-width:0}.tile p,.tile li{font-size:14px}.heat{background:var(--heatsoft);border-color:#efd2c2}.work{background:var(--worksoft);border-color:#c5ddec}.internal{background:var(--energysoft);border-color:#d9ceed}.green{background:var(--greensoft);border-color:#b9e1ce}.heatword{color:var(--heat)}.workword{color:var(--work)}.energyword{color:var(--energy)}.callout{border-left:4px solid var(--green);padding:12px 15px;margin:13px 0;border-radius:0 11px 11px 0;background:#edf8f2;font-size:14px}.callout.warn{border-color:#c78a36;background:#fff7e8}.label{font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:900;color:#516b78}.formula{background:#f5fafb;border:1px solid #d5e5ea;border-radius:13px;padding:13px;margin:10px 0;overflow-x:auto;min-width:0}.formula .katex-display{margin:.35em 0;text-align:left}.formula .katex-display>.katex{text-align:left;white-space:nowrap}.mathboard{margin:11px 0;background:#f6fafb;border:1px solid var(--line);border-radius:13px;padding:13px 9px;overflow-x:auto}.mathboard .katex-display{margin:.42em 0;text-align:left}.mathboard .katex-display>.katex{text-align:left;white-space:nowrap}.mathboard .katex{font-size:1.08em}.caption{font-size:12px;color:var(--muted);margin-top:6px}.predict,.solved{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:12px 0;background:#fcfefe}.predict summary,.solved summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 14px;font-size:14px;font-weight:800}.predict summary::-webkit-details-marker,.solved summary::-webkit-details-marker{display:none}.predict summary:after{content:"Tap to reveal +";font-size:11px;color:var(--green);flex:none}.predict[open] summary:after{content:"Hide −"}.solved summary:after{content:"Show steps +";font-size:11px;color:var(--green);flex:none}.solved[open] summary:after{content:"Hide −"}.reveal,.solution{background:#f6fbf8;border-top:1px solid var(--line);padding:13px 15px;font-size:14px}.solution{background:#fff}.solution h4{font-size:12px;color:#4c6573;letter-spacing:.07em;text-transform:uppercase;margin:12px 0 3px}.solution h4:first-child{margin-top:0}.answer{background:var(--greensoft);border-left:4px solid var(--green);padding:11px 13px;border-radius:0 9px 9px 0;margin-top:12px}.qid{color:var(--green);font-size:12px}
+.flow{display:flex;gap:6px;align-items:stretch;margin:12px 0}.flow .tile{flex:1;text-align:center;padding:10px}.flow .arrow{font-size:24px;align-self:center;font-weight:900;color:#51918b;flex:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--muted)}.legend strong{font-weight:850}
+.lab{border:1px solid #cbdfe7;border-radius:17px;background:#f7fbfd;padding:clamp(12px,3vw,20px);margin-top:13px}.preset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:11px 0 15px}.preset button{border:1px solid #bed3db;border-radius:11px;padding:9px 6px;background:white;color:#31566b;font-size:12px;line-height:1.3;font-weight:800;min-height:55px}.preset button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}.sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px}.slideitem{background:white;border:1px solid var(--line);padding:12px;border-radius:12px}.slideitem label{font-size:13px;font-weight:850;display:flex;gap:9px;justify-content:space-between;align-items:baseline}.slideitem output{font-variant-numeric:tabular-nums}.slideitem input{width:100%;accent-color:var(--work);height:32px}.slideitem:first-child input{accent-color:var(--heat)}.extremes{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.scene{height:264px;position:relative;overflow:hidden;border-radius:15px;border:1px solid #c5dce7;background:linear-gradient(180deg,#fff,#eaf4f9);margin:13px 0}.shelf{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:228px;height:15px;background:#74919d;border-radius:9px}.tube{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;width:152px;height:203px;border:7px solid #829da7;border-top:0;border-radius:0 0 16px 16px;background:#f7fdff;overflow:hidden}.gas{position:absolute;left:0;right:0;bottom:0;height:113px;background-color:#d0eff9;background-image:radial-gradient(circle,#4592af 2px,transparent 3px),radial-gradient(circle,#e39869 2px,transparent 3px);background-size:27px 37px,36px 29px;background-position:11px 8px,14px 16px;transition:height .32s,background-color .32s}.piston{position:absolute;left:50%;transform:translateX(-50%);bottom:141px;width:157px;height:19px;border:3px solid #526e7c;border-radius:8px;background:#bed1d9;transition:bottom .32s;z-index:3}.rod{position:absolute;left:50%;transform:translateX(-50%);bottom:159px;width:12px;height:43px;border-radius:5px;background:#829ba6;transition:bottom .32s}.sceneTag{position:absolute;font-size:11px;font-weight:850;color:#38596a;background:#fffffff2;border:1px solid #d6e5e9;border-radius:8px;padding:4px 8px;z-index:4}.sceneTag.top{left:10px;top:10px}.sceneTag.bottom{bottom:9px;right:9px}.qAr{position:absolute;left:10px;top:106px;color:var(--heat);font-size:18px;font-weight:900;z-index:4}.wAr{position:absolute;right:10px;top:104px;color:var(--work);font-size:18px;font-weight:900;z-index:4}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{background:white;border:1px solid var(--line);padding:11px;border-radius:10px;min-width:0;border-top:4px solid var(--energy)}.stat.heatstat{border-top-color:var(--heat)}.stat.workstat{border-top-color:var(--work)}.stat small{font-size:11px;color:#536d7d;font-weight:850;display:block}.stat strong{font-size:clamp(14px,2.5vw,23px);display:block;font-variant-numeric:tabular-nums}.status{margin-top:12px;padding:12px 13px;border-radius:10px;background:#eaf5f5;border-left:4px solid #257f7b;font-size:14px}.ledger{width:100%;border-collapse:collapse;font-size:14px;margin-top:11px}.ledger td,.ledger th{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}.ledger th{background:#f3f9fa;color:#38576a}.ledger tr:last-child td{border-bottom:0}
+.route{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fbfdfd}.route .line{height:96px;display:block;width:100%;max-width:390px;margin:auto}.routebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.routebox .tile{padding:13px}.sources li{font-size:13px}
+@media(max-width:690px){.preset{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three,.routebox{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}.flow{flex-wrap:wrap}.flow .tile{flex-basis:39%}.flow .arrow{font-size:20px}.card{padding:18px 14px}.formula,.mathboard{font-size:14px}.scene{height:245px}.solved summary{flex-wrap:wrap}.ledger{font-size:12px}.ledger td,.ledger th{padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to lesson</a>
+<nav class="nav" aria-label="Lesson navigation"><div class="navinner"><a href="#hook">Start</a><a href="#law">The law</a><a href="#lab">Energy lab</a><a href="#paths">Two paths</a><a href="#steam">NCERT example</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="main">
+<header class="hero">
+<div class="eyebrow">Class 11 Physics · Chapter 11 · NCERT §11.5</div>
+<h1>The First Law <span style="color:#baf1e6">of Thermodynamics</span></h1>
+<p>When you heat a gas, where does that energy go? Some stays inside. Some may push the piston. <strong>Every joule must be accounted for.</strong></p>
+<div class="pills"><span>Understand in minutes</span><span>Interactive piston</span><span>Path comparison</span><span>NCERT + Exemplar</span></div>
+</header>
+
+<section class="card" id="hook">
+<div class="eyebrow">01 · Predict before calculating</div><h2>The 500 J puzzle</h2>
+<p>A gas receives <strong class="heatword">500 J as heat</strong> while pushing a piston outward, doing <strong class="workword">200 J of work</strong> on its surroundings. How much energy remains inside the gas as an increase in internal energy?</p>
+<div class="flow"><div class="tile heat"><b>500 J</b><p>heat received</p></div><div class="arrow" aria-hidden="true">→</div><div class="tile internal"><b>?</b><p>stored as increased internal energy</p></div><div class="arrow" aria-hidden="true">+</div><div class="tile work"><b>200 J</b><p>work done by gas</p></div></div>
+<details class="predict"><summary>Predict: 500 J, 300 J, or 700 J?</summary><div class="reveal"><strong>300 J.</strong> The gas received 500 J but used 200 J to move the piston. The remaining 300 J increases its internal energy. A warmer gas is plausible, but temperature is not always a direct measure of total internal energy (think phase change).</div></details>
+<div class="callout">Connection to §11.4: <strong>internal energy</strong> is a state property; <strong>heat and work</strong> are two ways of transferring energy across the system boundary. This law tells you how those transfers balance.</div>
+</section>
+
+<section class="card" id="law">
+<div class="eyebrow">02 · The one equation to own</div><h2>Heat in = energy stored + work out</h2>
+<div class="formula" style="border-left:5px solid var(--green)"><div style="font-size:24px;font-weight:700">\( \boxed{\Delta Q=\Delta U+\Delta W} \)</div><div class="caption">NCERT Equation (11.1). Rearranged: \( \Delta U=\Delta Q-\Delta W \) (11.2).</div></div>
+<div class="three">
+<div class="tile heat"><div class="label heatword">Heat</div><h3>\(\Delta Q\)</h3><p>Positive when heat is <strong>supplied to</strong> the system; negative when the system releases heat.</p></div>
+<div class="tile internal"><div class="label energyword">Internal energy</div><h3>\(\Delta U\)</h3><p>Positive when the system <strong>gains</strong> internal energy; negative when it loses it.</p></div>
+<div class="tile work"><div class="label workword">Work</div><h3>\(\Delta W\)</h3><p>Positive when work is done <strong>by the system</strong>; negative when work is done <strong>on it</strong>.</p></div>
+</div>
+<div class="callout warn"><strong>Sign-convention warning:</strong> NCERT defines \( \Delta W \) as <em>work done by the gas</em>, not work done on it. In chemistry you may see \( \Delta U=Q+W_{\mathrm{on}} \). Both conventions are equivalent because \( W_{\mathrm{on}}=-W_{\mathrm{by}} \).</div>
+<div class="mathboard"><div class="label">On the board · first calculation</div>
+\[ \begin{aligned}
+\Delta U &= \Delta Q-\Delta W\\[5pt]
+&=500\ \mathrm J-200\ \mathrm J\\[5pt]
+&=+300\ \mathrm J
+\end{aligned} \]
+</div>
+<details class="predict"><summary>Predict: If a gas is compressed without heat exchange, can its internal energy rise?</summary><div class="reveal"><strong>Yes.</strong> During compression the surroundings do work <em>on</em> the gas, so \( \Delta W<0 \). With \( \Delta Q=0 \), subtracting a negative work term gives \( \Delta U>0 \). This explains why a bicycle pump can warm during compression; friction may add further heating in a real pump.</div></details>
+</section>
+
+<section class="card" id="lab">
+<div class="eyebrow">03 · Interactive · make the joules balance</div><h2>Energy accountant: piston lab</h2>
+<p class="lead">Choose a familiar situation, or drag the sliders. In this <em>illustrative energy budget</em>, the gas has no changes other than heat, work and internal energy.</p>
+<div class="lab">
+<div class="preset" role="group" aria-label="Energy-transfer presets">
+<button class="presetBtn" data-q="500" data-w="200" aria-pressed="true">🔥 Heat &amp; expand</button>
+<button class="presetBtn" data-q="0" data-w="-240" aria-pressed="false">⬇ Insulated compression</button>
+<button class="presetBtn" data-q="300" data-w="0" aria-pressed="false">🧱 Heat, rigid wall</button>
+<button class="presetBtn" data-q="-100" data-w="200" aria-pressed="false">❄ Expand &amp; lose heat</button>
+</div>
+<div class="sliders">
+<div class="slideitem"><label for="heatSlider"><span class="heatword">Heat received, \( \Delta Q \)</span><output id="heatValue">+500 J</output></label><input id="heatSlider" type="range" min="-500" max="600" step="20" value="500"><div class="extremes"><span>Heat out −500 J</span><span>Heat in +600 J</span></div></div>
+<div class="slideitem"><label for="workSlider"><span class="workword">Work by gas, \( \Delta W \)</span><output id="workValue">+200 J</output></label><input id="workSlider" type="range" min="-400" max="400" step="20" value="200"><div class="extremes"><span>Work on gas −400 J</span><span>Work by gas +400 J</span></div></div>
+</div>
+<div class="scene" aria-label="Illustrative cylinder with piston whose position responds to the sign of work">
+<div class="sceneTag top" id="sceneTop">Gas expanding · piston rises</div>
+<div class="tube"><div class="gas" id="gas"></div></div><div class="rod" id="rod"></div><div class="piston" id="piston"></div><div class="shelf"></div>
+<div class="qAr" id="heatDirection" aria-hidden="true">Q →</div><div class="wAr" id="workDirection" aria-hidden="true">→ W</div><div class="sceneTag bottom">Qualitative motion · not to scale</div>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat heatstat"><small>Heat \( \Delta Q \)</small><strong id="qStat">+500 J</strong></div>
+<div class="stat workstat"><small>Work \( \Delta W \)</small><strong id="wStat">+200 J</strong></div>
+<div class="stat"><small>Stored \( \Delta U \)</small><strong id="uStat">+300 J</strong></div>
+</div>
+<div class="status" id="labExplanation" aria-live="polite">The gas gains 500 J as heat, sends 200 J out as work, and retains 300 J as increased internal energy.</div>
+<div class="caption">Physics guardrail: the sliders set energy exchanges, not a full equation of state. Piston position illustrates work direction only; it does not calculate actual gas volume, pressure, or temperature.</div>
+</div>
+<details class="predict"><summary>Predict: At zero work, does every joule of supplied heat increase internal energy?</summary><div class="reveal"><strong>Yes, for a closed system with only heat/work transfers:</strong> when \( \Delta W=0 \), the first law gives \( \Delta U=\Delta Q \). A rigid container is the typical example because its boundary cannot move.</div></details>
+</section>
+
+<section class="card" id="paths">
+<div class="eyebrow">04 · The deep insight</div><h2>Same start and finish, different heat and work</h2>
+<p>NCERT asks you to imagine moving a gas from state A to state B by changing pressure and volume in different orders. The internal energy change is fixed by the <strong>endpoints</strong>, but the heat and work separately can change with the <strong>path</strong>.</p>
+<div class="two">
+<div class="route"><div class="label">Path 1 · volume first</div><svg class="line" viewBox="0 0 350 110" role="img" aria-label="Pressure-volume graph. From A, move horizontally right at high pressure, then vertically down to B."><path d="M29 7V98H334" fill="none" stroke="#7895a3" stroke-width="2"/><text x="6" y="15" font-size="13">P</text><text x="332" y="108" font-size="13">V</text><path d="M75 26H285V82" stroke="#226b9a" fill="none" stroke-width="4" stroke-linejoin="round"/><path d="m279 72 6 10 6-10" fill="none" stroke="#226b9a" stroke-width="2"/><circle cx="75" cy="26" r="5" fill="#173345"/><circle cx="285" cy="82" r="5" fill="#173345"/><text x="61" y="18" font-size="13">A</text><text x="291" y="83" font-size="13">B</text></svg><p class="tiny">Expanding at higher pressure gives a larger positive area under the \(P\)-\(V\) curve.</p></div>
+<div class="route"><div class="label">Path 2 · pressure first</div><svg class="line" viewBox="0 0 350 110" role="img" aria-label="Pressure-volume graph. From A, go vertically down, then horizontally right at low pressure to B."><path d="M29 7V98H334" fill="none" stroke="#7895a3" stroke-width="2"/><text x="6" y="15" font-size="13">P</text><text x="332" y="108" font-size="13">V</text><path d="M75 26V82H285" stroke="#c35532" fill="none" stroke-width="4" stroke-linejoin="round"/><path d="m275 76 10 6-10 6" fill="none" stroke="#c35532" stroke-width="2"/><circle cx="75" cy="26" r="5" fill="#173345"/><circle cx="285" cy="82" r="5" fill="#173345"/><text x="61" y="18" font-size="13">A</text><text x="291" y="83" font-size="13">B</text></svg><p class="tiny">Expanding at lower pressure gives less positive work for the same volume change.</p></div>
+</div>
+<p class="tiny">Illustrative two-step, quasi-static paths using pressure levels that allow the comparison; not drawn from numerical NCERT data.</p>
+<div class="routebox">
+<div class="tile work"><h3>Path 1</h3><div class="mathboard">\[\begin{aligned}\Delta U&=300\,\mathrm J\\\Delta W_1&=250\,\mathrm J\\\Delta Q_1&=550\,\mathrm J\end{aligned}\]</div></div>
+<div class="tile heat"><h3>Path 2</h3><div class="mathboard">\[\begin{aligned}\Delta U&=300\,\mathrm J\\\Delta W_2&=100\,\mathrm J\\\Delta Q_2&=400\,\mathrm J\end{aligned}\]</div></div>
+</div>
+<div class="callout"><strong>Memory rule:</strong> \( \Delta U \) is path independent, while \( \Delta Q \) and \( \Delta W \) are path dependent. Their difference always satisfies \( \Delta Q-\Delta W=\Delta U \).</div>
+<details class="predict"><summary>Predict: If two paths need different work, can they absorb the same heat and still reach the same final state?</summary><div class="reveal"><strong>Not in this closed-system model.</strong> The same endpoints fix \( \Delta U \). If one path has larger \( \Delta W \), it also needs larger \( \Delta Q \) by exactly the same amount.</div></details>
+</section>
+
+<section class="card" id="steam">
+<div class="eyebrow">05 · The actual NCERT calculation</div><h2>Why boiling water doesn't turn all heat into work</h2>
+<p>In §11.5, NCERT vaporises <strong>1 g of water at atmospheric pressure</strong>. The supplied heat is 2256 J. The vapour occupies far more space, so some energy goes into work against the atmosphere.</p>
+<div class="two">
+<div class="tile heat"><div class="label">Before · liquid water</div><h3>\(V_{\ell}=1\ \mathrm{cm^3}\)</h3><p>Small volume, same 1 g mass.</p></div>
+<div class="tile work"><div class="label">After · steam</div><h3>\(V_g=1671\ \mathrm{cm^3}\)</h3><p>Greatly expanded volume; the atmosphere is pushed back.</p></div>
+</div>
+<div class="mathboard"><div class="label">Given · SI units first</div>
+\[\begin{aligned}
+\Delta Q&=2256\ \mathrm J\\[5pt]
+P&=1.013\times10^{5}\ \mathrm{Pa}\\[5pt]
+\Delta V&=(1671-1)\ \mathrm{cm^{3}}\\[5pt]
+&=1.670\times10^{-3}\ \mathrm{m^{3}}
+\end{aligned}\]
+</div>
+<div class="mathboard"><div class="label">Step 1 · calculate expansion work</div>
+\[\begin{aligned}
+\Delta W&=P\Delta V\\[5pt]
+&=(1.013\times10^{5})(1.670\times10^{-3})\ \mathrm J\\[5pt]
+&=169.171\ \mathrm J\\[5pt]
+&\approx169.2\ \mathrm J
+\end{aligned}\]
+</div>
+<div class="mathboard"><div class="label">Step 2 · energy retained</div>
+\[\begin{aligned}
+\Delta U&=\Delta Q-\Delta W\\[5pt]
+&=2256\ \mathrm J-169.2\ \mathrm J\\[5pt]
+&=2086.8\ \mathrm J
+\end{aligned}\]
+</div>
+<div class="answer"><strong>NCERT result:</strong> Approximately 2086.8 J increases internal energy; about 169.2 J is used for expansion work. The heat is not “lost”: both portions are accounted for.</div>
+<p class="tiny">NCERT rounds work to 169.2 J. We subtract the liquid’s 1 cm³ explicitly, retaining the same rounded final answer. At constant external pressure the boundary work is \(P\Delta V\); the general relation is \(W=\int P_{\mathrm{ext}}\,dV\) for a quasistatic mechanical description (with the appropriate pressure at the moving boundary).</p>
+<details class="predict"><summary>Predict: Steam forms at a steady boiling temperature. Must \(\Delta U\) be zero?</summary><div class="reveal"><strong>No.</strong> During a phase change temperature can remain steady while intermolecular potential energy changes substantially. “Constant temperature implies \( \Delta U=0 \)” is a special ideal-gas result, not a universal rule for water and steam.</div></details>
+</section>
+
+<section class="card" id="special">
+<div class="eyebrow">06 · Exam speed · recognize the setup</div><h2>Three immediate shortcuts</h2>
+<div class="three">
+<div class="tile heat"><h3>Rigid vessel</h3><p>No boundary displacement: \( \Delta W=0 \).</p><div class="formula">\[\Delta U=\Delta Q\]</div></div>
+<div class="tile work"><h3>Adiabatic compression</h3><p>No heat exchanged: \( \Delta Q=0 \). If compressed, \( \Delta W<0 \).</p><div class="formula">\[\Delta U=-\Delta W>0\]</div></div>
+<div class="tile internal"><h3>Ideal-gas isothermal</h3><p>For a fixed amount of ideal gas, \( \Delta U=0 \).</p><div class="formula">\[\Delta Q=\Delta W\]</div></div>
+</div>
+<div class="callout warn"><strong>Two exam traps:</strong> “Adiabatic” does not mean temperature is fixed; “isothermal” does not mean zero heat exchange. The first law conserves energy, but it cannot by itself decide which processes occur spontaneously—that is the job of the <em>second law</em> later in the chapter.</div>
+</section>
+
+<section class="card" id="exemplar">
+<div class="eyebrow">07 · NCERT Exemplar · step by step</div><h2>Problems that apply this law</h2>
+<p class="lead">In the Exemplar PDF linked from your chapter record, Thermodynamics is numbered <strong>Chapter 12</strong>, even though the current textbook calls it <strong>Chapter 11</strong>. The problems below are the direct first-law/state-energy applications; later process-specific, engines and refrigerator problems belong with upcoming sections.</p>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.8 · MCQ II</span><br>What happens to heat, work and internal energy in an isothermal ideal-gas process?</span></summary><div class="solution">
+<h4>Given</h4><p>Fixed amount of ideal gas, initial and final temperatures equal. Options: (a) \(dU=0\); (b) \(dQ=0\); (c) \(dQ=dU\); (d) \(dQ=dW\).</p>
+<h4>To find</h4><p>All correct alternatives.</p>
+<h4>Idea</h4><p>For an ideal gas, internal energy depends on temperature only. Apply the first law to any infinitesimal step of the isothermal path.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}dU&=0\\[5pt]dQ&=dU+dW\\[5pt]&=dW\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer"><strong>(a) and (d).</strong> Heat need not be zero: it can equal the work the gas does. This is only a claim about an ideal gas’s internal energy in an isothermal process.</div>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.9 · MCQ II</span><br>Four paths on a \(P\)-\(V\) graph join exactly the same states A and B. What is unchanged?</span></summary><div class="solution">
+<h4>Given</h4><p>Same gas, initial state A and final state B; paths I, II, III and IV as shown in Exemplar Fig. 12.5.</p>
+<h4>To find</h4><p>Correct statements about internal-energy change and work; especially options (b) and (c).</p>
+<h4>Idea</h4><p>\(U\) is a state function. For expansion, boundary work equals area under the \(P\)-\(V\) path; the uppermost path encloses the largest area.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}
+\Delta U_{\mathrm I}&=U_B-U_A\\[5pt]
+\Delta U_{\mathrm{II}}&=U_B-U_A\\[5pt]
+\Delta U_{\mathrm{III}}&=U_B-U_A\\[5pt]
+\Delta U_{\mathrm{IV}}&=U_B-U_A
+\end{aligned}\]</div><p>On the original Exemplar graph, path I lies highest over the expansion, so \(W_{\mathrm I}\) is largest. Work is not determined solely by the two endpoints.</p>
+<h4>Answer</h4><div class="answer"><strong>(b) and (c).</strong> The change in internal energy is the same on all four paths; work is maximum along path I. Option (d) is false: path II is not the minimum-work path.</div><p class="tiny">See the linked original Fig. 12.5 for exact path shapes.</p>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.12 · VSA</span><br>Can heat enter a system with no temperature rise?</span></summary><div class="solution">
+<h4>Given</h4><p>Heat is added, but temperature is constant.</p>
+<h4>To find</h4><p>Whether such a process is possible.</p>
+<h4>Idea</h4><p>Temperature alone does not determine \(Q\). A phase change can change internal energy without changing temperature; an ideal gas expanding isothermally can do work while keeping \(U\) fixed.</p>
+<h4>Steps</h4><p>For the ideal-gas isothermal example:</p><div class="mathboard">\[\begin{aligned}\Delta U&=0\\[5pt]\Delta Q&=\Delta U+\Delta W\\[5pt]&=\Delta W\end{aligned}\]</div><p>For melting or boiling, the temperature may stay constant while the absorbed heat changes internal energy and possibly performs work.</p>
+<h4>Answer</h4><div class="answer"><strong>Yes.</strong> Examples: boiling water at constant pressure, or an ideal gas undergoing isothermal expansion.</div>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.13 · VSA</span><br>Heat on path 1 is 1000 J; work on path 1 exceeds work on path 2 by 100 J. Find path 2 heat.</span></summary><div class="solution">
+<h4>Given</h4><p>Same initial and final states P and Q on two paths, \(Q_1=1000\ \mathrm J\), and \(W_1-W_2=100\ \mathrm J\).</p>
+<h4>To find</h4><p>Signed heat exchanged along path 2, \(Q_2\).</p>
+<h4>Idea</h4><p>Equal endpoints mean equal \(\Delta U\). Apply the first law to both paths and subtract.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}
+\Delta U&=Q_1-W_1\\[5pt]
+\Delta U&=Q_2-W_2\\[5pt]
+Q_1-W_1&=Q_2-W_2\\[5pt]
+Q_2&=Q_1-(W_1-W_2)\\[5pt]
+&=1000\ \mathrm J-100\ \mathrm J\\[5pt]
+&=900\ \mathrm J
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer"><strong>900 J of heat is supplied to the system on path 2.</strong> A lower work output needs correspondingly less heat for the same increase in internal energy.</div>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.15 · VSA</span><br>Can the temperature of a gas increase without any heat being added?</span></summary><div class="solution">
+<h4>Given</h4><p>No heat is added; an ideal gas can be compressed by external work.</p>
+<h4>To find</h4><p>Whether its temperature can increase.</p>
+<h4>Idea</h4><p>Make the compression adiabatic. Work done <em>on</em> the gas increases its internal energy.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}
+\Delta Q&=0\\[5pt]
+\Delta W&<0\\[5pt]
+\Delta U&=\Delta Q-\Delta W\\[5pt]
+&=-\Delta W\\[5pt]
+&>0
+\end{aligned}\]</div><p>For a fixed amount of ideal gas, higher \(U\) means higher \(T\).</p>
+<h4>Answer</h4><div class="answer"><strong>Yes.</strong> Rapid, approximately adiabatic compression raises an ideal gas’s temperature even without heat supplied.</div>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.16 · VSA</span><br>Why does the air pressure in a car tyre increase during driving?</span></summary><div class="solution">
+<h4>Given</h4><p>The tyre heats during driving due to rolling deformation and road interactions, increasing the air temperature; tyre volume changes relatively little.</p>
+<h4>To find</h4><p>Reason for pressure increase.</p>
+<h4>Idea</h4><p>Energy enters the tyre/air through heating and mechanical dissipation; for nearly fixed air quantity and tyre volume, the ideal-gas equation connects pressure to temperature.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}
+PV&=nRT\\[5pt]
+P&=\frac{nR}{V}\,T\\[5pt]
+\frac{P_2}{P_1}&\approx\frac{T_2}{T_1}
+\end{aligned}\]</div><p>Temperatures here must be measured in kelvin, and the approximation assumes negligible change in volume and amount of air.</p>
+<h4>Answer</h4><div class="answer"><strong>Tyre air becomes warmer, so its pressure increases.</strong> The first law explains the energy input; the ideal-gas equation explains the pressure response.</div>
+</div></details>
+
+<details class="solved"><summary><span><span class="qid">Exemplar 12.23(c) · Challenge bridge</span><br>For \(PV^{1/2}=\text{constant}\) and \(V_2=2V_1\), find the supplied heat for one mole of a gas with \(U=\tfrac32 RT\).</span></summary><div class="solution">
+<h4>Given</h4><p>One mole, \(PV^{1/2}=P_1V_1^{1/2}\), \(V_2=2V_1\), and \(U=\tfrac32 RT\). The problem’s earlier parts determine work and temperature ratio; this final part invokes the first law.</p>
+<h4>To find</h4><p>Heat supplied on the path, \(Q\).</p>
+<h4>Idea</h4><p>Use the path to integrate work; then find the internal-energy change from the ideal-gas relation and add them.</p>
+<h4>Steps</h4><div class="mathboard">\[\begin{aligned}
+P(V)&=P_1\sqrt{\frac{V_1}{V}}\\[5pt]
+W&=\int_{V_1}^{V_2}P(V)\,dV\\[5pt]
+&=2P_1\sqrt{V_1}\,(\sqrt{V_2}-\sqrt{V_1})\\[5pt]
+&=2P_1V_1(\sqrt2-1)
+\end{aligned}\]</div>
+<div class="mathboard">\[\begin{aligned}
+RT_1&=P_1V_1\\[5pt]
+RT_2&=P_2V_2\\[5pt]
+&=P_1V_1\sqrt2\\[5pt]
+\Delta U&=\tfrac32R(T_2-T_1)\\[5pt]
+&=\tfrac32P_1V_1(\sqrt2-1)
+\end{aligned}\]</div>
+<div class="mathboard">\[\begin{aligned}
+Q&=\Delta U+W\\[5pt]
+&=\tfrac32P_1V_1(\sqrt2-1)+2P_1V_1(\sqrt2-1)\\[5pt]
+&=\tfrac72P_1V_1(\sqrt2-1)
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer">\( \boxed{Q=\tfrac72P_1V_1(\sqrt2-1)} \), positive: the gas absorbs heat. This is an <em>extension</em> using \(P\)-\(V\) integration developed further in §11.8.</div>
+</div></details>
+<p class="tiny">Exemplar questions about engine cycles, Carnot efficiency, and refrigerators are intentionally left for §11.8–11.11; this page does not silently claim they are first-law-only problems.</p>
+</section>
+
+<section class="card" id="recall">
+<div class="eyebrow">08 · Leave with the idea</div><h2>60-second recall: tap to reveal</h2>
+<details class="predict"><summary>1. In the NCERT convention, is work done <em>on</em> a gas positive or negative?</summary><div class="reveal">Negative, because \( \Delta W \) is defined as work done <em>by</em> the gas. Compression usually gives \( \Delta W<0 \).</div></details>
+<details class="predict"><summary>2. A gas receives 400 J of heat and does 150 J of work. Find \(\Delta U\).</summary><div class="reveal"><div class="mathboard">\[\begin{aligned}\Delta U&=\Delta Q-\Delta W\\[4pt]&=400\,\mathrm J-150\,\mathrm J\\[4pt]&=+250\,\mathrm J\end{aligned}\]</div></div></details>
+<details class="predict"><summary>3. Two different paths connect the same initial and final states. Which quantity stays the same?</summary><div class="reveal">The internal-energy change \( \Delta U \). Heat and work may differ, but \( \Delta Q-\Delta W \) stays equal to \( \Delta U \).</div></details>
+<details class="predict"><summary>4. Does zero temperature change always mean zero change in internal energy?</summary><div class="reveal">No. It does for a fixed amount of <em>ideal gas</em>, but a phase change can alter internal energy without changing temperature.</div></details>
+<div class="callout"><strong>One-line mental model:</strong> Whatever energy comes in as heat either stays as internal energy or leaves as work (with signed transfers when directions reverse). Next: §11.6 asks <em>how much heat causes a temperature change</em>; §11.8 studies different paths; §11.9 explains why energy conservation alone is not enough.</div>
+</section>
+
+<section class="card" id="sources">
+<div class="eyebrow">Source and scope</div><h2>NCERT reference</h2>
+<ul class="sources">
+<li><a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Class 11 Physics, Chapter 11, §11.5 — First Law of Thermodynamics</a> (printed pp. 230–231; equations 11.1–11.3 and water-vapour calculation).</li>
+<li><a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Exemplar, Thermodynamics</a> (numbered Chapter 12 in the Exemplar PDF).</li>
+</ul>
+<p class="tiny">Database note: the Physics chapter and its official links are present in Supabase, but no §11.5 row was available in <code>textbook_chunks</code> at authoring time. Lesson contents are therefore grounded in the official PDFs, rather than claiming nonexistent chunk summaries or figures.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+function format(n){return (n>0?"+":"") + String(n) + " J";}
+var heatSlider=document.getElementById("heatSlider");
+var workSlider=document.getElementById("workSlider");
+var buttons=Array.from(document.querySelectorAll(".presetBtn"));
+var el=function(id){return document.getElementById(id);};
+function update(q,w){
+var u=q-w;
+heatSlider.value=String(q);workSlider.value=String(w);
+el("heatValue").textContent=format(q);el("workValue").textContent=format(w);
+el("qStat").textContent=format(q);el("wStat").textContent=format(w);el("uStat").textContent=format(u);
+el("sceneTop").textContent=w>0?"Gas expanding · piston rises":w<0?"Gas compressed · piston descends":"No illustrated piston motion";
+el("heatDirection").textContent=q>0?"Heat →":q<0?"← Heat":"No heat";
+el("workDirection").textContent=w>0?"→ Work":w<0?"Work ←":"No work";
+var bottom=141+w/11;
+el("piston").style.bottom=bottom+"px";
+el("rod").style.bottom=(bottom+18)+"px";
+el("gas").style.height=(bottom-28)+"px";
+el("gas").style.backgroundColor=u>0?"#cdeefa":u<0?"#dce6ef":"#e3f1f0";
+var desc=q>0?"Heat enters":q<0?"Heat leaves":"No heat crosses";
+var mech=w>0?"the gas does work on its surroundings":w<0?"the surroundings do work on the gas":"no boundary work is done";
+var change=u>0?"internal energy increases":u<0?"internal energy decreases":"internal energy is unchanged";
+el("labExplanation").textContent=desc+" ("+format(q)+"); "+mech+" ("+format(w)+"); "+change+" ("+format(u)+"). The signed balance is always ΔU = ΔQ − ΔW.";
+buttons.forEach(function(b){b.setAttribute("aria-pressed",String(Number(b.dataset.q)===q && Number(b.dataset.w)===w));});
+}
+buttons.forEach(function(b){b.addEventListener("click",function(){update(Number(b.dataset.q),Number(b.dataset.w));});});
+heatSlider.addEventListener("input",function(){update(Number(heatSlider.value),Number(workSlider.value));});
+workSlider.addEventListener("input",function(){update(Number(heatSlider.value),Number(workSlider.value));});
+update(500,200);
+function math(){if(typeof renderMathInElement==="function"){renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});}}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",math);}else{math();}
+window.addEventListener("load",math,{once:true});
+})();
+</script>
+</body>
+</html>
