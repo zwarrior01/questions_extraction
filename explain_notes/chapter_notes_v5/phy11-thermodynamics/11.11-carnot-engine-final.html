@@ -389,6 +389,8 @@
   .math-board.hot { border-left-color: var(--hot); }
   .math-board.cold { border-left-color: var(--cold); }
   .math-board.adiabat { border-left-color: var(--adiabat); }
+  .math-board .katex-display { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+  .math-board .katex-display > .katex { text-align:left; white-space:nowrap; }
   .math-board.work { border-left-color: var(--work); }
 
   /* Table */
@@ -521,6 +523,14 @@
     display: block;
     border-radius: 10px;
   }
+  /* Do not shrink 640px canvas captions to illegible text on phones. */
+  @media (max-width: 480px) {
+    .viz-box { overflow-x:auto; }
+    .viz-box canvas { width:560px; max-width:none; }
+    .math-board { padding:10px 7px; }
+    .yn-row { flex-wrap:wrap; }
+    .yn-btn { flex:1 1 145px; }
+  }
 
   .legend-row {
     display: flex;
@@ -583,11 +593,11 @@
 
     <!-- PREDICT -->
     <div class="phase-badge phase-predict">1 · Predict</div>
-    <p>Both engines below run between the exact same hot reservoir (500 K) and cold reservoir (300 K). Could a special working gas make \(Q_{\mathrm{C}} = 0\) while the engine keeps cycling, or beat the ideal gas efficiency?</p>
+    <p>Imagine two <strong>reversible</strong> engines using different working gases between the same reservoirs (500 K hot, 300 K cold). Can a special gas make \(Q_{\mathrm{C}} = 0\) in a repeating cycle, or beat their common 40% Carnot limit? (An irreversible real engine does worse.)</p>
     <div class="choice-list" id="hookChoices">
-      <button class="choice-btn" data-choice="a"><strong>A.</strong> Yes — a special gas can convert all heat into work (\(Q_{\mathrm{C}} = 0\), 100% efficient).</button>
+      <button class="choice-btn" data-choice="a"><strong>A.</strong> Yes — a special gas can convert all heat into work (Q<sub>C</sub> = 0, 100% efficient).</button>
       <button class="choice-btn" data-choice="b"><strong>B.</strong> Not 100%, but a better working gas can beat the 40% ceiling.</button>
-      <button class="choice-btn" data-choice="c"><strong>C.</strong> No — both hit the exact same 40% ceiling, and \(Q_{\mathrm{C}}\) can never be zero.</button>
+      <button class="choice-btn" data-choice="c"><strong>C.</strong> No — both have the same 40% maximum, and Q<sub>C</sub> cannot be zero in a repeating engine cycle.</button>
     </div>
 
     <!-- WATCH -->
@@ -599,7 +609,7 @@
         <button class="btn secondary" id="hookValveBtn">Try Closing Cold Valve (Q<sub>C</sub> = 0)</button>
       </div>
       <div class="viz-caption">
-        <span id="hookStatus">Pick a prediction above, then run the experiment.</span>
+        <span id="hookStatus">Pick a prediction above, then run the experiment. The valve symbolises forcing Q<sub>C</sub> = 0, not a physical valve model.</span>
       </div>
     </div>
 
@@ -741,7 +751,7 @@
       </div>
     </div>
 
-    <p style="font-size:14px; color:var(--muted);">Follow the clockwise loop. Isothermal means temperature fixed; adiabatic means no heat is exchanged. All four changes are quasi-static and dissipation-free—the reversible idealisation.</p>
+    <p style="font-size:14px; color:var(--muted);">Follow the clockwise loop. Isothermal means temperature fixed; adiabatic means no heat is exchanged. All four changes are quasi-static and dissipation-free—the reversible idealisation. The piston demonstrates one selected stroke at a time and resets after each stroke.</p>
 
     <div class="grid-2">
       <div class="mini-card hot">
@@ -889,9 +899,17 @@
     </div>
 
     <div class="callout">
-      <strong>Must use kelvin!</strong> These are absolute thermodynamic temperatures. Example: \(T_{\mathrm{H}} = 500\,\mathrm{K}\), \(T_{\mathrm{C}} = 300\,\mathrm{K}\) gives \(\eta = 0.40\), or \(40\%\). No choice of gas or expansion ratio can raise this ceiling.
+      <strong>Must use kelvin!</strong> These are absolute thermodynamic temperatures. For 500 K hot and 300 K cold reservoirs, the bound is 40%. No choice of gas or expansion ratio can raise this ceiling.
     </div>
 
+    <div class="math-board">
+      \[\begin{aligned}
+      T_{\mathrm{H}} &= 500\,\mathrm{K} \\[5pt]
+      T_{\mathrm{C}} &= 300\,\mathrm{K} \\[5pt]
+      \eta_{\mathrm{Carnot}} &= 1 - \frac{300}{500} \\[5pt]
+      &= 0.40 = 40\%
+      \end{aligned}\]
+    </div>
     <div class="predict-box">
       <div class="predict-q">Predict: Could a heat engine be 100% efficient if its sink were at 0°C?</div>
       <div class="yn-row">
@@ -987,7 +1005,7 @@
             <span>Hot room · T<sub>H</sub></span>
             <span class="val-badge val-hot" id="fValTH">300 K (27°C)</span>
           </div>
-          <input type="range" class="hot-range" id="fSliderTH" min="295" max="340" step="2" value="300">
+          <input type="range" class="hot-range" id="fSliderTH" min="295" max="340" step="1" value="300">
         </div>
       </div>
     </div>
@@ -1038,7 +1056,7 @@
   <section id="exemplar">
     <div class="sec-tag">07 · NCERT Exemplar · Physics Chapter 12 Numbering</div>
     <h2>Worked Exemplar: Carnot and its reverse</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">In the NCERT textbook this is Chapter 11; the official Physics Exemplar labels Thermodynamics Chapter 12. Independently worked, section-linked problems.</p>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">In NCERT this is textbook Chapter 11; the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">official Physics Exemplar question PDF</a> labels Thermodynamics Chapter 12. These are independently worked, section-linked problems. The chapter database record does not provide an Exemplar answer-PDF link.</p>
 
     <!-- Exemplar 12.10 -->
     <div class="ex-card">
@@ -1093,7 +1111,13 @@
       <span class="ex-badge">Exemplar 12.17 · Numerical</span>
       <h3>A Carnot engine works between 500 K and 300 K, delivering 1 kJ each cycle. Find the heat transfers.</h3>
       <div class="ex-sub">Given</div>
-      <p style="font-size:13.8px;">\(T_{\mathrm{H}} = 500\,\mathrm{K}\), \(T_{\mathrm{C}} = 300\,\mathrm{K}\), \(W_{\mathrm{net}} = 1000\,\mathrm{J}\).</p>
+      <div class="math-board">
+        \[\begin{aligned}
+        T_{\mathrm{H}} &= 500\,\mathrm{K} \\[5pt]
+        T_{\mathrm{C}} &= 300\,\mathrm{K} \\[5pt]
+        W_{\mathrm{net}} &= 1000\,\mathrm{J}
+        \end{aligned}\]
+      </div>
       <div class="ex-sub">To find</div>
       <p style="font-size:13.8px;">Heat absorbed from the hot reservoir (\(Q_{\mathrm{H}}\)) and heat rejected to the cold reservoir (\(Q_{\mathrm{C}}\)).</p>
       <div class="ex-sub">Idea</div>
@@ -1121,7 +1145,14 @@
       <span class="ex-badge">Exemplar 12.20 · Refrigerator · Wording Caveat</span>
       <h3>A 1 kW refrigerator works between −3°C and 27°C, at “50% of a perfect engine.” How much heat can it remove per second?</h3>
       <div class="ex-sub">Given</div>
-      <p style="font-size:13.8px;">Input power \(\dot{W}_{\mathrm{in}} = 1\,\mathrm{kW}\); \(T_{\mathrm{C}} = 270\,\mathrm{K}\); \(T_{\mathrm{H}} = 300\,\mathrm{K}\). The phrase about “efficiency” is ambiguous for a refrigerator.</p>
+      <div class="math-board">
+        \[\begin{aligned}
+        \dot{W}_{\mathrm{in}} &= 1\,\mathrm{kW} \\[5pt]
+        T_{\mathrm{C}} &= 270\,\mathrm{K} \\[5pt]
+        T_{\mathrm{H}} &= 300\,\mathrm{K}
+        \end{aligned}\]
+      </div>
+      <p style="font-size:13.8px;">The phrase about “efficiency” is ambiguous for a refrigerator.</p>
       <div class="ex-sub">To find</div>
       <p style="font-size:13.8px;">The physically consistent cooling rate if 50% refers to the reversible refrigerator's COP.</p>
       <div class="ex-sub">Idea</div>
@@ -1151,7 +1182,12 @@
       <span class="ex-badge">Exemplar 12.21 · Concept Check</span>
       <h3>A refrigerator has COP = 5, and the room is at 27°C. Find its internal temperature.</h3>
       <div class="ex-sub">Given</div>
-      <p style="font-size:13.8px;">\(\mathrm{COP}_{\mathrm{R}} = 5\), \(T_{\mathrm{H}} = 300\,\mathrm{K}\).</p>
+      <div class="math-board">
+        \[\begin{aligned}
+        \mathrm{COP}_{\mathrm{R}} &= 5 \\[5pt]
+        T_{\mathrm{H}} &= 300\,\mathrm{K}
+        \end{aligned}\]
+      </div>
       <div class="ex-sub">To find</div>
       <p style="font-size:13.8px;">Cold-side temperature under the reversible Carnot assumption (needed for a unique answer).</p>
       <div class="ex-sub">Idea</div>
@@ -1167,7 +1203,22 @@
         \end{aligned}\]
       </div>
       <div class="ex-sub">Answer</div>
-      <p style="font-size:13.8px;">If reversible, the inside is <strong>\(250\,\mathrm{K} \approx -23^\circ\mathrm{C}\)</strong>. For a real refrigerator, \(\mathrm{COP} = 5\) alone implies \(T_{\mathrm{C}} \ge 250\,\mathrm{K}\) when \(T_{\mathrm{H}} = 300\,\mathrm{K}\).</p>
+      <p style="font-size:13.8px;">For a reversible refrigerator, the inside temperature is:</p>
+      <div class="math-board">
+        \[\begin{aligned}
+        T_{\mathrm{C}} &= 250\,\mathrm{K} \\[5pt]
+        &= -23.15^\circ\mathrm{C} \\[5pt]
+        &\approx -23^\circ\mathrm{C}
+        \end{aligned}\]
+      </div>
+      <p style="font-size:13.8px;">For a real refrigerator, COP alone does not uniquely determine the inside temperature. At the same hot-side temperature, the maximum-COP bound implies:</p>
+      <div class="math-board">
+        \[\begin{aligned}
+        \mathrm{COP}_{\mathrm{R}} &= 5 \\[5pt]
+        T_{\mathrm{H}} &= 300\,\mathrm{K} \\[5pt]
+        T_{\mathrm{C}} &\ge 250\,\mathrm{K}
+        \end{aligned}\]
+      </div>
     </div>
 
     <div class="callout">
@@ -1316,8 +1367,7 @@ function drawHook() {
 
     // Valve jam if closed
     if (hookValveClosed) {
-      hctx.fillStyle = "#dc262
-6";
+      hctx.fillStyle = "#dc2626";
       hctx.fillRect(cx - 18, cy + 44, 36, 10);
       hctx.font = "700 11px system-ui, sans-serif";
       hctx.fillText("BLOCKED!", cx, cy + 68);
@@ -1664,7 +1714,9 @@ function drawPiston() {
   const w = pistonCanvas.width, h = pistonCanvas.height;
   kctx.clearRect(0, 0, w, h);
 
-  const t = (Math.sin(pistonAnim) + 1) / 2; // 0..1 smooth oscillation
+  // Show a forward stroke then a pause; oscillation would reverse its work sign.
+  const progress = Math.min(1, (pistonAnim % 1) / 0.86);
+  const t = progress * progress * (3 - 2 * progress);
   let pistonY, baseColor, baseText, gasColor, arrowText, arrowColor;
 
   if (pistonStage === 0) { // Hot isothermal expansion
@@ -1673,17 +1725,17 @@ function drawPiston() {
     gasColor = "rgba(220,38,38,0.16)";
     arrowText = "Heat IN · Piston UP (Work > 0)"; arrowColor = "#dc2626";
   } else if (pistonStage === 1) { // Adiabatic expansion
-    pistonY = 95 - t * 45;
+    pistonY = 80 - t * 30;
     baseColor = "#7c3aed"; baseText = "INSULATING STAND (Q = 0)";
     gasColor = `rgba(${Math.round(220 - t * 180)}, ${Math.round(38 + t * 60)}, ${Math.round(38 + t * 190)}, 0.18)`;
     arrowText = "No Heat · Piston UP · Gas Cools"; arrowColor = "#7c3aed";
   } else if (pistonStage === 2) { // Cold isothermal compression
-    pistonY = 55 + t * 45;
+    pistonY = 50 + t * 45;
     baseColor = "#2563eb"; baseText = "COLD RESERVOIR (T = constant)";
     gasColor = "rgba(37,99,235,0.16)";
     arrowText = "Heat OUT · Piston DOWN (Work < 0)"; arrowColor = "#2563eb";
   } else { // Adiabatic compression
-    pistonY = 85 + t * 45;
+    pistonY = 95 + t * 30;
     baseColor = "#7c3aed"; baseText = "INSULATING STAND (Q = 0)";
     gasColor = `rgba(${Math.round(40 + t * 180)}, ${Math.round(98 - t * 60)}, ${Math.round(228 - t * 190)}, 0.18)`;
     arrowText = "No Heat · Piston DOWN · Gas Heats"; arrowColor = "#7c3aed";
@@ -1724,7 +1776,7 @@ function drawPiston() {
   kctx.font = "800 13.5px system-ui, sans-serif";
   kctx.fillText(arrowText, cx, cylBottom - 12);
 
-  pistonAnim += 0.035;
+  pistonAnim += 0.007;
   requestAnimationFrame(drawPiston);
 }
 
@@ -1795,8 +1847,8 @@ function drawTheorem() {
   // Arrows
   tctx.font = "700 12px system-ui, sans-serif";
   tctx.fillStyle = "#dc2626";
-  tctx.fillText("↓ Q", xI, 72);
-  tctx.fillText(coupled ? "↑ Q (cancels!)" : "↓ Q", xR, 72);
+  tctx.fillText("↓ Qₕ", xI, 72);
+  tctx.fillText(coupled ? "↑ Qₕ (cancels)" : "↑ Qₕ", xR, 72);
 
   if (coupled) {
     // Work link from I to R
@@ -1807,8 +1859,8 @@ function drawTheorem() {
     tctx.fillText("Surplus W > 0 (Forbidden!)", xI - 10, cy + 50);
   } else {
     tctx.fillStyle = "#059669";
-    tctx.fillText("W (bigger)", xI + 65, cy + 4);
-    tctx.fillText("W (ideal)", xR - 65, cy + 4);
+    tctx.fillText("Wᵢ (out)", xI + 65, cy + 4);
+    tctx.fillText("Wᵣ (in)", xR - 65, cy + 4);
   }
 }
 
