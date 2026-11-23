@@ -292,6 +292,10 @@
                 main = `<div class="example${play ? ' ex-play' : ''}">${label('fa-pen', 'Worked example')}${sol}</div>`;
                 break;
             }
+            case 'lab':
+                // a chapter lab (labs-*.js): a bigger self-contained interactive, mounted after the page is drawn (postRender)
+                main = `<figure class="lab"><div class="lab-host" data-lab="${esc(b.lab || '')}" data-params="${esc(JSON.stringify(b.params || {}))}"></div>${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+                break;
             case 'figure': {
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
@@ -1005,12 +1009,23 @@
         }
     }
 
+    // chapter labs: window.QXLabs[name].mount(host, params) builds the lab inside its block
+    function mountLabs(page) {
+        $$('.lab-host', page).forEach(el => {
+            const lab = window.QXLabs && window.QXLabs[el.dataset.lab];
+            if (!lab) { el.innerHTML = `<p class="fig-missing">Lab "${esc(el.dataset.lab)}" isn't loaded.</p>`; return; }
+            try { lab.mount(el, JSON.parse(el.dataset.params || '{}')); }
+            catch (e) { el.innerHTML = '<p class="fig-missing">This lab could not start.</p>'; }
+        });
+    }
+
     function postRender(page) {
         renderMath(page);
         renderMath($('#nb-toc'));
         wireAreaFigure(page);
         if (QF.wireLive) QF.wireLive(page);
         mountSolutions(page);
+        mountLabs(page);
         watchSections(page);
         initDock(page);
         const annotate = () => {
