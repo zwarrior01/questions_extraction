@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>11.10 Reversible and Irreversible Processes | Class XI Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --rev: #0f766e;
+    --rev-bg: #f0fdfa;
+    --rev-border: #99f6e4;
+    --irrev: #be123c;
+    --irrev-bg: #fff1f2;
+    --irrev-border: #fecdd3;
+    --sys: #1d4ed8;
+    --sys-bg: #eff6ff;
+    --sys-border: #bfdbfe;
+    --sur: #b45309;
+    --sur-bg: #fffbeb;
+    --sur-border: #fde68a;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .nav-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-pill:hover, .nav-pill:focus {
+    color: var(--sys);
+    border-color: var(--sys-border);
+    background: var(--sys-bg);
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border: 1px solid var(--sys-border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sys);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .badge.rev { background: var(--rev-bg); color: var(--rev); border-color: var(--rev-border); }
+  .badge.irrev { background: var(--irrev-bg); color: var(--irrev); border-color: var(--irrev-border); }
+  .badge.sys { background: var(--sys-bg); color: var(--sys); border-color: var(--sys-border); }
+  .badge.sur { background: var(--sur-bg); color: var(--sur); border-color: var(--sur-border); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 56px;
+  }
+  .sec-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  p { margin: 0 0 10px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Interactive Stages / Visual Boxes */
+  .visual-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .visual-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .visual-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .visual-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  button.btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  button.btn:hover { background: var(--surface-2); }
+  button.btn.active {
+    background: var(--sys);
+    color: #ffffff;
+    border-color: var(--sys);
+  }
+  button.btn.rev-active {
+    background: var(--rev);
+    color: #ffffff;
+    border-color: var(--rev);
+  }
+  button.btn.irrev-active {
+    background: var(--irrev);
+    color: #ffffff;
+    border-color: var(--irrev);
+  }
+
+  /* Hook: Predict -> Watch -> Why */
+  .pww-step {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #ffffff;
+  }
+  .pww-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .pww-label.predict { background: var(--sur-bg); color: var(--sur); border: 1px solid var(--sur-border); }
+  .pww-label.watch { background: var(--sys-bg); color: var(--sys); border: 1px solid var(--sys-border); }
+  .pww-label.why { background: var(--rev-bg); color: var(--rev); border: 1px solid var(--rev-border); }
+
+  /* Predict Inline Box */
+  .predict-box {
+    margin-top: 14px;
+    border: 1px solid var(--sur-border);
+    background: var(--sur-bg);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .predict-q {
+    font-weight: 700;
+    font-size: 14px;
+    color: #78350f;
+    margin-bottom: 8px;
+  }
+  .predict-ans {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--sur-border);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .predict-ans.open { display: block; }
+
+  /* Meters & Callouts */
+  .meter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .meter {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .meter-label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .meter-val { font-weight: 700; font-size: 13.5px; margin-top: 2px; }
+
+  .callout {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .callout.rev { background: var(--rev-bg); border-color: var(--rev-border); color: #115e59; }
+  .callout.irrev { background: var(--irrev-bg); border-color: var(--irrev-border); color: #881337; }
+  .callout.sys { background: var(--sys-bg); border-color: var(--sys-border); color: #1e3a8a; }
+
+  /* Two-column Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (min-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: #ffffff;
+  }
+  .card.rev { border-color: var(--rev-border); background: var(--rev-bg); }
+  .card.irrev { border-color: var(--irrev-border); background: var(--irrev-bg); }
+
+  /* Sliders */
+  .control-group {
+    margin: 12px 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .control-val {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--sys);
+    height: 28px;
+    cursor: pointer;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--irrev);
+    cursor: pointer;
+  }
+
+  /* Maths Board */
+  .math-board {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sys);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .math-board.rev { border-left-color: var(--rev); }
+  .math-board.irrev { border-left-color: var(--irrev); }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 340px;
+  }
+  th, td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.col-rev { background: rgba(240, 253, 250, 0.55); }
+  td.col-irrev { background: rgba(255, 241, 242, 0.55); }
+
+  /* Exemplar & Recall Accordions */
+  .ex-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+    background: #ffffff;
+  }
+  .ex-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--sys-bg);
+    color: var(--sys);
+    border: 1px solid var(--sys-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .step-item {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  details.reveal {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    padding: 8px 12px;
+  }
+  details.reveal summary {
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 30px;
+  }
+  details.reveal summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--sys);
+  }
+  details.reveal[open] summary::after { content: "−"; }
+  details.reveal .reveal-body {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+
+  .recall-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .recall-q {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: none;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .recall-a {
+    display: none;
+    padding: 0 14px 12px;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .recall-item.open .recall-a { display: block; }
+  .recall-icon { color: var(--sys); font-weight: 800; font-size: 16px; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 12px 8px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Section navigation">
+  <div class="nav-scroll">
+    <a class="nav-pill" href="#sec-hook">Experiment</a>
+    <a class="nav-pill" href="#sec-meaning">Meaning</a>
+    <a class="nav-pill" href="#sec-causes">Causes</a>
+    <a class="nav-pill" href="#sec-piston">Piston Lab</a>
+    <a class="nav-pill" href="#sec-maths">Maths</a>
+    <a class="nav-pill" href="#sec-compare">Compare</a>
+    <a class="nav-pill" href="#sec-exemplar">Exemplar</a>
+    <a class="nav-pill" href="#sec-recall">Recall</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">NCERT · Class XI Physics · Chapter 11 · Section 11.10</div>
+    <h1>Reversible &amp; Irreversible Processes</h1>
+    <p>Breaking an egg is easy. Unbreaking it isn't. In thermodynamics, even restoring the egg isn't enough: everything around it must also end up exactly as it began. Let's see why.</p>
+    <div class="legend-row">
+      <span class="badge rev"><span class="dot" style="background:var(--rev)"></span>Reversible (Ideal limit)</span>
+      <span class="badge irrev"><span class="dot" style="background:var(--irrev)"></span>Irreversible (Natural)</span>
+      <span class="badge sys"><span class="dot" style="background:var(--sys)"></span>System</span>
+      <span class="badge sur"><span class="dot" style="background:var(--sur)"></span>Surroundings</span>
+    </div>
+  </header>
+
+  <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+  <section id="sec-hook">
+    <div class="sec-tag">01 · Hook Experiment: Watch What “Undo” Really Costs</div>
+    <h2>Can we undo free expansion?</h2>
+    <p>A rigid insulated vessel holds an ideal gas on the left and vacuum on the right. First predict, then watch both the gas and the outside world.</p>
+
+    <div class="pww-step">
+      <span class="pww-label predict">1 · Predict</span>
+      <div style="font-weight:700; margin-bottom:8px;">Free expansion does no boundary work (\(W = 0\), \(Q = 0\)). Does that make it reversible?</div>
+      <div class="btn-row" id="hook-predict-btns">
+        <button class="btn" onclick="pickHookPredict('yes', this)">Yes — no energy was lost</button>
+        <button class="btn" onclick="pickHookPredict('no', this)">No — undoing it leaves a trace</button>
+      </div>
+      <div id="hook-predict-status" style="font-size:13px; margin-top:8px; color:var(--muted);">Pick an option, then run the stages below.</div>
+    </div>
+
+    <div class="pww-step">
+      <span class="pww-label watch">2 · Watch</span>
+      <div class="visual-box" style="margin:6px 0 0;">
+        <div class="visual-header">
+          <span class="visual-title">Free expansion thought experiment</span>
+          <span class="visual-sub" id="fe-stage-label">Stage 1 · Initially</span>
+        </div>
+        <canvas id="feCanvas" width="680" height="230"></canvas>
+        <div class="btn-row">
+          <button class="btn active" id="feBtn1" onclick="setFeStage(1)">1 · Initially</button>
+          <button class="btn" id="feBtn2" onclick="setFeStage(2)">2 · Release</button>
+          <button class="btn" id="feBtn3" onclick="setFeStage(3)">3 · Compress back</button>
+        </div>
+        <div class="meter-grid">
+          <div class="meter">
+            <div class="meter-label" style="color:var(--sys)">System (Ideal Gas)</div>
+            <div class="meter-val" id="fe-sys-meter">Volume V<sub>i</sub>, Temp T</div>
+          </div>
+          <div class="meter">
+            <div class="meter-label" style="color:var(--sur)">Surroundings Ledger</div>
+            <div class="meter-val" id="fe-sur-meter" style="color:var(--rev)">No change (W<sub>ext</sub> = 0, Q<sub>ext</sub> = 0)</div>
+          </div>
+        </div>
+        <div class="callout" id="fe-caption" style="margin-top:8px;">
+          The gas occupies half the insulated container. Nothing has yet changed.
+        </div>
+      </div>
+    </div>
+
+    <div class="pww-step" id="hook-why-box">
+      <span class="pww-label why">3 · Why</span>
+      <p><strong>No.</strong> In an insulated ideal-gas free expansion, \(Q = 0\), \(W = 0\) and \(\Delta U = 0\). Yet the sudden spreading is a nonequilibrium process.</p>
+      <p><strong>Spot the trap:</strong> In stage 3 you can return the gas to its initial volume and temperature by suitable compression and heat exchange. But the surroundings have supplied work and exchanged heat. Returning the system alone is not an exact reversal.</p>
+    </div>
+  </section>
+
+  <!-- 02 · THE NCERT DEFINITION -->
+  <section id="sec-meaning">
+    <div class="sec-tag">02 · The NCERT Definition</div>
+    <h2>What is reversibility?</h2>
+
+    <div class="visual-box">
+      <div class="visual-header">
+        <span class="visual-title">Universe Reset Test: i → f → i</span>
+        <span class="visual-sub">Toggle to compare both cases</span>
+      </div>
+      <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+        <button class="btn rev-active" id="defRevBtn" onclick="setDefMode('rev')">Reversible · ideal limit</button>
+        <button class="btn" id="defIrrevBtn" onclick="setDefMode('irrev')">Irreversible · natural rule</button>
+      </div>
+      <svg id="defSvg" viewBox="0 0 680 185" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+        <!-- System row -->
+        <text x="16" y="34" font-size="12" font-weight="700" fill="#1d4ed8">SYSTEM</text>
+        <rect x="110" y="14" width="120" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+        <text x="170" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Start · State i</text>
+
+        <path d="M 235 36 L 285 36" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect x="290" y="14" width="120" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+        <text x="350" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Forward · State f</text>
+
+        <path d="M 415 36 L 465 36" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect id="defSysEnd" x="470" y="14" width="190" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text id="defSysEndTxt" x="565" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Restored to State i ✓</text>
+
+        <!-- Surroundings row -->
+        <text x="16" y="122" font-size="12" font-weight="700" fill="#b45309">SURROUNDINGS</text>
+        <rect x="110" y="96" width="120" height="44" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+        <text x="170" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Original State</text>
+
+        <path d="M 235 118 L 285 118" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect x="290" y="96" width="120" height="44" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+        <text x="350" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Heat &amp; Work</text>
+        <text x="350" y="131" text-anchor="middle" font-size="11" fill="#b45309">exchanged</text>
+
+        <path d="M 415 118 L 465 118" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect id="defSurEnd" x="470" y="96" width="190" height="44" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text id="defSurEndTxt" x="565" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">No trace anywhere ✓</text>
+
+        <text id="defFooterTxt" x="340" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Both system and surroundings return exactly to their original conditions.</text>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="card rev">
+        <h3 style="margin-top:0; color:var(--rev);">Reversible · ideal limit</h3>
+        <p>When the change from \(i\) to \(f\) can be taken back so that both the system and the surroundings return exactly to their original conditions, with no other effect anywhere.</p>
+        <p style="font-weight:700; color:var(--rev);">Remember: “No trace anywhere.”</p>
+      </div>
+      <div class="card irrev">
+        <h3 style="margin-top:0; color:var(--irrev);">Irreversible · natural rule</h3>
+        <p>No exact reverse operation can restore both system and surroundings without leaving other changes. Even after you fix the system, the outside world keeps the trace.</p>
+        <p style="font-weight:700; color:var(--irrev);">Remember: “System reset ≠ universe reset.”</p>
+      </div>
+    </div>
+
+    <div class="callout sys">
+      <strong>Link to §11.9:</strong> The first law checks the energy balance \(\Delta U = Q - W\). The second law also constrains the direction. Heat spontaneously spreads from hot to cold; dissipated thermal energy does not spontaneously collect as organized work.
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: A fridge cools a warm object back to its old temperature. Was the warming reversed?</div>
+      <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+      <div class="predict-ans">
+        <strong>Not exactly.</strong> The refrigerator consumes work and releases heat into the room. The object can regain its original temperature, but the power source and surroundings have changed.
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · TWO MAIN CAUSES IN NCERT -->
+  <section id="sec-causes">
+    <div class="sec-tag">03 · Two Main Causes in NCERT</div>
+    <h2>What prevents perfect undo?</h2>
+
+    <div class="visual-box">
+      <div class="visual-header">
+        <span class="visual-title">Watch the two causes of irreversibility</span>
+        <span class="visual-sub" id="causeSub">Cause A · Departure from equilibrium</span>
+      </div>
+      <canvas id="causeCanvas" width="680" height="190"></canvas>
+      <div class="btn-row">
+        <button class="btn irrev-active" id="causeBtnA" onclick="setCauseMode('A')">Cause A · Departure from equilibrium</button>
+        <button class="btn" id="causeBtnB" onclick="setCauseMode('B')">Cause B · Dissipative effects</button>
+      </div>
+      <div class="callout irrev" id="causeCaption" style="margin-top:8px;">
+        <strong>Departure from equilibrium:</strong> Sudden expansion, explosions and diffusion pass through states far from equilibrium. There is no continuous equilibrium path to retrace.
+      </div>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+      <div class="card">
+        <h3 style="margin-top:0;">🍳 Heated vessel</h3>
+        <p>The hot base warms cooler regions until temperatures equalize. Heat does not spontaneously regroup at its base.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">🔥 Combustion</h3>
+        <p>Ignited petrol and air form reaction products. They do not spontaneously reassemble into the original mixture.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">🥄 Stirring</h3>
+        <p>Work delivered to a viscous liquid becomes internal energy. It does not spontaneously turn back into the original blade motion.</p>
+      </div>
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: Is a process reversible simply because it happens slowly?</div>
+      <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+      <div class="predict-ans">
+        <strong>No.</strong> Slow movement can make a process quasi-static, but friction still dissipates energy. Similarly, slow heating with a finite temperature difference remains irreversible. Quasi-static is necessary, not sufficient.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · INTERACTIVE REVERSIBILITY GATE (PISTON LAB) -->
+  <section id="sec-piston">
+    <div class="sec-tag">04 · Interactive Reversibility Gate</div>
+    <h2>Can this ideal-gas piston be reversed?</h2>
+    <p>Move the sliders or tap a preset. A reversible idealization needs nearly balanced pressures, infinitesimal temperature differences during heat exchange and no friction or other dissipation.</p>
+
+    <div class="visual-box">
+      <div class="visual-header">
+        <span class="visual-title">Ideal-gas piston lab</span>
+        <span class="visual-sub">Idealized teaching model</span>
+      </div>
+      <canvas id="pistonCanvas" width="680" height="200"></canvas>
+
+      <div class="btn-row">
+        <button class="btn" onclick="applyPreset('ideal')">Ideal limit</button>
+        <button class="btn" onclick="applyPreset('sudden')">Sudden release</button>
+        <button class="btn" onclick="applyPreset('rough')">Rough piston</button>
+        <button class="btn" onclick="applyPreset('heat')">Heat gap</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <span>Pressure mismatch</span>
+          <span class="control-val" id="dpVal">Infinitesimal limit (|ΔP| → 0<sup>+</sup>)</span>
+        </div>
+        <input type="range" id="dpSlider" min="0" max="100" value="0" oninput="updatePiston()">
+        <div style="font-size:11.5px; color:var(--muted);">0 represents \(\lvert\Delta P\rvert \to 0^+\); other values are % of a reference pressure.</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <span>Temperature mismatch</span>
+          <span class="control-val" id="dtVal">Infinitesimal limit (|ΔT| → 0<sup>+</sup>)</span>
+        </div>
+        <input type="range" id="dtSlider" min="0" max="100" value="0" oninput="updatePiston()">
+        <div style="font-size:11.5px; color:var(--muted);">0 represents \(\lvert\Delta T\rvert \to 0^+\) during heat flow.</div>
+      </div>
+
+      <div class="control-group">
+        <label class="toggle-row">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Piston has friction</div>
+            <div style="font-size:11.5px; color:var(--muted);">Even slow motion loses mechanical energy to thermal effects if friction is present.</div>
+          </div>
+          <input type="checkbox" id="fricToggle" onchange="updatePiston()">
+        </label>
+      </div>
+
+      <div class="callout rev" id="pistonVerdict">
+        <strong>Reversible idealization:</strong> All driving differences are infinitesimal and there is no dissipation.
+      </div>
+    </div>
+
+    <p style="font-size:13.5px; color:var(--muted);">Zero on either slider means an infinitesimal driving difference in the ideal limit, not motion at a finite speed with literally zero driving force. Real finite-time processes are not perfectly reversible.</p>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: A piston is frictionless but driven by a large pressure jump. Is it reversible?</div>
+      <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+      <div class="predict-ans">
+        <strong>No.</strong> It is far from mechanical equilibrium. Eliminating friction alone does not make a finite-pressure-jump expansion quasi-static.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · WORK, STATE FUNCTIONS AND PATH -->
+  <section id="sec-maths">
+    <div class="sec-tag">05 · Work, State Functions and Path</div>
+    <h2>Same final state, different work</h2>
+    <p>From §11.5 the sign convention is \(Q > 0\) when heat enters and \(W > 0\) when the gas does work. Work depends on the path, not just the end states.</p>
+
+    <div class="visual-box">
+      <div class="visual-header">
+        <span class="visual-title">P–V Diagram: Comparing the two paths</span>
+        <span class="visual-sub">Same start (V<sub>i</sub>, T) and end (V<sub>f</sub>, T)</span>
+      </div>
+      <svg viewBox="0 0 680 230" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+        <!-- Left graph: Reversible -->
+        <text x="170" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Reversible Isothermal (W<sub>rev</sub> &gt; 0)</text>
+        <line x1="50" y1="190" x2="295" y2="190" stroke="#334155" stroke-width="2"/>
+        <line x1="50" y1="190" x2="50" y2="40" stroke="#334155" stroke-width="2"/>
+        <text x="36" y="48" font-size="12" font-weight="700" fill="#334155">P</text>
+        <text x="290" y="210" font-size="12" font-weight="700" fill="#334155">V</text>
+        <!-- Shaded area -->
+        <path d="M 95 75 Q 155 135 245 150 L 245 190 L 95 190 Z" fill="rgba(15,118,110,0.18)"/>
+        <path d="M 95 75 Q 155 135 245 150" fill="none" stroke="#0f766e" stroke-width="3"/>
+        <circle cx="95" cy="75" r="5" fill="#1d4ed8"/>
+        <circle cx="245" cy="150" r="5" fill="#1d4ed8"/>
+        <text x="95" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1D62;</text>
+        <text x="245" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1DA0;</text>
+        <text x="170" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Area = W</text>
+
+        <!-- Divider -->
+        <line x1="340" y1="20" x2="340" y2="210" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>
+
+        <!-- Right graph: Free expansion -->
+        <text x="510" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">Irreversible Free Expansion (W = 0)</text>
+        <line x1="390" y1="190" x2="635" y2="190" stroke="#334155" stroke-width="2"/>
+        <line x1="390" y1="190" x2="390" y2="40" stroke="#334155" stroke-width="2"/>
+        <text x="376" y="48" font-size="12" font-weight="700" fill="#334155">P</text>
+        <text x="630" y="210" font-size="12" font-weight="700" fill="#334155">V</text>
+        <!-- No well-defined curve -->
+        <path d="M 435 75 Q 495 135 585 150" fill="none" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <circle cx="435" cy="75" r="5" fill="#1d4ed8"/>
+        <circle cx="585" cy="150" r="5" fill="#1d4ed8"/>
+        <text x="435" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1D62;</text>
+        <text x="585" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1DA0;</text>
+        <text x="510" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">No equilibrium path</text>
+        <text x="510" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">P = 0 outside ⇒ W = 0</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="color:var(--rev);">Reversible isothermal expansion</h3>
+        <p style="font-size:13.5px; color:var(--muted);">Slow ideal-gas expansion at fixed temperature \(T\), with a frictionless piston.</p>
+        <div class="math-board rev">
+          \[
+          \begin{aligned}
+          W_{\mathrm{rev}} &= \int_{V_i}^{V_f} P\,dV \\[6pt]
+          &= \int_{V_i}^{V_f} \frac{nRT}{V}\,dV \\[6pt]
+          &= nRT \ln\!\left(\frac{V_f}{V_i}\right)
+          \end{aligned}
+          \]
+        </div>
+        <p style="font-size:13px; color:var(--muted);">Along the equilibrium path, internal gas pressure \(P\) is well defined.</p>
+      </div>
+
+      <div>
+        <h3 style="color:var(--irrev);">Irreversible free expansion</h3>
+        <p style="font-size:13.5px; color:var(--muted);">An insulated ideal gas spreads suddenly into vacuum. The external pressure resisting expansion is zero.</p>
+        <div class="math-board irrev">
+          \[
+          \begin{aligned}
+          P_{\mathrm{ext}} &= 0 \\[6pt]
+          W_{\mathrm{free}} &= \int P_{\mathrm{ext}}\,dV \\[6pt]
+          &= 0 \\[6pt]
+          Q_{\mathrm{free}} &= 0 \\[6pt]
+          \Delta U &= Q_{\mathrm{free}} - W_{\mathrm{free}} \\[6pt]
+          &= 0
+          \end{aligned}
+          \]
+        </div>
+        <p style="font-size:13px; color:var(--muted);">The ideal-gas temperature does not change, even though the process is irreversible.</p>
+      </div>
+    </div>
+
+    <div class="callout irrev">
+      <strong>Formula trap:</strong> \(\int P\,dV\) with the gas's equilibrium pressure assumes a quasi-static path. A sudden irreversible jump has no single well-defined gas pressure throughout. For boundary work, use the relevant external pressure.
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: Can these processes end at the same temperature and volume but do different work?</div>
+      <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+      <div class="predict-ans">
+        <strong>Yes.</strong> Internal energy is a state function. Heat and work are path-dependent. An isothermal reversible expansion absorbs heat while doing work; insulated free expansion does neither.
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · NEET/JEE QUICK COMPARISON -->
+  <section id="sec-compare">
+    <div class="sec-tag">06 · NEET / JEE Quick Comparison</div>
+    <h2>Classify the process in seconds</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th style="color:var(--rev);">Reversible ideal limit</th>
+            <th style="color:var(--irrev);">Irreversible process</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mechanical change</strong></td>
+            <td class="col-rev">Infinitesimal pressure difference</td>
+            <td class="col-irrev">Sudden pressure imbalance</td>
+          </tr>
+          <tr>
+            <td><strong>Thermal change</strong></td>
+            <td class="col-rev">Infinitesimal temperature difference during heat flow</td>
+            <td class="col-irrev">Finite hot-to-cold temperature difference</td>
+          </tr>
+          <tr>
+            <td><strong>Losses</strong></td>
+            <td class="col-rev">No friction, viscosity or dissipative effects</td>
+            <td class="col-irrev">Friction, mixing, viscous stirring, etc.</td>
+          </tr>
+          <tr>
+            <td><strong>Equilibrium</strong></td>
+            <td class="col-rev">System stays arbitrarily close at every stage</td>
+            <td class="col-irrev">System may pass through nonequilibrium states</td>
+          </tr>
+          <tr>
+            <td><strong>Undo test</strong></td>
+            <td class="col-rev">System AND surroundings reset</td>
+            <td class="col-irrev">Some external trace remains</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout rev">
+      <strong>Three-word memory check:</strong> Quasi-static + nondissipative + exact undo. The definition is exact undo of both system and surroundings. The first two are how an ideal thermodynamic path can meet it.
+    </div>
+  </section>
+
+  <!-- 07 · OFFICIAL NCERT EXEMPLAR -->
+  <section id="sec-exemplar">
+    <div class="sec-tag">07 · Official NCERT Exemplar · Chapter 12 Numbering</div>
+    <h2>Worked questions linked to reversibility</h2>
+    <p style="font-size:13.5px; color:var(--muted);">NCERT textbook Thermodynamics is Chapter 11; the Physics Exemplar labels Thermodynamics Chapter 12. Solutions below are worked independently.</p>
+
+    <!-- Q 12.7 -->
+    <div class="ex-card">
+      <span class="ex-badge">Question 12.7 · MCQ II</span>
+      <h3 style="margin-top:4px;">Which processes are irreversible? (More than one option)</h3>
+      <p><strong>Given:</strong> (a) an iron rod warms by hammering; (b) a gas at \(T_1\) is heated by a reservoir at \(T_2 > T_1\); (c) a quasi-static isothermal ideal-gas expansion using a frictionless piston; (d) a finite weight is added to an adiabatic piston, compressing the gas.</p>
+      <p><strong>To find:</strong> All irreversible choices.<br>
+      <strong>Idea:</strong> Check for dissipation, a finite temperature gap, and a sudden departure from equilibrium.</p>
+
+      <div class="step-item"><div class="step-num">1</div><div><strong>(a) Yes:</strong> Hammering causes deformation and converts organized work into internal energy. This dissipative effect cannot be exactly undone.</div></div>
+      <div class="step-item"><div class="step-num">2</div><div><strong>(b) Yes:</strong> Thermal energy transfers through the finite temperature difference \(T_2 - T_1 > 0\); this heat transfer is irreversible.</div></div>
+      <div class="step-item"><div class="step-num">3</div><div><strong>(c) No:</strong> If the piston is frictionless, the change is quasi-static and heat is exchanged across an infinitesimal temperature difference, the ideal isothermal path is reversible.</div></div>
+      <div class="step-item"><div class="step-num">4</div><div><strong>(d) Yes:</strong> Suddenly adding a finite weight drives nonequilibrium compression. Adiabatic walls (\(Q = 0\)) do not alone guarantee reversibility.</div></div>
+
+      <div class="callout sys"><strong>Answer:</strong> (a), (b) and (d).</div>
+
+      <details class="reveal">
+        <summary>Tap for a one-line check of each option</summary>
+        <div class="reveal-body">
+          <p><strong>(a) ✓</strong> Dissipation from hammering.</p>
+          <p><strong>(b) ✓</strong> Finite temperature difference.</p>
+          <p><strong>(c) ✕</strong> Ideal reversible path with a frictionless quasi-static piston.</p>
+          <p><strong>(d) ✓</strong> Finite-pressure-jump compression, even though adiabatic.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Q 12.10 -->
+    <div class="ex-card">
+      <span class="ex-badge">Question 12.10 · MCQ II</span>
+      <h3 style="margin-top:4px;">Why can't the proposed three-step engine cycle exist?</h3>
+      <p><strong>Given:</strong> A proposed ideal-gas cycle has \(1 \to 2\) isothermal expansion, \(2 \to 3\) adiabatic, \(3 \to 1\) adiabatic. Possible reasons: (a) complete heat-to-work conversion in a cycle; (b) work-to-heat conversion is impossible; (c) two adiabatic curves cannot intersect; (d) an adiabat and isotherm cannot intersect.</p>
+
+      <div class="visual-box">
+        <div class="visual-header">
+          <span class="visual-title">Why this P–V cycle is impossible</span>
+          <span class="visual-sub">Two adiabats meeting at state 3</span>
+        </div>
+        <svg viewBox="0 0 680 210" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+          <line x1="70" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="2"/>
+          <line x1="70" y1="180" x2="70" y2="25" stroke="#334155" stroke-width="2"/>
+          <text x="54" y="34" font-size="13" font-weight="700" fill="#334155">P</text>
+          <text x="415" y="198" font-size="13" font-weight="700" fill="#334155">V</text>
+
+          <!-- Isotherm 1 -> 2 -->
+          <path d="M 135 55 Q 200 85 280 95" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+          <!-- Adiabat 2 -> 3 -->
+          <path d="M 280 95 Q 315 135 350 155" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="5 4"/>
+          <!-- Adiabat 3 -> 1 -->
+          <path d="M 135 55 Q 210 120 350 155" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="5 4"/>
+
+          <circle cx="135" cy="55" r="5" fill="#0f172a"/>
+          <text x="122" y="50" font-size="13" font-weight="700">1</text>
+          <circle cx="280" cy="95" r="5" fill="#0f172a"/>
+          <text x="290" y="92" font-size="13" font-weight="700">2</text>
+          <circle cx="350" cy="155" r="7" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/>
+          <text x="364" y="159" font-size="13" font-weight="700" fill="#be123c">3 (✕ Impossible!)</text>
+
+          <text x="215" y="64" font-size="11.5" font-weight="700" fill="#1d4ed8">1 → 2 Isotherm (Q enters)</text>
+          <text x="455" y="65" font-size="12.5" font-weight="700" fill="#be123c">Two contradictions:</text>
+          <text x="455" y="90" font-size="12" fill="#334155">1. Only 1 heat reservoir</text>
+          <text x="455" y="108" font-size="12" fill="#334155">⇒ 100% heat to work</text>
+          <text x="455" y="138" font-size="12" fill="#334155">2. Two adiabats cross</text>
+          <text x="455" y="156" font-size="12" fill="#334155">at point 3 ⇒ V&#x2081; = V&#x2082;</text>
+        </svg>
+      </div>
+
+      <p><strong>To find:</strong> All valid objections.<br>
+      <strong>Idea:</strong> Check the second law, then the reversible ideal-gas equation for the adiabats.</p>
+
+      <h3>Reason A · Second-law contradiction</h3>
+      <p>Heat enters only on the isothermal expansion; both other legs are adiabatic. Over a complete cycle:</p>
+      <div class="math-board irrev">
+        \[
+        \begin{aligned}
+        \Delta U_{\mathrm{cycle}} &= 0 \\[6pt]
+        Q_{\mathrm{net}} &= W_{\mathrm{net}} \\[6pt]
+        Q_{\mathrm{net}} &= Q_{12} \\[6pt]
+        W_{\mathrm{net}} &= Q_{12} > 0
+        \end{aligned}
+        \]
+      </div>
+      <p>That makes heat from one reservoir turn completely into work as the sole effect of a cyclic engine, forbidden by Kelvin–Planck. <strong>(a) is correct.</strong></p>
+
+      <h3>Reason C · Adiabatic contradiction</h3>
+      <p>For reversible ideal-gas adiabats, \(PV^\gamma\) is constant. If two separate adiabats meet at point 3:</p>
+      <div class="math-board irrev">
+        \[
+        \begin{aligned}
+        P_1 V_1^\gamma &= P_3 V_3^\gamma \\[5pt]
+        P_2 V_2^\gamma &= P_3 V_3^\gamma \\[5pt]
+        P_1 V_1^\gamma &= P_2 V_2^\gamma \\[5pt]
+        P_1 V_1 &= P_2 V_2 = nRT \\[5pt]
+        nRT\,V_1^{\gamma - 1} &= nRT\,V_2^{\gamma - 1} \\[5pt]
+        V_1^{\gamma - 1} &= V_2^{\gamma - 1} \\[5pt]
+        V_1 &= V_2
+        \end{aligned}
+        \]
+      </div>
+      <p>This contradicts distinct points 1 and 2 along an isothermal expansion. Thus two distinct reversible adiabats cannot cross at 3. <strong>(c) is correct.</strong></p>
+
+      <div class="step-item"><div class="step-num">3</div><div><strong>Reject (b):</strong> Friction and stirring convert work completely into heat. This direction is allowed; the proposed cycle violates heat-to-work rules instead.</div></div>
+      <div class="step-item"><div class="step-num">4</div><div><strong>Reject (d):</strong> An isotherm and an adiabat can intersect at a thermodynamic state. Intersections between unlike families are not forbidden.</div></div>
+
+      <div class="callout sys"><strong>Answer:</strong> (a) and (c).</div>
+
+      <details class="reveal">
+        <summary>Reveal the exam-time shortcut</summary>
+        <div class="reveal-body">
+          One isotherm + two adiabats, all closing into a cycle? Only one heat reservoir can supply heat, so the complete cycle would turn that heat into work. Also two distinct reversible adiabats through the same gas state cannot exist. Thus <strong>(a), (c)</strong>.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 08 · LINK TO NEXT SECTION -->
+  <section id="sec-engine">
+    <div class="sec-tag">08 · The Link to the Next Section (§11.11)</div>
+    <h2>Why does reversibility matter to engines?</h2>
+
+    <div class="visual-box">
+      <div class="visual-header">
+        <span class="visual-title">Efficiency Ceiling: Reversible vs Real Engine</span>
+        <span class="visual-sub">Between fixed hot &amp; cold reservoirs</span>
+      </div>
+      <div style="margin:8px 0;">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--rev); margin-bottom:4px;">
+          <span>Reversible benchmark (Carnot limit)</span>
+          <span>Maximum possible η</span>
+        </div>
+        <div style="height:16px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+          <div style="width:78%; height:100%; background:var(--rev); border-radius:999px;"></div>
+        </div>
+      </div>
+      <div style="margin:12px 0 4px;">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--irrev); margin-bottom:4px;">
+          <span>Real engine (friction + heat gaps)</span>
+          <span>Always lower</span>
+        </div>
+        <div style="height:16px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+          <div style="width:46%; height:100%; background:var(--irrev); border-radius:999px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card rev">
+        <h3 style="margin-top:0; color:var(--rev);">Reversible benchmark</h3>
+        <p>For fixed hot and cold reservoir temperatures, an ideally reversible heat engine sets the maximum possible efficiency.</p>
+      </div>
+      <div class="card irrev">
+        <h3 style="margin-top:0; color:var(--irrev);">Real engine</h3>
+        <p>Friction, finite heat-transfer temperature gaps and other irreversible losses make actual efficiency lower than that limit.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:10px;"><strong>Coming next in §11.11, Carnot Engine:</strong> two reversible isothermal and two reversible adiabatic stages put the ideal-limit idea to work.</p>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: Would reducing friction move a real engine toward or away from the reversible limit?</div>
+      <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+      <div class="predict-ans">
+        <strong>Toward it.</strong> Reducing irreversibilities raises the attainable performance, although a finite-time real engine cannot be perfectly reversible.
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · QUICK RECALL -->
+  <section id="sec-recall">
+    <div class="sec-tag">09 · Quick Recall · Tap to Reveal</div>
+    <h2>Can you explain it in 30 seconds?</h2>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>1. What must return to the initial state in a reversible process?</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">The system and surroundings, without any other change anywhere.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>2. State NCERT's two main causes of irreversibility.</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">Departure from equilibrium and dissipative effects such as friction and viscosity.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>3. Does quasi-static automatically mean reversible?</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">No; finite heat-transfer temperature gaps or friction still make a slow process irreversible.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>4. Does zero work imply reversible?</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">No. Insulated free expansion into vacuum has \(Q = W = \Delta U = 0\) for an ideal gas, but it is irreversible.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>5. Can work be converted entirely into heat?</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">Yes, as in brakes or stirring. The forbidden one-reservoir engine cycle converts heat entirely into net work as its sole effect.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" onclick="toggleRecall(this)">
+        <span>6. What does reversibility mean for engine efficiency?</span>
+        <span class="recall-icon">+</span>
+      </button>
+      <div class="recall-a">A reversible engine establishes the maximum efficiency between fixed hot and cold reservoirs; real irreversible engines fall below it.</div>
+    </div>
+  </section>
+
+  <footer>
+    Source alignment: NCERT Physics XI, §11.10 · NCERT Exemplar Thermodynamics (12.7, 12.10).<br>
+    All diagrams are teaching models, not measured simulation output. KaTeX loads from a CDN to render LaTeX.
+  </footer>
+</main>
+
+<script>
+  /* --- KaTeX Auto-Render --- */
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ]
+      });
+    }
+  });
+
+  /* --- Predict & Recall Toggles --- */
+  function togglePredict(btn) {
+    const ans = btn.nextElementSibling;
+    const isOpen = ans.classList.toggle("open");
+    btn.textContent = isOpen ? "Hide answer" : "Reveal answer";
+  }
+
+  function toggleRecall(btn) {
+    const item = btn.parentElement;
+    const open = item.classList.toggle("open");
+    btn.querySelector(".recall-icon").textContent = open ? "−" : "+";
+  }
+
+  function pickHookPredict(choice, btn) {
+    const btns = document.querySelectorAll("#hook-predict-btns .btn");
+    btns.forEach(b => b.classList.remove("active", "rev-active", "irrev-active"));
+    const status = document.getElementById("hook-predict-status");
+    if (choice === "no") {
+      btn.classList.add("rev-active");
+      status.innerHTML = "<strong style='color:var(--rev)'>Good instinct!</strong> Now tap stages 1 → 2 → 3 below to see the exact trace left on the surroundings.";
+    } else {
+      btn.classList.add("irrev-active");
+      status.innerHTML = "<strong style='color:var(--irrev)'>Common trap!</strong> Tap stages 1 → 2 → 3 below and watch the Surroundings Ledger.";
+    }
+  }
+
+  /* --- 01. Free Expansion Canvas Simulation --- */
+  const feCanvas = document.getElementById("feCanvas");
+  const feCtx = feCanvas.getContext("2d");
+  let feStage = 1;
+  let fePistonX = 620;
+  const feParticles = [];
+  for (let i = 0; i < 42; i++) {
+    feParticles.push({
+      x: 50 + Math.random() * 260,
+      y: 45 + Math.random() * 140,
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: (Math.random() - 0.5) * 3.2
+    });
+  }
+
+  function setFeStage(s) {
+    feStage = s;
+    [1, 2, 3].forEach(n => {
+      document.getElementById("feBtn" + n).classList.toggle("active", n === s);
+    });
+    const label = document.getElementById("fe-stage-label");
+    const sysM = document.getElementById("fe-sys-meter");
+    const surM = document.getElementById("fe-sur-meter");
+    const cap = document.getElementById("
+I don't have the earlier part of the file in this conversation, so I can't see the surrounding HTML, element IDs, or JavaScript context needed to continue it accurately.
+
+Paste the code you have so far (or at least the relevant HTML structure and the script leading up to const cap = document.getElementById("), and I'll continue directly from that exact character through </html>
