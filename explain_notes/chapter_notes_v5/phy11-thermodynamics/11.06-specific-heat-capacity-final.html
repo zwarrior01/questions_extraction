@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11.6 Specific Heat Capacity | Class 11 Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --copper: #d97706;
+      --copper-bg: #fef3c7;
+      --aluminium: #2563eb;
+      --aluminium-bg: #dbeafe;
+      --water: #059669;
+      --water-bg: #d1fae5;
+      --gas-v: #7c3aed;
+      --gas-v-bg: #ede9fe;
+      --gas-p: #e11d48;
+      --gas-p-bg: #ffe4e6;
+      --accent: #0284c7;
+      --accent-bg: #e0f2fe;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 14px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 10px; top: 10px; border-radius: 8px; }
+
+    /* Sticky Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+    .top-nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover, .nav-pill:focus {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 18px 0 10px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 6vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section.lesson-sec {
+      margin-top: 28px;
+      scroll-margin-top: 62px;
+    }
+    .sec-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 4.5vw, 1.65rem);
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+    }
+    p { margin: 0 0 12px; }
+
+    /* Cards & Labs */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    /* Hook: Predict -> Watch -> Why */
+    .phase-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .phase-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .phase-pill.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .phase-pill.done {
+      background: var(--water-bg);
+      color: var(--water);
+      border-color: #6ee7b7;
+    }
+
+    .predict-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    @media (min-width: 560px) {
+      .predict-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .choice-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: #f0f9ff; }
+    .choice-btn.selected { border-color: var(--accent); background: var(--accent-bg); color: #0369a1; }
+    .choice-btn.correct { border-color: var(--water); background: var(--water-bg); color: #065f46; }
+    .choice-btn.wrong { border-color: var(--gas-p); background: var(--gas-p-bg); color: #9f1239; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    canvas.sim-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .why-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      display: none;
+    }
+    .why-box.show { display: block; }
+
+    /* Callouts & Boards */
+    .board {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 4px solid #ca8a04;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .board-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #854d0e;
+      margin-bottom: 6px;
+    }
+    .guardrail {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid var(--gas-p);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+    .bridge {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Inline Predict Disclosure */
+    details.predict-inline {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    details.predict-inline summary {
+      font-weight: 700;
+      color: #1e40af;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 30px;
+    }
+    details.predict-inline summary::-webkit-details-marker { display: none; }
+    details.predict-inline summary::after {
+      content: "Tap to check";
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      flex-shrink: 0;
+    }
+    details.predict-inline[open] summary::after { content: "Hide"; }
+    .predict-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #bfdbfe;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .mini-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Sliders & Bars */
+    .slider-group {
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: #fff1f2; }
+
+    /* Exemplar */
+    .exemplar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .ex-meta {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+    .ex-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 12px 0 4px;
+    }
+
+    /* Recall Cards */
+    .recall-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    details.recall-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    details.recall-card summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.recall-card summary::-webkit-details-marker { display: none; }
+    details.recall-card summary::after {
+      content: "Reveal";
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    details.recall-card[open] summary::after { content: "Hide"; }
+    .recall-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .takeaway {
+      background: var(--text);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 18px;
+      font-size: 0.98rem;
+    }
+    footer.source-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#lesson-start">Skip to lesson</a>
+
+  <nav class="top-nav" aria-label="Lesson sections">
+    <div class="top-nav-inner">
+      <a class="nav-pill" href="#sec-hook">Start</a>
+      <a class="nav-pill" href="#sec-capacities">Three capacities</a>
+      <a class="nav-pill" href="#sec-lab">Heat lab</a>
+      <a class="nav-pill" href="#sec-solids">Solids &amp; water</a>
+      <a class="nav-pill" href="#sec-gas">Gas processes</a>
+      <a class="nav-pill" href="#sec-numerical">Numerical</a>
+      <a class="nav-pill" href="#sec-exemplar">Exemplar</a>
+      <a class="nav-pill" href="#sec-recall">Recall</a>
+    </div>
+  </nav>
+
+  <main id="lesson-start">
+    <header class="hero">
+      <span class="eyebrow">Class 11 Physics · Chapter 11 · NCERT §11.6</span>
+      <h1>Specific Heat Capacity</h1>
+      <p class="hero-sub">Give two bodies the same heat. Why does one get much hotter? And why does a gas need more heat when its piston can move?</p>
+      <div class="chip-row">
+        <span class="chip">Everyday intuition</span>
+        <span class="chip">Live heat lab</span>
+        <span class="chip">Solid-state 3<i>R</i></span>
+        <span class="chip">Mayer's relation</span>
+        <span class="chip">NCERT Exemplar</span>
+      </div>
+    </header>
+
+    <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+    <section id="sec-hook" class="lesson-sec">
+      <div class="sec-tag">01 · Hook experiment · Predict · Watch · Why</div>
+      <h2>Same burner. Different temperature rise.</h2>
+      <p>Place <strong>1 kg of water</strong> and <strong>1 kg of copper</strong> at the same initial temperature (20 °C). Supply <strong>6,000 J</strong> of heat to each, assuming negligible losses and approximately constant heat capacities.</p>
+
+      <div class="lab-card">
+        <div class="phase-pills">
+          <div id="pill-predict" class="phase-pill active">1. Predict</div>
+          <div id="pill-watch" class="phase-pill">2. Watch</div>
+          <div id="pill-why" class="phase-pill">3. Why</div>
+        </div>
+
+        <p style="font-weight:700; margin-bottom:6px;">Predict: Which has a bigger temperature rise?</p>
+        <div class="predict-grid" role="group" aria-label="Predict which warms more">
+          <button class="choice-btn" data-choice="water" type="button">1 kg Water warms more</button>
+          <button class="choice-btn" data-choice="copper" type="button">1 kg Copper warms more</button>
+          <button class="choice-btn" data-choice="equal" type="button">Both rise equally</button>
+        </div>
+
+        <canvas id="hookCanvas" class="sim-canvas" width="760" height="270" aria-label="Animated burner heating 1 kg of water and 1 kg of copper"></canvas>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button id="hookRunBtn" class="btn-primary" type="button" disabled>Pick a prediction first</button>
+          <button id="hookResetBtn" class="btn-secondary" type="button">Reset</button>
+        </div>
+
+        <div id="hookWhy" class="why-box">
+          <p style="font-weight:700; color:#065f46; margin-bottom:6px;" id="hookVerdict"></p>
+          <p><strong>Copper</strong> has the bigger temperature rise. For the same supplied heat and mass, temperature rise is inversely proportional to specific heat. Using NCERT's room-temperature values: <strong>water</strong> warms by about <strong>1.43 K</strong> (to 21.43 °C), while <strong>copper</strong> warms by about <strong>15.53 K</strong> (to 35.53 °C).</p>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="mini-card" style="border-left:4px solid var(--water);">
+              <div class="mini-tag" style="color:var(--water);">1 kg water · Harder to warm</div>
+              <p style="margin:0; font-size:0.9rem;">Much of the energy increases the thermal energy of a material with a large specific heat.</p>
+            </div>
+            <div class="mini-card" style="border-left:4px solid var(--copper);">
+              <div class="mini-tag" style="color:var(--copper);">1 kg copper · Easier to warm</div>
+              <p style="margin:0; font-size:0.9rem;">The same added energy produces a much larger rise in temperature.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge">
+        <strong>Bridge from §11.5:</strong> Heat supplied does not automatically mean the same temperature rise for every material. To connect heat input with temperature change, we need the material's heat capacity and the conditions of heating.
+      </div>
+    </section>
+
+    <!-- 02 · THREE CAPACITIES -->
+    <section id="sec-capacities" class="lesson-sec">
+      <div class="sec-tag">02 · Build the idea in three levels</div>
+      <h2>Capacity of the body, per kilogram, per mole</h2>
+
+      <!-- Show first: Interactive mass-scaling visual -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <strong>Visual check: Double the copper block</strong>
+          <span class="lab-badge">Tap to compare 1 kg vs 2 kg</span>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button id="mass1Btn" class="btn-secondary active" type="button">1 kg Copper (15.7 mol)</button>
+          <button id="mass2Btn" class="btn-secondary" type="button">2 kg Copper (31.5 mol)</button>
+        </div>
+        <canvas id="capCanvas" class="sim-canvas" width="760" height="190" aria-label="Visual comparison of S, s, and C when mass doubles"></canvas>
+        <p id="capCaption" style="font-size:0.88rem; color:var(--muted); margin:10px 0 0;">
+          At <strong>1 kg</strong>: raising temperature by 1 K needs <strong>386.4 J</strong>. Notice how <i>S</i> scales with mass, while <i>s</i> and <i>C</i> stay fixed for copper.
+        </p>
+      </div>
+
+      <p>Start with a small temperature interval and no phase change. Think of how many joules must be supplied to raise the temperature by 1 K.</p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="mini-tag">Whole body</div>
+          <h3>Heat capacity \(S\)</h3>
+          \[S=\frac{\Delta Q}{\Delta T}\]
+          <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;">Depends on how much substance there is.<br />Unit: \(\mathrm{J\,K^{-1}}\) · NCERT (11.4)</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-tag">Per unit mass</div>
+          <h3>Specific heat \(s\)</h3>
+          \[s=\frac{1}{m}\frac{\Delta Q}{\Delta T}\]
+          <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;">Compares materials per kilogram, rather than bodies of different masses.<br />Unit: \(\mathrm{J\,kg^{-1}K^{-1}}\) · (11.5)</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-tag">Per mole</div>
+          <h3>Molar heat \(C\)</h3>
+          \[C=\frac{1}{\mu}\frac{\Delta Q}{\Delta T}\]
+          <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;">Compares the heating requirement for an equal number of moles.<br />Unit: \(\mathrm{J\,mol^{-1}K^{-1}}\) · (11.6)</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.88rem; color:var(--muted);">
+        \(\Delta Q\): heat supplied · \(\Delta T\): temperature change · \(m\): mass in kg · \(\mu\): number of moles
+      </p>
+
+      <div class="board">
+        <div class="board-title">On the board · Connect the definitions</div>
+        \[\begin{aligned}
+        S&=\frac{\Delta Q}{\Delta T}\\[6pt]
+        s&=\frac{S}{m}\\[6pt]
+        C&=\frac{S}{\mu}\\[6pt]
+        C&=Ms
+        \end{aligned}\]
+        <p style="font-size:0.88rem; margin:8px 0 0;">Here \(M=m/\mu\) is molar mass in \(\mathrm{kg\,mol^{-1}}\). The last relation compares the same substance under the same heating conditions.</p>
+      </div>
+
+      <div class="guardrail">
+        <strong>Exam guardrail:</strong> \(s\) and \(C\) can depend on temperature and on the process. For a finite temperature interval, \(Q=ms\Delta T\) is an approximation if \(s\) is nearly constant. During melting or boiling, heat may enter with \(\Delta T=0\); do not divide by zero and call it an ordinary finite heat capacity.
+      </div>
+
+      <details class="predict-inline">
+        <summary>Predict: If you double the mass of the same substance, which capacity doubles?</summary>
+        <div class="predict-ans">
+          <strong>Total heat capacity \(S\) doubles</strong>, assuming the same conditions. Specific heat \(s\) and molar heat \(C\) remain material properties at that temperature and process. Two kilograms need twice the heat of one kilogram for the same temperature rise.
+        </div>
+      </details>
+    </section>
+
+    <!-- 03 · INTERACTIVE HEAT LAB -->
+    <section id="sec-lab" class="lesson-sec">
+      <div class="sec-tag">03 · Interactive experiment</div>
+      <h2>Heat the same mass of three materials</h2>
+      <p>Change heat input and mass. Watch how the same heat produces different temperature rises in copper, aluminium, and water. All start at 20 °C.</p>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <strong>Temperature-rise lab</strong>
+          <span class="lab-badge">Idealised · no losses / phase change</span>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Heat added (&Delta;<i>Q</i>)</span>
+            <span id="heatVal" style="color:var(--accent);">6,000 J</span>
+          </div>
+          <input id="heatSlider" type="range" min="1000" max="12000" step="500" value="6000" aria-label="Heat added in joules" />
+          <div class="bar-meta"><span>1,000 J</span><span>12,000 J</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Mass of each sample (<i>m</i>)</span>
+            <span id="massVal" style="color:var(--accent);">1.0 kg</span>
+          </div>
+          <input id="massSlider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" aria-label="Mass of each sample in kilograms" />
+          <div class="bar-meta"><span>0.5 kg</span><span>2.0 kg</span></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head">
+            <span><strong style="color:var(--copper);">● Copper</strong> <span style="font-size:0.82rem; color:var(--muted);"><i>s</i> = 386.4 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup></span></span>
+            <strong id="cuDelta" style="color:var(--copper);">+15.53 K</strong>
+          </div>
+          <div class="bar-track"><div id="cuBar" class="bar-fill" style="background:var(--copper); width:22.2%;"></div></div>
+          <div class="bar-meta"><span id="cuFinal">Final: 35.53 °C</span><span>Warms most</span></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head">
+            <span><strong style="color:var(--aluminium);">● Aluminium</strong> <span style="font-size:0.82rem; color:var(--muted);"><i>s</i> = 900.0 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup></span></span>
+            <strong id="alDelta" style="color:var(--aluminium);">+6.67 K</strong>
+          </div>
+          <div class="bar-track"><div id="alBar" class="bar-fill" style="background:var(--aluminium); width:9.5%;"></div></div>
+          <div class="bar-meta"><span id="alFinal">Final: 26.67 °C</span><span>Middle</span></div>
+        </div>
+
+        <div class="bar-row" style="margin-bottom:6px;">
+          <div class="bar-head">
+            <span><strong style="color:var(--water);">● Water</strong> <span style="font-size:0.82rem; color:var(--muted);"><i>s</i> = 4186 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup></span></span>
+            <strong id="waDelta" style="color:var(--water);">+1.43 K</strong>
+          </div>
+          <div class="bar-track"><div id="waBar" class="bar-fill" style="background:var(--water); width:2.0%;"></div></div>
+          <div class="bar-meta"><span id="waFinal">Final: 21.43 °C</span><span>Warms least</span></div>
+        </div>
+
+        <p id="labSummary" style="font-size:0.88rem; color:var(--muted); margin:10px 0 0;">
+          With 6,000 J added to each 1.0 kg sample, copper warms far more than water. All three receive the same heat; their temperature responses differ.
+        </p>
+        <p style="font-size:0.8rem; color:var(--muted); margin:6px 0 0;">
+          Bar lengths share one scale (0–70 K). Values are calculated from \(\Delta T=\Delta Q/(ms)\); numerical readouts are the authoritative results. The material values are NCERT room-temperature approximations, not temperature-independent constants.
+        </p>
+      </div>
+
+      <div class="board">
+        <div class="board-title">On the board · Copper sample at initial settings</div>
+        \[\begin{aligned}
+        \Delta T&=\frac{\Delta Q}{ms}\\[6pt]
+        &=\frac{6000\ \mathrm J}{(1\ \mathrm{kg})(386.4\ \mathrm{J\,kg^{-1}K^{-1}})}\\[6pt]
+        &\approx 15.53\ \mathrm K
+        \end{aligned}\]
+      </div>
+
+      <details class="predict-inline">
+        <summary>Predict: To get the same rise, will water or copper need more heat?</summary>
+        <div class="predict-ans">
+          <strong>Water.</strong> For equal masses and equal temperature rise, \(\Delta Q=ms\Delta T\). Because water has the larger \(s\), it needs the larger input. This is one reason water is useful for cooling systems and why coastal temperatures tend to vary less than inland desert temperatures (other factors matter too).
+        </div>
+      </details>
+    </section>
+
+    <!-- 04 · SOLIDS (3R) & WATER -->
+    <section id="sec-solids" class="lesson-sec">
+      <div class="sec-tag">04 · What NCERT finds in solids &amp; water</div>
+      <h2>Why many solids have molar heat near \(3R\)</h2>
+
+      <!-- Show first: Vibrating 3D atom lattice animation -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <strong>Microscopic view: Atom vibrating in 3D</strong>
+          <span class="lab-badge">Live oscillator preview</span>
+        </div>
+        <canvas id="solidCanvas" class="sim-canvas" width="760" height="200" aria-label="Animated atom vibrating along x, y, and z axes with kinetic and potential energy"></canvas>
+        <div class="grid-3" style="margin:10px 0 0;">
+          <div class="mini-card" style="padding:10px;">
+            <strong style="color:var(--accent);">½ <i>k</i><sub>B</sub><i>T</i></strong>
+            <div style="font-size:0.82rem; color:var(--muted);">Mean kinetic energy per 1D harmonic oscillator</div>
+          </div>
+          <div class="mini-card" style="padding:10px;">
+            <strong style="color:var(--copper);">½ <i>k</i><sub>B</sub><i>T</i></strong>
+            <div style="font-size:0.82rem; color:var(--muted);">Mean potential energy per 1D harmonic oscillator</div>
+          </div>
+          <div class="mini-card" style="padding:10px;">
+            <strong style="color:var(--water);">3 Spatial directions</strong>
+            <div style="font-size:0.82rem; color:var(--muted);">Each atom vibrates in 3D &rarr; 3<i>k</i><sub>B</sub><i>T</i></div>
+          </div>
+        </div>
+      </div>
+
+      <p>Earlier you met heat capacity empirically. The next chapter's kinetic theory supplies a microscopic explanation, previewed by NCERT here: atoms in a solid vibrate around equilibrium positions.</p>
+
+      <div class="board">
+        <div class="board-title">Derive it · Each equality gets its own line</div>
+        \[\begin{aligned}
+        \langle E_{\mathrm{1D}}\rangle&=\tfrac12 k_{\mathrm B}T+\tfrac12 k_{\mathrm B}T\\[6pt]
+        &=k_{\mathrm B}T\\[6pt]
+        \langle E_{\mathrm{atom}}\rangle&=3k_{\mathrm B}T\\[6pt]
+        U_{\mathrm{one\,mole}}&=3N_{\mathrm A}k_{\mathrm B}T\\[6pt]
+        &=3RT
+        \end{aligned}\]
+        \[\begin{aligned}
+        \Delta Q&=\Delta U+P\Delta V\\[6pt]
+        &\simeq\Delta U\qquad (\text{tiny solid expansion})\\[6pt]
+        C&\simeq\frac{\Delta U}{\Delta T}\\[6pt]
+        &\simeq\boxed{3R}\\[6pt]
+        &\simeq 24.9\ \mathrm{J\,mol^{-1}K^{-1}}
+        \end{aligned}\]
+        <p style="font-size:0.86rem; margin:8px 0 0;">The classical Dulong–Petit approximation. \(R=N_{\mathrm A}k_{\mathrm B}\); \(P\Delta V\) is negligible compared with \(\Delta U\) for many solids at ordinary conditions.</p>
+      </div>
+
+      <!-- Visual bar chart of Table 11.1 -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <strong>NCERT Table 11.1 · Visualised</strong>
+          <span class="lab-badge">Dashed line = 3<i>R</i> (24.9 J mol<sup>&minus;1</sup> K<sup>&minus;1</sup>)</span>
+        </div>
+        <canvas id="tableCanvas" class="sim-canvas" width="760" height="220" aria-label="Bar chart comparing molar heat capacity C of solids against 3R"></canvas>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Solid</th>
+              <th>\(s\) (\(\mathrm{J\,kg^{-1}K^{-1}}\))</th>
+              <th>\(C\) (\(\mathrm{J\,mol^{-1}K^{-1}}\))</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Aluminium</td><td>900.0</td><td>24.4</td></tr>
+            <tr><td>Copper</td><td>386.4</td><td>24.5</td></tr>
+            <tr><td>Lead</td><td>127.7</td><td>26.5</td></tr>
+            <tr><td>Silver</td><td>236.1</td><td>25.5</td></tr>
+            <tr><td>Tungsten</td><td>134.4</td><td>24.9</td></tr>
+            <tr class="highlight-row"><td><strong>Carbon</strong> (exception)</td><td>506.5</td><td><strong>6.1</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted);">Data: NCERT Table 11.1 (room temperature, atmospheric pressure). Near-\(3R\) agreement is not universal: carbon is a strong exception, and the classical prediction breaks down at low temperatures.</p>
+
+      <details class="predict-inline">
+        <summary>Predict: Lead's mass-specific heat is small. How can its molar heat be near \(3R\)?</summary>
+        <div class="predict-ans">
+          A mole of lead has much more mass than a mole of aluminium. Dividing heat by kilograms and dividing by moles are different comparisons. For many solids, the molar heat is near \(3R\) although their per-kilogram heats vary widely.
+        </div>
+      </details>
+
+      <!-- Water specific heat + interactive Fig 11.5 -->
+      <div class="lab-card" style="margin-top:16px;">
+        <div class="lab-header">
+          <strong>Water's specific heat vs temperature</strong>
+          <span class="lab-badge">Schematic of NCERT Fig. 11.5</span>
+        </div>
+        <svg id="waterSvg" viewBox="0 0 700 210" style="width:100%; height:auto; display:block; background:#f8fafc; border-radius:10px; border:1px solid var(--border);" role="img" aria-label="Schematic graph of water specific heat dipping to a minimum near 40 degrees Celsius">
+          <!-- Grid -->
+          <line x1="70" y1="30" x2="70" y2="170" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="70" y1="170" x2="660" y2="170" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="70" y1="138" x2="660" y2="138" stroke="#cbd5e1" stroke-dasharray="4 4" />
+          <!-- Curve dipping near 40 C (x = 306) -->
+          <path d="M 75 58 Q 180 125 306 138 T 650 70" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+          <!-- Minimum marker -->
+          <circle cx="306" cy="138" r="6" fill="#059669" />
+          <line x1="306" y1="138" x2="306" y2="170" stroke="#059669" stroke-dasharray="4 4" />
+          <text x="306" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Minimum near 40 °C</text>
+          <!-- Labels -->
+          <text x="75" y="190" text-anchor="middle" font-size="12" fill="#475569">0 °C</text>
+          <text x="306" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">40 °C</text>
+          <text x="645" y="190" text-anchor="middle" font-size="12" fill="#475569">100 °C</text>
+          <text x="365" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Temperature (°C)</text>
+          <text x="20" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 20 105)">s (exaggerated)</text>
+        </svg>
+        <div class="grid-2" style="margin:12px 0 0;">
+          <div class="mini-card">
+            <h3>Water has an unusually large specific heat</h3>
+            <p style="font-size:0.9rem; margin:0;">NCERT gives \(s_{\mathrm{water}}\approx 4186\ \mathrm{J\,kg^{-1}K^{-1}}\). One traditional calorie is the energy needed to warm 1 g of water from 14.5 °C to 15.5 °C.</p>
+            \[1\ \mathrm{cal}=4.186\ \mathrm J\]
+          </div>
+          <div class="mini-card">
+            <h3>Even water's \(s\) changes slightly with temperature</h3>
+            <p style="font-size:0.9rem; margin:0;">The graph is shallow, not flat: \(s\) decreases to a minimum near 40 °C and then rises. For precision, we cannot assume one number applies at every temperature. (Vertical variation above is exaggerated to show the trend.)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · GAS PROCESSES (Cp > Cv & MAYER'S RELATION) -->
+    <section id="sec-gas" class="lesson-sec">
+      <div class="sec-tag">05 · The important gas comparison</div>
+      <h2>Same gas, same temperature rise. Why is \(C_p &gt; C_v\)?</h2>
+
+      <!-- Show first: Side-by-side animated piston lab -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <strong>See the energy split</strong>
+          <span class="lab-badge">1 mole · ideal monatomic gas example</span>
+        </div>
+
+        <canvas id="gasCanvas" class="sim-canvas" width="760" height="230" aria-label="Side by side animation of constant volume rigid container and constant pressure moving piston"></canvas>
+
+        <div class="slider-group" style="margin-top:14px;">
+          <div class="slider-label">
+            <span>Same temperature rise in both routes (&Delta;<i>T</i>)</span>
+            <span id="dtVal" style="color:var(--accent);">20 K</span>
+          </div>
+          <input id="dtSlider" type="range" min="5" max="50" step="1" value="20" aria-label="Temperature rise in kelvin" />
+          <div class="bar-meta"><span>5 K</span><span>50 K</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card" style="border-top:4px solid var(--gas-v);">
+            <h3 style="color:var(--gas-v);">Rigid container (<i>C</i><sub>v</sub>)</h3>
+            <div class="bar-row">
+              <div class="bar-head"><span>Heat in</span><strong id="qvNum">249.4 J</strong></div>
+              <div class="bar-track"><div id="qvBar" class="bar-fill" style="background:var(--gas-v); width:60%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-head"><span>Stored (&Delta;<i>U</i>)</span><strong id="uvNum">249.4 J</strong></div>
+              <div class="bar-track"><div id="uvBar" class="bar-fill" style="background:#0284c7; width:60%;"></div></div>
+            </div>
+            <div class="bar-row" style="margin-bottom:0;">
+              <div class="bar-head"><span>Work out (<i>W</i>)</span><strong>0.0 J</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="background:var(--copper); width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="mini-card" style="border-top:4px solid var(--gas-p);">
+            <h3 style="color:var(--gas-p);">Moving piston (<i>C</i><sub>p</sub>)</h3>
+            <div class="bar-row">
+              <div class="bar-head"><span>Heat in</span><strong id="qpNum">415.7 J</strong></div>
+              <div class="bar-track"><div id="qpBar" class="bar-fill" style="background:var(--gas-p); width:100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-head"><span>Stored (&Delta;<i>U</i>)</span><strong id="upNum">249.4 J</strong></div>
+              <div class="bar-track"><div id="upBar" class="bar-fill" style="background:#0284c7; width:60%;"></div></div>
+            </div>
+            <div class="bar-row" style="margin-bottom:0;">
+              <div class="bar-head"><span>Work out (<i>W</i>)</span><strong id="wpNum">166.3 J</strong></div>
+              <div class="bar-track"><div id="wpBar" class="bar-fill" style="background:var(--copper); width:40%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <p id="gasSummary" style="font-size:0.88rem; color:var(--muted); margin:10px 0 0;">
+          To raise the temperature by 20 K, each route stores about 249.4 J. The moving-piston route needs about 166.3 J extra to perform expansion work.
+        </p>
+        <p style="font-size:0.8rem; color:var(--muted); margin:6px 0 0;">
+          Here we take the monatomic-model values \(C_v=\tfrac32R\), \(C_p=\tfrac52R\), \(R=8.314\ \mathrm{J\,mol^{-1}K^{-1}}\). All bars share one scale at a given slider setting: Heat in equals energy stored plus work done by the gas.
+        </p>
+      </div>
+
+      <p>Imagine heating one mole of ideal gas by the same temperature difference in two ways. Under fixed volume the gas cannot push a boundary. Under fixed pressure it expands, doing work while warming. This is the reason for two distinct molar heat capacities.</p>
+
+      <div class="grid-2">
+        <div class="mini-card" style="border-left:4px solid var(--gas-v);">
+          <div class="mini-tag" style="color:var(--gas-v);">Process A · Rigid container</div>
+          <h3>Constant volume \(C_v\)</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Heat supplied: \(\Delta Q_v=\mu C_v\Delta T\)<br />
+            Work by gas: \(W_v=0\)<br />
+            Internal energy: \(\Delta U=\mu C_v\Delta T\)
+          </p>
+        </div>
+        <div class="mini-card" style="border-left:4px solid var(--gas-p);">
+          <div class="mini-tag" style="color:var(--gas-p);">Process B · Weighted piston</div>
+          <h3>Constant pressure \(C_p\)</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Heat supplied: \(\Delta Q_p=\mu C_p\Delta T\)<br />
+            Work by gas: \(W_p=P\Delta V\)<br />
+            Internal energy: same \(\Delta U\) for the same \(\Delta T\) (ideal gas)
+          </p>
+        </div>
+      </div>
+
+      <div class="guardrail">
+        <strong>Do not confuse:</strong> \(C_p\) and \(C_v\) are defined per mole, not per kilogram. Both are for a gas and refer to different processes. In the piston experiment, constant pressure does not mean constant volume.
+      </div>
+
+      <details class="predict-inline">
+        <summary>Predict: Which heating route consumes more heat for the same \(\Delta T\)?</summary>
+        <div class="predict-ans">
+          <strong>Constant pressure.</strong> Both routes cause the same internal-energy change in an ideal gas. The constant-pressure route additionally needs energy for the work done by the expanding gas. Therefore \(C_p &gt; C_v\).
+        </div>
+      </details>
+
+      <div class="board">
+        <div class="board-title">Derive Mayer's relation · For 1 mole of ideal gas</div>
+        <p style="font-size:0.88rem; margin-bottom:6px;">We assume only pressure–volume work, and use quasi-static constant-pressure heating. Start from the first law in NCERT's sign convention.</p>
+        \[\begin{aligned}
+        \Delta Q&=\Delta U+P\Delta V\\[6pt]
+        C_v&=\frac{\Delta U}{\Delta T}\\[6pt]
+        \Delta Q_p&=\Delta U+P\Delta V\\[6pt]
+        C_p&=\frac{\Delta U}{\Delta T}+P\frac{\Delta V}{\Delta T}\\[6pt]
+        PV&=RT\\[6pt]
+        P\Delta V&=R\Delta T\qquad(P\text{ constant})\\[6pt]
+        C_p&=C_v+R\\[6pt]
+        \boxed{C_p-C_v}&=\boxed{R}
+        \end{aligned}\]
+        <p style="font-size:0.86rem; margin:8px 0 0;">NCERT Eqs. (11.8)–(11.11). The step \(C_v=\Delta U/\Delta T\) uses the ideal-gas property that \(U\) depends only on \(T\). For \(\mu\) moles the heat and work both scale with \(\mu\); the molar difference is still \(R\).</p>
+      </div>
+
+      <details class="predict-inline">
+        <summary>Predict: Does \(C_p-C_v=R\) mean a gas always absorbs heat during expansion?</summary>
+        <div class="predict-ans">
+          <strong>No.</strong> It compares two special heating paths with the same temperature rise. A gas can expand adiabatically with zero heat input and cool, or expand isothermally while absorbing heat. The actual heat depends on the path.
+        </div>
+      </details>
+
+      <div class="bridge">
+        <strong>What comes next:</strong> §11.7 treats state variables and the equation of state. Later gas processes use the heat-capacity ratio \(\gamma=C_p/C_v\) in adiabatic relations. Today's \(C_p\)–\(C_v\) distinction makes those formulas understandable instead of memorised.
+      </div>
+    </section>
+
+    <!-- 06 · ONE SHORT NUMERICAL -->
+    <section id="sec-numerical" class="lesson-sec">
+      <div class="sec-tag">06 · One short numerical</div>
+      <h2>How much heat warms water by 10 K?</h2>
+      <div class="card">
+        <p><strong>Given:</strong> \(m=0.20\ \mathrm{kg}\), \(s=4186\ \mathrm{J\,kg^{-1}K^{-1}}\), \(\Delta T=10\ \mathrm K\).<br />
+        <strong>To find:</strong> heat supplied, assuming \(s\) remains approximately constant and no phase change occurs.</p>
+
+        <div class="board" style="margin-bottom:10px;">
+          <div class="board-title">Working</div>
+          \[\begin{aligned}
+          \Delta Q&=ms\Delta T\\[6pt]
+          &=(0.20)(4186)(10)\ \mathrm J\\[6pt]
+          &=8372\ \mathrm J\\[6pt]
+          &=8.372\ \mathrm{kJ}
+          \end{aligned}\]
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted); margin:0;"><strong>Sense check:</strong> Doubling the water mass would double the required heat for the same rise; doubling the rise would also double the heat in this approximation.</p>
+      </div>
+    </section>
+
+    <!-- 07 · NCERT EXEMPLAR -->
+    <section id="sec-exemplar" class="lesson-sec">
+      <div class="sec-tag">07 · NCERT Exemplar · With full working</div>
+      <h2>Questions tied to this section</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">The Exemplar PDF associated with this chapter is titled Chapter 12: Thermodynamics even though the current textbook lesson is Chapter 11. Exemplar 12.6 is the direct specific-heat problem. Two neighbouring questions are useful bridges and are labelled accordingly.</p>
+
+      <!-- Exemplar 12.6 -->
+      <article class="exemplar-card">
+        <span class="ex-meta">Exemplar 12.6 · MCQ I · Direct application</span>
+        <h3>Three copper blocks of different masses come to thermal equilibrium. Find the final temperature.</h3>
+
+        <!-- Visual schematic of 3 blocks -->
+        <svg viewBox="0 0 680 110" style="width:100%; height:auto; display:block; margin:10px 0; background:#f8fafc; border-radius:10px; border:1px solid var(--border);" role="img" aria-label="Three copper blocks of masses M1, M2, M3 at temperatures T1, T2, T3 reaching equilibrium T">
+          <rect x="24" y="34" width="70" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <text x="59" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">M₁ (1 kg)</text>
+          <text x="59" y="74" text-anchor="middle" font-size="12" fill="#b45309">90 °C</text>
+
+          <rect x="114" y="24" width="90" height="60" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+          <text x="159" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">M₂ (2 kg)</text>
+          <text x="159" y="70" text-anchor="middle" font-size="12" fill="#b45309">60 °C</text>
+
+          <rect x="224" y="14" width="110" height="70" rx="8" fill="#fcd34d" stroke="#d97706" stroke-width="2" />
+          <text x="279" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">M₃ (3 kg)</text>
+          <text x="279" y="66" text-anchor="middle" font-size="12" fill="#b45309">30 °C</text>
+
+          <text x="385" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">&rarr;</text>
+
+          <rect x="435" y="20" width="220" height="64" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+          <text x="545" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Equilibrium T = 50 °C</text>
+          <text x="545" y="68" text-anchor="middle" font-size="12" fill="#047857">Mass-weighted mean (not 60 °C)</text>
+        </svg>
+
+        <div class="ex-sub">Given</div>
+        <p>Copper masses \(M_1,M_2,M_3\); initial temperatures \(T_1 &gt; T_2 &gt; T_3\). Their common specific heat is \(s\). No heat is lost to the surroundings.</p>
+
+        <div class="ex-sub">To find</div>
+        <p>Common equilibrium temperature \(T\) and the correct MCQ choice.</p>
+
+        <div class="ex-sub">Idea</div>
+        <p>Heat lost by hotter blocks equals heat gained by cooler blocks. Each block contributes a signed heat change \(Q_i=M_i s(T-T_i)\). The sum is zero for an insulated group.</p>
+
+        <div class="board">
+          <div class="board-title">Steps</div>
+          \[\begin{aligned}
+          \sum_i Q_i&=0\\[6pt]
+          M_1s(T-T_1)+M_2s(T-T_2)+M_3s(T-T_3)&=0\\[6pt]
+          M_1(T-T_1)+M_2(T-T_2)+M_3(T-T_3)&=0\\[6pt]
+          T(M_1+M_2+M_3)&=M_1T_1+M_2T_2+M_3T_3\\[6pt]
+          \boxed{T}&=\boxed{\frac{M_1T_1+M_2T_2+M_3T_3}{M_1+M_2+M_3}}
+          \end{aligned}\]
+          <p style="font-size:0.86rem; margin:6px 0 0;">Notice the copper specific heat cancels because the material is the same in all three blocks. If the blocks were made of different materials, the heat-capacity weights \(M_i s_i\) would matter.</p>
+        </div>
+
+        <div class="board" style="background:#f8fafc; border-color:var(--border); border-left-color:var(--accent);">
+          <div class="board-title" style="color:var(--accent);">Optional numerical check · 1 kg, 2 kg, 3 kg at 90 °C, 60 °C, 30 °C</div>
+          \[\begin{aligned}
+          T&=\frac{(1)(90)+(2)(60)+(3)(30)}{1+2+3}\ ^\circ\mathrm C\\[6pt]
+          &=\frac{300}{6}\ ^\circ\mathrm C\\[6pt]
+          &=50\ ^\circ\mathrm C
+          \end{aligned}\]
+        </div>
+
+        <div class="ex-sub">Answer</div>
+        <p style="margin-bottom:0;"><strong>Option (b):</strong> the mass-weighted mean temperature. An ordinary average works only if the three masses are equal. The equilibrium temperature is between the lowest and highest initial temperatures.</p>
+      </article>
+
+      <!-- Exemplar 12.12 -->
+      <article class="exemplar-card">
+        <span class="ex-meta">Exemplar 12.12 · VSA · Conceptual bridge</span>
+        <h3>Can a system absorb heat while its temperature remains constant?</h3>
+
+        <div class="ex-sub">Given</div>
+        <p>Heat is transferred into a system, yet the measured temperature does not rise.</p>
+
+        <div class="ex-sub">To find</div>
+        <p>Whether such a process can occur.</p>
+
+        <div class="ex-sub">Idea</div>
+        <p>Heat can change phase or do expansion work without increasing temperature. Heat capacity formulas based on a temperature rise must be interpreted with care.</p>
+
+        <div class="board">
+          <div class="board-title">Steps · Isothermal expansion of an ideal gas</div>
+          \[\begin{aligned}
+          \Delta T&=0\\[6pt]
+          \Delta U&=0\\[6pt]
+          \Delta Q&=\Delta U+\Delta W\\[6pt]
+          &=\Delta W
+          \end{aligned}\]
+          <p style="font-size:0.86rem; margin:6px 0 0;">During melting or boiling at constant pressure, incoming heat changes the phase while temperature remains approximately constant.</p>
+        </div>
+
+        <div class="ex-sub">Answer</div>
+        <p style="margin-bottom:0;"><strong>Yes.</strong> A phase change, or isothermal expansion of an ideal gas, provides a counterexample to "heat added always raises temperature." The quotient \(\Delta Q/\Delta T\) is not a finite ordinary heat capacity for such a zero-temperature-change interval.</p>
+      </article>
+
+      <!-- Exemplar 12.23(c) -->
+      <article class="exemplar-card">
+        <span class="ex-meta">Exemplar 12.23(c) · Optional challenge · First law + ideal-gas heat</span>
+        <h3>For one mole with \(PV^{1/2}=\mathrm{constant}\), \(V_2=2V_1\), and \(U=\tfrac32RT\), find heat supplied.</h3>
+
+        <!-- Visual P-V curve -->
+        <svg viewBox="0 0 680 175" style="width:100%; height:auto; display:block; margin:10px 0; background:#f8fafc; border-radius:10px; border:1px solid var(--border);" role="img" aria-label="P-V graph showing curve P V to the half equals constant from V1 to 2V1 with shaded work area">
+          <line x1="70" y1="20" x2="70" y2="140" stroke="#64748b" stroke-width="1.5" />
+          <line x1="70" y1="140" x2="620" y2="140" stroke="#64748b" stroke-width="1.5" />
+          <!-- Shaded area under curve from V1 (x=180) to 2V1 (x=420) -->
+          <path d="M 180 140 L 180 48 Q 290 66 420 75 L 420 140 Z" fill="#dbeafe" />
+          <path d="M 180 48 Q 290 66 420 75" fill="none" stroke="#2563eb" stroke-width="3.5" />
+          <circle cx="180" cy="48" r="5" fill="#1d4ed8" />
+          <circle cx="420" cy="75" r="5" fill="#1d4ed8" />
+          <line x1="180" y1="48" x2="180" y2="140" stroke="#94a3b8" stroke-dasharray="4 4" />
+          <line x1="420" y1="75" x2="420" y2="140" stroke="#94a3b8" stroke-dasharray="4 4" />
+          <text x="180" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">V₁</text>
+          <text x="420" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">2V₁</text>
+          <text x="300" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Work W = area under curve</text>
+          <text x="305" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">PV¹ᐟ² = constant</text>
+          <text x="48" y="32" font-size="13" font-weight="700" fill="#334155">P</text>
+          <text x="608" y="158" font-size="13" font-weight="700" fill="#334155">V</text>
+        </svg>
+
+        <div class="ex-sub">Given</div>
+        <p>One mole of ideal gas; path \(PV^{1/2}=\text{constant}\); \(V_2=2V_1\); \(U=\tfrac32RT\). The original problem contains earlier work and temperature-ratio parts.</p>
+
+        <div class="ex-sub">To find</div>
+        <p>The heat \(Q\) absorbed between states 1 and 2.</p>
+
+        <div class="ex-sub">Idea</div>
+        <p>For this specified \(P\)–\(V\) path, compute boundary work from the area under the curve. Use the given internal-energy formula (which corresponds to \(C_v=\tfrac32R\)); then apply the first law.</p>
+
+        <div class="board">
+          <div class="board-title">Steps</div>
+          \[\begin{aligned}
+          P(V)&=P_1\sqrt{\frac{V_1}{V}}\\[6pt]
+          W&=\int_{V_1}^{2V_1}P(V)\,dV\\[6pt]
+          &=2P_1\sqrt{V_1}\,(\sqrt{2V_1}-\sqrt{V_1})\\[6pt]
+          &=2P_1V_1(\sqrt2-1)
+          \end{aligned}\]
+          \[\begin{aligned}
+          P_2&=\frac{P_1}{\sqrt2}\\[6pt]
+          RT_2&=P_2V_2\\[6pt]
+          &=\sqrt2\,P_1V_1\\[6pt]
+          R(T_2-T_1)&=P_1V_1(\sqrt2-1)\\[6pt]
+          \Delta U&=\frac32R(T_2-T_1)\\[6pt]
+          &=\frac32P_1V_1(\sqrt2-1)
+          \end{aligned}\]
+          \[\begin{aligned}
+          Q&=\Delta U+W\\[6pt]
+          &=\frac32P_1V_1(\sqrt2-1)+2P_1V_1(\sqrt2-1)\\[6pt]
+          &=\boxed{\frac72P_1V_1(\sqrt2-1)}
+          \end{aligned}\]
+        </div>
+
+        <div class="ex-sub">Answer</div>
+        <p style="margin-bottom:0;">\(\boxed{Q=\tfrac72P_1V_1(\sqrt2-1) &gt; 0}\). Heat is absorbed. Extension: this requires integration along a non-constant-pressure path, which is developed further in later gas-process sections; it is not needed to establish \(C_p-C_v=R\).</p>
+      </article>
+
+      <p style="font-size:0.86rem; color:var(--muted);">Engine, refrigerator and Carnot-cycle problems in the same Exemplar chapter are reserved for the later sections where those processes are taught.</p>
+    </section>
+
+    <!-- 08 · RECALL -->
+    <section id="sec-recall" class="lesson-sec">
+      <div class="sec-tag">08 · Close your notes · Tap to recall</div>
+      <h2>Can you retrieve the idea without looking?</h2>
+
+      <div class="recall-list">
+        <details class="recall-card">
+          <summary>1. Which changes on doubling the amount: \(S\), \(s\), or \(C\)?</summary>
+          <div class="recall-ans">The whole-body heat capacity \(S\) doubles; the material's specific and molar heat capacities stay the same at the same temperature and process.</div>
+        </details>
+
+        <details class="recall-card">
+          <summary>2. Give the SI units of \(s\) and \(C\).</summary>
+          <div class="recall-ans">\(s:\ \mathrm{J\,kg^{-1}K^{-1}}\). \(C:\ \mathrm{J\,mol^{-1}K^{-1}}\).</div>
+        </details>
+
+        <details class="recall-card">
+          <summary>3. Why does one mole of a typical room-temperature solid often have \(C\approx 3R\)?</summary>
+          <div class="recall-ans">Three-dimensional harmonic vibrations carry approximately \(3k_{\mathrm B}T\) per atom, or \(3RT\) per mole. Solid expansion work is small, so \(C\approx 3R\) classically; there are exceptions, especially at low temperature.</div>
+        </details>
+
+        <details class="recall-card">
+          <summary>4. Why is the ideal-gas molar \(C_p\) larger than \(C_v\)?</summary>
+          <div class="recall-ans">At constant pressure, heating also makes the gas expand and do work. At fixed volume there is no boundary work. For an ideal gas, \(C_p-C_v=R\).</div>
+        </details>
+
+        <details class="recall-card">
+          <summary>5. Three equal-mass copper blocks start at 30, 60 and 90 °C. Their final temperature?</summary>
+          <div class="recall-ans">\(T=(30+60+90)/3=60\ ^\circ\mathrm C\), neglecting heat loss and temperature-dependence of \(s\). Equal mass makes the weighted mean an ordinary mean.</div>
+        </details>
+
+        <details class="recall-card">
+          <summary>6. Is \(Q=ms\Delta T\) safe across a phase transition?</summary>
+          <div class="recall-ans">No. Latent heat may enter while temperature stays constant. The simple relation assumes a single phase and approximately constant \(s\) over the interval.</div>
+        </details>
+      </div>
+
+      <div class="takeaway">
+        <strong>One-line takeaway:</strong> Specific heat tells how strongly temperature responds to supplied heat; for a gas, the path matters because some energy can leave as work.
+      </div>
+    </section>
+
+    <footer class="source-note">
+      <strong>Source &amp; syllabus note:</strong> Aligned to NCERT Class XI Physics, Chapter 11, §11.6, equations (11.4)–(11.11), Table 11.1 and Fig. 11.5. Exemplar IDs follow the chapter's older numbering (Chapter 12). Values and illustrations are pedagogical approximations with the conditions stated.
+      <ul style="margin:6px 0 0; padding-left:18px;">
+        <li>NCERT Thermodynamics chapter PDF (textbook mirror)</li>
+        <li>NCERT Physics Exemplar: Thermodynamics (official PDF)</li>
+      </ul>
+    </footer>
+  </main>
+
+  <script>
+    /* ================= 1. HOOK EXPERIMENT (PREDICT -> WATCH -> WHY) ================= */
+    (function () {
+      const canvas = document.getElementById('hookCanvas');
+      const ctx = canvas.getContext('2d');
+      const choices = document.querySelectorAll('.choice-btn');
+      const runBtn = document.getElementById('hookRunBtn');
+      const resetBtn = document.getElementById('hookResetBtn');
+      const whyBox = document.getElementById('hookWhy');
+      const verdictEl = document.getElementById('hookVerdict');
+      const pillPredict = document.getElementById('pill-predict');
+      const pillWatch = document.getElementById('pill-watch');
+      const pillWhy = document.getElementById('pill-why');
+
+      let picked = null;
+      let progress = 0; // 0 to 1
+      let running = false;
+      let rafId = null;
+
+      function drawHook(p) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const qNow = Math.round(6000 * p);
+        const tWater = 20 + 1.43 * p;
+        const tCopper = 20 + 15.53 * p;
+
+        // Top heat meter
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Heat supplied to each: ' + qNow.toLocaleString() + ' J / 6,000 J', w / 2, 28);
+
+        // Draw two stations: Water (left) and Copper (right)
+        const stations = [
+          { x: 195, label: '1 kg Water', color: '#059669', bg: '#d1fae5', temp: tWater, rise: 1.43 * p },
+          { x: 565, label: '1 kg Copper', color: '#d97706', bg: '#fef3c7', temp: tCopper, rise: 15.53 * p }
+        ];
+
+        stations.forEach((st) => {
+          // Container / Block
+          ctx.fillStyle = st.bg;
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(st.x - 95, 65, 130, 110, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          // Jiggling thermal particles inside
+          const jitter = 1.5 + (st.rise * 0.45);
+          ctx.fillStyle = st.color;
+          for (let i = 0; i < 12; i++) {
+            const col = i % 4, row = Math.floor(i / 4);
+            const bx = st.x - 70 + col * 27 + Math.sin(performance.now() * 0.012 + i * 2) * jitter;
+            const by = 92 + row * 28 + Math.cos(performance.now() * 0.015 + i * 3) * jitter;
+            ctx.beginPath();
+            ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Label
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 15px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.label, st.x - 30, 55);
+
+          // Burner flame when running or p > 0
+          if (running || p > 0) {
+            const flameH = running ? 18 + Math.sin(performance.now() * 0.03) * 4 : 10;
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.moveTo(st.x - 45, 200);
+            ctx.quadraticCurveTo(st.x - 30, 200 - flameH * 1.4, st.x - 15, 200);
+            ctx.fill();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(st.x - 38, 200);
+            ctx.quadraticCurveTo(st.x - 30, 200 - flameH * 0.9, st.x - 22, 200);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(st.x - 65, 200, 70, 10);
+
+          // Thermometer next to block
+          const tx = st.x + 65;
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.roundRect(tx - 8, 65, 16, 110, 8);
+          ctx.fill();
+          // Mercury level (20 C -> 36 C mapped to 20px -> 100px)
+          const fillH = Math.min(102, 24 + ((st.temp - 20) / 16) * 76);
+          ctx.fillStyle = st.color;
+          ctx.beginPath();
+          ctx.roundRect(tx - 6, 175 - fillH, 12, fillH, 6);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(tx, 180, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Temperature readout
+          ctx.fillStyle = st.color;
+          ctx.font = 'bold 17px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.temp.toFixed(2) + ' °C', tx, 224);
+          ctx.fillStyle = '#475569';
+          ctx.font = '13px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText('(+' + st.rise.toFixed(2) + ' K)', tx, 244);
+        });
+      }
+
+      choices.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (running) return;
+          picked = btn.dataset.choice;
+          choices.forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+          btn.classList.add('selected');
+          runBtn.disabled = false;
+          runBtn.textContent = 'Watch: Supply 6,000 J';
+          pillPredict.classList.add('done');
+          pillWatch.classList.add('active');
+        });
+      });
+
+      function step() {
+        progress = Math.min(1, progress + 0.012);
+        drawHook(progress);
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          running = false;
+          pillWatch.classList.remove('active');
+          pillWatch.classList.add('done');
+          pillWhy.classList.add('active');
+          choices.forEach((b) => {
+            if (b.dataset.choice === 'copper') b.classList.add('correct');
+            else if (b.dataset.choice === picked) b.classList.add('wrong');
+          });
+          verdictEl.textContent = picked === 'copper'
+            ? 'Spot on! Copper warms more than 10 times as much as water.'
+            : 'Surprising result! Copper actually warms more than 10 times as much as water.';
+          whyBox.classList.add('show');
+          runBtn.textContent = 'Replay experiment';
+        }
+      }
+
+      runBtn.addEventListener('click', () => {
+        if (!picked) return;
+        cancelAnimationFrame(rafId);
+        progress = 0;
+        running = true;
+        whyBox.classList.remove('show');
+        step();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        cancelAnimationFrame(rafId);
+        running = false;
+        progress = 0;
+        picked = null;
+        choices.forEach((b) => b.classList.remove('selected', 'correct', 'wrong'));
+        whyBox.classList.remove('show');
+        runBtn.disabled = true;
+        runBtn.textContent = 'Pick a prediction first';
+        pillPredict.className = 'phase-pill active';
+        pillWatch.className = 'phase-pill';
+        pillWhy.className = 'phase-pill';
+        drawHook(0);
+      });
+
+      drawHook(0);
+    })();
+
+    /* ================= 2. THREE CAPACITIES VISUAL ================= */
+    (function () {
+      const canvas = document.getElementById('capCanvas');
+      const ctx = canvas.getContext('2d');
+      const btn1 = document.getElementById('mass1Btn');
+      const btn2 = document.getElementById('mass2Btn');
+      const capCaption = document.getElementById('capCaption');
+
+      function drawCap(kg) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw copper block(s)
+        ctx.fillStyle = '#fef3c7';
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(30, 48, 95, 95, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#92400e';
+        ctx.font = 'bold 15px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('1 kg Cu', 77, 101);
+
+        if (kg === 2) {
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath();
+          ctx.roundRect(135, 48, 95, 95, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#92400e';
+          ctx.fillText('1 kg Cu', 182, 101);
+        }
+
+        // Metric bars on right
+        const metrics = [
+          { label: 'Heat capacity S', val: (386.4 * kg).toFixed(1) + ' J K⁻¹', frac: kg / 2, color: '#e11d48', note: kg === 2 ? 'DOUBLED' : 'Base' },
+          { label: 'Specific heat s', val: '386.
+4 J kg⁻¹ K⁻¹', frac: 0.5, color: '#0284c7', note: 'UNCHANGED' },
+          { label: 'Molar heat C', val: '24.5 J mol⁻¹ K⁻¹', frac: 0.5, color: '#059669', note: 'UNCHANGED' }
+        ];
+
+        metrics.forEach((m, idx) => {
+          const y = 32 + idx * 54;
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 14px -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(m.label + ' = ' + m.val, 265, y);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.roundRect(265, y + 8, 360, 18, 9);
+          ctx.fill();
+
+          ctx.fillStyle = m.color;
+          ctx.beginPath();
+          ctx.roundRect(265, y + 8, 360 * m.frac, 18, 9);
+          ctx.fill();
+
+          ctx.fillStyle = m.color;
+          ctx.font = 'bold 12px -apple-system, sans-serif';
+          ctx.fillText(m.note, 638, y + 22);
+        });
+      }
+
+      btn1.addEventListener('click', () => {
+        btn1.classList.add('active'); btn2.classList.remove('active');
+        drawCap(1);
+        capCaption.innerHTML = 'At <strong>1 kg</strong>: raising temperature by 1 K needs <strong>386.4 J</strong>. Notice how <i>S</i> scales with mass, while <i>s</i> and <i>C</i> stay fixed for copper.';
+      });
+      btn2.addEventListener('click', () => {
+        btn2.classList.add('active'); btn1.classList.remove('active');
+        drawCap(2);
+        capCaption.innerHTML = 'At <strong>2 kg</strong>: raising temperature by 1 K needs <strong>772.8 J</strong>. Total heat capacity <i>S</i> doubles, while <i>s</i> and <i>C</i> remain unchanged.';
+      });
+      drawCap(1);
+    })();
+
+    /* ================= 3. INTERACTIVE HEAT LAB ================= */
+    (function () {
+      const heatSlider = document.getElementById('heatSlider');
+      const massSlider = document.getElementById('massSlider');
+      const heatVal = document.getElementById('heatVal');
+      const massVal = document.getElementById('massVal');
+      const cuDelta = document.getElementById('cuDelta');
+      const alDelta = document.getElementById('alDelta');
+      const waDelta = document.getElementById('waDelta');
+      const cuFinal = document.getElementById('cuFinal');
+      const alFinal = document.getElementById('alFinal');
+      const waFinal = document.getElementById('waFinal');
+      const cuBar = document.getElementById('cuBar');
+      const alBar = document.getElementById('alBar');
+      const waBar = document.getElementById('waBar');
+      const labSummary = document.getElementById('labSummary');
+
+      function updateLab() {
+        const Q = parseFloat(heatSlider.value);
+        const m = parseFloat(massSlider.value);
+        heatVal.textContent = Q.toLocaleString() + ' J';
+        massVal.textContent = m.toFixed(1) + ' kg';
+
+        const dCu = Q / (m * 386.4);
+        const dAl = Q / (m * 900.0);
+        const dWa = Q / (m * 4186.0);
+
+        cuDelta.textContent = '+' + dCu.toFixed(2) + ' K';
+        alDelta.textContent = '+' + dAl.toFixed(2) + ' K';
+        waDelta.textContent = '+' + dWa.toFixed(2) + ' K';
+
+        cuFinal.textContent = 'Final: ' + (20 + dCu).toFixed(2) + ' °C';
+        alFinal.textContent = 'Final: ' + (20 + dAl).toFixed(2) + ' °C';
+        waFinal.textContent = 'Final: ' + (20 + dWa).toFixed(2) + ' °C';
+
+        const maxScale = 70;
+        cuBar.style.width = Math.min(100, (dCu / maxScale) * 100) + '%';
+        alBar.style.width = Math.min(100, (dAl / maxScale) * 100) + '%';
+        waBar.style.width = Math.min(100, (dWa / maxScale) * 100) + '%';
+
+        labSummary.textContent =
+          'With ' + Q.toLocaleString() + ' J added to each ' + m.toFixed(1) +
+          ' kg sample, copper warms by ' + dCu.toFixed(2) + ' K while water warms by only ' +
+          dWa.toFixed(2) + ' K.';
+      }
+
+      heatSlider.addEventListener('input', updateLab);
+      massSlider.addEventListener('input', updateLab);
+      updateLab();
+    })();
+
+    /* ================= 4A. SOLID 3D VIBRATING ATOM ================= */
+    (function () {
+      const canvas = document.getElementById('solidCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function drawSolid(t) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = 210, cy = 105;
+        const dx = Math.sin(t * 0.005) * 26;
+        const dy = Math.cos(t * 0.0063) * 18;
+
+        // Axes
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 80, cy); ctx.lineTo(cx + 80, cy);
+        ctx.moveTo(cx, cy - 65); ctx.lineTo(cx, cy + 65);
+        ctx.moveTo(cx - 50, cy + 45); ctx.lineTo(cx + 50, cy - 45);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 13px -apple-system, sans-serif';
+        ctx.fillText('x', cx + 86, cy + 4);
+        ctx.fillText('y', cx + 6, cy - 68);
+        ctx.fillText('z', cx + 54, cy - 48);
+
+        // Spring to equilibrium
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + dx, cy + dy);
+        ctx.stroke();
+
+        // Atom
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.arc(cx + dx, cy + dy, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Atom', cx + dx, cy + dy + 4);
+
+        // Energy split bars on right
+        const keFrac = Math.pow(Math.cos(t * 0.005), 2);
+        const peFrac = 1 - keFrac;
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 15px -apple-system, sans-serif';
+        ctx.fillText('Energy swaps between KE and PE', 380, 42);
+
+        const bars = [
+          { prefix: 'Kinetic energy (avg ½ k', suffix: 'T per axis)', f: keFrac, color: '#0284c7', y: 72 },
+          { prefix: 'Potential energy (avg ½ k', suffix: 'T per axis)', f: peFrac, color: '#d97706', y: 128 }
+        ];
+        bars.forEach((b) => {
+          ctx.fillStyle = '#334155';
+          ctx.font = '13px -apple-system, sans-serif';
+          ctx.fillText(b.prefix, 380, b.y);
+          const w1 = ctx.measureText(b.prefix).width;
+          ctx.font = '9px -apple-system, sans-serif';
+          ctx.fillText('B', 380 + w1, b.y + 3);
+          const w2 = ctx.measureText('B').width;
+          ctx.font = '13px -apple-system, sans-serif';
+          ctx.fillText(b.suffix, 380 + w1 + w2, b.y);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.roundRect(380, b.y + 8, 330, 18, 9);
+          ctx.fill();
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.roundRect(380, b.y + 8, Math.max(8, 330 * b.f), 18, 9);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(drawSolid);
+      }
+      requestAnimationFrame(drawSolid);
+    })();
+
+    /* ================= 4B. TABLE 11.1 BAR CHART ================= */
+    (function () {
+      const canvas = document.getElementById('tableCanvas');
+      const ctx = canvas.getContext('2d');
+      const data = [
+        { name: 'Al', c: 24.4, color: '#2563eb' },
+        { name: 'Cu', c: 24.5, color: '#d97706' },
+        { name: 'Pb', c: 26.5, color: '#64748b' },
+        { name: 'Ag', c: 25.5, color: '#0284c7' },
+        { name: 'W',  c: 24.9, color: '#059669' },
+        { name: 'C',  c: 6.1,  color: '#e11d48' }
+      ];
+
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const baseLine = 180;
+      const maxVal = 30;
+      const chartH = 140;
+
+      // 3R dashed line at 24.94
+      const y3R = baseLine - (24.94 / maxVal) * chartH;
+      ctx.strokeStyle = '#0f172a';
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(40, y3R);
+      ctx.lineTo(w - 30, y3R);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 13px -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('3R ≈ 24.9 J mol⁻¹ K⁻¹', w - 34, y3R - 8);
+
+      data.forEach((d, i) => {
+        const x = 68 + i * 112;
+        const bh = (d.c / maxVal) * chartH;
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.roundRect(x, baseLine - bh, 64, bh, [8, 8, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 14px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(d.name, x + 32, baseLine + 22);
+        ctx.fillStyle = d.color;
+        ctx.font = 'bold 13px -apple-system, sans-serif';
+        ctx.fillText(d.c.toFixed(1), x + 32, baseLine - bh - 6);
+      });
+    })();
+
+    /* ================= 5. GAS PROCESSES (Cv vs Cp) ================= */
+    (function () {
+      const canvas = document.getElementById('gasCanvas');
+      const ctx = canvas.getContext('2d');
+      const dtSlider = document.getElementById('dtSlider');
+      const dtVal = document.getElementById('dtVal');
+      const qvNum = document.getElementById('qvNum');
+      const uvNum = document.getElementById('uvNum');
+      const qpNum = document.getElementById('qpNum');
+      const upNum = document.getElementById('upNum');
+      const wpNum = document.getElementById('wpNum');
+      const gasSummary = document.getElementById('gasSummary');
+
+      const R = 8.314;
+      let dT = 20;
+
+      // Particles for left & right cylinders
+      const particles = Array.from({ length: 14 }, () => ({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.015,
+        vy: (Math.random() - 0.5) * 0.015
+      }));
+
+      function updateGasNumbers() {
+        dT = parseInt(dtSlider.value, 10);
+        dtVal.textContent = dT + ' K';
+        const dU = 1.5 * R * dT;
+        const W = R * dT;
+        const Qp = dU + W;
+
+        qvNum.textContent = dU.toFixed(1) + ' J';
+        uvNum.textContent = dU.toFixed(1) + ' J';
+        qpNum.textContent = Qp.toFixed(1) + ' J';
+        upNum.textContent = dU.toFixed(1) + ' J';
+        wpNum.textContent = W.toFixed(1) + ' J';
+
+        gasSummary.textContent =
+          'To raise the temperature by ' + dT + ' K, each route stores about ' +
+          dU.toFixed(1) + ' J. The moving-piston route needs about ' +
+          W.toFixed(1) + ' J extra to perform expansion work.';
+      }
+
+      function drawGas() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const speedScale = 0.7 + (dT / 50) * 1.6;
+        const expandPx = ((dT - 5) / 45) * 48; // piston rises up to 48 px
+
+        const cyls = [
+          { x: 110, title: 'Constant Volume (Rigid)', color: '#7c3aed', bg: '#ede9fe', topY: 95, locked: true },
+          { x: 450, title: 'Constant Pressure (Piston)', color: '#e11d48', bg: '#ffe4e6', topY: 95 - expandPx, locked: false }
+        ];
+
+        particles.forEach((p) => {
+          p.x += p.vx * speedScale;
+          p.y += p.vy * speedScale;
+          if (p.x < 0.05 || p.x > 0.95) p.vx *= -1;
+          if (p.y < 0.05 || p.y > 0.95) p.vy *= -1;
+        });
+
+        cyls.forEach((c) => {
+          const cw = 200, bottomY = 200;
+          const ch = bottomY - c.topY;
+
+          // Title
+          ctx.fillStyle = c.color;
+          ctx.font = 'bold 15px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.title, c.x + cw / 2, 24);
+
+          // Gas fill
+          ctx.fillStyle = c.bg;
+          ctx.fillRect(c.x, c.topY, cw, ch);
+
+          // Particles
+          ctx.fillStyle = c.color;
+          particles.forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(c.x + p.x * cw, c.topY + p.y * ch, 4, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Cylinder walls
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(c.x, 38);
+          ctx.lineTo(c.x, bottomY);
+          ctx.lineTo(c.x + cw, bottomY);
+          ctx.lineTo(c.x + cw, 38);
+          ctx.stroke();
+
+          // Lid / Piston
+          ctx.fillStyle = c.locked ? '#475569' : '#e11d48';
+          ctx.fillRect(c.x + 2, c.topY - 12, cw - 4, 12);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px -apple-system, sans-serif';
+          ctx.fillText(c.locked ? 'Locked lid (W = 0)' : 'Piston rises (W = PΔV)', c.x + cw / 2, c.topY - 18);
+        });
+
+        requestAnimationFrame(drawGas);
+      }
+
+      dtSlider.addEventListener('input', updateGasNumbers);
+      updateGasNumbers();
+      requestAnimationFrame(drawGas);
+    })();
+  </script>
+</body>
+</html>
