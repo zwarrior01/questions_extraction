@@ -624,6 +624,10 @@
     color: var(--soft);
     line-height: 1.5;
   }
+  .model-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:4px 12px;margin:0 0 14px;padding-left:21px;font-size:.87rem;color:var(--muted)}
+  .recall-card{display:block;width:100%;text-align:left;color:inherit;font:inherit}
+  .stage,.card,.proc-card,.metric{min-width:0}
+  .slider-head{flex-wrap:wrap;gap:5px}
   .katex-display {
     overflow-x: auto;
     overflow-y: hidden;
@@ -682,7 +686,7 @@
           <span class="stage-title">A movable piston · concept animation</span>
           <span class="stage-sub" id="pistonStatus">Initially balanced · uniform equilibrium</span>
         </div>
-        <canvas id="pistonCanvas" width="760" height="280"></canvas>
+        <canvas role="img" aria-label="Piston with equilibrium, sudden removal and quasi-static modes" id="pistonCanvas" width="760" height="280"></canvas>
         <div class="btn-row">
           <button class="btn active" id="modeBalanced">Initially balanced</button>
           <button class="btn" id="modeSudden">Sudden weight removal</button>
@@ -712,7 +716,7 @@
         <span class="stage-title">Same endpoints \(A \to B\), different areas under \(P(V)\)</span>
         <span class="stage-sub">Tap a path to compare \(W\) and \(\Delta U\)</span>
       </div>
-      <canvas id="pathCanvas" width="760" height="270"></canvas>
+      <canvas role="img" aria-label="Two different pressure-volume paths between the same states" id="pathCanvas" width="760" height="270"></canvas>
       <div class="btn-row">
         <button class="btn active" id="pathBoth">Compare both paths</button>
         <button class="btn t-iso-p" id="pathHigh">Path 1 (higher \(P\))</button>
@@ -762,14 +766,15 @@
   <section id="pv-lab">
     <div class="sec-tag">03 · The interactive lab</div>
     <h2>One starting point. Four different paths.</h2>
-    <p>Idealised one-mole monatomic ideal gas (\(n = 1\,\mathrm{mol}\), \(C_V = \tfrac{3}{2}R\), \(\gamma = \tfrac{5}{3}\)). Starting state: \(T_1 = 300\,\mathrm{K}\), \(V_1 = 20\,\mathrm{L}\). Select a process and slide the end-state factor.</p>
+    <p>Select a process and move the end-state slider. These are the model assumptions, not successive mathematical steps:</p>
+    <ul class="model-facts"><li>Gas amount: \(n=1\,\mathrm{mol}\)</li><li>Molar heat capacity: \(C_V=\tfrac32R\)</li><li>Ratio of heat capacities: \(\gamma=\tfrac53\)</li><li>Initial temperature: \(T_1=300\,\mathrm K\)</li><li>Initial volume: \(V_1=20\,\mathrm L\)</li></ul>
 
     <div class="stage">
       <div class="stage-head">
         <span class="stage-title">Compare on the same \(P\)–\(V\) axes</span>
         <span class="stage-sub">Calculated from ideal-gas laws · fixed axes</span>
       </div>
-      <canvas id="pvCanvas" width="760" height="340"></canvas>
+      <canvas role="img" aria-label="Four thermodynamic process paths with interactive end-state control" id="pvCanvas" width="760" height="340"></canvas>
 
       <div class="legend-row">
         <span><span class="dot" style="background:var(--iso-t)"></span>Isothermal</span>
@@ -792,9 +797,9 @@
         </div>
         <input type="range" id="factorSlider" min="0.60" max="1.80" step="0.05" value="1.50" />
         <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--soft); margin-top:4px;">
-          <span>0.60× (compress / cool)</span>
+          <span id="sliderAxisLeft">0.60× (compress)</span>
           <span>1.00× (start)</span>
-          <span>1.80× (expand / heat)</span>
+          <span id="sliderAxisRight">1.80× (expand)</span>
         </div>
       </div>
 
@@ -826,7 +831,7 @@
           <div class="metric-val" id="outQ">—</div>
         </div>
       </div>
-      <p style="font-size:0.78rem; color:var(--soft); margin-top:10px; margin-bottom:0;">Model: \(n=1\,\mathrm{mol}\), \(C_V=\tfrac{3}{2}R\), \(\gamma=\tfrac{5}{3}\), reversible/quasi-static paths. The end-state factor means \(V_2/V_1\) except at fixed volume, where it means \(T_2/T_1\). Positive heat enters the gas; positive work is done by the gas.</p>
+      <p style="font-size:0.78rem; color:var(--soft); margin-top:10px; margin-bottom:0;">Model: ideal-gas, quasi-static/reversible paths. The slider represents \(V_2/V_1\) for moving pistons and \(T_2/T_1\) for the rigid vessel. Positive heat enters the gas; positive work is done by the gas. \(1\,\mathrm{kPa\,L}=1\,\mathrm J\).</p>
     </div>
 
     <div class="predict-card">
@@ -848,7 +853,7 @@
         <span class="stage-title">Visual signature of the four cylinders</span>
         <span class="stage-sub">Watch heat flow, piston motion, and temperature together</span>
       </div>
-      <canvas id="fourCanvas" width="760" height="220"></canvas>
+      <canvas role="img" aria-label="Piston, heat-flow and temperature comparison of four processes" id="fourCanvas" width="760" height="220"></canvas>
     </div>
 
     <div class="grid-2">
@@ -876,6 +881,13 @@
         T_2 &= T_1 \left(\frac{V_1}{V_2}\right)^{\gamma-1}
         \end{aligned}\]
         <p style="font-size:0.84rem; margin-bottom:0;">For expansion: \(W > 0\), \(\Delta U < 0\), \(T_2 < T_1\).</p>
+        <div class="predict-card">
+              <div class="predict-q">Predict: You pump a bicycle tyre quickly. The air feels warmer. Is this because heat flowed in?</div>
+              <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
+              <div class="predict-ans">
+                <strong>Not necessarily.</strong> Rapid compression can approximate an adiabatic process: work is done on the gas, raising \(U\) and \(T\) even with negligible heat transfer. A real pump is not perfectly adiabatic or quasi-static.
+              </div>
+            </div>
       </div>
 
       <div class="proc-card iso-v">
@@ -899,14 +911,6 @@
           &= nR(T_2 - T_1) \\[6pt]
         Q &= n C_P (T_2 - T_1)
         \end{aligned}\]
-      </div>
-    </div>
-
-    <div class="predict-card">
-      <div class="predict-q">Predict: You pump a bicycle tyre quickly. The air feels warmer. Is this because heat flowed in?</div>
-      <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
-      <div class="predict-ans">
-        <strong>Not necessarily.</strong> Rapid compression can approximate an adiabatic process: work is done on the gas, raising \(U\) and \(T\) even with negligible heat transfer. A real pump is not perfectly adiabatic or quasi-static.
       </div>
     </div>
 
@@ -949,7 +953,7 @@
         <span class="stage-title">Direction sets the sign of net work</span>
         <span class="stage-sub" id="cycleSub">Clockwise · positive net work by gas</span>
       </div>
-      <canvas id="cycleCanvas" width="760" height="260"></canvas>
+      <canvas role="img" aria-label="Pressure-volume cycle illustrating clockwise and anticlockwise work" id="cycleCanvas" width="760" height="260"></canvas>
       <div class="btn-row">
         <button class="btn t-iso-p active" id="btnCW">Clockwise loop (<em>W</em><sub>net</sub> &gt; 0)</button>
         <button class="btn t-adia" id="btnCCW">Anticlockwise loop (<em>W</em><sub>net</sub> &lt; 0)</button>
@@ -1450,30 +1454,144 @@
         </div>
       </div>
 
-      <div class="ex-item" data-cat="path">
-        <button class="ex-summary" onclick="toggleEx(this)">
-          <div>
-            <div class="ex-code">Exemplar 12.26 · Advanced slope test</div>
-            <div class="ex-title">When does an expanding gas absorb heat?</div>
-          </div>
-          <span class="ex-chevron">▾</span>
-        </button>
-        <div class="ex-body">
-          <div class="ex-row"><span class="ex-label">Given</span><div>An \(n\)-mole ideal gas expands along \(P = f(V)\) through \((V_0, P_0)\). Compare its slope with the adiabat at the same point.</div></div>
-          <div class="ex-row"><span class="ex-label">To find</span><div>Condition for \(dQ > 0\) during expansion.</div></div>
-          <div class="ex-row"><span class="ex-label">Idea</span><div>Differentiate \(PV = nRT\); combine with the first law and \(R = (\gamma - 1) C_V\).</div></div>
-          <div class="ex-row"><span class="ex-label">Steps</span>
-            \[\begin{aligned}
-            nR \frac{dT}{dV} &= P + V \frac{dP}{dV} \\[6pt]
-            \frac{dQ}{dV} &= n C_V \frac{dT}{dV} + P \\[5pt]
-                          &= \frac{C_V}{R}\left(P + V \frac{dP}{dV}\right) + P \\[5pt]
-                          &=
- \frac{C_P}{R} P + \frac{C_V}{R} V \frac{dP}{dV} \\[5pt]
-                          &= \frac{1}{\gamma - 1}\left(\gamma P + V \frac{dP}{dV}\right)
-\end{aligned}
-$$
-      </div>
+
+      <div class="ex-item" data-cat="path"><button type="button" class="ex-summary" aria-expanded="false" onclick="toggleEx(this)"><div><div class="ex-code">Exemplar 12.26 · Advanced slope test</div><div class="ex-title">When does an expanding gas absorb heat?</div></div><span class="ex-chevron" aria-hidden="true">▾</span></button><div class="ex-body"><div class="ex-row"><span class="ex-label">Given</span><p>An \(n\)-mole ideal gas expands along \(P=f(V)\) through \((V_0,P_0)\). Compare its slope with the adiabat at the same point.</p></div><div class="ex-row"><span class="ex-label">To find</span><p>Condition for \(dQ>0\) during expansion.</p></div><div class="ex-row"><span class="ex-label">Idea</span><p>Differentiate \(PV=nRT\); combine with the first law and \(R=(\gamma-1)C_V\).</p></div><div class="ex-row"><span class="ex-label">Steps</span><div class="board">\[\begin{aligned}
+nR\frac{dT}{dV}&=P+V\frac{dP}{dV}\\[6pt]
+\frac{dQ}{dV}&=nC_V\frac{dT}{dV}+P\\[5pt]
+&=\frac{C_V}{R}\left(P+V\frac{dP}{dV}\right)+P\\[5pt]
+&=\frac{\gamma P+V\frac{dP}{dV}}{\gamma-1}\\[7pt]
+\left.\frac{dQ}{dV}\right|_0&>0
+\end{aligned}\]</div><div class="board">\[\begin{aligned}
+\left.\frac{dP}{dV}\right|_0&>-\gamma\frac{P_0}{V_0}\\[7pt]
+\left.\frac{dP}{dV}\right|_{\rm adiabatic,0}&=-\gamma\frac{P_0}{V_0}
+\end{aligned}\]</div></div><div class="ex-ans">At the same point, a process slope <strong>greater</strong> (less negative) than the adiabat's slope means the expanding gas absorbs heat.</div></div></div>
+      <div class="ex-item" data-cat="app path"><button type="button" class="ex-summary" aria-expanded="false" onclick="toggleEx(this)"><div><div class="ex-code">Exemplar 12.27 · Advanced piston</div><div class="ex-title">Heating a gas against a spring.</div></div><span class="ex-chevron" aria-hidden="true">▾</span></button><div class="ex-body"><div class="ex-row"><span class="ex-label">Given</span><p>A frictionless piston of unit cross-sectional area separates one mole of ideal gas from outside pressure \(P_a\). A spring of constant \(k\) starts unstretched. Gas volume grows from \(V_0\) to \(V_1\).</p></div><div class="ex-row"><span class="ex-label">To find</span><p>Initial and final gas pressures and first-law heat relation.</p></div><div class="ex-row"><span class="ex-label">Idea</span><p>The gas pushes against atmospheric pressure <em>and</em> the rising spring force. Unit area makes piston displacement \(x=V-V_0\).</p></div><div class="ex-row"><span class="ex-label">Steps</span><div class="board">\[\begin{aligned}
+P_0&=P_a\\[5pt]
+x&=V_1-V_0\\[5pt]
+P_1&=P_a+kx\\[5pt]
+&=P_a+k(V_1-V_0)
+\end{aligned}\]</div><div class="board">\[\begin{aligned}
+W&=\int_{V_0}^{V_1}\!\left[P_a+k(V-V_0)\right]\,dV\\[5pt]
+&=P_a(V_1-V_0)+\frac12k(V_1-V_0)^2\\[8pt]
+Q&=\Delta U+W\\[5pt]
+&=\boxed{\Delta U+P_a(V_1-V_0)+\frac12k(V_1-V_0)^2}
+\end{aligned}\]</div></div><div class="ex-ans">Initially \(P_0=P_a\), finally \(P_1=P_a+k(V_1-V_0)\). Heat supplies both internal-energy change and piston/spring work. \(k\) here is interpreted with unit piston area in SI units.</div></div></div>
     </div>
-  </div>
+    <p class="footnote">Scope: process-focused NCERT Exemplar questions. Questions chiefly about irreversible changes, the second law, Carnot engines or refrigerators appear in §§11.9–11.11. Consult the source figures for Q12.1, Q12.3–4, Q12.9 and Q12.24–25.</p>
+  </section>
+  <section id="recall"><div class="sec-tag">08 · Fast recall · no peeking</div><h2>Tap to reveal your answer</h2>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">1 · Is heat zero in an isothermal ideal-gas expansion?<span class="recall-hint">Reveal</span></span><span class="recall-a"><strong>No.</strong> \(Q=W>0\) for a quasi-static expansion of an ideal gas, even though \(\Delta T=0\).</span></button>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">2 · In an adiabatic expansion, what happens to gas temperature?<span class="recall-hint">Reveal</span></span><span class="recall-a">For an ideal gas that does positive work and receives no heat, <strong>temperature falls</strong>; \(Q=0\), \(\Delta U=-W<0\).</span></button>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">3 · Which process draws a vertical line on a \(P\)–\(V\) plot?<span class="recall-hint">Reveal</span></span><span class="recall-a"><strong>Isochoric.</strong> \(V\) remains constant; work \(W=0\).</span></button>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">4 · At constant pressure, where does heat go?<span class="recall-hint">Reveal</span></span><span class="recall-a">Some increases internal energy; some is spent on work: \(Q=\Delta U+P\Delta V\).</span></button>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">5 · Are quasi-static and reversible exactly the same?<span class="recall-hint">Reveal</span></span><span class="recall-a"><strong>No.</strong> Quasi-static means near-equilibrium at each stage; friction and dissipation can still make a slow process irreversible.</span></button>
+<button type="button" class="recall-card" aria-expanded="false"><span class="recall-q">6 · What does a clockwise closed \(P\)–\(V\) loop tell you?<span class="recall-hint">Reveal</span></span><span class="recall-a">There is <strong>positive net work by the gas</strong>. The work equals the enclosed area; \(\Delta U_{\rm cycle}=0\), so \(Q_{\rm net}=W_{\rm net}\).</span></button>
+
+    <div class="takeaway">The state sets \(\Delta U\); the path sets \(Q\) and \(W\). Different paths are different energy stories.</div>
+  </section>
+  <footer class="footnote">Primary: <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Class XI Physics · Chapter 11 §11.8</a>. Practice: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Physics · Chapter 12</a>. Graphs are original conceptual diagrams; consult Exemplar diagrams for labelled MCQs. KaTeX requires internet access to its CDN.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var R=8.314462618,Cv=1.5*R,gamma=5/3,V1=20,T1=300,P1=R*T1/V1;
+var colors={isothermal:"#2563eb",adiabatic:"#ea580c",isobaric:"#059669",isochoric:"#7c3aed"};
+var mode="isothermal",piston="balanced",paths="both",cw=true;
+function txt(id,s){$(id).textContent=s}
+function fmt(x,d){return (Math.abs(x)<.00005?0:x).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function active(ids,id){ids.forEach(function(s){$(s).classList.toggle("active",s===id);$(s).setAttribute("aria-pressed",s===id?"true":"false")})}
+function setup(id,hd,hm){var el=$(id),w=Math.max(250,Math.round(el.getBoundingClientRect().width)),h=w<520?hm:hd,scale=Math.min(devicePixelRatio||1,3);el.style.height=h+"px";el.width=Math.round(w*scale);el.height=Math.round(h*scale);var c=el.getContext("2d");c.setTransform(scale,0,0,scale,0,0);c.lineJoin="round";c.lineCap="round";c.clearRect(0,0,w,h);return {c:c,w:w,h:h}}
+function ln(c,x,y,X,Y,color,size,dash){c.beginPath();c.strokeStyle=color;c.lineWidth=size||1.5;c.setLineDash(dash||[]);c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.setLineDash([])}
+function word(c,s,x,y,color,size,bold,align){c.font=(bold?"700 ":"")+(size||12)+"px system-ui,sans-serif";c.fillStyle=color||"#475569";c.textAlign=align||"left";c.textBaseline="middle";c.fillText(s,x,y)}
+function arrow(c,x,y,X,Y,color){ln(c,x,y,X,Y,color,2);var a=Math.atan2(Y-y,X-x),t=7;ln(c,X,Y,X-t*Math.cos(a-.55),Y-t*Math.sin(a-.55),color,2);ln(c,X,Y,X-t*Math.cos(a+.55),Y-t*Math.sin(a+.55),color,2)}
+function chart(c,w,h,xlo,xhi,yhi,xt,yt){
+var l=w<440?44:56,r=15,t=15,b=39;
+var X=function(v){return l+(v-xlo)/(xhi-xlo)*(w-l-r)},Y=function(v){return h-b-v/yhi*(h-t-b)};
+xt.forEach(function(v){ln(c,X(v),t,X(v),h-b,"#e2e8f0",1);word(c,String(v),X(v),h-b+15,"#64748b",11,false,"center")});
+yt.forEach(function(v){ln(c,l,Y(v),w-r,Y(v),"#e2e8f0",1);word(c,String(v),l-7,Y(v),"#64748b",11,false,"right")});
+arrow(c,l,h-b,w-r+2,h-b,"#334155");arrow(c,l,h-b,l,8,"#334155");
+word(c,"V (L)",w-r,h-9,"#334155",11,true,"right");word(c,"P (kPa)",l+3,8,"#334155",11,true);
+return {X:X,Y:Y,base:h-b};
+}
+function curve(c,p,color,width){c.beginPath();p.forEach(function(v,i){if(i)c.lineTo(v[0],v[1]);else c.moveTo(v[0],v[1])});c.strokeStyle=color;c.lineWidth=width||2;c.stroke()}
+function shade(c,p,base,color){if(p.length<2||Math.abs(p[0][0]-p[p.length-1][0])<.01)return;c.beginPath();c.moveTo(p[0][0],base);p.forEach(function(v){c.lineTo(v[0],v[1])});c.lineTo(p[p.length-1][0],base);c.closePath();c.globalAlpha=.13;c.fillStyle=color;c.fill();c.globalAlpha=1}
+function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=col;c.fill()}
+function pistonDraw(){
+var v=setup("pistonCanvas",245,218),c=v.c,w=v.w,h=v.h,l=w*.25,r=w*.76,b=h-33,t=piston==="sudden"?h*.28:piston==="slow"?h*.38:h*.45;
+word(c,"Outside pressure",13,17,"#475569",11,true);word(c,piston==="sudden"?"Suddenly reduced":piston==="slow"?"Reduced in tiny steps":"Balanced",13,32,"#475569",11);
+c.fillStyle=piston==="sudden"?"#fed7aa":"#bfdbfe";c.fillRect(l+3,t+8,r-l-6,b-t-8);
+ln(c,l,34,l,b,"#334155",3);ln(c,r,34,r,b,"#334155",3);ln(c,l,b,r,b,"#334155",3);
+c.fillStyle="#64748b";c.fillRect(l-5,t,r-l+10,11);ln(c,(l+r)/2,t,(l+r)/2,t-26,"#64748b",4);
+if(piston!=="sudden"){c.fillStyle="#94a3b8";c.fillRect((l+r)/2-16,t-49,32,20)}
+if(piston==="sudden"){arrow(c,r+13,t+38,r+13,t-12,"#ea580c");word(c,"moving ↑",r+22,t+2,"#c2410c",11,true)}
+else if(piston==="slow"){arrow(c,r+14,t+26,r+14,t+12,"#059669");word(c,"tiny steps",r+9,t+43,"#047857",10,true)}
+for(var i=0;i<35;i++){var col=i%7,row=Math.floor(i/7),xx=l+12+(col+.25*(row%2))*(r-l-20)/7,fy=piston==="sudden"?Math.pow((row+.6)/5,.66):(row+.7)/5.5,yy=t+12+fy*(b-t-18);dot(c,xx,yy,2.3,piston==="sudden"&&row>=3?"#ea580c":"#2563eb")}
+word(c,piston==="sudden"?"Pressure gradient":"Near-uniform gas P",(l+r)/2,b-12,"#1e3a8a",11,true,"center");
+word(c,piston==="sudden"?"Not an equilibrium path":piston==="slow"?"Quasi-static states":"Initial equilibrium",w/2,h-12,"#334155",12,true,"center");
+txt("pistonStatus",piston==="sudden"?"Sudden removal · transient gradients":piston==="slow"?"Tiny changes · gas re-equilibrates":"Initially balanced · equilibrium");
+}
+function pathP(t,hi){return 160-65*t+(hi?45:-27)*Math.sin(Math.PI*t)}
+function pathW(hi){var sum=0;for(var i=0;i<160;i++)sum+=pathP((i+.5)/160,hi)*14/160;return sum}
+function pathDraw(){
+var v=setup("pathCanvas",270,235),c=v.c,w=v.w,g=chart(c,w,v.h,16,38,240,[20,26,32,38],[0,80,160,240]);
+[["high","#059669"],["low","#2563eb"]].forEach(function(p){var hi=p[0]==="high",pts=[];for(var i=0;i<=80;i++){var t=i/80;pts.push([g.X(20+14*t),g.Y(pathP(t,hi))])}if(paths==="both"||paths===p[0]){shade(c,pts,g.base,p[1]);curve(c,pts,p[1],paths==="both"?2.8:3.5)}else curve(c,pts,"#cbd5e1",1.3)});
+dot(c,g.X(20),g.Y(160),4,"#0f172a");dot(c,g.X(34),g.Y(95),4,"#0f172a");
+word(c,"A",g.X(20)-9,g.Y(160)-10,"#0f172a",12,true);word(c,"B",g.X(34)+8,g.Y(95)-10,"#0f172a",12,true);
+word(c,"Path 1 · higher P",w<440?58:75,28,"#059669",11,true);word(c,"Path 2 · lower P",w<440?58:75,43,"#2563eb",11,true);
+var out="ΔU = 45 J on both paths. ";out+=paths==="both"?"W₁ = "+fmt(pathW(true),0)+" J; W₂ = "+fmt(pathW(false),0)+" J.":paths==="high"?"W₁ = "+fmt(pathW(true),0)+" J.":"W₂ = "+fmt(pathW(false),0)+" J.";txt("pathCaption",out+" Areas and heat Q differ.");
+}
+function state(r,m){var V=m==="isochoric"?V1:V1*r,T=m==="isothermal"?T1:m==="adiabatic"?T1*Math.pow(r,1-gamma):T1*r,P=R*T/V,dU=Cv*(T-T1),W=m==="isothermal"?R*T1*Math.log(r):m==="adiabatic"?-dU:m==="isobaric"?P1*(V-V1):0;return {V:V,T:T,P:P,dU:dU,W:W,Q:dU+W}}
+function pp(r,m){return m==="isothermal"?P1/r:m==="adiabatic"?P1/Math.pow(r,gamma):m==="isobaric"?P1:P1*r}
+function labDraw(){
+var v=setup("pvCanvas",340,273),c=v.c,w=v.w,g=chart(c,w,v.h,10,40,330,[10,20,30,40],[0,100,200,300]),r=+$("factorSlider").value,s=state(r,mode);
+Object.keys(colors).forEach(function(m){var pts=[];for(var i=0;i<=80;i++){var q=.6+1.2*i/80;pts.push([g.X(m==="isochoric"?V1:V1*q),g.Y(pp(q,m))])}curve(c,pts,colors[m],m===mode?2.4:1.4)});
+var select=[];for(var j=0;j<=90;j++){var q=1+(r-1)*j/90;select.push([g.X(mode==="isochoric"?V1:V1*q),g.Y(pp(q,mode))])}
+shade(c,select,g.base,colors[mode]);curve(c,select,colors[mode],3.8);
+dot(c,g.X(V1),g.Y(P1),4,"#0f172a");dot(c,g.X(s.V),g.Y(s.P),5,colors[mode]);
+word(c,"1",g.X(V1)-11,g.Y(P1)-10,"#0f172a",12,true);word(c,"2",g.X(s.V)+8,g.Y(s.P)-10,"#0f172a",12,true);
+txt("factorVal",fmt(r,2)+"×");[["outP2",s.P," kPa"],["outT2",s.T," K"],["outV2",s.V," L"],["outW",s.W," J"],["outDU",s.dU," J"],["outQ",s.Q," J"]].forEach(function(o){txt(o[0],fmt(o[1],1)+o[2])});
+var hint={isothermal:"T stays constant. For expansion Q = W; ΔU = 0.",adiabatic:"Q = 0. Expansion uses internal energy and cools the gas.",isobaric:"P remains constant. Heat raises ΔU and supplies work.",isochoric:"V is fixed. Heating increases P and T, but W = 0."};
+txt("labMind",hint[mode]+" Here Q − W = ΔU = "+fmt(s.dU,1)+" J.");
+$("sliderLabel").innerHTML=mode==="isochoric"?'End-state factor (temperature ratio <em>T</em><sub>2</sub>/<em>T</em><sub>1</sub>)':'End-state factor (volume ratio <em>V</em><sub>2</sub>/<em>V</em><sub>1</sub>)';
+txt("sliderAxisLeft",mode==="isochoric"?"0.60× (cool)":"0.60× (compress)");txt("sliderAxisRight",mode==="isochoric"?"1.80× (heat)":"1.80× (expand)");
+}
+function fourDraw(){
+var v=setup("fourCanvas",200,352),c=v.c,w=v.w,h=v.h,cols=w<530?2:4,rows=4/cols,gap=9,cellW=(w-gap*(cols+1))/cols,cellH=(h-gap*(rows+1))/rows;
+[["Isothermal","T fixed · Q in",colors.isothermal],["Adiabatic","Q = 0 · T falls",colors.adiabatic],["Isochoric","V fixed · T rises",colors.isochoric],["Isobaric","P fixed · Q in",colors.isobaric]].forEach(function(p,i){
+var x=gap+i%cols*(cellW+gap),y=gap+Math.floor(i/cols)*(cellH+gap),l=x+cellW*.26,r=x+cellW*.72,b=y+cellH-24,t=y+cellH*.39;
+c.fillStyle="#f8fafc";c.fillRect(x,y,cellW,cellH);c.strokeStyle="#e2e8f0";c.strokeRect(x,y,cellW,cellH);
+word(c,p[0],x+8,y+16,p[2],12,true);word(c,p[1],x+8,y+34,"#475569",10);
+c.globalAlpha=.13;c.fillStyle=p[2];c.fillRect(l,t,r-l,b-t);c.globalAlpha=1;
+ln(c,l,y+47,l,b,"#64748b",2);ln(c,r,y+47,r,b,"#64748b",2);ln(c,l,b,r,b,"#64748b",2);
+if(p[0]!=="Isochoric"){ln(c,l,t+21,r,t+21,"#94a3b8",2,[3,3]);ln(c,l,t,r,t,p[2],4);arrow(c,r+8,t+21,r+8,t-1,p[2])}else{ln(c,l,t,r,t,p[2],4);ln(c,l,t+4,r,t+4,p[2],2)}
+if(p[0]==="Adiabatic")word(c,"No heat",x+6,b+12,p[2],10,true);else{arrow(c,l-10,b-3,l-10,t+15,p[2]);word(c,"Q",l-17,b-12,p[2],11,true)}
+});
+}
+function cycleDraw(){
+var v=setup("cycleCanvas",260,237),c=v.c,w=v.w,g=chart(c,w,v.h,10,40,250,[10,20,30,40],[0,100,200]),l=g.X(17),r=g.X(33),t=g.Y(205),b=g.Y(75),col=cw?colors.isobaric:colors.adiabatic;
+c.globalAlpha=.14;c.fillStyle=col;c.fillRect(l,t,r-l,b-t);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=3;c.strokeRect(l,t,r-l,b-t);
+var pts=cw?[[l,b],[l,t],[r,t],[r,b],[l,b]]:[[l,b],[r,b],[r,t],[l,t],[l,b]];
+for(var i=0;i<4;i++){var a=pts[i],z=pts[i+1];arrow(c,a[0]+.4*(z[0]-a[0]),a[1]+.4*(z[1]-a[1]),a[0]+.6*(z[0]-a[0]),a[1]+.6*(z[1]-a[1]),col)}
+word(c,cw?"Wnet > 0":"Wnet < 0",w-24,28,col,12,true,"right");txt("cycleSub",cw?"Clockwise · positive net work by gas":"Anticlockwise · negative net work by gas");
+}
+function repaint(){pistonDraw();pathDraw();labDraw();fourDraw();cycleDraw()}
+document.querySelectorAll("#hookChoices .choice-btn").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#hookChoices .choice-btn").forEach(function(x){x.classList.remove("correct","wrong");x.setAttribute("aria-pressed",x===b?"true":"false")});b.classList.add(b.dataset.choice==="no"?"correct":"wrong");$("hookWhy").classList.add("show");txt("hookPromptHint",b.dataset.choice==="no"?"Correct: rapid motion need not preserve a single equilibrium pressure.":"Not quite: transient pressure gradients can arise.")})});
+[["modeBalanced","balanced"],["modeSudden","sudden"],["modeSlow","slow"]].forEach(function(a){$(a[0]).addEventListener("click",function(){piston=a[1];active(["modeBalanced","modeSudden","modeSlow"],a[0]);pistonDraw();if(piston!=="balanced"){$("hookWhy").classList.add("show");txt("hookPromptHint","Compare the sudden and quasi-static changes in the explanation below.")}})});
+[["pathBoth","both"],["pathHigh","high"],["pathLow","low"]].forEach(function(a){$(a[0]).addEventListener("click",function(){paths=a[1];active(["pathBoth","pathHigh","pathLow"],a[0]);pathDraw()})});
+document.querySelectorAll("#procBtns [data-proc]").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.proc;document.querySelectorAll("#procBtns [data-proc]").forEach(function(x){x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});labDraw()})});
+$("factorSlider").addEventListener("input",labDraw);
+$("btnCW").addEventListener("click",function(){cw=true;active(["btnCW","btnCCW"],"btnCW");cycleDraw()});
+$("btnCCW").addEventListener("click",function(){cw=false;active(["btnCW","btnCCW"],"btnCCW");cycleDraw()});
+window.toggleReveal=function(b){var ans=b.nextElementSibling,opened=ans.classList.toggle("show");b.textContent=opened?"Hide answer":"Check answer";b.setAttribute("aria-expanded",opened?"true":"false")};
+window.toggleEx=function(b){var opened=b.closest(".ex-item").classList.toggle("open");b.setAttribute("aria-expanded",opened?"true":"false")};
+document.querySelectorAll("#exFilters [data-filter]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#exFilters [data-filter]").forEach(function(x){x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll("#exList .ex-item").forEach(function(x){x.classList.toggle("hidden",b.dataset.filter!=="all"&&!x.dataset.cat.split(/\s+/).includes(b.dataset.filter))})})});
+document.querySelectorAll(".recall-card").forEach(function(b){b.addEventListener("click",function(){var opened=b.classList.toggle("revealed");b.setAttribute("aria-expanded",opened?"true":"false");b.querySelector(".recall-hint").textContent=opened?"Hide":"Reveal"})});
+window.addEventListener("resize",repaint);
+document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)window.renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false,ignoredTags:["script","style","pre","code","textarea"]})});
+repaint();
+})();
+</script>
 </body>
 </html>
