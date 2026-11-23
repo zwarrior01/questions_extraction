@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>11.7 Thermodynamic State Variables &amp; Equation of State | Class 11 Physics</title>
 
   <!-- KaTeX for crisp LaTeX rendering -->
@@ -603,7 +603,7 @@
             <span>Free expansion · Insulated rigid box</span>
             <span id="fe-stage-label" style="color:var(--c-ok);">1 · Before</span>
           </div>
-          <canvas id="feCanvas" width="680" height="220"></canvas>
+          <canvas id="feCanvas" width="680" height="220" role="img" aria-label="Gas molecules initially confined behind a partition, expanding into vacuum, and finally distributed throughout the box."></canvas>
           <div class="readout-grid">
             <div class="readout">
               <span class="readout-label">Occupied space</span>
@@ -651,7 +651,7 @@
           <span>Interactive \(P\)–\(V\) Route Explorer · Fixed endpoints \(A \to B\)</span>
           <span id="route-status" style="color:var(--c-p);">Route 1 (High)</span>
         </div>
-        <canvas id="routeCanvas" width="680" height="240"></canvas>
+        <canvas id="routeCanvas" width="680" height="240" role="img" aria-label="Two pressure-volume expansion routes between the same endpoints; the upper route encloses more area and represents more work."></canvas>
         <div class="btn-row">
           <button class="btn active" id="btn-route-1">Take Route 1 (High arch)</button>
           <button class="btn" id="btn-route-2">Take Route 2 (Low arch)</button>
@@ -663,13 +663,14 @@
           </div>
           <div class="readout">
             <span class="readout-label">Work done <i>W</i> (area)</span>
-            <span class="readout-val val-qw" id="route-w">620 J</span>
+            <span class="readout-val val-qw" id="route-w">Larger</span>
           </div>
           <div class="readout">
             <span class="readout-label">Heat added <i>Q</i></span>
-            <span class="readout-val val-qw" id="route-q">920 J</span>
+            <span class="readout-val val-qw" id="route-q">Higher</span>
           </div>
         </div>
+        <p style="font-size:0.82rem; color:var(--text-light); margin:8px 0 0;">Schematic, unscaled axes: work and heat are compared qualitatively. The +300 J change in internal energy is an illustrative fixed endpoint difference, not an area measured from this drawing.</p>
       </div>
 
       <!-- Short Explanation Second -->
@@ -731,7 +732,7 @@
           <span>Interactive Ideal-Gas Piston &amp; Calculator</span>
           <span>Equilibrium · Ideal gas</span>
         </div>
-        <canvas id="pistonCanvas" width="680" height="190"></canvas>
+        <canvas id="pistonCanvas" width="680" height="190" role="img" aria-label="A gas-filled piston whose volume, particle count and particle speed illustrate changes in volume, amount and absolute temperature."></canvas>
 
         <div style="margin-top:12px;">
           <div class="slider-group">
@@ -845,7 +846,7 @@
           <span>Live \(P\)–\(V\) Diagram · Linked to sliders above</span>
           <span id="iso-pt-label" style="color:var(--c-p);">Point: 25.0 L, 99.8 kPa</span>
         </div>
-        <canvas id="isoCanvas" width="680" height="270"></canvas>
+        <canvas id="isoCanvas" width="680" height="270" role="img" aria-label="Pressure versus volume for an ideal gas, with a selected temperature isotherm, a 300 K reference and a highlighted equilibrium state."></canvas>
         <div class="btn-row">
           <button class="btn" onclick="setTempPreset(200)">200 K</button>
           <button class="btn" onclick="setTempPreset(300)">300 K</button>
@@ -893,7 +894,8 @@
           <span>Split the gas calculator sample · Ideal equal division</span>
           <span id="split-badge" style="color:var(--c-p);">Showing: Whole</span>
         </div>
-        <canvas id="splitCanvas" width="680" height="170"></canvas>
+        <canvas id="splitCanvas" width="680" height="170" role="img" aria-label="Whole gas sample and a selected equal half, showing extensive properties halved while intensive properties are unchanged."></canvas>
+        <p id="split-caption" style="font-size:0.83rem; color:var(--text-muted); margin:8px 0;">Whole uniform gas sample. Select one equal half to compare its state variables.</p>
         <div class="btn-row">
           <button class="btn active" id="btn-whole">Show whole</button>
           <button class="btn" id="btn-half">Show one half</button>
@@ -942,7 +944,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-light); margin:0;">*For numeric illustration only, assume a monatomic ideal gas with \(U = \tfrac{3}{2}\mu RT\). Regardless of gas type, the internal energy of independent equal subsystems is additive.</p>
+        <p style="font-size:0.8rem; color:var(--text-light); margin:0;">*For numeric illustration only, assume a monatomic ideal gas, choosing the internal-energy zero so that \(U = \tfrac{3}{2}\mu RT\). Regardless of gas type, the internal energy of independent equal subsystems is additive.</p>
       </div>
 
       <!-- Explanation Second -->
@@ -972,13 +974,14 @@
       <div class="math-board">
         <div class="math-board-title">Check consistency using the first law</div>
         \[\begin{aligned}
-          \Delta Q &= \Delta U + P\Delta V \\[5pt]
-          \Delta Q_{\mathrm{half}} &= \tfrac{1}{2}\Delta Q_{\mathrm{whole}} \\[5pt]
+          Q &= \Delta U + W \\[5pt]
+          W &= P\Delta V \quad (\text{constant-pressure process}) \\[5pt]
+          Q_{\mathrm{half}} &= \tfrac{1}{2}Q_{\mathrm{whole}} \\[5pt]
           \Delta U_{\mathrm{half}} &= \tfrac{1}{2}\Delta U_{\mathrm{whole}} \\[5pt]
-          P\Delta V_{\mathrm{half}} &= \tfrac{1}{2} P\Delta V_{\mathrm{whole}}
+          W_{\mathrm{half}} &= \tfrac{1}{2}W_{\mathrm{whole}}
         \end{aligned}\]
       </div>
-      <p>For corresponding processes of equal halves, each energy transfer scales with size; \(P\) remains intensive. Heat and work can be extensive transfers without being state variables.</p>
+      <p>For corresponding constant-pressure processes of two equal, initially uniform subsystems, energy transfers scale with size; \(P\) remains intensive. More generally, heat and work can scale with system size without being state variables.</p>
 
       <div class="callout callout-danger">
         <strong>Important:</strong> The free-expansion experiment is non-equilibrium in its middle stage. Do not put that intermediate stage on an equilibrium \(P\)–\(V\) curve.
@@ -1163,8 +1166,8 @@
             <circle cx="80" cy="38" r="3.5" fill="#0f172a"/>
             <line x1="80" y1="38" x2="80" y2="108" stroke="#cbd5e1" stroke-dasharray="3,3"/>
             <line x1="240" y1="38" x2="240" y2="108" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-            <text x="74" y="122" font-size="10" fill="#475569">Vᵢ</text>
-            <text x="234" y="122" font-size="10" fill="#475569">Vf</text>
+            <text x="74" y="122" font-size="10" fill="#475569">V<tspan font-size="8" baseline-shift="sub">i</tspan></text>
+            <text x="234" y="122" font-size="10" fill="#475569">V<tspan font-size="8" baseline-shift="sub">f</tspan></text>
             <text x="140" y="30" font-size="10" font-weight="700" fill="#2563eb">Isobaric (higher)</text>
             <text x="135" y="92" font-size="10" font-weight="700" fill="#d97706">Isothermal</text>
           </svg>
@@ -1210,7 +1213,13 @@
         </summary>
         <div class="details-body">
           <div class="ex-sub">Given</div>
-          <p>One mole of ideal gas follows \(PV^{1/2} = K\), and \(V_2 = 2V_1\).</p>
+          <p>For one mole of ideal gas, the given process relation and volumes are:</p>
+          <div class="math-board">
+            \[\begin{aligned}
+              PV^{1/2} &= K \\[5pt]
+              V_2 &= 2V_1
+            \end{aligned}\]
+          </div>
 
           <div class="ex-sub">To find</div>
           <p>The ratio \(T_1 / T_2\).</p>
@@ -1390,8 +1399,10 @@
       if (feState === 'expanding') {
         feTimer++;
         if (feTimer > 190) {
-          feState = 'settled';
-          updateFEReadouts();
+          // Equilibrium snapshot after many collisions (not a molecular dynamics model).
+          // Re-sample a spatially uniform distribution rather than declaring a
+          // still-unmixed particle cloud to be at equilibrium.
+          initFE('settled');
         }
       }
 
@@ -1465,8 +1476,8 @@
       feCtx.font = '700 12px sans-serif';
       feCtx.textAlign = 'left';
       feCtx.fillStyle = '#1e293b';
-      feCtx.fillText('Left density: ' + pLeft + '%', 22, 29);
-      feCtx.fillText('Right density: ' + pRight + '%', W - 136, 29);
+      feCtx.fillText('Particles: L ' + pLeft + '%', 22, 29);
+      feCtx.fillText('Particles: R ' + pRight + '%', W - 136, 29);
 
       requestAnimationFrame(stepFE);
     }
@@ -1578,8 +1589,8 @@
       document.getElementById('btn-route-2').classList.remove('active');
       document.getElementById('route-status').textContent = 'Route 1 (High)';
       document.getElementById('route-du').textContent = '+300 J';
-      document.getElementById('route-w').textContent = '620 J';
-      document.getElementById('route-q').textContent = '920 J';
+      document.getElementById('route-w').textContent = 'Larger';
+      document.getElementById('route-q').textContent = 'Higher';
       drawRoute();
     });
     document.getElementById('btn-route-2').addEventListener('click', () => {
@@ -1588,8 +1599,8 @@
       document.getElementById('btn-route-1').classList.remove('active');
       document.getElementById('route-status').textContent = 'Route 2 (Low)';
       document.getElementById('route-du').textContent = '+300 J';
-      document.getElementById('route-w').textContent = '280 J';
-      document.getElementById('route-q').textContent = '580 J';
+      document.getElementById('route-w').textContent = 'Smaller';
+      document.getElementById('route-q').textContent = 'Lower';
       drawRoute();
     });
     drawRoute();
@@ -1732,7 +1743,8 @@
       const plotW = gx - ox, plotH = oy - gy;
 
       const vMin = 5, vMax = 55;
-      const pMax = 500; // kPa
+      const pAtMinV = (gasState.mu * R * Math.max(gasState.T, 300)) / 10;
+      const pMax = Math.max(500, Math.ceil((pAtMinV * 1.08) / 100) * 100); // kPa; all selectable states visible
 
       const toX = v => ox + ((v - vMin) / (vMax - vMin)) * plotW;
       const toY = p => oy - (Math.min(p, pMax) / pMax) * plotH;
@@ -1740,7 +1752,8 @@
       // Grid lines
       iCtx.strokeStyle = '#e2e8f0';
       iCtx.lineWidth = 1;
-      for (let p = 100; p <= 400; p += 100) {
+      const pTick = pMax > 500 ? 200 : 100;
+      for (let p = pTick; p < pMax; p += pTick) {
         const y = toY(p);
         iCtx.beginPath(); iCtx.moveTo(ox, y); iCtx.lineTo(gx, y); iCtx.stroke();
         iCtx.fillStyle = '#64748b';
@@ -1864,12 +1877,12 @@
         sCtx.fillStyle = '#7c3aed';
         sCtx.font = '700 13px sans-serif';
         sCtx.textAlign = 'center';
-        sCtx.fillText('One half selected (½ V, ½ μ, ½ U · same P, T, ρ)', bx + bw / 4, by + bh - 10);
+        sCtx.fillText('Selected half', bx + bw / 4, by + bh - 10);
       } else {
         sCtx.fillStyle = '#1e3a8a';
         sCtx.font = '700 13px sans-serif';
         sCtx.textAlign = 'center';
-        sCtx.fillText('Whole uniform equilibrium gas', bx + bw / 2, by + bh - 10);
+        sCtx.fillText('Whole gas', bx + bw / 2, by + bh - 10);
       }
     }
 
@@ -1878,6 +1891,7 @@
       document.getElementById('btn-whole').classList.add('active');
       document.getElementById('btn-half').classList.remove('active');
       document.getElementById('split-badge').textContent = 'Showing: Whole';
+      document.getElementById('split-caption').textContent = 'Whole uniform gas sample. Select one equal half to compare its state variables.';
       document.getElementById('th-disp').textContent = 'Displayed: whole';
       updateAllGas();
     });
@@ -1886,6 +1900,7 @@
       document.getElementById('btn-half').classList.add('active');
       document.getElementById('btn-whole').classList.remove('active');
       document.getElementById('split-badge').textContent = 'Showing: One half';
+      document.getElementById('split-caption').textContent = 'One half: volume, amount and internal energy halve; pressure, temperature and density stay the same.';
       document.getElementById('th-disp').textContent = 'Displayed: one half';
       updateAllGas();
     });
