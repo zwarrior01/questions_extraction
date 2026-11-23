@@ -1261,7 +1261,7 @@ const HOOK_SCEN = {
     correct: 'flow',
     why: `
       <p><b>1. Premise not met.</b> Because we swapped the walls before full equilibrium, A and B need not share a temperature.</p>
-      <p><b>2. Direct A–B equilibration.</b> Once C is insulated and A–B becomes conducting, heat flows from the hotter body to the cooler body (if they differ) until A and B settle at their own new common temperature—different from C’s trapped temperature (unless A and B happen to have equal temperatures).</p>
+      <p><b>2. Direct A–B equilibration.</b> Once C is insulated and A–B becomes conducting, heat flows from the hotter body to the cooler body (if they differ) until A and B settle at their own new common temperature—not necessarily the same as C’s trapped temperature.</p>
       <p class="rule">The Zeroth Law requires true thermal equilibrium with C first. A conducting wall does not equalize temperatures instantly.</p>`
   }
 };
@@ -1311,6 +1311,23 @@ $('hook-steps').querySelectorAll('button').forEach(b => {
   b.onclick = () => setHookStep(+b.dataset.s);
 });
 
+function selectedHookScenario(key) {
+  if (key === 'early' && hook.initT.A === hook.initT.B) {
+    return {
+      ...HOOK_SCEN.early,
+      correct: 'none',
+      opts: [
+        { id: 'none', text: 'No net heat flows: A and B already have equal temperatures.' },
+        { id: 'flow', text: 'A and B exchange heat despite starting at the same temperature.' },
+        { id: 'freeze', text: 'Both temperatures jump instantly to C’s temperature.' }
+      ],
+      why: `<p><b>A special case.</b> A and B start at the same temperature and have identical thermal contact with C. Their temperatures therefore change together, so they are equal even when the walls are swapped early.</p>
+        <p>There is no net heat flow between A and B when the new conducting wall opens. This does not establish that A or B has equilibrated with C: equal A–B temperatures can occur without the premise of the Zeroth Law being satisfied.</p>`
+    };
+  }
+  return HOOK_SCEN[key];
+}
+
 function loadHookScenario(key) {
   hook.scen = key;
   hook.pred = null;
@@ -1322,7 +1339,7 @@ function loadHookScenario(key) {
   hook.earlySwapB = hook.initT.B;
   hook.T = { ...hook.initT };
 
-  const sc = HOOK_SCEN[key];
+  const sc = selectedHookScenario(key);
   $('hook-step-tag').textContent = sc.tag;
   $('hook-q-title').textContent = sc.title;
   if (key === 'main') {
@@ -1374,7 +1391,7 @@ function updateHookBars() {
 function finishHook() {
   hook.state = 'finished';
   hook.done.add(hook.scen);
-  const sc = HOOK_SCEN[hook.scen];
+  const sc = selectedHookScenario(hook.scen);
   const right = hook.pred === sc.correct;
   const eq = ((hook.initT.A + hook.initT.B + hook.initT.C) / 3).toFixed(1);
   $('hook-verdict').className = 'verdict ' + (right ? 'ok' : 'bad');
