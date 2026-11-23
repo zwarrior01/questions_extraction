@@ -83,7 +83,13 @@ input[type=range]{width:100%;height:6px;border-radius:99px;accent-color:var(--in
 .stat .val{font-size:1.15rem;font-weight:800;margin-top:2px}
 
 /* Math board */
-.board{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;overflow-x:auto}
+.board{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;overflow-x:auto;min-width:0}
+.board .katex-display{text-align:left;min-width:max-content}
+.board .katex-display>.katex{text-align:left}
+.meter-labels{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;font-weight:700;margin-top:6px}
+.meter-labels span{min-width:0}
+@media(max-width:460px){.board{padding:10px 8px}.board .katex{font-size:.92em}.stage{padding:10px}.meter-labels{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter div,button.btn{transition:none}}
 .board-lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
 .katex-display{margin:.45em 0!important}
 
@@ -200,7 +206,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
     <button class="btn sm" id="hookReplay" style="margin-left:auto;display:none">↻ Replay</button>
   </div>
 
-  <div class="why-box" id="hookWhy">
+  <div class="why-box" id="hookWhy" aria-live="polite">
     <strong id="hookVerdict"></strong> <strong>300 J.</strong> The gas received 500 J as heat, spent 200 J pushing the piston, and kept the remaining 300 J as increased internal energy. A warmer gas is plausible, but temperature is not always a direct measure of total internal energy (think phase change).
     <div class="note" style="margin-bottom:0"><strong>Connection to §11.4:</strong> internal energy is a state property; heat and work are two ways of transferring energy across the system boundary. This law tells you how those transfers balance.</div>
   </div>
@@ -232,6 +238,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
     </div>
   </div>
 
+  <p class="note">The arrows show directions of transfer, not the sign of the internal-energy change. With heat leaving and work being done on the gas, the sign of \(\Delta U\) depends on their relative magnitudes.</p>
   <div class="board">
     <div class="board-lbl">NCERT Equation (11.1) &amp; (11.2)</div>
     \[\boxed{\Delta Q = \Delta U + \Delta W}\]
@@ -269,6 +276,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
 <section class="card" id="lab">
   <div class="sec-tag">03 · Interactive · Make the Joules Balance</div>
   <h2>Energy Accountant: Piston Lab</h2>
+  <p>The sliders choose signed heat and work transfers for a closed gas system. The piston and particles are <strong>qualitative illustrations</strong>, not calculated pressure, volume, or temperature.</p>
 
   <div class="btn-row" id="labPresets">
     <button class="btn sm active" onclick="setLab(500,200,this)">🔥 Heat &amp; expand</button>
@@ -311,7 +319,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
     <p id="labDesc" style="font-size:.86rem;color:var(--muted);margin-top:6px"></p>
   </div>
 
-  <div class="note"><strong>Physics guardrail:</strong> the sliders set energy exchanges, not a full equation of state. Piston position illustrates work direction only; it does not calculate actual gas volume, pressure, or temperature.</div>
+  <div class="note"><strong>Physics guardrail:</strong> the sliders set energy exchanges, not a full equation of state. The piston shows the direction of boundary motion, assuming a simple expanding/compressing gas, not a measured displacement. Faster particles for increased \(\Delta U\) are only a qualitative <em>ideal-gas</em> illustration, not a general rule for phase changes.</div>
 
   <div class="predict">
     <div class="predict-q">Predict: At zero work, does every joule of supplied heat increase internal energy?</div>
@@ -362,17 +370,21 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
     <div class="board" style="margin:0">
       <div class="board-lbl cw">Path 1 · volume first</div>
       \[\begin{aligned}
-      \Delta U &= 300\ \mathrm{J} \\
-      \Delta W_1 &= 250\ \mathrm{J} \\
-      \Delta Q_1 &= 550\ \mathrm{J}
+      \Delta U &= 300\ \mathrm{J} \\[4pt]
+      \Delta W_1 &= 250\ \mathrm{J} \\[4pt]
+      \Delta Q_1 &= \Delta U + \Delta W_1 \\[4pt]
+                 &= 300\ \mathrm{J} + 250\ \mathrm{J} \\[4pt]
+                 &= 550\ \mathrm{J}
       \end{aligned}\]
     </div>
     <div class="board" style="margin:0">
       <div class="board-lbl cq">Path 2 · pressure first</div>
       \[\begin{aligned}
-      \Delta U &= 300\ \mathrm{J} \\
-      \Delta W_2 &= 100\ \mathrm{J} \\
-      \Delta Q_2 &= 400\ \mathrm{J}
+      \Delta U &= 300\ \mathrm{J} \\[4pt]
+      \Delta W_2 &= 100\ \mathrm{J} \\[4pt]
+      \Delta Q_2 &= \Delta U + \Delta W_2 \\[4pt]
+                 &= 300\ \mathrm{J} + 100\ \mathrm{J} \\[4pt]
+                 &= 400\ \mathrm{J}
       \end{aligned}\]
     </div>
   </div>
@@ -406,17 +418,19 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
       <!-- Arrow -->
       <text x="64" y="64" font-size="18" fill="#64748b">→</text>
       <!-- Steam box -->
-      <rect id="steamBox" x="92" y="16" width="248" height="82" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" stroke-dasharray="5,3"/>
-      <text id="steamTxt" x="216" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#1971c2">V = 1671 cm³ (Steam)</text>
-      <text id="steamSub" x="216" y="72" text-anchor="middle" font-size="10" fill="#475569">Pushes atmosphere back: ΔW ≈ 169.2 J</text>
+      <rect id="steamBox" x="92" y="16" width="248" height="76" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="2" stroke-dasharray="5,3"/>
+      <text id="steamTxt" x="216" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#1971c2">V = 1671 cm³</text>
     </svg>
-    <div class="meter" aria-label="Energy split of 2256 J">
-      <div id="mU" style="width:92.5%;background:var(--u)">ΔU = 2086.8 J (92.5%)</div>
-      <div id="mW" style="width:7.5%;background:var(--w)">7.5%</div>
+    <p class="cap" id="steamSub" aria-live="polite">Expansion work: +169.2 J</p>
+    <div class="meter" role="img" aria-label="Of the heat absorbed during vaporisation, about 92.5 percent changes internal energy and 7.5 percent becomes expansion work.">
+      <div id="mU" style="width:92.5%;background:var(--u)">92.5%</div>
+      <div id="mW" style="width:7.5%;background:var(--w)"></div>
     </div>
-    <div class="cap">Of the 2256 J supplied, 92.5% stays as internal energy (\(\Delta U\)) and 7.5% does expansion work (\(\Delta W\)).</div>
+    <div class="meter-labels" aria-live="polite"><span class="cq" id="mQText">Heat in: +2256 J</span><span class="cu" id="mUText">\(\Delta U\): +2086.8 J</span><span class="cw" id="mWText">\(\Delta W\): +169.2 J</span></div>
+    <div class="cap" id="steamCap">At full vaporisation, 92.5% of the absorbed heat increases internal energy and 7.5% does work against the atmosphere.</div>
   </div>
 
+  <p>The slider sketches the conversion from liquid to vapour at atmospheric pressure. Its intermediate energy values assume heat and volume change approximately in proportion to the fraction vaporised; the drawing is <em>not to scale</em>.</p>
   <p>In §11.5, NCERT vaporises 1 g of water at atmospheric pressure. Supplied heat is 2256 J. Liquid volume is \(V_{\ell} = 1\ \mathrm{cm^3}\); steam volume is \(V_g = 1671\ \mathrm{cm^3}\).</p>
 
   <div class="board">
@@ -474,7 +488,8 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
     <svg viewBox="0 0 360 95" aria-label="Shortcut process visual">
       <rect id="shBox" x="125" y="16" width="110" height="64" rx="8" fill="#e6fcf5" stroke="#334155" stroke-width="3"/>
       <text id="shTitle" x="180" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Locked walls</text>
-      <text id="shEq" x="180" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#0ca678">ΔW = 0 → ΔU = ΔQ</text>
+      <text id="shEq1" x="180" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0ca678">ΔW = 0</text>
+      <text id="shEq2" x="180" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#0ca678">ΔU = ΔQ</text>
       <text id="shLeft" x="62" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#d9480f">Q in →</text>
       <text id="shRight" x="298" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">W = 0</text>
     </svg>
@@ -533,6 +548,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
           <circle cx="260" cy="80" r="4.5" fill="#0f172a"/><text x="268" y="84" font-size="11" font-weight="800">B</text>
         </svg>
       </div>
+      <p class="cap">Schematic showing the relative path heights, not an exact tracing of NCERT Exemplar Fig. 12.5.</p>
       <h4>Given</h4><p>Same gas, initial state A and final state B; paths I, II, III and IV (Exemplar Fig. 12.5).</p>
       <h4>To find</h4><p>Correct statements about internal-energy change and work (especially options b and c).</p>
       <h4>Idea</h4><p>\(U\) is a state function. For expansion, boundary work equals area under the \(P\)–\(V\) path; the uppermost path encloses the largest area.</p>
@@ -550,13 +566,15 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
       <h4>To find</h4><p>Whether such a process is possible.</p>
       <h4>Idea</h4><p>Temperature alone does not determine \(Q\). A phase change alters internal energy at constant \(T\); an ideal gas expanding isothermally does work while keeping \(U\) fixed.</p>
       <h4>Steps</h4>
+      <p>For an <em>ideal gas undergoing isothermal expansion only</em>:</p>
       <div class="board">\[\begin{aligned} \Delta U &= 0 \\[4pt] \Delta Q &= \Delta U + \Delta W \\[4pt] &= \Delta W \end{aligned}\]</div>
+      <p>During melting or boiling, temperature can remain constant while internal energy changes; \(\Delta U = 0\) must <em>not</em> be assumed for a phase change.</p>
       <h4>Answer</h4><p><strong>Yes.</strong> Examples: boiling water at constant pressure, or an ideal gas undergoing isothermal expansion.</p>
     </div>
   </details>
 
   <details class="acc">
-    <summary>Exemplar 12.13 · VSA — Find heat on path 2 (Q₁ = 1000 J, W₁ − W₂ = 100 J)</summary>
+    <summary>Exemplar 12.13 · VSA — Find heat on path 2 (\(Q_1 = 1000\ \mathrm{J}\), \(W_1 - W_2 = 100\ \mathrm{J}\))</summary>
     <div class="acc-body">
       <h4>Given</h4><p>Same endpoints P and Q on two paths, \(Q_1 = 1000\ \mathrm{J}\), and \(W_1 - W_2 = 100\ \mathrm{J}\).</p>
       <h4>To find</h4><p>Signed heat exchanged along path 2, \(Q_2\).</p>
@@ -574,7 +592,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
       <h4>To find</h4><p>Whether its temperature can increase.</p>
       <h4>Idea</h4><p>Make the compression adiabatic. Work done on the gas increases its internal energy.</p>
       <h4>Steps</h4>
-      <div class="board">\[\begin{aligned} \Delta Q &= 0 \\[4pt] \Delta W &< 0 \\[4pt] \Delta U &= -\Delta W > 0 \end{aligned}\]</div>
+      <div class="board">\[\begin{aligned} \Delta Q &= 0 \\[4pt] \Delta W &< 0 \\[4pt] \Delta U &= \Delta Q - \Delta W \\[4pt] &= -\Delta W \\[4pt] &> 0 \end{aligned}\]</div>
       <p>For a fixed amount of ideal gas, higher \(U\) means higher \(T\).</p>
       <h4>Answer</h4><p><strong>Yes.</strong> Rapid, approximately adiabatic compression raises an ideal gas's temperature even without heat supplied.</p>
     </div>
@@ -594,7 +612,7 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
   </details>
 
   <details class="acc">
-    <summary>Exemplar 12.23(c) · Challenge — Find Q for PV¹/² = const, V₂ = 2V₁</summary>
+    <summary>Exemplar 12.23(c) · Challenge — Find \(Q\) for \(PV^{1/2}=\mathrm{constant}\), \(V_2=2V_1\)</summary>
     <div class="acc-body">
       <h4>Given</h4><p>One mole, \(PV^{1/2} = P_1 V_1^{1/2}\), \(V_2 = 2V_1\), and \(U = \tfrac{3}{2}RT\).</p>
       <h4>To find</h4><p>Heat supplied on the path, \(Q\).</p>
@@ -635,6 +653,13 @@ details.acc[open] summary{border-bottom:1px solid var(--line);background:#f8fafc
   <div class="note"><strong>One-line mental model:</strong> Whatever energy comes in as heat either stays as internal energy or leaves as work (with signed transfers when directions reverse). <strong>Next:</strong> §11.6 asks how much heat causes a temperature change; §11.8 studies different paths; §11.9 explains why energy conservation alone is not enough.</div>
   <p style="font-size:.78rem;color:var(--muted);margin-top:10px"><strong>NCERT Reference:</strong> Class 11 Physics, Ch. 11, §11.5 — First Law of Thermodynamics (pp. 230–231; eqs. 11.1–11.3 &amp; water-vapour calculation) · NCERT Physics Exemplar, Ch. 12 Thermodynamics.</p>
 </section>
+
+<section class="card" id="sources">
+  <div class="sec-tag">Source and scope</div>
+  <h2>NCERT references</h2>
+  <p><a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Class 11 Physics, Chapter 11, §11.5</a> — first-law equations and the water-to-steam calculation.</p>
+  <p><a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Exemplar, Chapter 12: Thermodynamics</a> — source problems for the worked solutions above.</p>
+</section>
 </main>
 
 <script>
@@ -671,7 +696,8 @@ function tickPts(pts,minX,maxX,minY,maxY,spd){
 /* 01 Hook Experiment: Predict -> Watch -> Why */
 let hkAnim=null;
 function runHook(picked){
-  $('hp1').classList.remove('on'); $('hp2').classList.add('on');
+  $('hp1').classList.remove('on'); $('hp2').classList.add('on'); $('hp3').classList.remove('on');
+  $('hookWhy').classList.remove('show');
   $('hkHeat').setAttribute('opacity','1'); $('hkWork').setAttribute('opacity','1');
   let t=0; clearInterval(hkAnim);
   hkAnim=setInterval(()=>{
@@ -685,7 +711,7 @@ function runHook(picked){
     if(t>=1){
       clearInterval(hkAnim);
       $('hp2').classList.remove('on'); $('hp3').classList.add('on');
-      $('hookVerdict').textContent=picked==='300'?'Spot on!':'Good guess — here is what happened:';
+      $('hookVerdict').textContent=picked===null?'Here is the energy balance again:':picked==='300'?'Spot on!':'Here is why the answer is 300 J:';
       $('hookWhy').classList.add('show'); $('hookReplay').style.display='inline-block';
     }
   },30);
@@ -697,18 +723,18 @@ document.querySelectorAll('#hookChoices button[data-v]').forEach(b=>{
     runHook(b.dataset.v);
   });
 });
-$('hookReplay').addEventListener('click',()=>runHook('300'));
+$('hookReplay').addEventListener('click',()=>runHook(null));
 
 /* 02 Law mode */
 function setLawMode(m,btn){
   btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(m===1){
-    $('lawQTip').setAttribute('points','116,51 128,58 116,65'); $('lawQTxt').textContent='+ΔQ (Heat in)';
-    $('lawWTip').setAttribute('points','330,51 342,58 330,65'); $('lawWTxt').textContent='+ΔW (Work by gas)';
+    $('lawQArr').setAttribute('d','M22 58 L120 58'); $('lawQTip').setAttribute('points','116,51 128,58 116,65'); $('lawQTxt').textContent='+ΔQ (Heat in)';
+    $('lawWArr').setAttribute('d','M234 58 L334 58'); $('lawWTip').setAttribute('points','330,51 342,58 330,65'); $('lawWTxt').textContent='+ΔW (Work by gas)';
   }else{
-    $('lawQTip').setAttribute('points','24,51 12,58 24,65'); $('lawQTxt').textContent='−ΔQ (Heat out)';
-    $('lawWTip').setAttribute('points','238,51 226,58 238,65'); $('lawWTxt').textContent='−ΔW (Work on gas)';
+    $('lawQArr').setAttribute('d','M120 58 L20 58'); $('lawQTip').setAttribute('points','24,51 12,58 24,65'); $('lawQTxt').textContent='−ΔQ (Heat out)';
+    $('lawWArr').setAttribute('d','M334 58 L234 58'); $('lawWTip').setAttribute('points','238,51 226,58 238,65'); $('lawWTxt').textContent='−ΔW (Work on gas)';
   }
 }
 
@@ -722,7 +748,7 @@ function updateLab(){
   $('labGas').setAttribute('fill',U>0?'#d3f9d8':U<0?'#e7f5ff':'#f1f5f9');
   $('labPist').setAttribute('y',labTop-12); $('labRod').setAttribute('height',Math.max(8,labTop-22));
   labSpeed=Math.max(0.4,1.2+(U/500)*1.3);
-  $('labState').textContent=W>0?'Gas expanding · piston rises':W<0?'Gas compressed · piston drops':'Rigid boundary · piston fixed';
+  $('labState').textContent=W>0?'Gas expanding · piston rises':W<0?'Gas compressed · piston drops':'Zero work · reference piston';
   $('labQBadge').textContent=Q>0?`Q → ${fmt(Q)} (Heat in)`:Q<0?`← Q ${fmt(Q)} (Heat out)`:'Q = 0 J (Adiabatic)';
   $('labWBadge').textContent=W>0?`→ W ${fmt(W)} (Work by gas)`:W<0?`W → ${fmt(W)} (Work on gas)`:'W = 0 J (No work)';
   $('labUBadge').textContent=`ΔU = ${fmt(U)} (${U>0?'Internal energy rises':U<0?'Internal energy drops':'Unchanged'})`;
@@ -749,24 +775,40 @@ function setPath(mode,btn){
 }
 
 /* 05 Boiling Water */
-$('slBoil').addEventListener('input',e=>{
-  const f=e.target.value/100, v=Math.round(1+1670*f), w=(169.2*f).toFixed(1);
-  $('boilPct').textContent=e.target.value+'% Steam';
-  $('steamBox').setAttribute('width',40+208*f);
-  $('steamTxt').textContent=`V = ${v} cm³`;
-  $('steamSub').textContent=`Expansion work ΔW ≈ ${w} J`;
-});
+function updateBoil(){
+  const f=Number($('slBoil').value)/100;
+  const v=Math.round(1+1670*f), q=2256*f, w=169.171*f, u=q-w;
+  const j=n=>(n>0?'+':'')+(Math.round(n*10)/10).toFixed(1)+' J';
+  $('boilPct').textContent=Math.round(100*f)+'% vaporised';
+  $('steamBox').setAttribute('width',248*f);
+  $('steamTxt').textContent='Mixture volume ≈ '+v+' cm³';
+  $('steamSub').textContent='Expansion work against the atmosphere: '+j(w);
+  $('mU').style.width=f===0?'0%':'92.5%';
+  $('mW').style.width=f===0?'0%':'7.5%';
+  $('mQText').textContent='Heat in: '+j(q);
+  // Static TeX in the labels was typeset on load: keep it intact on slider changes.
+  $('mUText').innerHTML='\\(\\Delta U\\): '+j(u);
+  $('mWText').innerHTML='\\(\\Delta W\\): '+j(w);
+  if(typeof renderMathInElement==='function'){
+    renderMathInElement($('mUText'),{delimiters:[{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});
+    renderMathInElement($('mWText'),{delimiters:[{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});
+  }
+  $('steamCap').textContent=f===0?'Before boiling: no latent heat or expansion work counted yet.':'Approximate energy budget at '+Math.round(100*f)+'% vaporised. At full vaporisation, 92.5% increases internal energy and 7.5% does expansion work.';
+}
+$('slBoil').addEventListener('input',updateBoil);
+updateBoil();
 
 /* 06 Shortcuts */
 const shorts=[
-  {t:'Locked walls',eq:'ΔW = 0 → ΔU = ΔQ',l:'Q in →',r:'W = 0',c:'#0ca678',n:'No boundary displacement: ΔW = 0, so every joule of heat changes internal energy.'},
-  {t:'Insulated walls',eq:'ΔQ = 0 → ΔU = −ΔW > 0',l:'Q = 0',r:'← W on gas',c:'#1971c2',n:'No heat exchanged (ΔQ = 0). Compressing the gas (ΔW < 0) raises its internal energy.'},
-  {t:'Constant T (ideal gas)',eq:'ΔU = 0 → ΔQ = ΔW',l:'Q in →',r:'→ W out',c:'#d9480f',n:'For a fixed amount of ideal gas at constant temperature, ΔU = 0, so supplied heat equals work done.'}
+  {t:'Locked walls',eq1:'ΔW = 0',eq2:'ΔU = ΔQ',l:'Q in →',r:'W = 0',c:'#0ca678',n:'No boundary displacement: ΔW = 0, so every joule of heat changes internal energy.'},
+  {t:'Insulated walls',eq1:'ΔQ = 0',eq2:'ΔU = −ΔW',l:'Q = 0',r:'← W on gas',c:'#1971c2',n:'No heat exchanged. Compression gives negative work by the gas, so its internal energy rises.'},
+  {t:'Constant T (ideal gas)',eq1:'ΔU = 0',eq2:'ΔQ = ΔW',l:'Q in →',r:'→ W out',c:'#d9480f',n:'For a fixed amount of ideal gas at constant temperature, supplied heat equals work done.'}
 ];
 function setShort(i,btn){
   btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active'); const s=shorts[i];
-  $('shTitle').textContent=s.t; $('shEq').textContent=s.eq; $('shEq').setAttribute('fill',s.c);
+  $('shTitle').textContent=s.t; $('shEq1').textContent=s.eq1; $('shEq2').textContent=s.eq2;
+  $('shEq1').setAttribute('fill',s.c); $('shEq2').setAttribute('fill',s.c);
   $('shLeft').textContent=s.l; $('shRight').textContent=s.r; $('shNote').textContent=s.n;
 }
 
