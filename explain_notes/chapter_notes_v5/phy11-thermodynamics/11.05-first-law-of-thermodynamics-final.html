@@ -790,8 +790,8 @@ function updateBoil(){
   $('mUText').innerHTML='\\(\\Delta U\\): '+j(u);
   $('mWText').innerHTML='\\(\\Delta W\\): '+j(w);
   if(typeof renderMathInElement==='function'){
-    renderMathInElement($('mUText'),{delimiters:[{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});
-    renderMathInElement($('mWText'),{delimiters:[{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});
+    renderMathInElement($('mUText'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    renderMathInElement($('mWText'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
   }
   $('steamCap').textContent=f===0?'Before boiling: no latent heat or expansion work counted yet.':'Approximate energy budget at '+Math.round(100*f)+'% vaporised. At full vaporisation, 92.5% increases internal energy and 7.5% does expansion work.';
 }
