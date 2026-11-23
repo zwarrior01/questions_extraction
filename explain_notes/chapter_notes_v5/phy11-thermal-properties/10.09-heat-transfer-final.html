@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10.9 Heat Transfer | NCERT Class 11 Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --cond: #d97706;
+      --cond-bg: #fef3c7;
+      --conv: #0284c7;
+      --conv-bg: #e0f2fe;
+      --rad: #e11d48;
+      --rad-bg: #ffe4e6;
+      --ok: #059669;
+      --ok-bg: #d1fae5;
+      --accent: #2563eb;
+      --accent-bg: #dbeafe;
+      --purple: #7c3aed;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 14px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 8px; top: 8px; border-radius: 6px; }
+
+    /* Top sticky nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-right: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .top-nav a:hover, .top-nav a:focus {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Section */
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 56px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .sec-tag.cond { background: var(--cond-bg); color: #92400e; }
+    .sec-tag.conv { background: var(--conv-bg); color: #075985; }
+    .sec-tag.rad { background: var(--rad-bg); color: #9f1239; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    /* Cards & Labs */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lab-card {
+      background: var(--surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lab-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: #1d4ed8;
+    }
+    .lab-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Hook Experiment: Predict -> Watch -> Why */
+    .pww-steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pww-step {
+      flex: 1;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .pww-step.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .pww-step.done {
+      background: var(--ok-bg);
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (min-width: 520px) {
+      .choice-grid.two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.08s;
+      min-height: 46px;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: #f8fafc; }
+    .choice-btn:active { transform: scale(0.99); }
+    .choice-btn.selected-right {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .choice-btn.selected-wrong {
+      border-color: var(--rad);
+      background: var(--rad-bg);
+      color: #881337;
+    }
+
+    .why-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--ok);
+      font-size: 0.92rem;
+    }
+    .why-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Canvas / SVG wrappers */
+    .viz-frame {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+      position: relative;
+    }
+    .viz-frame canvas, .viz-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .viz-caption {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn.primary:hover { background: #1e293b; }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn.cond.active { background: var(--cond); border-color: var(--cond); }
+    .btn.conv.active { background: var(--conv); border-color: var(--conv); }
+    .btn.rad.active { background: var(--rad); border-color: var(--rad); }
+
+    .slider-group {
+      margin: 12px 0;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    /* Readout metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 440px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    .metric {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-k {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .metric-v {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+    .metric-s {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Equation & Board Derivation */
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .eq-box.cond { border-left-color: var(--cond); }
+    .eq-box.rad { border-left-color: var(--rad); }
+    .eq-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+    .board {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .board-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    /* Inline Predict-check */
+    .predict-card {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .predict-q {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+      color: #1e3a8a;
+    }
+    .predict-ans {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .predict-ans.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Callouts */
+    .callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-left: 4px solid #64748b;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+    .callout.warn {
+      background: #fff1f2;
+      border-left-color: var(--rad);
+    }
+    .callout.tip {
+      background: #f0f9ff;
+      border-left-color: var(--conv);
+    }
+
+    /* Two-column helper */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .mini-card h3 { margin-top: 0; font-size: 0.96rem; }
+    .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    .mini-card li { margin-bottom: 4px; }
+
+    /* Mode cards */
+    .mode-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 600px) {
+      .mode-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .mode-card {
+      border-radius: 12px;
+      padding: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+    .mode-card.cond { border-top: 4px solid var(--cond); }
+    .mode-card.conv { border-top: 4px solid var(--conv); }
+    .mode-card.rad { border-top: 4px solid var(--rad); }
+    .mode-card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+    .mode-card p { margin: 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+    /* Worked examples & Exemplar */
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .problem-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .problem-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+    }
+    .meta-grid strong { color: var(--ink); }
+    .ans-bar {
+      background: var(--ok-bg);
+      color: #064e3b;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    .caveat {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Recall accordion */
+    .recall-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .recall-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .recall-btn:hover { background: var(--surface-soft); }
+    .recall-chevron {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .recall-item.open .recall-chevron { transform: rotate(180deg); }
+    .recall-ans {
+      display: none;
+      padding: 0 14px 13px;
+      font-size: 0.9rem;
+      color: #065f46;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      background: #f0fdf4;
+    }
+    .recall-item.open .recall-ans { display: block; }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .katex-display {
+      margin: 0.55em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to study content</a>
+
+  <nav class="top-nav" aria-label="Section navigation">
+    <a href="#experiment">Experiment</a>
+    <a href="#modes">Three modes</a>
+    <a href="#conduction">Conduction</a>
+    <a href="#convection">Convection</a>
+    <a href="#radiation">Radiation</a>
+    <a href="#blackbody">Blackbody</a>
+    <a href="#exemplar">Exemplar</a>
+    <a href="#recall">Recall</a>
+  </nav>
+
+  <main id="content">
+    <header class="hero">
+      <div class="eyebrow">NCERT Class 11 Physics · Chapter 10 · Section 10.9</div>
+      <h1>Heat Transfer</h1>
+      <p>Why does a metal spoon become hot, sea breeze cross a beach, and sunlight warm your skin through empty space? One energy transfer; three very different mechanisms. See each one, then solve the questions.</p>
+      <div class="pill-row">
+        <span class="pill">Conduction lab</span>
+        <span class="pill">Sea-breeze simulator</span>
+        <span class="pill">Blackbody spectrum</span>
+        <span class="pill">8 worked problems</span>
+        <span class="pill">Tap-to-reveal checks</span>
+      </div>
+    </header>
+
+    <!-- 01 HOOK EXPERIMENT -->
+    <section id="experiment">
+      <span class="sec-tag rad">01 / Predict before the lesson</span>
+      <h2>Heat can reach you even through a vacuum</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge">Hook Experiment</span>
+          <span class="lab-sub">Predict · Watch · Why</span>
+        </div>
+
+        <div class="pww-steps" aria-label="Experiment stages">
+          <div class="pww-step active" id="pww-1">1. Predict</div>
+          <div class="pww-step" id="pww-2">2. Watch</div>
+          <div class="pww-step" id="pww-3">3. Why</div>
+        </div>
+
+        <p style="margin:0 0 10px; font-size:0.93rem;">
+          Imagine a metal spoon in hot tea. Its handle warms while hot air rises above the cup. Nearby, a glowing stove feels warm even before the air reaches you. <strong>Now pump out all the air between the glowing stove and your face. Does warmth still reach you?</strong>
+        </p>
+
+        <div class="choice-grid two-col" id="hook-choices">
+          <button class="choice-btn" data-choice="yes">Yes — warmth still crosses the empty space</button>
+          <button class="choice-btn" data-choice="no">No — without air, heat cannot travel</button>
+        </div>
+
+        <div class="viz-frame">
+          <canvas id="hookCanvas" width="720" height="240" aria-label="Vacuum chamber with glowing stove and thermometer"></canvas>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="hookRunBtn">Pump out the air &amp; Watch</button>
+          <button class="btn" id="hookResetBtn">Refill air</button>
+        </div>
+        <div class="viz-caption">Illustration only: all three processes can be present at once; arrow lengths do not measure rates.</div>
+
+        <div class="why-box" id="hook-why">
+          <strong>Yes — radiation.</strong> It is carried by electromagnetic waves. Conduction and convection need matter. Sunlight travels through the vacuum of space for the same reason.
+        </div>
+      </div>
+
+      <div class="callout">
+        Remember §10.2: heat is energy transferred because of a temperature difference, not a substance stored in a body. §10.6–10.7 measured and balanced that energy; here we learn how fast it transfers and along what route.
+      </div>
+    </section>
+
+    <!-- 02 THREE MODES -->
+    <section id="modes">
+      <span class="sec-tag">02 / Fast distinction</span>
+      <h2>What exactly is moving?</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge">Live Microscopic View</span>
+          <span class="lab-sub">Watch what carries energy in each mode</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn cond active" data-mode="conduction">Conduction</button>
+          <button class="btn conv" data-mode="convection">Convection</button>
+          <button class="btn rad" data-mode="radiation">Radiation</button>
+        </div>
+        <div class="viz-frame">
+          <canvas id="modesCanvas" width="720" height="200" aria-label="Microscopic animation of heat transfer modes"></canvas>
+        </div>
+        <div class="viz-caption" id="modesCaption">Conduction: atoms vibrate faster at the hot end and pass kinetic energy to neighbours without leaving their spots.</div>
+      </div>
+
+      <div class="mode-strip">
+        <div class="mode-card cond">
+          <h3>Conduction</h3>
+          <p>Energy moves through neighbouring regions of matter, without bulk motion of the material. Think of a metallic rod or the base of a pan.</p>
+        </div>
+        <div class="mode-card conv">
+          <h3>Convection</h3>
+          <p>The fluid itself moves, carrying energy. Think of warm air rising, sea breezes or pumped cooling water.</p>
+        </div>
+        <div class="mode-card rad">
+          <h3>Radiation</h3>
+          <p>Electromagnetic waves carry energy. They need no medium: sunlight, glowing fire, thermal infrared.</p>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>Exam shortcut:</strong> neighbour-to-neighbour → conduction; moving liquid/gas → convection; possible in vacuum → radiation. A single real-life scene can involve all three.
+      </div>
+    </section>
+
+    <!-- 03 CONDUCTION -->
+    <section id="conduction">
+      <span class="sec-tag cond">03 / §10.9.1 Conduction</span>
+      <h2>Why does a longer bar carry less heat each second?</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge" style="background:var(--cond-bg);color:#92400e;">Interactive · 1D Insulated Rod</span>
+          <span class="lab-sub">End temperatures held fixed (100 °C &amp; 20 °C)</span>
+        </div>
+
+        <div class="viz-frame">
+          <canvas id="rodCanvas" width="720" height="230" aria-label="1D insulated conducting rod simulation"></canvas>
+        </div>
+        <div class="viz-caption">Changing material or dimensions changes the heat current, but the linear profile is unchanged when both end temperatures are fixed, \(K\) is uniform, and the sides are insulated.</div>
+
+        <div class="btn-row" id="matButtons">
+          <button class="btn cond active" data-k="385" data-name="Copper">Copper · 385 W m<sup>−1</sup> K<sup>−1</sup></button>
+          <button class="btn cond" data-k="50.2" data-name="Steel">Steel · 50.2 W m<sup>−1</sup> K<sup>−1</sup></button>
+          <button class="btn cond" data-k="0.12" data-name="Wood">Wood · 0.12 W m<sup>−1</sup> K<sup>−1</sup></button>
+          <button class="btn cond" data-k="0.04" data-name="Glass wool">Glass wool · 0.04 W m<sup>−1</sup> K<sup>−1</sup></button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Length \(L\)</span>
+            <span id="rodLVal">0.20 m</span>
+          </div>
+          <input type="range" id="rodL" min="0.10" max="0.50" step="0.02" value="0.20" />
+          <div class="slider-bounds"><span>0.10 m</span><span>0.50 m</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Cross-sectional area \(A\)</span>
+            <span id="rodAVal">2.0 cm<sup>2</sup></span>
+          </div>
+          <input type="range" id="rodA" min="1.0" max="5.0" step="0.2" value="2.0" />
+          <div class="slider-bounds"><span>1.0 cm<sup>2</sup></span><span>5.0 cm<sup>2</sup></span></div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-k">Heat current · \(H\)</div>
+            <div class="metric-v" id="rodH">30.80 W</div>
+            <div class="metric-s">Joules transferred each second</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Temperature gradient</div>
+            <div class="metric-v" id="rodGrad">400 K/m</div>
+            <div class="metric-s">Drop per metre</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Speed relative to copper</div>
+            <div class="metric-v" id="rodRel">100%</div>
+            <div class="metric-s">Same geometry</div>
+          </div>
+        </div>
+      </div>
+
+      <p>Join a hot reservoir at \(100\,^\circ\text{C}\) to a cold reservoir at \(20\,^\circ\text{C}\) using a bar. At steady state, energy enters and leaves every small part at the same rate, so the temperature at each position stays constant even while heat flows. Copper carries heat much faster than insulating wood for the same geometry. Cross-sectional area \(A\) is perpendicular to heat flow.</p>
+
+      <div class="eq-box cond">
+        $$H = \frac{KA(T_h - T_c)}{L}$$
+        <div class="eq-note">NCERT Eq. (10.14) · constant \(K\), steady one-dimensional heat flow; \(H\) is power in watts</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Symbols and units</h3>
+          <ul>
+            <li>\(H\): heat current, \(\text{W} = \text{J s}^{-1}\)</li>
+            <li>\(K\): thermal conductivity, \(\text{W m}^{-1}\text{ K}^{-1}\)</li>
+            <li>\(A\): cross-section, \(\text{m}^2\)</li>
+            <li>\(L\): length, \(\text{m}\)</li>
+            <li>\(T_h - T_c\): temperature difference (\(\text{K}\) or \(^\circ\text{C}\) interval)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>Proportions to remember</h3>
+          <ul>
+            <li>Double \(K\) → double \(H\)</li>
+            <li>Double \(A\) → double \(H\)</li>
+            <li>Double \(T_h - T_c\) → double \(H\)</li>
+            <li>Double \(L\) → half \(H\)</li>
+          </ul>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin:8px 0 0;">Keep all other quantities fixed.</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Derive heat-current relation, one board line at a time</div>
+        $$\begin{aligned}
+        H &\propto A \\
+        H &\propto (T_h - T_c) \\
+        H &\propto \frac{1}{L} \\
+        H &= \frac{KA(T_h - T_c)}{L} \\
+        [K] &= \text{W m}^{-1}\text{ K}^{-1}
+        \end{aligned}$$
+      </div>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: The rod is twice as long but its ends stay at the same temperatures. What happens to \(H\)?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>\(H\) halves.</strong> Doubling \(L\) halves the temperature gradient and doubles thermal resistance. Try the slider above.
+        </div>
+      </div>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: Change a copper rod to wood while keeping both end temperatures fixed. Must the temperature profile cease to be linear?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>No.</strong> With constant material conductivity and negligible side losses, the steady profile remains linear. The heat current becomes much smaller because \(K\) is smaller.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Good conductors</h3>
+          <p style="margin:0;font-size:0.9rem;">NCERT Table 10.6: copper \(385\), steel \(50.2\text{ W m}^{-1}\text{ K}^{-1}\). Copper bases help distribute cooking heat.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Good insulators</h3>
+          <p style="margin:0;font-size:0.9rem;">Wood \(0.12\), glass wool \(0.04\), air \(0.024\text{ W m}^{-1}\text{ K}^{-1}\). Foam traps air and reduces heat transfer.</p>
+        </div>
+      </div>
+
+      <h3>Series rods · one heat current through both</h3>
+      <div class="card">
+        <div class="viz-frame">
+          <svg viewBox="0 0 720 190" role="img" aria-label="Steel and copper rods joined in series with temperature profile">
+            <rect x="0" y="0" width="720" height="190" fill="#f8fafc"/>
+            <!-- Hot & cold ends -->
+            <rect x="28" y="34" width="66" height="96" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <text x="61" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">300 °C</text>
+            <text x="61" y="96" text-anchor="middle" font-size="11" fill="#b91c1c">Furnace</text>
+
+            <!-- Steel rod (wider area 2A, length 15 cm) -->
+            <rect x="94" y="42" width="290" height="80" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <text x="239" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Steel (K₁ = 50.2)</text>
+            <text x="239" y="96" text-anchor="middle" font-size="12" fill="#334155">L₁ = 15 cm · A₁ = 2A</text>
+
+            <!-- Copper rod (area A, length 10 cm) -->
+            <rect x="384" y="62" width="210" height="40" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+            <text x="489" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Copper (K₂ = 385, L₂ = 10 cm)</text>
+
+            <!-- Cold end -->
+            <rect x="594" y="34" width="98" height="96" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="643" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#075985">0 °C</text>
+            <text x="643" y="96" text-anchor="middle" font-size="11" fill="#0369a1">Ice box</text>
+
+            <!-- Junction line -->
+            <line x1="384" y1="24" x2="384" y2="148" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="384" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">Junction T = 44.4 °C (same H through both)</text>
+          </svg>
+        </div>
+        <p style="margin:6px 0 0;font-size:0.9rem;">The two rods are insulated along their sides. After steady state, every cross-section passes the same \(H\); otherwise the junction temperature could not remain fixed. <span style="color:var(--ink-muted);font-size:0.82rem;">(NCERT Example 10.6: the width difference illustrates the area ratio, not a scaled engineering drawing.)</span></p>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">NCERT Example 10.6 · Junction temperature</span>
+        </div>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Steel \(K_1 = 50.2\text{ W m}^{-1}\text{ K}^{-1}\), \(L_1 = 15\text{ cm}\), \(A_1 = 2A\). Copper \(K_2 = 385\text{ W m}^{-1}\text{ K}^{-1}\), \(L_2 = 10\text{ cm}\), \(A_2 = A\). Ends: \(300\,^\circ\text{C}\), \(0\,^\circ\text{C}\).</div>
+          <div><strong>To find:</strong> Junction temperature \(T\).</div>
+          <div><strong>Idea:</strong> Equate the two heat currents in the steady state.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Steel heat current = copper heat current</div>
+          $$\begin{aligned}
+          H_{\text{steel}} &= H_{\text{copper}} \\
+          \frac{K_1 A_1 (300 - T)}{L_1} &= \frac{K_2 A_2 T}{L_2} \\
+          \frac{50.2 \times 2(300 - T)}{15} &= \frac{385\,T}{10} \\
+          100.4(300 - T) &= 577.5\,T \\
+          30120 &= 677.9\,T \\
+          T &= 44.43\,^\circ\text{C}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: \(44.4\,^\circ\text{C}\). The greatest temperature drop occurs across the more resistive steel segment.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">NCERT Example 10.7 · Equivalent conductivity</span>
+        </div>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Iron and brass each have length \(L = 0.10\text{ m}\) and area \(A = 0.020\text{ m}^2\). \(K_1 = 79\), \(K_2 = 109\text{ W m}^{-1}\text{ K}^{-1}\); end temperatures \(373\text{ K}\), \(273\text{ K}\).</div>
+          <div><strong>To find:</strong> Junction temperature \(T_0\), equivalent conductivity \(K_{\text{eq}}\), heat current \(H\).</div>
+          <div><strong>Idea:</strong> In series, \(H\) is identical and thermal resistances add, where \(R_{\text{th}} = \frac{L}{KA}\).</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Equal lengths and areas; one line per step</div>
+          $$\begin{aligned}
+          79(373 - T_0) &= 109(T_0 - 273) \\
+          188\,T_0 &= 79 \times 373 + 109 \times 273 \\
+          T_0 &= \frac{79 \times 373 + 109 \times 273}{188} \\
+          T_0 &\approx 315.0\text{ K} \\
+          \frac{2L}{K_{\text{eq}} A} &= \frac{L}{K_1 A} + \frac{L}{K_2 A} \\
+          K_{\text{eq}} &= \frac{2 K_1 K_2}{K_1 + K_2} \\
+          K_{\text{eq}} &= \frac{2 \times 79 \times 109}{188} \\
+          K_{\text{eq}} &\approx 91.6\text{ W m}^{-1}\text{ K}^{-1} \\
+          H &= \frac{K_{\text{eq}} A (373 - 273)}{2L} \\
+          H &\approx 916\text{ W}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: \(T_0 \approx 315\text{ K}\); \(K_{\text{eq}} \approx 91.6\text{ W m}^{-1}\text{ K}^{-1}\); \(H \approx 916\text{ W}\).</div>
+      </div>
+    </section>
+
+    <!-- 04 CONVECTION -->
+    <section id="convection">
+      <span class="sec-tag conv">04 / §10.9.2 Convection</span>
+      <h2>Moving fluid carries heat with it</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge" style="background:var(--conv-bg);color:#075985;">Coastal Convection · Switch Day &amp; Night</span>
+          <span class="lab-sub">Two linked air currents</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn conv active" id="btnDay">☀ Day</button>
+          <button class="btn conv" id="btnNight">☾ Night</button>
+        </div>
+        <div class="viz-frame">
+          <canvas id="breezeCanvas" width="720" height="250" aria-label="Day and night sea breeze and land breeze simulator"></canvas>
+        </div>
+        <div class="viz-caption" id="breezeCaption">Day: land warms faster, air rises above land, and cooler surface air arrives from the sea. Large specific heat capacity and water mixing keep the sea cooler by day.</div>
+      </div>
+
+      <p>Hot fluid expands and becomes less dense; under gravity, buoyancy makes it rise. Cooler fluid takes its place and sets up a circulating current. Unlike conduction, convection includes bulk motion of the material. It works only in liquids or gases.</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Natural convection</h3>
+          <p style="margin:0;font-size:0.9rem;">Motion is caused by buoyancy: air rising above a heater, circulation in water heated from below, a sea breeze.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Forced convection</h3>
+          <p style="margin:0;font-size:0.9rem;">A pump or fan moves fluid: a car radiator, fan-cooled electronics, or heat transported by blood pumped by the heart.</p>
+        </div>
+      </div>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: At night, when the land cools more quickly than the sea, which way does the surface breeze blow?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>Land → sea.</strong> Air rises above the relatively warm water; cooler land air moves toward it. Tap “Night” above to reverse the arrows.
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Connection to §10.6:</strong> water's high specific heat and mixing help explain the slower temperature changes of a large body of water. Larger-scale trade winds also involve thermal circulation, but Earth's rotation changes the flow; the simple coastal sketch is not a global wind model.
+      </div>
+    </section>
+
+    <!-- 05 RADIATION -->
+    <section id="radiation">
+      <span class="sec-tag rad">05 / §10.9.3 Radiation</span>
+      <h2>Radiation does not need a medium</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge" style="background:var(--rad-bg);color:#9f1239;">Interactive · A Thermos Fights All Three Modes</span>
+          <span class="lab-sub">Tap a feature to inspect what it blocks</span>
+        </div>
+        <div class="btn-row" id="thermosBtns">
+          <button class="btn rad active" data-part="vacuum">Vacuum gap</button>
+          <button class="btn rad" data-part="silver">Silvered walls</button>
+          <button class="btn rad" data-part="stopper">Insulating stopper</button>
+        </div>
+        <div class="viz-frame">
+          <svg id="thermosSvg" viewBox="0 0 720 220" role="img" aria-label="Thermos flask cutaway showing vacuum gap, silvered walls, and insulating stopper">
+            <rect width="720" height="220" fill="#f8fafc"/>
+            <!-- Outer wall -->
+            <rect x="170" y="34" width="160" height="162" rx="18" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+            <!-- Vacuum gap highlight -->
+            <rect id="svgVacuum" x="184" y="46" width="132" height="138" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- Inner silvered wall -->
+            <rect id="svgSilver" x="198" y="56" width="104" height="118" rx="8" fill="#fef3c7" stroke="#64748b" stroke-width="3"/>
+            <!-- Hot liquid -->
+            <rect x="204" y="88" width="92" height="80" rx="5" fill="#fb923c" opacity="0.85"/>
+            <text x="250" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Hot tea</text>
+            <!-- Stopper -->
+            <path id="svgStopper" d="M214,20 L286,20 L278,58 L222,58 Z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+            <!-- Callout text area on right -->
+            <rect x="366" y="42" width="324" height="136" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text id="thermosTitle" x="386" y="76" font-size="16" font-weight="800" fill="#0f172a">Vacuum between double walls</text>
+            <text id="thermosLine1" x="386" y="106" font-size="13" fill="#475569">Eliminates convection in the gap</text>
+            <text id="thermosLine2" x="386" y="128" font-size="13" fill="#475569">and greatly reduces conduction.</text>
+            <text id="thermosLine3" x="386" y="154" font-size="12" font-weight="700" fill="#0284c7">Blocks: Conduction + Convection</text>
+          </svg>
+        </div>
+      </div>
+
+      <p>Conduction and convection cannot carry heat across a vacuum. Electromagnetic radiation can: sunlight travels through space at approximately \(3 \times 10^8\text{ m s}^{-1}\). Every body at a nonzero kelvin temperature emits thermal radiation, and bodies also absorb some arriving radiation.</p>
+
+      <div class="mode-strip">
+        <div class="mode-card rad">
+          <h3>Empty space is fine</h3>
+          <p>Infrared and visible light are electromagnetic waves. Their passage does not depend on warm air between objects.</p>
+        </div>
+        <div class="mode-card rad">
+          <h3>Surfaces absorb differently</h3>
+          <p>Dark, matte surfaces often absorb sunlight well, while shiny reflective surfaces reduce radiation exchange.</p>
+        </div>
+        <div class="mode-card rad">
+          <h3>Both directions at once</h3>
+          <p>A warm body emits to its cooler environment; that environment also radiates back. Net flow is outward for the warmer body.</p>
+        </div>
+      </div>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: A thermos has a perfect vacuum between its walls but no silver coating. Can heat still escape?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>Yes.</strong> Radiation crosses the vacuum, and the stopper and support still conduct some heat. Reflective surfaces minimise radiative transfer.
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Important nuance:</strong> Light-coloured clothes reflect more of the Sun's visible light, but infrared emissivity also depends on material, finish and wavelength. “Black absorbs well” is an effective introductory rule, not universal for every frequency.
+      </div>
+    </section>
+
+    <!-- 06 BLACKBODY RADIATION -->
+    <section id="blackbody">
+      <span class="sec-tag rad">06 / §10.9.4 Blackbody radiation</span>
+      <h2>Hotter → brighter, with a shorter peak wavelength</h2>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge" style="background:var(--rad-bg);color:#9f1239;">Interactive Spectrum · Planck Curves</span>
+          <span class="lab-sub">3000 K reference + your selected \(T\)</span>
+        </div>
+        <div class="viz-frame">
+          <canvas id="planckCanvas" width="720" height="250" aria-label="Blackbody radiation Planck spectrum curve"></canvas>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Blackbody temperature \(T\)</span>
+            <span id="bbTVal">4500 K</span>
+          </div>
+          <input type="range" id="bbT" min="3000" max="6500" step="100" value="4500" />
+          <div class="slider-bounds"><span>3000 K</span><span>6500 K</span></div>
+        </div>
+        <div class="viz-caption">Purple dashed = fixed 3000 K blackbody; orange = selected \(T\). Same vertical scale: hotter bodies radiate more at every wavelength. Wavelengths outside 0.3–3 µm are not shown.</div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-k">Peak wavelength · \(\lambda_{\max}\)</div>
+            <div class="metric-v" id="bbLambda">0.644 µm</div>
+            <div class="metric-s">Wien</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Emission per m<sup>2</sup></div>
+            <div class="metric-v" id="bbPower">23.25 MW</div>
+            <div class="metric-s">\(\sigma T^4\)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Power relative to 3000 K</div>
+            <div class="metric-v" id="bbRatio">5.06×</div>
+            <div class="metric-s">Fourth power</div>
+          </div>
+        </div>
+      </div>
+
+      <p>Ideal blackbody radiation forms a continuous spectrum. Its intensity varies with wavelength: at higher temperatures the maximum shifts toward the shorter wavelengths, and total emitted power grows rapidly.</p>
+
+      <div class="eq-box rad">
+        $$\lambda_{\max} T = 2.9 \times 10^{-3}\,\text{m K}$$
+        <div class="eq-note">Wien's displacement law · Eq. (10.15)</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Example · Sun: observed peak near 4753 Å</div>
+        $$\begin{aligned}
+        \lambda_{\max} &= 4753\text{ \AA} \\
+        \lambda_{\max} &= 4.753 \times 10^{-7}\text{ m} \\
+        T &= \frac{2.9 \times 10^{-3}\text{ m K}}{\lambda_{\max}} \\
+        T &\approx 6.10 \times 10^3\text{ K}
+        \end{aligned}$$
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">NCERT quotes \(\approx 6060\text{ K}\) for the Sun's surface with its wavelength and constants at stated precision. This is not the temperature of the solar interior. Wien's law also gives \(\approx 207\text{ K}\) for a blackbody peak at \(14\,\mu\text{m}\).</p>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: An ideal blackbody becomes twice as hot in kelvin. What happens to its peak wavelength?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>It halves.</strong> Wien's product \(\lambda_{\max} T\) is constant. Meanwhile the total emitted power per unit area increases \(16\) times by Stefan–Boltzmann.
+        </div>
+      </div>
+
+      <h3>Emitted versus net radiated power</h3>
+
+      <div class="eq-box rad">
+        $$P_{\text{emitted}} = e\sigma A T^4$$
+        <div class="eq-note">Stefan–Boltzmann law · Eq. (10.16–10.17); \(e\) is emissivity, \(e = 1\) for a perfect blackbody</div>
+      </div>
+
+      <div class="eq-box rad">
+        $$P_{\text{net,out}} = e\sigma A(T^4 - T_s^4)$$
+        <div class="eq-note">Net transfer to large isothermal surroundings · Eq. (10.18); \(\sigma = 5.67 \times 10^{-8}\text{ W m}^{-2}\text{ K}^{-4}\)</div>
+      </div>
+
+      <p>\(T\) is the body's absolute temperature; \(T_s\) is surroundings temperature. Emissivity \(e\) (0 to 1) measures how efficiently a surface radiates relative to a blackbody. The fourth power needs kelvin, never Celsius.</p>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <span class="lab-badge" style="background:var(--rad-bg);color:#9f1239;">Interactive · Net Thermal Radiation</span>
+          <span class="lab-sub">\(A = 1\text{ m}^2\) · \(e = 0.97\) · room \(T_s = 293\text{ K}\)</span>
+        </div>
+        <div class="viz-frame">
+          <canvas id="netRadCanvas" width="720" height="170" aria-label="Net thermal radiation emission vs absorption visual"></canvas>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Surface temperature \(T\)</span>
+            <span id="netTVal">310 K</span>
+          </div>
+          <input type="range" id="netT" min="275" max="355" step="1" value="310" />
+          <div class="slider-bounds"><span>275 K</span><span>355 K</span></div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-k">Net outward power</div>
+            <div class="metric-v" id="netP">103 W</div>
+            <div class="metric-s">Negative = net absorption</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Transfer direction</div>
+            <div class="metric-v" id="netDir">Outward</div>
+            <div class="metric-s">Radiation exchange</div>
+          </div>
+          <div class="metric">
+            <div class="metric-k">Difference from room</div>
+            <div class="metric-v" id="netDiff">+17 K</div>
+            <div class="metric-s">Absolute difference</div>
+          </div>
+        </div>
+        <div class="viz-caption">The body emits and absorbs radiation at once. Above 293 K it loses energy on net; below 293 K it gains energy on net.</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">NCERT skin example · surface ≈ 301 K, room ≈ 295 K</div>
+        $$\begin{aligned}
+        P_{\text{net}} &= e\sigma A(T^4 - T_s^4) \\
+        P_{\text{net}} &= 0.97 \times 5.67 \times 10^{-8} \times 1.9 \times (301^4 - 295^4)\text{ W} \\
+        P_{\text{net}} &\approx 66.4\text{ W (radiation alone)}
+        \end{aligned}$$
+      </div>
+
+      <div class="predict-card">
+        <div class="predict-q">Predict here: The room and your skin have the same kelvin temperature. Does your skin stop emitting thermal radiation?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>No.</strong> Both surfaces emit radiation, but the absorbed and emitted energy rates balance. Only the net exchange is zero.
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Two common traps:</strong> Eq. (10.17) gives emitted power even in equilibrium. For net outward power use the difference of fourth powers \(T^4 - T_s^4\), not \((T - T_s)^4\). Other mechanisms may also transfer heat.
+      </div>
+    </section>
+
+    <!-- 07 EXEMPLAR -->
+    <section id="exemplar">
+      <span class="sec-tag">07 / NCERT Exemplar · solved</span>
+      <h2>Six section-linked problems</h2>
+      <p style="font-size:0.9rem;color:var(--ink-muted);">The linked Exemplar PDF uses chapter number 11 from the older numbering; this textbook section is §10.9. Problems are closely paraphrased below and keep the original question numbers. Expansion- and phase-change-specific problems belong with earlier sections.</p>
+
+      <!-- 11.8 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.8 · Which shape cools fastest?</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">A sphere, cube and very thin plate have the same material, mass and initial hot temperature. Choose the fastest and slowest cooling shapes.</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Equal mass, material, starting temperature and comparable exposure, but different geometries.</div>
+          <div><strong>To find:</strong> Relative cooling rate; MCQ choice.</div>
+          <div><strong>Idea:</strong> For similar external heat-transfer conditions, more exposed area per fixed thermal mass makes cooling quicker. A sphere minimizes surface area at fixed volume.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Stepwise working</div>
+          $$\begin{aligned}
+          \text{Heat capacity} &= m s \quad (\text{same for all}) \\
+          \text{Exposed surface area:} &\quad \text{thin plate} > \text{cube} > \text{sphere} \\
+          \text{Relative cooling rate:} &\quad \text{thin plate} > \text{cube} > \text{sphere}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: (c) — plate fastest, sphere slowest.</div>
+        <div class="caveat">Assumes comparable airflow and surface properties. This is a qualitative surface-area comparison; detailed transients also involve internal conduction.</div>
+      </div>
+
+      <!-- 11.10 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.10 · Which snacks heat first?</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">Spherical gulab jamuns and disc-like pizzas come in two sizes, with the larger radius twice the smaller. Which smaller objects heat sooner?</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Same oven conditions; two characteristic sizes of each snack.</div>
+          <div><strong>To find:</strong> Correct options from (a) to (d).</div>
+          <div><strong>Idea:</strong> Smaller objects generally have shorter distances for heat to penetrate; spherical area-to-volume ratio decreases as radius increases.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Stepwise working</div>
+          $$\begin{aligned}
+          \left(\frac{A}{V}\right)_{\text{sphere}} &= \frac{3}{r} \\
+          \left(\frac{A}{V}\right)_{\text{large sphere}} &= \frac{1}{2}\left(\frac{A}{V}\right)_{\text{small sphere}} \\
+          \text{Smaller spherical snack:} &\quad \text{heats to its centre sooner} \\
+          \text{Smaller pizza (Exemplar model):} &\quad \text{shorter effective heat path}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: (b), (c) — smaller gulab jamuns and smaller pizzas.</div>
+        <div class="caveat">Modelling caveat: an ideal uniformly thin pizza of exactly the same thickness heated mainly through its faces could have nearly radius-independent centre-heating time. The Exemplar assumes larger dimensions make heating more difficult.</div>
+      </div>
+
+      <!-- 11.12 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.12 · What cools a glass of milk?</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">A hot glass of milk cools on a table. Check: (a) constant cooling rate; (b) exponential temperature fall; (c) outward and inward radiation with net outward heat transfer; (d) conduction, convection and radiation all matter.</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Milk is hotter than ambient surroundings; use the approximate Newton-cooling regime.</div>
+          <div><strong>To find:</strong> Correct options.</div>
+          <div><strong>Idea:</strong> Newton's law (next section) predicts exponential decay of temperature excess over ambient, not decay of absolute \(T\) to zero. More than one transfer mechanism acts.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Stepwise working</div>
+          $$\begin{aligned}
+          \frac{d(T - T_s)}{dt} &= -k(T - T_s) \\
+          T - T_s &= (T_0 - T_s)\,e^{-kt} \\
+          T &= T_s + (T_0 - T_s)\,e^{-kt} \\
+          \text{Loss routes:} &\quad \text{contact} + \text{air currents} + \text{radiation}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: (b), (c), (d). Rate falls as the temperature gap shrinks, so (a) is false.</div>
+        <div class="caveat">(b) is a standard approximation for nearly constant heat-transfer coefficient and surroundings, not an exact prediction of arbitrary temperature-dependent radiative cooling.</div>
+      </div>
+
+      <!-- 11.15 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.15 · Why does metal feel hotter or colder?</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">At equal temperature, metal can feel hotter than wood if both are warm, yet colder if both are cool. Explain.</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> Same actual surface temperature; different thermal conductivities and effusivities.</div>
+          <div><strong>To find:</strong> Reason for the touch sensation.</div>
+          <div><strong>Idea:</strong> Skin responds to the rate of energy transfer, not just the object's temperature.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Stepwise working</div>
+          $$\begin{aligned}
+          \text{Warm object:} &\quad \text{metal} \to \text{skin faster than wood} \to \text{skin} \\
+          \text{Cold object:} &\quad \text{skin} \to \text{metal faster than skin} \to \text{wood} \\
+          \text{Actual temperatures} &= \text{the same for both}
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: Metal transfers heat faster at the contact. It feels more intensely hot or cold although its thermometer temperature matches wood.</div>
+      </div>
+
+      <!-- 11.17 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.17 · Steel pot with copper base</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">Why does a steel utensil with a copper bottom heat food more uniformly?</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> \(K_{\text{Cu}} = 385\) and \(K_{\text{steel}} = 50.2\text{ W m}^{-1}\text{ K}^{-1}\) (NCERT Table 10.6).</div>
+          <div><strong>To find:</strong> Qualitative physical explanation.</div>
+          <div><strong>Idea:</strong> Copper conducts heat rapidly sideways across the base, reducing local hot spots.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Stepwise working</div>
+          $$\begin{aligned}
+          H &= \frac{KA\Delta T}{L} \\
+          \frac{K_{\text{Cu}}}{K_{\text{steel}}} &= \frac{385}{50.2} \\
+          \frac{K_{\text{Cu}}}{K_{\text{steel}}} &\approx 7.67
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answer: Copper spreads applied heat more efficiently. Actual temperature uniformity also depends on thickness, geometry and the thermal contact between layers.</div>
+      </div>
+
+      <!-- 11.27 -->
+      <div class="problem-card">
+        <div class="problem-head">
+          <span class="problem-num">Exemplar 11.27 · Ideal high-temperature radiating sphere</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:0.92rem;">The Exemplar uses a hypothetical, briefly extremely hot blackbody sphere (radius \(0.5\text{ m}\), \(T = 10^6\text{ K}\)) to illustrate Stefan's law. Find its radiated power, the mass of water at \(30\,^\circ\text{C}\) that \(10\%\) of its energy in \(1\text{ s}\) could heat and vaporise, and the outgoing radiation momentum flux at \(1\text{ km}\). This is an idealised radiation calculation, not a real-world blast model.</p>
+        <div class="meta-grid">
+          <div><strong>Given:</strong> \(r = 0.5\text{ m}\), \(T = 10^6\text{ K}\); \(\sigma = 5.67 \times 10^{-8}\text{ W m}^{-2}\text{ K}^{-4}\); \(s_w = 4186\text{ J kg}^{-1}\text{ K}^{-1}\); \(L_v = 2.26 \times 10^6\text{ J kg}^{-1}\); \(c = 3 \times 10^8\text{ m s}^{-1}\).</div>
+          <div><strong>To find:</strong> (a) radiated power \(P\); (b) evaporated mass \(m\); (c) outward momentum rate per unit area at \(R = 1\text{ km}\).</div>
+          <div><strong>Idea:</strong> Use surface area \(4\pi r^2\) and \(P = \sigma A T^4\); heat to \(100\,^\circ\text{C}\) then vaporise the water; spread ideal isotropic power across a sphere of radius \(1\text{ km}\) and divide energy flux by \(c\).</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Steps (a) · Power (Blackbody sphere)</div>
+          $$\begin{aligned}
+          A &= 4\pi (0.5\text{ m})^2 \\
+          A &= \pi\text{ m}^2 \\
+          P &= A\sigma T^4 \\
+          P &= \pi \times 5.67 \times 10^{-8} \times (10^6)^4\text{ W} \\
+          P &\approx 1.78 \times 10^{17}\text{ W}
+          \end{aligned}$$
+        </div>
+        <div class="board">
+          <div class="board-title">Steps (b) · Water mass (Sensible heat plus latent heat at 1 atm)</div>
+          $$\begin{aligned}
+          E_{\text{available}} &= 0.10 \times P \times 1\text{ s} \\
+          E_{\text{available}} &\approx 1.78 \times 10^{16}\text{ J} \\
+          Q_{\text{per kg}} &= s_w(100 - 30) + L_v \\
+          Q_{\text{per kg}} &= 4186 \times 70 + 2.26 \times 10^6\text{ J/kg} \\
+          Q_{\text{per kg}} &= 2.55302 \times 10^6\text{ J/kg} \\
+          m &= \frac{E_{\text{available}}}{Q_{\text{per kg}}} \\
+          m &\approx 6.98 \times 10^9\text{ kg}
+          \end{aligned}$$
+        </div>
+        <div class="board">
+          <div class="board-title">Steps (c) · Radiation momentum flux (Ideal spherical spreading &amp; complete absorption)</div>
+          $$\begin{aligned}
+          I &= \frac{P}{4\pi R^2} \\
+          I &= \frac{1.78 \times 10^{17}}{4\pi \times 1000^2}\text{ W/m}^2 \\
+          I &\approx 1.4175 \times 10^{10}\text{ W/m}^2 \\
+          \frac{dp}{dt\,dA} &= \frac{I}{c} \\
+          \frac{dp}{dt\,dA} &\approx 47.25\text{ N/m}^2
+          \end{aligned}$$
+        </div>
+        <div class="ans-bar">Answers: (a) \(1.78 \times 10^{17}\text{ W}\); (b) \(6.98 \times 10^9\text{ kg}\) with all the stated idealisations; (c) \(47.25\text{ N/m}^2\) for fully absorbed isotropically spreading radiation.</div>
+        <div class="caveat">The hypothetical constant-temperature source, complete heat conversion, isotropic propagation and lack of intervening absorption are pedagogical assumptions; they are not a physical effects prediction.</div>
+      </div>
+    </section>
+
+    <!-- 08 RECALL -->
+    <section id="recall">
+      <span class="sec-tag">08 / Make it stick</span>
+      <h2>Quick recall · tap to reveal</h2>
+
+      <div class="recall-item">
+        <button class="recall-btn"><span>1. Which mode crosses vacuum, and which mode requires a moving fluid?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">Radiation crosses vacuum; convection needs a flowing liquid or gas. Conduction needs matter but not bulk flow.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>2. Double a rod's length but fix both end temperatures. How does \(H\) change?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">\(H\) halves because \(H = \dfrac{KA\Delta T}{L}\), provided other factors stay constant.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>3. In two joined rods at steady state, what must match across the junction?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">The heat current \(H\) must be the same across each rod, even though their temperature drops differ.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>4. Which way does the surface air move in a daytime sea breeze?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">From sea to land. Warm land air rises and cooler sea air fills in.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>5. Why are both a vacuum and shiny walls useful in a flask?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">The vacuum reduces conduction and eliminates convection in the gap; shiny walls reflect thermal radiation.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>6. If the kelvin temperature doubles, how do peak wavelength and emitted power change?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">Wien: peak wavelength halves. Stefan–Boltzmann: emitted power per area grows \(16\) times.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>7. Does zero net radiative heat transfer mean that emission has stopped?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">No. A body emits and absorbs radiation; both rates are equal in thermal equilibrium.</div>
+      </div>
+      <div class="recall-item">
+        <button class="recall-btn"><span>8. Can you substitute \(30\,^\circ\text{C}\) directly into a \(T^4\) law?</span><span class="recall-chevron">▼</span></button>
+        <div class="recall-ans">No. Fourth-power radiation laws require absolute temperature in kelvin.</div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin:0 0 6px;"><strong>Up next:</strong> §10.10 Newton's Law of Cooling describes how a modest temperature difference shrinks over time—the bridge used in Exemplar 11.12.</p>
+      <p style="margin:0;">NCERT Class 11 Physics §10.9–10.9.4, textbook Examples 10.6–10.7 and NCERT Exemplar Chapter 11 (PDF). Interactive models assume ideal steady heat flow and simplified thermal radiation.</p>
+    </footer>
+  </main>
+
+  <script>
+    // KaTeX auto-render
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+
+    // Inline predict reveal
+    function togglePredict(btn) {
+      const ans = btn.nextElementSibling;
+      ans.classList.toggle("show");
+      btn.textContent = ans.classList.contains("show") ? "Hide answer" : "Reveal answer";
+    }
+
+    // Recall accordion
+    document.querySelectorAll(".recall-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    /* ================= 1. HOOK EXPERIMENT ================= */
+    const hookCanvas = document.getElementById("hookCanvas");
+    const hCtx = hookCanvas.getContext("2d");
+    let hookAir = 1.0; // 1 = full air, 0 = vacuum
+    let hookPumping = false;
+    let hookPhase = 0;
+    const airDots = Array.from({ length: 42 }, () => ({
+      x: 150 + Math.random() * 410,
+      y: 34 + Math.random() * 172,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.4
+    }));
+
+    function drawHook() {
+      const w = hookCanvas.width, h = hookCanvas.height;
+      hCtx.clearRect(0, 0, w, h);
+
+      // Chamber background
+      hCtx.fillStyle = hookAir < 0.15 ? "#0f172a" : "#f8fafc";
+      hCtx.fillRect(0, 0, w, h);
+
+      // Glass chamber outline
+      hCtx.strokeStyle = hookAir < 0.15 ? "#38bdf8" : "#94a3b8";
+      hCtx.lineWidth = 3;
+      hCtx.strokeRect(120, 22, 470, 196);
+
+      // Label inside chamber
+      hCtx.fillStyle = hookAir < 0.15 ? "#e2e8f0" : "#475569";
+      hCtx.font = "bold 13px sans-serif";
+      hCtx.fillText(hookAir < 0.15 ? "VACUUM (0% air)" : `AIR PRESSURE: ${Math.round(hookAir * 100)}%`, 136, 44);
+
+      // Glowing stove on left
+      const grad = hCtx.createRadialGradient(80, 120, 10, 80, 120, 75);
+      grad.addColorStop(0, "#fef08a");
+      grad.addColorStop(0.5, "#f97316");
+      grad.addColorStop(1, "rgba(239,68,68,0)");
+      hCtx.fillStyle = grad;
+      hCtx.beginPath();
+      hCtx.arc(80, 120, 75, 0, Math.PI * 2);
+      hCtx.fill();
+
+      hCtx.fillStyle = "#dc2626";
+      hCtx.fillRect(42, 76, 54, 88);
+      hCtx.fillStyle = "#fff";
+      hCtx.font = "bold 12px sans-serif";
+      hCtx.fillText("Stove", 51, 124);
+
+      // Air molecules
+      const visibleCount = Math.floor(airDots.length * hookAir);
+      hCtx.fillStyle = hookAir < 0.15 ? "#38bdf8" : "#64748b";
+      for (let i = 0; i < visibleCount; i++) {
+        const d = airDots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 130 || d.x > 580) d.vx *= -1;
+        if (d.y < 32 || d.y > 208) d.vy *= -1;
+        hCtx.beginPath();
+        hCtx.arc(d.x, d.y, 3.2, 0, Math.PI * 2);
+        hCtx.fill();
+      }
+
+      // IR radiation waves (always travel!)
+      hCtx.strokeStyle = "#f43f5e";
+      hCtx.lineWidth = 2.6;
+      [85, 120, 155].forEach((rowY, idx) => {
+        hCtx.beginPath();
+        for (let x = 104; x <= 610; x += 6) {
+          const y = rowY + Math.sin((x - hookPhase * 4) * 0.065 + idx) * 7;
+          if (x === 104) hCtx.moveTo(x, y);
+          else hCtx.lineTo(x, y);
+        }
+        hCtx.stroke();
+      });
+      hCtx.fillStyle = "#f43f5e";
+      hCtx.font = "bold 12px sans-serif";
+      hCtx.fillText("IR electromagnetic waves →", 285, 198);
+
+      // Thermometer / Hand sensor on right
+      hCtx.fillStyle = "#ffffff";
+      hCtx.strokeStyle = "#475569";
+      hCtx.lineWidth = 2;
+      hCtx.fillRect(622, 62, 74, 116);
+      hCtx.strokeRect(622, 62, 74, 116);
+      hCtx.fillStyle = "#ef4444";
+      hCtx.fillRect(646, 86, 26, 74);
+      hCtx.fillStyle = "#0f172a";
+      hCtx.font = "bold 12px sans-serif";
+      hCtx.fillText("WARM!", 637, 80);
+
+      if (hookPumping && hookAir > 0) {
+        hookAir = Math.max(0, hookAir - 0.014);
+        if (hookAir === 0) {
+          hookPumping = false;
+          document.getElementById("pww-2").classList.add("done");
+          document.getElementById("pww-3").classList.add("active");
+          document.getElementById("hook-why").classList.add("show");
+        }
+      }
+      hookPhase += 0.9;
+      requestAnimationFrame(drawHook);
+    }
+    drawHook();
+
+    document.querySelectorAll("#hook-choices .choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#hook-choices .choice-btn").forEach(b => {
+          b.classList.remove("selected-right", "selected-wrong");
+        });
+        if (btn.dataset.choice === "yes") btn.classList.add("selected-right");
+        else btn.classList.add("selected-wrong");
+        document.getElementById("pww-1").classList.remove("active");
+        document.getElementById("pww-1").classList.add("done");
+        document.getElementById("pww-2").classList.add("active");
+      });
+    });
+
+    document.getElementById("hookRunBtn").addEventListener("click", () => {
+      hookPumping = true;
+      document.getElementById("pww-2").classList.add("active");
+    });
+    document.getElementById("hookResetBtn").addEventListener("click", () => {
+      hookPumping = false;
+      hookAir = 1.0;
+    });
+
+    /* ================= 2. THREE MODES ANIMATION ================= */
+    const modesCanvas = document.getElementById("modesCanvas");
+    const mCtx = modesCanvas.getContext("2d");
+    let activeMode = "conduction";
+    let mTick = 0;
+
+    const convParticles = Array.from({ length: 24 }, (_, i) => ({
+      angle: (i / 24) * Math.PI * 2,
+      rOff: (i % 3) * 14
+    }));
+
+    function drawModes() {
+      const w = modesCanvas.width, h = modesCanvas.height;
+      mCtx.clearRect(0, 0, w, h);
+      mCtx.fillStyle = "#f8fafc";
+      mCtx.fillRect(0, 0, w, h);
+
+      if (activeMode === "conduction") {
+        // Hot left, cool right
+        mCtx.fillStyle = "#ef4444";
+        mCtx.fillRect(24, 34, 48, 132);
+        mCtx.fillStyle = "#fff";
+        mCtx.font = "bold 12px sans-serif";
+        mCtx.fillText("HOT", 34, 104);
+
+        mCtx.fillStyle = "#3b82f6";
+        mCtx.fillRect(648, 34, 48, 132);
+        mCtx.fillStyle = "#fff";
+        mCtx.fillText("COOL", 654, 104);
+
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 10; col++) {
+            const frac = 1 - col / 9;
+            const amp = 1.5 + frac * 7.5;
+            const cx = 112 + col * 54 + Math.sin(mTick * 0.25 + col * 0.8 + row) * amp;
+            const cy = 62 + row * 38 + Math.cos(mTick * 0.22 + col + row) * (amp * 0.5);
+            const r = Math.round(59 + frac * 185);
+            const b = Math.round(246 - frac * 190);
+            mCtx.fillStyle = `rgb(${r}, 110, ${b})`;
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, 11, 0, Math.PI * 2);
+            mCtx.fill();
+          }
+        }
+      } else if (activeMode === "convection") {
+        // Heater at bottom left
+        mCtx.fillStyle = "#ef4444";
+        mCtx.fillRect(140, 168, 130, 18);
+        mCtx.fillStyle = "#fff";
+        mCtx.font = "bold 11px sans-serif";
+        mCtx.fillText("HEAT SOURCE", 168, 181);
+
+        // Circulating fluid parcels
+        convParticles.forEach(p => {
+          p.angle += 0.02;
+          const rx = 210 - p.rOff;
+          const ry = 60 - p.rOff * 0.4;
+          const x = 360 + Math.cos(p.angle) * rx;
+          const y = 96 + Math.sin(p.angle) * ry;
+          const isWarm = x < 360;
+          mCtx.fillStyle = isWarm ? "#f97316" : "#0284c7";
+          mCtx.beginPath();
+          mCtx.arc(x, y, 8.5, 0, Math.PI * 2);
+          mCtx.fill();
+        });
+        mCtx.fillStyle = "#0f172a";
+        mCtx.font = "bold 13px sans-serif";
+        mCtx.fillText("Warm fluid rises ↑", 120, 44);
+        mCtx.fillText("Cooler fluid sinks ↓", 480, 44);
+      } else {
+        // Radiation in dark space
+        mCtx.fillStyle = "#0f172a";
+        mCtx.fillRect(0, 0, w, h);
+        // Sun
+        mCtx.fillStyle = "#facc15";
+        mCtx.beginPath();
+        mCtx.arc(88, 100, 38, 0, Math.PI * 2);
+        mCtx.fill();
+        // Waves
+        mCtx.strokeStyle = "#fb7185";
+        mCtx.lineWidth = 3;
+        [68, 100, 132].forEach((ry, i) => {
+          mCtx.beginPath();
+          for (let x = 140; x <= 580; x += 6) {
+            const y = ry + Math.sin((x - mTick * 5) * 0.07 + i) * 9;
+            if (x === 140) mCtx.moveTo(x, y);
+            else mCtx.lineTo(x, y);
+          }
+          mCtx.stroke();
+        });
+        // Earth/target
+        mCtx.fillStyle = "#38bdf8";
+        mCtx.beginPath();
+        mCtx.arc(632, 100, 32, 0, Math.PI * 2);
+        mCtx.fill();
+        mCtx.fillStyle = "#e2e8f0";
+        mCtx.font = "bold 12px sans-serif";
+        mCtx.fillText("Electromagnetic waves travel through vacuum", 220, 178);
+      }
+
+      mTick++;
+      requestAnimationFrame(drawModes);
+    }
+    drawModes();
+
+    const modeCaptions = {
+      conduction: "Conduction: atoms vibrate faster at the hot end and pass kinetic energy to neighbours without leaving their spots.",
+      convection: "Convection: warm fluid expands, becomes less dense and rises, while cooler fluid moves in to replace it.",
+      radiation: "Radiation: electromagnetic waves carry energy across empty space with no medium required."
+    };
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMode = btn.dataset.mode;
+        document.getElementById("modesCaption").textContent = modeCaptions[activeMode];
+      });
+    });
+
+    /* ================= 3. CONDUCTION ROD LAB ================= */
+    const rodCanvas = document.getElementById("rodCanvas");
+    const rCtx = rodCanvas.getContext("2d");
+    let rodK = 385;
+    let rodL = 0.20;
+    let rodA = 2.0; // cm^2
+    let rodTick = 0;
+
+    function updateRodMetrics() {
+      const dT = 80; // 100 - 20
+      const A_m2 = rodA * 1e-4;
+      const H = (rodK * A_m2 * dT) / rodL;
+      const grad = dT / rodL;
+      const rel = (rodK / 385) * 100;
+
+      document.getElementById("rodLVal").textContent = `${rodL.toFixed(2)} m`;
+      document.getElementById("rodAVal").innerHTML = `${rodA.toFixed(1)} cm<sup>2</sup>`;
+      document.getElementById("rodH").textContent = H >= 1 ? `${H.toFixed(2)} W` : `${H.toFixed(4)} W`;
+      document.getElementById("rodGrad").textContent = `${Math.round(grad)} K/m`;
+      document.getElementById("rodRel").textContent = rel >= 1 ? `${rel.toFixed(0)}%` : `${rel.toFixed(2)}%`;
+    }
+
+    function drawRod() {
+      const w = rodCanvas.width, h = rodCanvas.height;
+      rCtx.clearRect(0, 0, w, h);
+      rCtx.fillStyle = "#f8fafc";
+      rCtx.fillRect(0, 0, w, h);
+
+      // Rod visual geometry
+      const rodPxLen = 170 + ((rodL - 0.10) / 0.40) * 320;
+      const rodPxH = 26 + ((rodA - 1.0) / 4.0) * 44;
+      const startX = (w - rodPxLen) / 2;
+      const centerY = 82;
+
+      // Hot reservoir
+      rCtx.fillStyle = "#fee2e2";
+      rCtx.strokeStyle = "#ef4444";
+      rCtx.lineWidth = 2;
+      rCtx.fillRect(startX - 58, centerY - 46, 58, 92);
+      rCtx.strokeRect(startX - 58, centerY - 46, 58, 92);
+      rCtx.fillStyle = "#991b1b";
+      rCtx.font = "bold 13px sans-serif";
+      rCtx.fillText("100 °C", startX - 51, centerY + 5);
+
+      // Cold reservoir
+      rCtx.fillStyle = "#e0f2fe";
+      rCtx.strokeStyle = "#0284c7";
+      rCtx.fillRect(startX + rodPxLen, centerY - 46, 58, 92);
+      rCtx.strokeRect(startX + rodPxLen, centerY - 46, 58, 92);
+      rCtx.fillStyle = "#075985";
+      rCtx.fillText("20 °C", startX + rodPxLen + 11, centerY + 5);
+
+      // Rod body with linear temperature gradient
+      const g = rCtx.createLinearGradient(startX, 0, startX + rodPxLen, 0);
+      g.addColorStop(0, "#ef4444");
+      g.addColorStop(0.5, "#f59e0b");
+      g.addColorStop(1, "#38bdf8");
+      rCtx.fillStyle = g;
+      rCtx.fillRect(startX, centerY - rodPxH / 2, rodPxLen, rodPxH);
+      rCtx.strokeStyle = "#334155";
+      rCtx.lineWidth = 2;
+      rCtx.strokeRect(startX, centerY - rodPxH / 2, rodPxLen, rodPxH);
+
+      // Animated heat-flow dots proportional to log(H)
+      const H = (rodK * rodA * 1e-4 * 80) / rodL;
+      const speed = Math.max(0.25, Math.min(4.2, Math.log10(H * 100 + 1) * 1.1));
+      rCtx.fillStyle = "rgba(255,255,255,0.85)";
+      for (let i = 0; i < 6; i++) {
+        const px = startX + ((rodTick * speed + i * (rodPxLen / 6)) % rodPxLen);
+        rCtx.beginPath();
+        rCtx.arc(px, centerY, 4, 0, Math.PI * 2);
+        rCtx.fill();
+      }
+
+      // Linear T(x) graph below rod
+      const gx = startX, gy = 148, gh = 58;
+      rCtx.strokeStyle = "#94a3b8";
+      rCtx.lineWidth = 1.5;
+      rCtx.beginPath();
+      rCtx.moveTo(gx, gy);
+      rCtx.lineTo(gx, gy + gh);
+      rCtx.lineTo(gx + rodPxLen, gy + gh);
+      rCtx.stroke();
+
+      rCtx.strokeStyle = "#dc2626";
+      rCtx.lineWidth = 2.5;
+      rCtx.beginPath();
+      rCtx.moveTo(gx, gy + 6);
+      rCtx.lineTo(gx + rodPxLen, gy + gh - 6);
+      rCtx.stroke();
+
+      rCtx.fillStyle = "#475569";
+      rCtx.font = "11px sans-serif";
+      rCtx.fillText("T(x) linear profile", gx + 8, gy + gh - 8);
+
+      rodTick++;
+      requestAnimationFrame(drawRod);
+    }
+    updateRodMetrics();
+    drawRod();
+
+    document.querySelectorAll("#matButtons .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#matButtons .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rodK = parseFloat(btn.dataset.k);
+        updateRodMetrics();
+      });
+    });
+    document.getElementById("rodL").addEventListener("input", e => {
+      rodL = parseFloat(e.target.value);
+      updateRodMetrics();
+    });
+    document.getElementById("rodA").addEventListener("input", e => {
+      rodA = parseFloat(e.target.value);
+      updateRodMetrics();
+    });
+
+    /* ================= 4. COASTAL CONVECTION ================= */
+    const breezeCanvas = document.getElementById("breezeCanvas");
+    const bCtx = breezeCanvas.getContext("2d");
+    let isDay = true;
+    let bTick = 0;
+
+    function drawBreeze() {
+      const w = breezeCanvas.width, h = breezeCanvas.height;
+      bCtx.clearRect(0, 0, w, h);
+
+      // Sky
+      bCtx.fillStyle = isDay ? "#e0f2fe" : "#0f172a";
+      bCtx.fillRect(0, 0, w, h);
+
+      // Sun or Moon
+      bCtx.fillStyle = isDay ? "#facc15" : "#e2e8f0";
+      bCtx.beginPath();
+      bCtx.arc(isDay ? 590 : 120, 48, 24, 0, Math.PI * 2);
+      bCtx.fill();
+
+      // Sea (left) and Land (right)
+      bCtx.fillStyle = isDay ? "#0284c7" : "#0369a1";
+      bCtx.fillRect(0, 180, 360, 70);
+      bCtx.fillStyle = isDay ? "#d97706" : "#475569";
+      bCtx.fillRect(360, 174, 360, 76);
+
+      bCtx.fillStyle = "#fff";
+      bCtx.font = "bold 14px sans-serif";
+      bCtx.fillText(isDay ? "COOLER SEA" : "WARMER SEA", 125, 220);
+      bCtx.fillText(isDay ? "WARMER LAND" : "COOLER LAND", 485, 220);
+
+      // Convection loop arrows
+      const dir = isDay ? 1 : -1; // Day: surface sea->land (left to right)
+      bCtx.strokeStyle = isDay ? "#0f172a" : "#38bdf8";
+      bCtx.lineWidth = 2.5;
+      bCtx.setLineDash([8, 6]);
+      bCtx.strokeRect(170, 68, 380, 92);
+      bCtx.setLineDash([]);
+
+      // Moving air dots along loop
+      for (let i = 0; i < 12; i++) {
+        let t = ((bTick * 0.008 * dir + i / 12) % 1 + 1) % 1;
+        let x, y, warm;
+        if (t < 0.35) { // bottom edge (surface breeze)
+          const f = t / 0.35;
+          x = 170 + f * 380;
+          y = 160;
+          warm = !isDay;
+        } else if (t < 0.5) { // right edge
+          const f = (t - 0.35) / 0.15;
+          x = 550;
+          y = 160 - f * 92;
+          warm = isDay;
+        } else if (t < 0.85) { // top edge
+          const f = (t - 0.5) / 0.35;
+          x = 550 - f * 380;
+          y = 68;
+          warm = isDay;
+        } else { // left edge
+          const f = (t - 0.85) / 0.15;
+          x = 170;
+          y = 68 + f * 92;
+          warm = !isDay;
+        }
+        bCtx.fillStyle = warm ? "#f97316" : "#38bdf8";
+        bCtx.beginPath();
+        bCtx.arc(x, y, 6, 0, Math.PI * 2);
+        bCtx.fill();
+      }
+
+      bCtx.fillStyle = isDay ? "#0f172a" : "#f8fafc";
+      bCtx.font = "bold 13px sans-serif";
+      bCtx.fillText(isDay ? "Surface sea breeze →" : "← Surface land breeze", 290, 152);
+
+      bTick++;
+      requestAnimationFrame(drawBreeze);
+    }
+    drawBreeze();
+
+    document.getElementById("btnDay").addEventListener("click", () => {
+      isDay = true;
+      document.getElementById("btnDay").classList.add("active");
+      document.getElementById("btnNight").classList.remove("active");
+      document.getElementById("breezeCaption").textContent = "Day: land warms faster, air rises above land, and cooler surface air arrives from the sea. Large specific heat capacity and water mixing keep the sea cooler by day.";
+    });
+    document.getElementById("btnNight").addEventListener("click", () => {
+      isDay = false;
+      document.getElementById("btnNight").classList.add("active");
+      document.getElementById("btnDay").classList.remove("active");
+      document.getElementById("breezeCaption").textContent = "Night: land cools faster than the sea. Warm air rises over the sea, and cooler surface air blows from land to sea.";
+    });
+
+    /* ================= 5. THERMOS INSPECTOR ================= */
+    const thermosData = {
+      vacuum: {
+        title: "Vacuum between double walls",
+        l1: "Eliminates convection in the gap",
+        l2: "and greatly reduces conduction.",
+        l3: "Blocks: Conduction + Convection",
+        c: "#0284c7"
+      },
+      silver: {
+        title: "Reflective silvered coating",
+        l1: "Reflects thermal infrared radiation",
+        l2: "back inside, minimising radiative loss.",
+        l3: "Blocks: Radiation",
+        c: "#e11d48"
+      },
+      stopper: {
+        title: "Insulating stopper & supports",
+        l1: "Low-conductivity material seals the neck",
+        l2: "and limits remaining conduction paths.",
+        l3: "Blocks: Conduction + Air escape",
+        c: "#d97706"
+      }
+    };
+    document.querySelectorAll("#thermosBtns .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#thermosBtns .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const d = thermosData[btn.dataset.part];
+        document.getElementById("thermosTitle").textContent = d.title;
+        document.getElementById("thermosLine1").textContent = d.l1;
+        document.getElementById("thermosLine2").textContent = d.l2;
+        const l3 = document.getElementById("thermosLine3");
+        l3.textContent = d.l3;
+        l3.setAttribute("fill", d.c);
+      });
+    });
+
+    /* ================= 6. PLANCK SPECTRUM ================= */
+    const planckCanvas = document.getElementById("planckCanvas");
+    const pCtx = planckCanvas.getContext("2d");
+    const SIGMA = 5.67e-8;
+    const WIEN_B = 2.9e-3;
+
+    function planckVal(lambdaUm, T) {
+      const lam = lambdaUm * 1e-6;
+      const c1 = 3.7418e-16;
+      const c2 = 1.4388e-2;
+      return c1 / (Math.pow(lam, 5) * (Math.exp(c2 / (lam * T)) - 1));
+    }
+
+    function drawPlanck(T) {
+      const w = planckCanvas.width, h = planckCanvas.height;
+      pCtx.clearRect(0, 0, w, h);
+      pCtx.fillStyle = "#ffffff";
+      pCtx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 22, padB = 34;
+      const gw = w - padL - padR, gh = h - padT - padB;
+
+      // Visible light band (0.38 to 0.75 um)
+      const visX1 = padL + ((0.38 - 0.3) / 2.7) * gw;
+      const visX2 = padL + ((0.75 - 0.3) / 2.7) * gw;
+      const vGrad = pCtx.createLinearGradient(visX1, 0, visX2, 0);
+      vGrad.addColorStop(0, "rgba(139,92,246,0.22)");
+      vGrad.addColorStop(0.35, "rgba(59,130,246,0.22)");
+      vGrad.addColorStop(0.65, "rgba(34,197,94,0.22)");
+      vGrad.addColorStop(1, "rgba(239,68,68,0.22)");
+      pCtx.fillStyle = vGrad;
+      pCtx.fillRect(visX1, padT, visX2 - visX1, gh);
+
+      // Axes
+      pCtx.strokeStyle = "#94a3b8";
+      pCtx.lineWidth = 1.5;
+      pCtx.beginPath();
+      pCtx.moveTo(padL, padT);
+      pCtx.lineTo(padL, padT + gh);
+      pCtx.lineTo(padL + gw, padT + gh);
+      pCtx.stroke();
+
+      // Scale max to 6500 K peak so vertical scale is fixed
+      const maxVal = planckVal(WIEN_B / 6500 * 1e6, 6500) * 1.05;
+
+      function plotCurve(temp, color, dashed) {
+        pCtx.strokeStyle = color;
+        pCtx.lineWidth = dashed ? 2 : 3;
+        pCtx.setLineDash(dashed ? [6, 5] : []);
+        pCtx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const lam = 0.3 + (i / 180) * 2.7;
+          const val = planckVal(lam, temp);
+          const x = padL + ((lam - 0.3) / 2.7) * gw;
+          const y = padT + gh - Math.min(gh, (val / maxVal) * gh);
+          if (i === 0) pCtx.moveTo(x, y);
+          else pCtx.lineTo(x, y);
+        }
+        pCtx.stroke();
+        pCtx.setLineDash([]);
+      }
+
+      plotCurve(3000, "#7c3aed", true);
+      plotCurve(T, "#ea580c", false);
+
+      // Peak marker
+      const lamPeak = (WIEN_B / T) * 1e6;
+      const px = padL + ((lamPeak - 0.3) / 2.7) * gw;
+      const py = padT + gh - (planckVal(lamPeak, T) / maxVal) * gh;
+      pCtx.fillStyle = "#ea580c";
+      pCtx.beginPath();
+      pCtx.arc(px, py, 5, 0, Math.PI * 2);
+      pCtx.fill();
+
+      // X-axis ticks
+      pCtx.fillStyle = "#475569";
+      pCtx.font = "11px sans-serif";
+      [0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach(v => {
+        const x = padL + ((v - 0.3) / 2.7) * gw;
+        pCtx.fillText(`${v.toFixed(1)} µm`, x - 16, padT + gh + 18);
+      });
+      pCtx.fillText("Visible", visX1 + 6, padT + 14);
+
+      // Metrics
+      const powerMW = (SIGMA * Math.pow(T, 4)) / 1e6;
+      const ratio = Math.pow(T / 3000, 4);
+      document.getElementById("bbTVal").textContent = `${T} K`;
+      document.getElementById("bbLambda").textContent = `${lamPeak.toFixed(3)} µm`;
+      document.getElementById("bbPower").textContent = `${powerMW.toFixed(2)} MW`;
+      document.getElementById("bbRatio").textContent = `${ratio.toFixed(2)}×`;
+    }
+    drawPlanck(4500);
+    document.getElementById("bbT").addEventListener("input", e => drawPlanck(parseInt(e.target.value, 10)));
+
+    /* ================= 7. NET THERMAL RADIATION ================= */
+    const netCanvas = document.getElementById("netRadCanvas");
+    const nCtx = netCanvas.getContext("2d");
+
+    function drawNetRad(T) {
+      const Ts = 293;
+      const e = 0.97;
+      const Pnet = e * SIGMA * 1 * (Math.pow(T, 4) - Math.pow(Ts, 4));
+      const diff = T - Ts;
+
+      document.getElementById("netTVal").textContent = `${T} K`;
+      document.getElementById("netP").textContent = `${Math.round(Pnet)} W`;
+      document.getElementById("netDir").textContent = diff > 0 ? "Outward" : (diff < 0 ? "Inward" : "Zero net");
+      document.getElementById("netDiff").textContent = `${diff >= 0 ? "+" : ""}${diff} K`;
+
+      const w = netCanvas.width, h = netCanvas.height;
+      nCtx.clearRect(0, 0, w, h);
+      nCtx.fillStyle = "#f8fafc";
+      nCtx.fillRect(0, 0, w, h);
+
+      // Body on left
+      nCtx.fillStyle = diff > 0 ? "#fed7aa" : (diff < 0 ? "#bae6fd" : "#e2e8f0");
+      nCtx.strokeStyle = diff > 0 ? "#ea580c" : "#0284c7";
+      nCtx.lineWidth = 2.5;
+      nCtx.fillRect(46, 36, 130, 98);
+      nCtx.strokeRect(46, 36, 130, 98);
+      nCtx.fillStyle = "#0f172a";
+      nCtx.font = "bold 14px sans-serif";
+      nCtx.fillText(`Body: ${T} K`, 68, 90);
+
+      // Room on right
+      nCtx.fillStyle = "#e2e8f0";
+      nCtx.strokeStyle = "#64748b";
+      nCtx.fillRect(544, 36, 130, 98);
+      nCtx.strokeRect(544, 36, 130, 98);
+      nCtx.fillStyle = "#0f172a";
+      nCtx.fillText("Room: 293 K", 564, 90);
+
+      // Outward arrow (top)
+      const outW = 3 + Math.max(1, (T - 260) / 14);
+      nCtx.strokeStyle = "#e11d48";
+      nCtx.lineWidth = outW;
+      nCtx.beginPath();
+      nCtx.moveTo(192, 62);
+      nCtx.lineTo(524, 62);
+      nCtx.stroke();
+      nCtx.fillStyle = "#e11d48";
+      nCtx.font = "bold 12px sans-serif";
+      nCtx.fillText("Emitted by body →", 295, 50);
+
+      // Inward arrow (bottom)
+      const inW = 3 + (293 - 260) / 14;
+      nCtx.strokeStyle = "#0284c7";
+      nCtx.lineWidth = inW;
+      nCtx.beginPath();
+      nCtx.moveTo(524, 112);
+      nCtx.lineTo(192, 112);
+      nCtx.stroke();
+      nCtx.fillStyle = "#0284c7";
+      nCtx.fillText("← Absorbed from room", 285, 134);
+    }
+    drawNetRad(310);
+    document.getElementById("netT").addEventListener("input", e => drawNetRad(parseInt(e.target.value, 10)));
+  </script>
+</body>
+</html>
