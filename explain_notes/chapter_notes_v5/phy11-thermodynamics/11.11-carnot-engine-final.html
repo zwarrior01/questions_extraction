@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>11.11 Carnot Engine · Class XI Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --hot: #dc2626;
+    --hot-bg: #fef2f2;
+    --hot-border: #fecaca;
+    --cold: #2563eb;
+    --cold-bg: #eff6ff;
+    --cold-border: #bfdbfe;
+    --adiabat: #7c3aed;
+    --adiabat-bg: #f5f3ff;
+    --adiabat-border: #ddd6fe;
+    --work: #059669;
+    --work-bg: #ecfdf5;
+    --work-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+    padding-bottom: 64px;
+  }
+
+  /* Sticky Nav */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-nav::-webkit-scrollbar { display: none; }
+  .top-nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+  }
+  .top-nav a:hover, .top-nav a:focus {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hot);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 14px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Section Shell */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 56px;
+  }
+  .sec-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 15.5px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  p + p { margin-top: 8px; }
+
+  /* Visual Boxes */
+  .viz-box {
+    background: #fcfdff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .viz-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Hook Experiment: Predict -> Watch -> Why */
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .phase-predict { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .phase-watch { background: var(--cold-bg); color: var(--cold); border: 1px solid var(--cold-border); }
+  .phase-why { background: var(--work-bg); color: var(--work); border: 1px solid var(--work-border); }
+
+  .choice-list {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .choice-btn {
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.4;
+    transition: all 0.15s ease;
+  }
+  .choice-btn:hover { border-color: #94a3b8; background: #f8fafc; }
+  .choice-btn.selected { border-color: var(--cold); background: var(--cold-bg); }
+  .choice-btn.correct { border-color: var(--work); background: var(--work-bg); color: #065f46; }
+  .choice-btn.wrong { border-color: var(--hot); background: var(--hot-bg); color: #991b1b; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn.secondary {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .btn.hot { background: var(--hot); border-color: var(--hot); }
+  .btn.cold { background: var(--cold); border-color: var(--cold); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  /* Inline Predict Boxes */
+  .predict-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 14px;
+  }
+  .predict-q {
+    font-weight: 700;
+    font-size: 14px;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+  .yn-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .yn-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--amber-border);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .yn-btn.correct { background: var(--work); border-color: var(--work); color: #fff; }
+  .yn-btn.wrong { background: var(--hot); border-color: var(--hot); color: #fff; }
+  .predict-ans {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--amber-border);
+    font-size: 13.8px;
+    color: var(--ink);
+  }
+  .predict-ans.show { display: block; }
+
+  /* Grid & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (min-width: 540px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .mini-card {
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .mini-card.hot { background: var(--hot-bg); border-color: var(--hot-border); }
+  .mini-card.cold { background: var(--cold-bg); border-color: var(--cold-border); }
+  .mini-card.adiabat { background: var(--adiabat-bg); border-color: var(--adiabat-border); }
+  .mini-card.work { background: var(--work-bg); border-color: var(--work-border); }
+
+  /* Sliders & Controls */
+  .control-group {
+    margin-bottom: 10px;
+  }
+  .control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .val-badge {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .val-hot { background: var(--hot-bg); color: var(--hot); }
+  .val-cold { background: var(--cold-bg); color: var(--cold); }
+  .val-adiabat { background: var(--adiabat-bg); color: var(--adiabat); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ink);
+    height: 6px;
+    cursor: pointer;
+  }
+  input[type="range"].hot-range { accent-color: var(--hot); }
+  input[type="range"].cold-range { accent-color: var(--cold); }
+  input[type="range"].adiabat-range { accent-color: var(--adiabat); }
+
+  /* Metrics Strip */
+  .metrics-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .metric {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .metric-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+  /* Stage Tabs */
+  .stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin: 10px 0;
+  }
+  @media (min-width: 520px) {
+    .stage-tabs { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stage-tab {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
+  .stage-tab.active-hot { border-color: var(--hot); background: var(--hot-bg); color: var(--hot); }
+  .stage-tab.active-cold { border-color: var(--cold); background: var(--cold-bg); color: var(--cold); }
+  .stage-tab.active-adiabat { border-color: var(--adiabat); background: var(--adiabat-bg); color: var(--adiabat); }
+
+  /* Math Board */
+  .math-board {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ink);
+    border-radius: 10px;
+    padding: 12px 10px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .math-board.hot { border-left-color: var(--hot); }
+  .math-board.cold { border-left-color: var(--cold); }
+  .math-board.adiabat { border-left-color: var(--adiabat); }
+  .math-board.work { border-left-color: var(--work); }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 340px;
+  }
+  th, td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: var(--bg);
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 12px 0;
+  }
+  .callout strong { color: var(--ink); }
+
+  /* Step Badge */
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 6px;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Exemplar Accordion / Cards */
+  .ex-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .ex-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--cold-bg);
+    color: var(--cold);
+    margin-bottom: 6px;
+  }
+  .ex-sub {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  /* Recall Cards */
+  .recall-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .recall-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 13px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .recall-q .chev {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+  .recall-item.open .chev { transform: rotate(180deg); }
+  .recall-a {
+    display: none;
+    padding: 0 14px 13px;
+    font-size: 13.8px;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .recall-item.open .recall-a { display: block; }
+
+  /* Canvas responsive */
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  footer {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 8px 4px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Section navigation">
+  <a href="#hook">Challenge</a>
+  <a href="#lab">Cycle Lab</a>
+  <a href="#steps">Four Steps</a>
+  <a href="#derive">Derive</a>
+  <a href="#theorem">Carnot Theorem</a>
+  <a href="#fridge">Refrigerator</a>
+  <a href="#exemplar">Exemplar</a>
+  <a href="#recall">Recall</a>
+</nav>
+
+<main class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT · Class XI Physics · Chapter 11 · §11.11</div>
+    <h1>The Carnot Engine</h1>
+    <p>Two engines use the same hot source and cold sink. One has perfect engineering; the other has an even better fuel. Can the better fuel beat nature's efficiency ceiling? Build a four-stroke ideal cycle to find out.</p>
+    <div class="pill-row">
+      <span class="pill">Live P–V cycle</span>
+      <span class="pill">Four reversible steps</span>
+      <span class="pill">Board-style derivation</span>
+      <span class="pill">Worked Exemplar</span>
+      <span class="pill">Tap-to-reveal recall</span>
+    </div>
+  </header>
+
+  <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+  <section id="hook">
+    <div class="sec-tag">01 · Hook Experiment</div>
+    <h2>Why can't an engine use all its heat?</h2>
+
+    <!-- PREDICT -->
+    <div class="phase-badge phase-predict">1 · Predict</div>
+    <p>Both engines below run between the exact same hot reservoir (500 K) and cold reservoir (300 K). Could a special working gas make \(Q_{\mathrm{C}} = 0\) while the engine keeps cycling, or beat the ideal gas efficiency?</p>
+    <div class="choice-list" id="hookChoices">
+      <button class="choice-btn" data-choice="a"><strong>A.</strong> Yes — a special gas can convert all heat into work (\(Q_{\mathrm{C}} = 0\), 100% efficient).</button>
+      <button class="choice-btn" data-choice="b"><strong>B.</strong> Not 100%, but a better working gas can beat the 40% ceiling.</button>
+      <button class="choice-btn" data-choice="c"><strong>C.</strong> No — both hit the exact same 40% ceiling, and \(Q_{\mathrm{C}}\) can never be zero.</button>
+    </div>
+
+    <!-- WATCH -->
+    <div class="phase-badge phase-watch">2 · Watch</div>
+    <div class="viz-box">
+      <canvas id="hookCanvas" width="640" height="270"></canvas>
+      <div class="btn-row">
+        <button class="btn" id="hookRunBtn">Run Both Engines</button>
+        <button class="btn secondary" id="hookValveBtn">Try Closing Cold Valve (Q<sub>C</sub> = 0)</button>
+      </div>
+      <div class="viz-caption">
+        <span id="hookStatus">Pick a prediction above, then run the experiment.</span>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <div id="hookWhy" style="display:none; margin-top:14px;">
+      <div class="phase-badge phase-why">3 · Why</div>
+      <p id="hookVerdict" style="font-weight:700; margin-bottom:6px;"></p>
+      <p>No. If \(Q_{\mathrm{C}} = 0\), all the heat received from a single reservoir would turn into net work in a cycle. That directly contradicts the <strong>Kelvin–Planck statement (§11.9)</strong>. A Carnot engine is the ideal, reversible engine that attains the highest allowed efficiency—not \(100\%\).</p>
+
+      <div class="grid-2">
+        <div class="mini-card hot">
+          <h3 style="color:var(--hot);">Hot reservoir (\(T_{\mathrm{H}}\))</h3>
+          <p style="font-size:13.5px;">A huge thermal store maintains temperature \(T_{\mathrm{H}}\). It supplies heat \(Q_{\mathrm{H}}\) without appreciably cooling.</p>
+        </div>
+        <div class="mini-card cold">
+          <h3 style="color:var(--cold);">Cold reservoir (\(T_{\mathrm{C}}\))</h3>
+          <p style="font-size:13.5px;">A thermal store at \(T_{\mathrm{C}}\) receives rejected heat \(Q_{\mathrm{C}}\). Always \(T_{\mathrm{H}} > T_{\mathrm{C}} > 0\,\mathrm{K}\).</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Connect the dots:</strong> §11.5 gives energy conservation, \(\Delta U = Q - W\). §11.9 limits possible directions of heat and work. §11.10 defines a truly reversible process (system and surroundings recover exactly). Carnot puts these ideas together in one perfect limit engine.
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · LIVE TEACHING LABORATORY -->
+  <section id="lab">
+    <div class="sec-tag">02 · Live Teaching Laboratory</div>
+    <h2>Build an ideal Carnot cycle</h2>
+    <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">One mole of ideal gas (\(\gamma = 1.4\)). Curves and energies are computed live from real ideal-gas equations.</p>
+
+    <!-- SHOW FIRST: Live P-V Canvas + Energy Flow -->
+    <div class="viz-box">
+      <canvas id="pvCanvas" width="640" height="360"></canvas>
+      <div class="legend-row">
+        <span><span class="dot" style="background:var(--hot)"></span>1 → 2 Hot isotherm (heat in)</span>
+        <span><span class="dot" style="background:var(--adiabat)"></span>2 → 3 &amp; 4 → 1 Adiabats (no heat)</span>
+        <span><span class="dot" style="background:var(--cold)"></span>3 → 4 Cold isotherm (heat out)</span>
+        <span><span class="dot" style="background:var(--work)"></span>Enclosed area = W<sub>net</sub></span>
+      </div>
+    </div>
+
+    <!-- Energy Flow Strip -->
+    <div class="viz-box" style="padding:10px 12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; font-weight:700;">
+        <span style="color:var(--hot);">Hot (<span id="flowTH">500</span> K) → Q<sub>H</sub> = <span id="flowQH">2.881</span> kJ</span>
+        <span style="color:var(--work);">W<sub>net</sub> = <span id="flowW">1.153</span> kJ</span>
+        <span style="color:var(--cold);">Q<sub>C</sub> = <span id="flowQC">1.729</span> kJ → Cold (<span id="flowTC">300</span> K)</span>
+      </div>
+    </div>
+
+    <div class="metrics-3">
+      <div class="metric">
+        <div class="metric-lbl">Ideal efficiency (&eta;)</div>
+        <div class="metric-val" style="color:var(--work);" id="mEff">40.0%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Net work (W<sub>net</sub>)</div>
+        <div class="metric-val" id="mWnet">1.153 kJ</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">Cycle &Delta;U</div>
+        <div class="metric-val" style="color:var(--muted);">0.000 kJ</div>
+      </div>
+    </div>
+
+    <!-- Sliders -->
+    <div class="control-group">
+      <div class="control-head">
+        <span>Hot reservoir · T<sub>H</sub></span>
+        <span class="val-badge val-hot" id="valTH">500 K</span>
+      </div>
+      <input type="range" class="hot-range" id="sliderTH" min="400" max="900" step="10" value="500">
+    </div>
+    <div class="control-group">
+      <div class="control-head">
+        <span>Cold reservoir · T<sub>C</sub></span>
+        <span class="val-badge val-cold" id="valTC">300 K</span>
+      </div>
+      <input type="range" class="cold-range" id="sliderTC" min="200" max="450" step="10" value="300">
+    </div>
+    <div class="control-group">
+      <div class="control-head">
+        <span>Isothermal volume ratio · r = V<sub>2</sub>/V<sub>1</sub></span>
+        <span class="val-badge val-adiabat" id="valR">2.0</span>
+      </div>
+      <input type="range" class="adiabat-range" id="sliderR" min="1.2" max="4.0" step="0.1" value="2.0">
+    </div>
+
+    <!-- Stage selector + animation toggle -->
+    <div class="stage-tabs" id="labStageTabs">
+      <button class="stage-tab active-hot" data-stage="0">1 → 2 Hot iso</button>
+      <button class="stage-tab" data-stage="1">2 → 3 Adiabatic</button>
+      <button class="stage-tab" data-stage="2">3 → 4 Cold iso</button>
+      <button class="stage-tab" data-stage="3">4 → 1 Adiabatic</button>
+    </div>
+
+    <div class="mini-card" id="labStageInfo" style="margin-top:8px;">
+      <h3 id="labStageTitle">1 → 2 · Isothermal expansion</h3>
+      <p id="labStageDesc" style="font-size:13.8px; color:var(--muted);">The gas expands in contact with the hot reservoir; heat enters and is converted into work while its temperature stays fixed.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:13px; font-weight:700;" id="labStageStats"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn secondary" id="labPlayBtn">Pause Cycle</button>
+    </div>
+
+    <div class="callout">
+      <strong>Read the graph correctly:</strong> Volume and pressure axes use relative scales so all four states remain visible. The calculated energies are absolute values for \(n = 1\,\mathrm{mol}\), in kilojoules. Changing \(r\) scales heat and work, but not the Carnot efficiency at fixed reservoir temperatures.
+    </div>
+
+    <!-- Inline Predict -->
+    <div class="predict-box">
+      <div class="predict-q">Predict: Double the expansion ratio r while keeping both temperatures fixed. Does the ideal efficiency rise?</div>
+      <div class="yn-row">
+        <button class="yn-btn" onclick="checkYN(this, false)">Yes, efficiency rises</button>
+        <button class="yn-btn" onclick="checkYN(this, true)">No, it stays the same</button>
+      </div>
+      <div class="predict-ans">
+        <strong>No.</strong> More volume change increases both \(Q_{\mathrm{H}}\) and \(Q_{\mathrm{C}}\) in the same proportion \(\ln r\). Their ratio remains \(T_{\mathrm{C}}/T_{\mathrm{H}}\), so efficiency stays unchanged. Try dragging the \(r\) slider above to verify!
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · TRACE THE FOUR STEPS -->
+  <section id="steps">
+    <div class="sec-tag">03 · Trace the Four Steps</div>
+    <h2>Two isotherms + two adiabats</h2>
+
+    <!-- SHOW FIRST: Interactive Piston-Cylinder Visual -->
+    <div class="viz-box">
+      <canvas id="pistonCanvas" width="640" height="230"></canvas>
+      <div class="stage-tabs" id="pistonTabs" style="margin-top:10px;">
+        <button class="stage-tab active-hot" data-p="0">1 → 2 Hot Iso</button>
+        <button class="stage-tab" data-p="1">2 → 3 Adiab Exp</button>
+        <button class="stage-tab" data-p="2">3 → 4 Cold Iso</button>
+        <button class="stage-tab" data-p="3">4 → 1 Adiab Comp</button>
+      </div>
+    </div>
+
+    <p style="font-size:14px; color:var(--muted);">Follow the clockwise loop. Isothermal means temperature fixed; adiabatic means no heat is exchanged. All four changes are quasi-static and dissipation-free—the reversible idealisation.</p>
+
+    <div class="grid-2">
+      <div class="mini-card hot">
+        <h3>1 → 2 · Expand at \(T_{\mathrm{H}}\)</h3>
+        <p style="font-size:13.3px;">Touches hot reservoir, absorbs \(Q_{\mathrm{H}}\), expands and does work. For an ideal gas, \(\Delta U = 0\).</p>
+        <div class="math-board hot">
+          \[\begin{aligned}
+          Q_{\mathrm{H}} &= W_{12} \\[4pt]
+          &= nRT_{\mathrm{H}}\ln\frac{V_2}{V_1}
+          \end{aligned}\]
+        </div>
+      </div>
+
+      <div class="mini-card adiabat">
+        <h3>2 → 3 · Expand adiabatically</h3>
+        <p style="font-size:13.3px;">Thermally insulated; expands using internal energy, so temperature falls from \(T_{\mathrm{H}}\) to \(T_{\mathrm{C}}\).</p>
+        <div class="math-board adiabat">
+          \[\begin{aligned}
+          Q_{23} &= 0 \\[4pt]
+          W_{23} &= nC_V(T_{\mathrm{H}} - T_{\mathrm{C}}) \\[4pt]
+          &= \frac{nR(T_{\mathrm{H}} - T_{\mathrm{C}})}{\gamma - 1}
+          \end{aligned}\]
+        </div>
+      </div>
+
+      <div class="mini-card cold">
+        <h3>3 → 4 · Compress at \(T_{\mathrm{C}}\)</h3>
+        <p style="font-size:13.3px;">Compressed while cold reservoir removes \(Q_{\mathrm{C}}\). \(Q_{\mathrm{C}} > 0\) is the magnitude; signed heat into gas is negative.</p>
+        <div class="math-board cold">
+          \[\begin{aligned}
+          Q_{34} &= -Q_{\mathrm{C}} \\[4pt]
+          W_{34} &= -nRT_{\mathrm{C}}\ln\frac{V_3}{V_4}
+          \end{aligned}\]
+        </div>
+      </div>
+
+      <div class="mini-card adiabat">
+        <h3>4 → 1 · Compress adiabatically</h3>
+        <p style="font-size:13.3px;">Insulated again. Work done on the gas raises internal energy, returning temperature to \(T_{\mathrm{H}}\) and state 1.</p>
+        <div class="math-board adiabat">
+          \[\begin{aligned}
+          Q_{41} &= 0 \\[4pt]
+          W_{41} &= -nC_V(T_{\mathrm{H}} - T_{\mathrm{C}}) \\[4pt]
+          &= -\frac{nR(T_{\mathrm{H}} - T_{\mathrm{C}})}{\gamma - 1}
+          \end{aligned}\]
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Important signs:</strong> The \(W\)'s above are work done <em>by</em> the gas: positive in expansion, negative in compression. The two adiabatic works cancel over the full ideal cycle. The enclosed \(P\)–\(V\) area is the net positive work.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Contact</th><th>Heat into gas</th><th>Work by gas</th><th>Temperature</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1 → 2</strong></td><td>Hot bath</td><td style="color:var(--hot);font-weight:700;">Positive</td><td>Positive</td><td>Fixed \(T_{\mathrm{H}}\)</td></tr>
+          <tr><td><strong>2 → 3</strong></td><td>Insulated</td><td>Zero</td><td>Positive</td><td>Falls</td></tr>
+          <tr><td><strong>3 → 4</strong></td><td>Cold bath</td><td style="color:var(--cold);font-weight:700;">Negative</td><td>Negative</td><td>Fixed \(T_{\mathrm{C}}\)</td></tr>
+          <tr><td><strong>4 → 1</strong></td><td>Insulated</td><td>Zero</td><td>Negative</td><td>Rises</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: If the gas cools during 2 → 3, must heat have escaped?</div>
+      <div class="yn-row">
+        <button class="yn-btn" onclick="checkYN(this, false)">Yes, heat escaped</button>
+        <button class="yn-btn" onclick="checkYN(this, true)">No, Q<sub>23</sub> = 0</button>
+      </div>
+      <div class="predict-ans">
+        <strong>No.</strong> Adiabatic means \(Q_{23} = 0\). Energy leaves as work done by the expanding gas instead, so \(\Delta U = -W_{23} &lt; 0\) and temperature drops.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · BOARD DERIVATION -->
+  <section id="derive">
+    <div class="sec-tag">04 · Board Derivation · NCERT Eqs. 11.18–11.28</div>
+    <h2>Derive the famous efficiency formula</h2>
+
+    <!-- SHOW FIRST: Visual Ratio-Cancellation Diagram -->
+    <div class="viz-box">
+      <div style="text-align:center; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px;">
+        Why does the gas volume disappear? Tap to see the adiabats lock the ratios:
+      </div>
+      <div style="display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; font-size:15px; font-weight:700; padding:8px;">
+        <span style="padding:6px 12px; border-radius:8px; background:var(--cold-bg); color:var(--cold); border:1px solid var(--cold-border);">Q<sub>C</sub> / Q<sub>H</sub></span>
+        <span>=</span>
+        <span style="padding:6px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--border);">
+          (T<sub>C</sub> / T<sub>H</sub>) × <span id="cancelFactor" style="color:var(--adiabat); transition:all 0.3s;">ln(V<sub>3</sub>/V<sub>4</sub>) / ln(V<sub>2</sub>/V<sub>1</sub>)</span>
+        </span>
+      </div>
+      <div style="text-align:center; margin-top:8px;">
+        <button class="btn secondary" id="cancelBtn">Cancel Matching Logarithms</button>
+      </div>
+    </div>
+
+    <p style="font-size:14px; color:var(--muted);">For a cyclic engine, the gas returns to the same internal energy. Let all reservoir heats \(Q_{\mathrm{H}}\), \(Q_{\mathrm{C}}\) be positive magnitudes.</p>
+
+    <div class="step-head"><span class="step-num">1</span><h3>First law over a full cycle</h3></div>
+    <p style="font-size:13.8px; color:var(--muted);">Net energy stored is zero, so the difference in heat transfers becomes useful work.</p>
+    <div class="math-board">
+      \[\begin{aligned}
+      \Delta U_{\mathrm{cycle}} &= 0 \\[6pt]
+      W_{\mathrm{net}} &= Q_{\mathrm{H}} - Q_{\mathrm{C}} \\[6pt]
+      \eta &= \frac{W_{\mathrm{net}}}{Q_{\mathrm{H}}} \\[6pt]
+      &= 1 - \frac{Q_{\mathrm{C}}}{Q_{\mathrm{H}}}
+      \end{aligned}\]
+    </div>
+
+    <div class="step-head"><span class="step-num">2</span><h3>Heat on the two isotherms</h3></div>
+    <p style="font-size:13.8px; color:var(--muted);">Because the gas is ideal, its internal energy does not change at constant temperature.</p>
+    <div class="math-board">
+      \[\begin{aligned}
+      Q_{\mathrm{H}} &= nRT_{\mathrm{H}}\ln\!\left(\frac{V_2}{V_1}\right) \\[7pt]
+      Q_{\mathrm{C}} &= nRT_{\mathrm{C}}\ln\!\left(\frac{V_3}{V_4}\right)
+      \end{aligned}\]
+    </div>
+
+    <div class="step-head"><span class="step-num">3</span><h3>Use the two reversible adiabats</h3></div>
+    <p style="font-size:13.8px; color:var(--muted);">For an ideal gas in reversible adiabatic motion, \(TV^{\gamma-1}\) stays constant. Both adiabats span the same pair of reservoir temperatures.</p>
+    <div class="math-board adiabat">
+      \[\begin{aligned}
+      T_{\mathrm{H}}V_2^{\gamma-1} &= T_{\mathrm{C}}V_3^{\gamma-1} \\[7pt]
+      \frac{V_3}{V_2} &= \left(\frac{T_{\mathrm{H}}}{T_{\mathrm{C}}}\right)^{\!\frac{1}{\gamma-1}} \\[10pt]
+      T_{\mathrm{C}}V_4^{\gamma-1} &= T_{\mathrm{H}}V_1^{\gamma-1} \\[7pt]
+      \frac{V_4}{V_1} &= \left(\frac{T_{\mathrm{H}}}{T_{\mathrm{C}}}\right)^{\!\frac{1}{\gamma-1}} \\[10pt]
+      \frac{V_3}{V_2} &= \frac{V_4}{V_1} \\[7pt]
+      \frac{V_3}{V_4} &= \frac{V_2}{V_1}
+      \end{aligned}\]
+    </div>
+
+    <div class="step-head"><span class="step-num">4</span><h3>Cancel the matching logarithms</h3></div>
+    <p style="font-size:13.8px; color:var(--muted);">Both isothermal processes share the same volume ratio, leaving only reservoir temperatures.</p>
+    <div class="math-board work">
+      \[\begin{aligned}
+      \frac{Q_{\mathrm{C}}}{Q_{\mathrm{H}}} &= \frac{nRT_{\mathrm{C}}\ln(V_3/V_4)}{nRT_{\mathrm{H}}\ln(V_2/V_1)} \\[8pt]
+      &= \frac{T_{\mathrm{C}}}{T_{\mathrm{H}}} \\[8pt]
+      \boxed{\eta_{\mathrm{Carnot}} = 1 - \frac{T_{\mathrm{C}}}{T_{\mathrm{H}}}}
+      \end{aligned}\]
+    </div>
+
+    <div class="callout">
+      <strong>Must use kelvin!</strong> These are absolute thermodynamic temperatures. Example: \(T_{\mathrm{H}} = 500\,\mathrm{K}\), \(T_{\mathrm{C}} = 300\,\mathrm{K}\) gives \(\eta = 0.40\), or \(40\%\). No choice of gas or expansion ratio can raise this ceiling.
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: Could a heat engine be 100% efficient if its sink were at 0°C?</div>
+      <div class="yn-row">
+        <button class="yn-btn" onclick="checkYN(this, false)">Yes, T<sub>C</sub> = 0 gives 100%</button>
+        <button class="yn-btn" onclick="checkYN(this, true)">No, 0°C is 273.15 K</button>
+      </div>
+      <div class="predict-ans">
+        <strong>No.</strong> \(0^\circ\mathrm{C} = 273.15\,\mathrm{K}\), not zero kelvin. \(\eta = 1 - T_{\mathrm{C}}/T_{\mathrm{H}}\) remains less than \(1\). With a positive-temperature sink, perfect conversion is impossible.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CARNOT THEOREM -->
+  <section id="theorem">
+    <div class="sec-tag">05 · Carnot Theorem</div>
+    <h2>Why no real engine can beat it</h2>
+
+    <!-- SHOW FIRST: Interactive Contradiction Machine (NCERT Fig. 11.10) -->
+    <div class="viz-box">
+      <canvas id="theoremCanvas" width="640" height="250"></canvas>
+      <div class="btn-row">
+        <button class="btn" id="coupleBtn">Couple Challenger I + Reversed R</button>
+      </div>
+      <div class="viz-caption" id="theoremCaption">Step 1: Suppose challenger I beats reversible engine R using the same Q<sub>H</sub>.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h3>Maximum, not average</h3>
+        <p style="font-size:13.5px; color:var(--muted);">All reversible heat engines operating between the same two reservoirs have the same efficiency, independent of working substance. No other engine can be more efficient.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Real engines fall short</h3>
+        <p style="font-size:13.5px; color:var(--muted);">Friction, finite-temperature heat transfer, turbulence, rapid processes and heat leakage introduce irreversibility. Actual efficiency lies below the Carnot bound.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:12px;">The clever contradiction (NCERT Fig. 11.10)</h3>
+    <ol style="padding-left:18px; font-size:13.8px; color:var(--muted); margin:6px 0 10px;">
+      <li><strong>Imagine a challenger:</strong> Engine \(I\) supposedly produces more work than reversible engine \(R\) from the same \(Q_{\mathrm{H}}\).</li>
+      <li><strong>Reverse the ideal one:</strong> Run \(R\) backward as a refrigerator driven by part of \(I\)'s work, arranging equal and opposite heat transfers at the hot reservoir.</li>
+      <li><strong>Observe the result:</strong> The hot reservoir has no net change, yet net surplus work remains—drawn from the cold reservoir alone, which violates the second law.</li>
+    </ol>
+
+    <div class="math-board">
+      \[\begin{aligned}
+      \eta_I &> \eta_R \quad \text{(assumption)} \\[6pt]
+      W_I &> W_R \quad \text{(same hot heat)} \\[6pt]
+      W_{\mathrm{surplus}} &= W_I - W_R \\[6pt]
+      W_{\mathrm{surplus}} &> 0 \\[6pt]
+      \therefore \quad \eta_I &\leq \eta_R \quad \text{(physical bound)}
+      \end{aligned}\]
+    </div>
+
+    <div class="callout">
+      <strong>Daily life:</strong> Car engines, turbines and power stations are not Carnot engines; the Carnot formula is a best-case reference. Raising \(T_{\mathrm{H}}\) or lowering \(T_{\mathrm{C}}\) raises the ceiling, subject to engineering and material limits.
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: If a new engine claims higher efficiency just by changing its working fluid, with unchanged hot and cold reservoirs, can it beat Carnot?</div>
+      <div class="yn-row">
+        <button class="yn-btn" onclick="checkYN(this, false)">Yes, a better fluid beats Carnot</button>
+        <button class="yn-btn" onclick="checkYN(this, true)">No, Carnot's ceiling is independent of fluid</button>
+      </div>
+      <div class="predict-ans">
+        <strong>No.</strong> A different fluid may improve an inefficient real machine, but can never raise the reversible upper bound for those two temperatures. This is Carnot's theorem.
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · CARNOT REFRIGERATOR -->
+  <section id="fridge">
+    <div class="sec-tag">06 · Turn the Arrows Around</div>
+    <h2>The Carnot refrigerator</h2>
+
+    <!-- SHOW FIRST: Interactive Reversed-Cycle Lab -->
+    <div class="viz-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <strong style="font-size:13.5px;">Live Energy Pump (W<sub>in</sub> = 1.0 kJ)</strong>
+        <span class="val-badge val-cold" id="fridgeCopBadge">COP<sub>Carnot,R</sub> = 9.0</span>
+      </div>
+      <canvas id="fridgeCanvas" width="640" height="210"></canvas>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="control-group" style="margin-bottom:0;">
+          <div class="control-head">
+            <span>Cold inside · T<sub>C</sub></span>
+            <span class="val-badge val-cold" id="fValTC">270 K (−3°C)</span>
+          </div>
+          <input type="range" class="cold-range" id="fSliderTC" min="230" max="290" step="2" value="270">
+        </div>
+        <div class="control-group" style="margin-bottom:0;">
+          <div class="control-head">
+            <span>Hot room · T<sub>H</sub></span>
+            <span class="val-badge val-hot" id="fValTH">300 K (27°C)</span>
+          </div>
+          <input type="range" class="hot-range" id="fSliderTH" min="295" max="340" step="2" value="300">
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:14px; color:var(--muted);">Each reversible step can be run backward. The machine takes work \(W_{\mathrm{in}}\), absorbs heat from the cold reservoir, and rejects even more heat to the hot reservoir. It is a refrigerator or heat pump—not a heat engine.</p>
+
+    <div class="grid-2">
+      <div class="mini-card cold">
+        <h3>Cooling performance (Refrigerator)</h3>
+        <p style="font-size:13.3px;">COP measures useful heat removed from the cold reservoir per unit work input.</p>
+        <div class="math-board cold">
+          \[\begin{aligned}
+          \mathrm{COP}_{\mathrm{R}} &= \frac{Q_{\mathrm{C}}}{W_{\mathrm{in}}} \\[6pt]
+          W_{\mathrm{in}} &= Q_{\mathrm{H}} - Q_{\mathrm{C}} \\[6pt]
+          \mathrm{COP}_{\mathrm{Carnot,R}} &= \frac{T_{\mathrm{C}}}{T_{\mathrm{H}} - T_{\mathrm{C}}}
+          \end{aligned}\]
+        </div>
+      </div>
+      <div class="mini-card hot">
+        <h3>Why COP may exceed 1 (Heat Pump)</h3>
+        <p style="font-size:13.3px;">Work moves existing heat from cold to hot, so \(Q_{\mathrm{C}}\) can exceed \(W_{\mathrm{in}}\). Heat pump COP counts heat delivered at the hot side.</p>
+        <div class="math-board hot">
+          \[\begin{aligned}
+          Q_{\mathrm{H}} &= Q_{\mathrm{C}} + W_{\mathrm{in}} \\[6pt]
+          \mathrm{COP}_{\mathrm{Carnot,HP}} &= \frac{T_{\mathrm{H}}}{T_{\mathrm{H}} - T_{\mathrm{C}}}
+          \end{aligned}\]
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Do not mix up:</strong> Engine efficiency \(\eta = W_{\mathrm{out}}/Q_{\mathrm{H}}\) and refrigerator \(\mathrm{COP} = Q_{\mathrm{C}}/W_{\mathrm{in}}\) are different quantities. A real refrigerator has \(\mathrm{COP}_{\mathrm{actual}} \leq \mathrm{COP}_{\mathrm{Carnot,R}}\) between the same temperatures.
+    </div>
+
+    <div class="predict-box">
+      <div class="predict-q">Predict: Could a refrigerator remove 3 kJ of heat using only 1 kJ of electrical work?</div>
+      <div class="yn-row">
+        <button class="yn-btn" onclick="checkYN(this, true)">Yes, if COP ≥ 3</button>
+        <button class="yn-btn" onclick="checkYN(this, false)">No, that violates energy conservation</button>
+      </div>
+      <div class="predict-ans">
+        <strong>Yes,</strong> if its COP is 3 and the reservoir temperatures permit it. It then rejects \(4\,\mathrm{kJ}\) to the surroundings. The extra energy is moved heat, not created energy.
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · NCERT EXEMPLAR -->
+  <section id="exemplar">
+    <div class="sec-tag">07 · NCERT Exemplar · Physics Chapter 12 Numbering</div>
+    <h2>Worked Exemplar: Carnot and its reverse</h2>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">In the NCERT textbook this is Chapter 11; the official Physics Exemplar labels Thermodynamics Chapter 12. Independently worked, section-linked problems.</p>
+
+    <!-- Exemplar 12.10 -->
+    <div class="ex-card">
+      <span class="ex-badge">Exemplar 12.10 · Multiple correct</span>
+      <h3>Why can't a three-step cycle contain one isotherm and two adiabats?</h3>
+      <p style="font-size:13.8px; color:var(--muted); margin-bottom:8px;">Proposed cycle: 1 → 2 isothermal, 2 → 3 adiabatic, 3 → 1 adiabatic. Identify the impossible features from the official question.</p>
+
+      <!-- Small Visual for 12.10 -->
+      <div class="viz-box" style="padding:10px;">
+        <svg viewBox="0 0 360 150" style="width:100%; height:auto; display:block;">
+          <line x1="36" y1="130" x2="340" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="36" y1="130" x2="36" y2="15" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="20" y="25" font-size="12" font-weight="700" fill="#475569">P</text>
+          <text x="330" y="145" font-size="12" font-weight="700" fill="#475569">V</text>
+          <!-- Isotherm 1 -> 2 -->
+          <path d="M 80 35 Q 160 55 260 68" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <!-- Adiabat 1 -->
+          <path d="M 80 35 Q 115 90 175 118" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <!-- Adiabat 2 -->
+          <path d="M 260 68 Q 225 102 175 118" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <circle cx="80" cy="35" r="4" fill="#0f172a"/>
+          <circle cx="260" cy="68" r="4" fill="#0f172a"/>
+          <circle cx="175" cy="118" r="5" fill="#dc2626"/>
+          <text x="72" y="28" font-size="11" font-weight="700">1</text>
+          <text x="266" y="68" font-size="11" font-weight="700">2</text>
+          <text x="184" y="122" font-size="11" font-weight="700" fill="#dc2626">3 (Impossible intersection!)</text>
+        </svg>
+      </div>
+
+      <div class="ex-sub">Given</div>
+      <p style="font-size:13.8px;">A closed, nontrivial cyclic engine with heat transfer possible only on 1 → 2.</p>
+      <div class="ex-sub">To find</div>
+      <p style="font-size:13.8px;">Correct reasons the cycle cannot exist.</p>
+      <div class="ex-sub">Idea</div>
+      <p style="font-size:13.8px;">Use Kelvin–Planck and the uniqueness of a reversible ideal-gas adiabat through a state.</p>
+      <div class="ex-sub">Steps</div>
+      <div class="math-board">
+        \[\begin{aligned}
+        Q_{23} &= 0 \\[5pt]
+        Q_{31} &= 0 \\[5pt]
+        \Delta U_{\mathrm{cycle}} &= 0 \\[5pt]
+        W_{\mathrm{net}} &= Q_{12}
+        \end{aligned}\]
+      </div>
+      <p style="font-size:13.8px;">For a work-producing cycle, this would convert the only heat input completely into work (violating Kelvin–Planck). Also, two distinct curves \(PV^\gamma = \text{constant}\) cannot intersect: each state fixes one unique constant. If their constants are equal, they are the same adiabat, giving no nontrivial closed cycle with the isotherm.</p>
+      <div class="ex-sub">Answer</div>
+      <p style="font-size:13.8px;"><strong>Options (a) and (c).</strong> An isotherm and an adiabat can intersect, so (d) is false; complete work-to-heat conversion is allowed, so (b) is not a valid objection.</p>
+    </div>
+
+    <!-- Exemplar 12.17 -->
+    <div class="ex-card">
+      <span class="ex-badge">Exemplar 12.17 · Numerical</span>
+      <h3>A Carnot engine works between 500 K and 300 K, delivering 1 kJ each cycle. Find the heat transfers.</h3>
+      <div class="ex-sub">Given</div>
+      <p style="font-size:13.8px;">\(T_{\mathrm{H}} = 500\,\mathrm{K}\), \(T_{\mathrm{C}} = 300\,\mathrm{K}\), \(W_{\mathrm{net}} = 1000\,\mathrm{J}\).</p>
+      <div class="ex-sub">To find</div>
+      <p style="font-size:13.8px;">Heat absorbed from the hot reservoir (\(Q_{\mathrm{H}}\)) and heat rejected to the cold reservoir (\(Q_{\mathrm{C}}\)).</p>
+      <div class="ex-sub">Idea</div>
+      <p style="font-size:13.8px;">Find maximum efficiency from temperatures, then use the cycle's energy balance.</p>
+      <div class="ex-sub">Steps</div>
+      <div class="math-board">
+        \[\begin{aligned}
+        \eta &= 1 - \frac{T_{\mathrm{C}}}{T_{\mathrm{H}}} \\[6pt]
+        &= 1 - \frac{300}{500} \\[6pt]
+        &= 0.40 \\[9pt]
+        Q_{\mathrm{H}} &= \frac{W_{\mathrm{net}}}{\eta} \\[6pt]
+        &= \frac{1000}{0.40} \\[6pt]
+        &= 2500\,\mathrm{J} \\[9pt]
+        Q_{\mathrm{C}} &= Q_{\mathrm{H}} - W_{\mathrm{net}} \\[6pt]
+        &= 2500 - 1000 \\[6pt]
+        &= 1500\,\mathrm{J}
+        \end{aligned}\]
+      </div>
+      <div class="ex-sub">Answer</div>
+      <p style="font-size:13.8px;">Hot reservoir supplies <strong>\(2.5\,\mathrm{kJ}\)</strong>; cold reservoir receives <strong>\(1.5\,\mathrm{kJ}\)</strong> per cycle. Efficiency = <strong>\(40\%\)</strong>.</p>
+    </div>
+
+    <!-- Exemplar 12.20 -->
+    <div class="ex-card">
+      <span class="ex-badge">Exemplar 12.20 · Refrigerator · Wording Caveat</span>
+      <h3>A 1 kW refrigerator works between −3°C and 27°C, at “50% of a perfect engine.” How much heat can it remove per second?</h3>
+      <div class="ex-sub">Given</div>
+      <p style="font-size:13.8px;">Input power \(\dot{W}_{\mathrm{in}} = 1\,\mathrm{kW}\); \(T_{\mathrm{C}} = 270\,\mathrm{K}\); \(T_{\mathrm{H}} = 300\,\mathrm{K}\). The phrase about “efficiency” is ambiguous for a refrigerator.</p>
+      <div class="ex-sub">To find</div>
+      <p style="font-size:13.8px;">The physically consistent cooling rate if 50% refers to the reversible refrigerator's COP.</p>
+      <div class="ex-sub">Idea</div>
+      <p style="font-size:13.8px;">For a refrigerator use COP, not heat-engine efficiency. First calculate the Carnot maximum COP.</p>
+      <div class="ex-sub">Steps</div>
+      <div class="math-board">
+        \[\begin{aligned}
+        \mathrm{COP}_{\mathrm{Carnot,R}} &= \frac{T_{\mathrm{C}}}{T_{\mathrm{H}} - T_{\mathrm{C}}} \\[6pt]
+        &= \frac{270}{300 - 270} \\[6pt]
+        &= 9 \\[9pt]
+        \mathrm{COP}_{\mathrm{actual}} &= 0.50 \times 9 \\[6pt]
+        &= 4.5 \\[9pt]
+        \dot{Q}_{\mathrm{C}} &= \mathrm{COP}_{\mathrm{actual}} \cdot \dot{W}_{\mathrm{in}} \\[6pt]
+        &= 4.5 \times 1\,\mathrm{kJ\,s^{-1}} \\[6pt]
+        &= 4.5\,\mathrm{kJ\,s^{-1}}
+        \end{aligned}\]
+      </div>
+      <div class="ex-sub">Answer</div>
+      <p style="font-size:13.8px;">Under the physically meaningful “half the Carnot refrigerator COP” interpretation, <strong>\(4.5\,\mathrm{kJ}\)</strong> is removed each second.</p>
+      <div class="callout" style="margin-bottom:0;">
+        <strong>Question-quality note:</strong> Some published solutions instead halve the Carnot heat-engine efficiency and report \(19\,\mathrm{kJ\,s^{-1}}\). That implies refrigerator \(\mathrm{COP} = 19\) when the reversible maximum is only \(9\); it violates the second law for these reservoirs. We use the physically valid COP interpretation here.
+      </div>
+    </div>
+
+    <!-- Exemplar 12.21 -->
+    <div class="ex-card">
+      <span class="ex-badge">Exemplar 12.21 · Concept Check</span>
+      <h3>A refrigerator has COP = 5, and the room is at 27°C. Find its internal temperature.</h3>
+      <div class="ex-sub">Given</div>
+      <p style="font-size:13.8px;">\(\mathrm{COP}_{\mathrm{R}} = 5\), \(T_{\mathrm{H}} = 300\,\mathrm{K}\).</p>
+      <div class="ex-sub">To find</div>
+      <p style="font-size:13.8px;">Cold-side temperature under the reversible Carnot assumption (needed for a unique answer).</p>
+      <div class="ex-sub">Idea</div>
+      <p style="font-size:13.8px;">Set the measured COP equal to the Carnot refrigerator formula.</p>
+      <div class="ex-sub">Steps</div>
+      <div class="math-board">
+        \[\begin{aligned}
+        5 &= \frac{T_{\mathrm{C}}}{300 - T_{\mathrm{C}}} \\[6pt]
+        5(300 - T_{\mathrm{C}}) &= T_{\mathrm{C}} \\[6pt]
+        1500 &= 6T_{\mathrm{C}} \\[6pt]
+        T_{\mathrm{C}} &= 250\,\mathrm{K} \\[6pt]
+        T_{\mathrm{C}} &\approx -23^\circ\mathrm{C}
+        \end{aligned}\]
+      </div>
+      <div class="ex-sub">Answer</div>
+      <p style="font-size:13.8px;">If reversible, the inside is <strong>\(250\,\mathrm{K} \approx -23^\circ\mathrm{C}\)</strong>. For a real refrigerator, \(\mathrm{COP} = 5\) alone implies \(T_{\mathrm{C}} \ge 250\,\mathrm{K}\) when \(T_{\mathrm{H}} = 300\,\mathrm{K}\).</p>
+    </div>
+
+    <div class="callout">
+      <strong>Exam short rule:</strong> An engine between two reservoirs uses \(\eta_{\max} = 1 - T_{\mathrm{C}}/T_{\mathrm{H}}\). A reversed Carnot cycle uses \(\mathrm{COP}_{\mathrm{R,\max}} = T_{\mathrm{C}}/(T_{\mathrm{H}} - T_{\mathrm{C}})\). Temperatures always in kelvin.
+    </div>
+  </section>
+
+  <!-- 08 · TAP-TO-REVEAL RECALL -->
+  <section id="recall">
+    <div class="sec-tag">08 · Tap-to-Reveal Check</div>
+    <h2>Can you retrieve the idea without looking?</h2>
+    <p style="font-size:13.8px; color:var(--muted); margin-bottom:12px;">Answer each in your head, then tap to open.</p>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>1 · Name the four Carnot processes in order.</span><span class="chev">▼</span></button>
+      <div class="recall-a">Hot isothermal expansion; adiabatic expansion; cold isothermal compression; adiabatic compression.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>2 · Why does the area inside the P–V loop matter?</span><span class="chev">▼</span></button>
+      <div class="recall-a">It is the net work per cycle. A clockwise loop has positive net work done by the gas.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>3 · Which stages exchange heat?</span><span class="chev">▼</span></button>
+      <div class="recall-a">Only the isotherms: 1 → 2 absorbs \(Q_{\mathrm{H}}\), and 3 → 4 rejects \(Q_{\mathrm{C}}\). Both adiabats have \(Q = 0\).</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>4 · Write the Carnot efficiency and state its units.</span><span class="chev">▼</span></button>
+      <div class="recall-a">\(\eta_{\mathrm{Carnot}} = 1 - T_{\mathrm{C}}/T_{\mathrm{H}}\). Dimensionless; often stated as a percentage. Temperatures must be in kelvin.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>5 · Is every slow engine a Carnot engine?</span><span class="chev">▼</span></button>
+      <div class="recall-a">No. Reversibility requires no friction or dissipation and infinitesimal driving differences, not just slow motion. The Carnot cycle additionally uses two isotherms and two adiabats.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q"><span>6 · Why does a refrigerator need external work?</span><span class="chev">▼</span></button>
+      <div class="recall-a">It moves heat from colder to hotter surroundings, opposite to spontaneous heat flow. Reversible operation gives the minimum work needed for fixed reservoirs and cooling duty.</div>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <strong>What comes next?</strong> The chapter's summary reinforces the laws and their limits. Later, kinetic theory connects these temperature and pressure changes to the motion of gas molecules.
+    </div>
+  </section>
+
+  <footer>
+    Primary reference: NCERT Physics Class XI, Chapter 11, §11.11, pp. 237–239. Exemplar: Class XI Physics Exemplar, Thermodynamics (Chapter 12). Interactive model uses \(n = 1\,\mathrm{mol}\) of ideal gas with \(\gamma = 1.4\), \(PV = nRT\), \(PV^\gamma = \text{constant}\), and \(TV^{\gamma-1} = \text{constant}\).
+  </footer>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+
+/* =========================================================
+   INLINE YES/NO PREDICT HELPER
+   ========================================================= */
+function checkYN(btn, isCorrect) {
+  const box = btn.closest(".predict-box");
+  const buttons = box.querySelectorAll(".yn-btn");
+  buttons.forEach(b => { b.classList.remove("correct", "wrong"); });
+  btn.classList.add(isCorrect ? "correct" : "wrong");
+  box.querySelector(".predict-ans").classList.add("show");
+}
+
+/* =========================================================
+   01 · HOOK EXPERIMENT (PREDICT -> WATCH -> WHY)
+   ========================================================= */
+const hookCanvas = document.getElementById("hookCanvas");
+const hctx = hookCanvas.getContext("2d");
+let hookRunning = false;
+let hookValveClosed = false;
+let hookT = 0;
+let hookPicked = null;
+
+function drawHook() {
+  const w = hookCanvas.width, h = hookCanvas.height;
+  hctx.clearRect(0, 0, w, h);
+
+  // Hot reservoir top
+  hctx.fillStyle = "#fef2f2";
+  hctx.strokeStyle = "#fecaca";
+  hctx.lineWidth = 2;
+  hctx.fillRect(20, 12, w - 40, 38);
+  hctx.strokeRect(20, 12, w - 40, 38);
+  hctx.fillStyle = "#dc2626";
+  hctx.font = "700 14px system-ui, sans-serif";
+  hctx.textAlign = "center";
+  hctx.fillText("HOT RESERVOIR · 500 K", w / 2, 36);
+
+  // Cold reservoir bottom
+  hctx.fillStyle = "#eff6ff";
+  hctx.strokeStyle = "#bfdbfe";
+  hctx.fillRect(20, h - 50, w - 40, 38);
+  hctx.strokeRect(20, h - 50, w - 40, 38);
+  hctx.fillStyle = "#2563eb";
+  hctx.fillText("COLD RESERVOIR · 300 K", w / 2, h - 26);
+
+  const centers = [w * 0.28, w * 0.72];
+  const names = ["Engine A (Ideal Gas)", "Engine B (Exotic Gas)"];
+
+  centers.forEach((cx, idx) => {
+    const cy = h / 2;
+    // Pipes
+    hctx.strokeStyle = "#cbd5e1";
+    hctx.lineWidth = 10;
+    hctx.beginPath();
+    hctx.moveTo(cx, 50);
+    hctx.lineTo(cx, cy - 32);
+    hctx.moveTo(cx, cy + 32);
+    hctx.lineTo(cx, h - 50);
+    hctx.stroke();
+
+    // Animated heat packets
+    if (hookRunning && !hookValveClosed) {
+      const p = (hookT * 1.4) % 1;
+      // Hot packet down
+      hctx.fillStyle = "#dc2626";
+      hctx.beginPath();
+      hctx.arc(cx, 55 + p * (cy - 90), 5.5, 0, Math.PI * 2);
+      hctx.fill();
+      // Cold packet down
+      hctx.fillStyle = "#2563eb";
+      hctx.beginPath();
+      hctx.arc(cx, cy + 36 + p * (h - 90 - cy), 4.5, 0, Math.PI * 2);
+      hctx.fill();
+      // Work arrow right
+      hctx.fillStyle = "#059669";
+      hctx.beginPath();
+      hctx.arc(cx + 38 + p * 50, cy, 5, 0, Math.PI * 2);
+      hctx.fill();
+    }
+
+    // Valve jam if closed
+    if (hookValveClosed) {
+      hctx.fillStyle = "#dc262
+6";
+      hctx.fillRect(cx - 18, cy + 44, 36, 10);
+      hctx.font = "700 11px system-ui, sans-serif";
+      hctx.fillText("BLOCKED!", cx, cy + 68);
+    }
+
+    // Engine circle
+    hctx.fillStyle = hookValveClosed ? "#fef2f2" : "#ffffff";
+    hctx.strokeStyle = hookValveClosed ? "#dc2626" : "#0f172a";
+    hctx.lineWidth = 2.5;
+    hctx.beginPath();
+    hctx.arc(cx, cy, 34, 0, Math.PI * 2);
+    hctx.fill();
+    hctx.stroke();
+
+    hctx.fillStyle = "#0f172a";
+    hctx.font = "800 14px system-ui, sans-serif";
+    hctx.fillText(hookValveClosed ? "JAM" : "40%", cx, cy + 5);
+
+    hctx.font = "700 12.5px system-ui, sans-serif";
+    hctx.fillStyle = "#475569";
+    hctx.fillText(names[idx], cx, cy - 44);
+
+    // Work label
+    hctx.fillStyle = "#059669";
+    hctx.font = "700 12px system-ui, sans-serif";
+    hctx.textAlign = "left";
+    hctx.fillText(hookValveClosed ? "W = 0" : "W = 40% Q", cx + 40, cy - 10);
+    hctx.textAlign = "center";
+  });
+
+  if (hookValveClosed) {
+    hctx.fillStyle = "rgba(220,38,38,0.92)";
+    hctx.fillRect(w / 2 - 165, h / 2 - 16, 330, 32);
+    hctx.fillStyle = "#fff";
+    hctx.font = "700 12.5px system-ui, sans-serif";
+    hctx.fillText("Kelvin–Planck Violation: Cycle cannot repeat!", w / 2, h / 2 + 4);
+  }
+}
+
+function animateHook() {
+  if (hookRunning) {
+    hookT += 0.016;
+    drawHook();
+    requestAnimationFrame(animateHook);
+  }
+}
+
+document.querySelectorAll("#hookChoices .choice-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    hookPicked = btn.dataset.choice;
+    document.querySelectorAll("#hookChoices .choice-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+    btn.classList.add("selected");
+    document.getElementById("hookStatus").textContent = "Prediction locked! Tap 'Run Both Engines' to test it.";
+  });
+});
+
+document.getElementById("hookRunBtn").addEventListener("click", () => {
+  hookValveClosed = false;
+  if (!hookRunning) {
+    hookRunning = true;
+    animateHook();
+  }
+  drawHook();
+  revealHookWhy();
+});
+
+document.getElementById("hookValveBtn").addEventListener("click", () => {
+  hookValveClosed = !hookValveClosed;
+  document.getElementById("hookValveBtn").innerHTML = hookValveClosed
+    ? "Re-open Cold Valve"
+    : "Try Closing Cold Valve (Q<sub>C</sub> = 0)";
+  drawHook();
+  revealHookWhy();
+});
+
+function revealHookWhy() {
+  const why = document.getElementById("hookWhy");
+  why.style.display = "block";
+  const verdict = document.getElementById("hookVerdict");
+  if (hookPicked === "c") {
+    verdict.textContent = "Spot on! Both engines hit the exact same 40% ceiling, and closing the cold valve jams the cycle.";
+    verdict.style.color = "#059669";
+  } else if (hookPicked) {
+    verdict.textContent = "Not quite — watch both gauges: regardless of the gas, both cap at 40%, and blocking rejected heat halts the cycle.";
+    verdict.style.color = "#dc2626";
+  } else {
+    verdict.textContent = "Result: Both engines cap at 40%, and blocking rejected heat halts the cycle.";
+    verdict.style.color = "#0f172a";
+  }
+  document.querySelectorAll("#hookChoices .choice-btn").forEach(b => {
+    if (b.dataset.choice === "c") b.classList.add("correct");
+    else if (b.dataset.choice === hookPicked) b.classList.add("wrong");
+  });
+}
+drawHook();
+
+/* =========================================================
+   02 · LIVE CARNOT CYCLE LAB (REAL IDEAL-GAS EQUATIONS)
+   ========================================================= */
+const pvCanvas = document.getElementById("pvCanvas");
+const pctx = pvCanvas.getContext("2d");
+const R_GAS = 8.314;
+const GAMMA = 1.4;
+
+let labTH = 500, labTC = 300, labR = 2.0;
+let labActiveStage = 0;
+let labPlaying = true;
+let labPhase = 0; // 0..4
+
+const stageMeta = [
+  {
+    title: "1 → 2 · Isothermal expansion",
+    desc: "The gas expands in contact with the hot reservoir; heat enters and is converted into work while its temperature stays fixed.",
+    cls: "active-hot"
+  },
+  {
+    title: "2 → 3 · Adiabatic expansion",
+    desc: "Thermally insulated, the gas expands using its internal energy, so its temperature falls from T<sub>H</sub> to T<sub>C</sub>.",
+    cls: "active-adiabat"
+  },
+  {
+    title: "3 → 4 · Isothermal compression",
+    desc: "Compressed while in contact with the cold reservoir; heat Q<sub>C</sub> leaves the gas at constant temperature T<sub>C</sub>.",
+    cls: "active-cold"
+  },
+  {
+    title: "4 → 1 · Adiabatic compression",
+    desc: "Insulated again; work done on the gas raises its internal energy back to T<sub>H</sub> and state 1.",
+    cls: "active-adiabat"
+  }
+];
+
+function computeCarnot() {
+  const V1 = 1.0;
+  const V2 = V1 * labR;
+  const adiabFactor = Math.pow(labTH / labTC, 1 / (GAMMA - 1));
+  const V3 = V2 * adiabFactor;
+  const V4 = V1 * adiabFactor;
+
+  const P1 = (R_GAS * labTH) / V1;
+  const P2 = (R_GAS * labTH) / V2;
+  const P3 = (R_GAS * labTC) / V3;
+  const P4 = (R_GAS * labTC) / V4;
+
+  const QH = (R_GAS * labTH * Math.log(labR)) / 1000; // kJ
+  const QC = (R_GAS * labTC * Math.log(labR)) / 1000; // kJ
+  const Wnet = QH - QC;
+  const Wadiab = (R_GAS * (labTH - labTC) / (GAMMA - 1)) / 1000;
+  const eff = (1 - labTC / labTH) * 100;
+
+  return { V1, V2, V3, V4, P1, P2, P3, P4, QH, QC, Wnet, Wadiab, eff };
+}
+
+function updateLabUI() {
+  const c = computeCarnot();
+  document.getElementById("valTH").textContent = labTH + " K";
+  document.getElementById("valTC").textContent = labTC + " K";
+  document.getElementById("valR").textContent = labR.toFixed(1);
+
+  document.getElementById("flowTH").textContent = labTH;
+  document.getElementById("flowTC").textContent = labTC;
+  document.getElementById("flowQH").textContent = c.QH.toFixed(3);
+  document.getElementById("flowQC").textContent = c.QC.toFixed(3);
+  document.getElementById("flowW").textContent = c.Wnet.toFixed(3);
+
+  document.getElementById("mEff").textContent = c.eff.toFixed(1) + "%";
+  document.getElementById("mWnet").textContent = c.Wnet.toFixed(3) + " kJ";
+
+  const meta = stageMeta[labActiveStage];
+  document.getElementById("labStageTitle").innerHTML = meta.title;
+  document.getElementById("labStageDesc").innerHTML = meta.desc;
+
+  let statsHTML = "";
+  if (labActiveStage === 0) {
+    statsHTML = `<span style="color:var(--hot)">Heat: +${c.QH.toFixed(3)} kJ</span><span>Work by gas: +${c.QH.toFixed(3)} kJ</span><span>T: constant (${labTH} K)</span>`;
+  } else if (labActiveStage === 1) {
+    statsHTML = `<span style="color:var(--adiabat)">Heat: 0.000 kJ</span><span>Work by gas: +${c.Wadiab.toFixed(3)} kJ</span><span>T: ${labTH} K → ${labTC} K</span>`;
+  } else if (labActiveStage === 2) {
+    statsHTML = `<span style="color:var(--cold)">Heat: −${c.QC.toFixed(3)} kJ</span><span>Work by gas: −${c.QC.toFixed(3)} kJ</span><span>T: constant (${labTC} K)</span>`;
+  } else {
+    statsHTML = `<span style="color:var(--adiabat)">Heat: 0.000 kJ</span><span>Work by gas: −${c.Wadiab.toFixed(3)} kJ</span><span>T: ${labTC} K → ${labTH} K</span>`;
+  }
+  document.getElementById("labStageStats").innerHTML = statsHTML;
+}
+
+function drawPV() {
+  const c = computeCarnot();
+  const w = pvCanvas.width, h = pvCanvas.height;
+  pctx.clearRect(0, 0, w, h);
+
+  const padL = 50, padR = 24, padT = 24, padB = 40;
+  const gw = w - padL - padR, gh = h - padT - padB;
+
+  const vMin = 0, vMax = c.V3 * 1.12;
+  const pMin = 0, pMax = c.P1 * 1.12;
+  const mapX = v => padL + ((v - vMin) / (vMax - vMin)) * gw;
+  const mapY = p => padT + gh - ((p - pMin) / (pMax - pMin)) * gh;
+
+  // Grid & axes
+  pctx.strokeStyle = "#e2e8f0";
+  pctx.lineWidth = 1;
+  for (let i = 1; i <= 4; i++) {
+    const gy = padT + (gh * i) / 4;
+    pctx.beginPath(); pctx.moveTo(padL, gy); pctx.lineTo(w - padR, gy); pctx.stroke();
+  }
+  pctx.strokeStyle = "#64748b";
+  pctx.lineWidth = 1.8;
+  pctx.beginPath();
+  pctx.moveTo(padL, padT); pctx.lineTo(padL, padT + gh); pctx.lineTo(w - padR, padT + gh);
+  pctx.stroke();
+
+  pctx.fillStyle = "#475569";
+  pctx.font = "700 13px system-ui, sans-serif";
+  pctx.fillText("P", padL - 22, padT + 14);
+  pctx.fillText("Volume (relative)", w / 2 - 45, h - 10);
+
+  // Sample 4 curves
+  const N = 40;
+  const pts12 = [], pts23 = [], pts34 = [], pts41 = [];
+  for (let i = 0; i <= N; i++) {
+    const f = i / N;
+    const v12 = c.V1 + f * (c.V2 - c.V1);
+    pts12.push([mapX(v12), mapY((R_GAS * labTH) / v12)]);
+
+    const v23 = c.V2 + f * (c.V3 - c.V2);
+    pts23.push([mapX(v23), mapY(c.P2 * Math.pow(c.V2 / v23, GAMMA))]);
+
+    const v34 = c.V3 + f * (c.V4 - c.V3);
+    pts34.push([mapX(v34), mapY((R_GAS * labTC) / v34)]);
+
+    const v41 = c.V4 + f * (c.V1 - c.V4);
+    pts41.push([mapX(v41), mapY(c.P4 * Math.pow(c.V4 / v41, GAMMA))]);
+  }
+
+  // Fill enclosed area (W_net)
+  pctx.fillStyle = "rgba(5, 150, 105, 0.12)";
+  pctx.beginPath();
+  pts12.forEach((pt, i) => i === 0 ? pctx.moveTo(pt[0], pt[1]) : pctx.lineTo(pt[0], pt[1]));
+  pts23.forEach(pt => pctx.lineTo(pt[0], pt[1]));
+  pts34.forEach(pt => pctx.lineTo(pt[0], pt[1]));
+  pts41.forEach(pt => pctx.lineTo(pt[0], pt[1]));
+  pctx.closePath();
+  pctx.fill();
+
+  const curves = [
+    { pts: pts12, color: "#dc2626" },
+    { pts: pts23, color: "#7c3aed" },
+    { pts: pts34, color: "#2563eb" },
+    { pts: pts41, color: "#7c3aed" }
+  ];
+
+  curves.forEach((cv, idx) => {
+    pctx.strokeStyle = cv.color;
+    pctx.lineWidth = (idx === labActiveStage) ? 4.5 : 2.5;
+    pctx.beginPath();
+    cv.pts.forEach((pt, i) => i === 0 ? pctx.moveTo(pt[0], pt[1]) : pctx.lineTo(pt[0], pt[1]));
+    pctx.stroke();
+  });
+
+  // State dots 1,2,3,4
+  const states = [
+    { x: mapX(c.V1), y: mapY(c.P1), lbl: "1", dx: -14, dy: -6 },
+    { x: mapX(c.V2), y: mapY(c.P2), lbl: "2", dx: 8, dy: -8 },
+    { x: mapX(c.V3), y: mapY(c.P3), lbl: "3", dx: 8, dy: 4 },
+    { x: mapX(c.V4), y: mapY(c.P4), lbl: "4", dx: -16, dy: 12 }
+  ];
+  states.forEach(s => {
+    pctx.fillStyle = "#0f172a";
+    pctx.beginPath(); pctx.arc(s.x, s.y, 4.5, 0, Math.PI * 2); pctx.fill();
+    pctx.font = "800 13px system-ui, sans-serif";
+    pctx.fillText(s.lbl, s.x + s.dx, s.y + s.dy);
+  });
+
+  // Moving dot
+  const seg = Math.floor(labPhase) % 4;
+  const frac = labPhase - Math.floor(labPhase);
+  const segPts = curves[seg].pts;
+  const ptIdx = Math.min(N, Math.floor(frac * N));
+  const dot = segPts[ptIdx];
+  pctx.fillStyle = "#ffffff";
+  pctx.strokeStyle = curves[seg].color;
+  pctx.lineWidth = 3;
+  pctx.beginPath();
+  pctx.arc(dot[0], dot[1], 7, 0, Math.PI * 2);
+  pctx.fill();
+  pctx.stroke();
+}
+
+function animateLab() {
+  if (labPlaying) {
+    labPhase = (labPhase + 0.012) % 4;
+  }
+  drawPV();
+  requestAnimationFrame(animateLab);
+}
+
+document.getElementById("sliderTH").addEventListener("input", e => {
+  labTH = +e.target.value;
+  if (labTC > labTH - 50) {
+    labTC = labTH - 50;
+    document.getElementById("sliderTC").value = labTC;
+  }
+  updateLabUI();
+});
+document.getElementById("sliderTC").addEventListener("input", e => {
+  labTC = +e.target.value;
+  if (labTC > labTH - 50) {
+    labTC = labTH - 50;
+    e.target.value = labTC;
+  }
+  updateLabUI();
+});
+document.getElementById("sliderR").addEventListener("input", e => {
+  labR = +e.target.value;
+  updateLabUI();
+});
+
+document.querySelectorAll("#labStageTabs .stage-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    labActiveStage = +tab.dataset.stage;
+    document.querySelectorAll("#labStageTabs .stage-tab").forEach(t => t.className = "stage-tab");
+    tab.classList.add(stageMeta[labActiveStage].cls);
+    updateLabUI();
+  });
+});
+
+document.getElementById("labPlayBtn").addEventListener("click", e => {
+  labPlaying = !labPlaying;
+  e.target.textContent = labPlaying ? "Pause Cycle" : "Play Cycle";
+});
+
+updateLabUI();
+animateLab();
+
+/* =========================================================
+   03 · INTERACTIVE PISTON-CYLINDER VISUAL
+   ========================================================= */
+const pistonCanvas = document.getElementById("pistonCanvas");
+const kctx = pistonCanvas.getContext("2d");
+let pistonStage = 0;
+let pistonAnim = 0;
+
+function drawPiston() {
+  const w = pistonCanvas.width, h = pistonCanvas.height;
+  kctx.clearRect(0, 0, w, h);
+
+  const t = (Math.sin(pistonAnim) + 1) / 2; // 0..1 smooth oscillation
+  let pistonY, baseColor, baseText, gasColor, arrowText, arrowColor;
+
+  if (pistonStage === 0) { // Hot isothermal expansion
+    pistonY = 125 - t * 45;
+    baseColor = "#dc2626"; baseText = "HOT RESERVOIR (T = constant)";
+    gasColor = "rgba(220,38,38,0.16)";
+    arrowText = "Heat IN · Piston UP (Work > 0)"; arrowColor = "#dc2626";
+  } else if (pistonStage === 1) { // Adiabatic expansion
+    pistonY = 95 - t * 45;
+    baseColor = "#7c3aed"; baseText = "INSULATING STAND (Q = 0)";
+    gasColor = `rgba(${Math.round(220 - t * 180)}, ${Math.round(38 + t * 60)}, ${Math.round(38 + t * 190)}, 0.18)`;
+    arrowText = "No Heat · Piston UP · Gas Cools"; arrowColor = "#7c3aed";
+  } else if (pistonStage === 2) { // Cold isothermal compression
+    pistonY = 55 + t * 45;
+    baseColor = "#2563eb"; baseText = "COLD RESERVOIR (T = constant)";
+    gasColor = "rgba(37,99,235,0.16)";
+    arrowText = "Heat OUT · Piston DOWN (Work < 0)"; arrowColor = "#2563eb";
+  } else { // Adiabatic compression
+    pistonY = 85 + t * 45;
+    baseColor = "#7c3aed"; baseText = "INSULATING STAND (Q = 0)";
+    gasColor = `rgba(${Math.round(40 + t * 180)}, ${Math.round(98 - t * 60)}, ${Math.round(228 - t * 190)}, 0.18)`;
+    arrowText = "No Heat · Piston DOWN · Gas Heats"; arrowColor = "#7c3aed";
+  }
+
+  const cx = w / 2;
+  const cylW = 160, cylBottom = 175, cylTop = 30;
+
+  // Base stand
+  kctx.fillStyle = baseColor;
+  kctx.fillRect(cx - 110, cylBottom, 220, 34);
+  kctx.fillStyle = "#fff";
+  kctx.font = "700 12px system-ui, sans-serif";
+  kctx.textAlign = "center";
+  kctx.fillText(baseText, cx, cylBottom + 21);
+
+  // Gas fill
+  kctx.fillStyle = gasColor;
+  kctx.fillRect(cx - cylW / 2, pistonY + 14, cylW, cylBottom - (pistonY + 14));
+
+  // Cylinder walls
+  kctx.strokeStyle = "#334155";
+  kctx.lineWidth = 5;
+  kctx.beginPath();
+  kctx.moveTo(cx - cylW / 2, cylTop);
+  kctx.lineTo(cx - cylW / 2, cylBottom);
+  kctx.lineTo(cx + cylW / 2, cylBottom);
+  kctx.lineTo(cx + cylW / 2, cylTop);
+  kctx.stroke();
+
+  // Piston head & rod
+  kctx.fillStyle = "#475569";
+  kctx.fillRect(cx - cylW / 2 + 3, pistonY, cylW - 6, 14);
+  kctx.fillRect(cx - 5, 10, 10, pistonY - 10);
+
+  // Status label
+  kctx.fillStyle = arrowColor;
+  kctx.font = "800 13.5px system-ui, sans-serif";
+  kctx.fillText(arrowText, cx, cylBottom - 12);
+
+  pistonAnim += 0.035;
+  requestAnimationFrame(drawPiston);
+}
+
+document.querySelectorAll("#pistonTabs .stage-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    pistonStage = +tab.dataset.p;
+    document.querySelectorAll("#pistonTabs .stage-tab").forEach(t => t.className = "stage-tab");
+    tab.classList.add(stageMeta[pistonStage].cls);
+  });
+});
+drawPiston();
+
+/* =========================================================
+   04 · LOGARITHM CANCELLATION BUTTON
+   ========================================================= */
+let cancelled = false;
+document.getElementById("cancelBtn").addEventListener("click", e => {
+  cancelled = !cancelled;
+  const el = document.getElementById("cancelFactor");
+  if (cancelled) {
+    el.style.textDecoration = "line-through";
+    el.style.opacity = "0.45";
+    e.target.textContent = "Reset Ratio";
+  } else {
+    el.style.textDecoration = "none";
+    el.style.opacity = "1";
+    e.target.textContent = "Cancel Matching Logarithms";
+  }
+});
+
+/* =========================================================
+   05 · CARNOT THEOREM CONTRADICTION CANVAS
+   ========================================================= */
+const thCanvas = document.getElementById("theoremCanvas");
+const tctx = thCanvas.getContext("2d");
+let coupled = false;
+
+function drawTheorem() {
+  const w = thCanvas.width, h = thCanvas.height;
+  tctx.clearRect(0, 0, w, h);
+
+  // Reservoirs
+  tctx.fillStyle = "#fef2f2"; tctx.strokeStyle = "#fecaca"; tctx.lineWidth = 2;
+  tctx.fillRect(20, 10, w - 40, 34); tctx.strokeRect(20, 10, w - 40, 34);
+  tctx.fillStyle = "#dc2626"; tctx.font = "700 13px system-ui, sans-serif"; tctx.textAlign = "center";
+  tctx.fillText(coupled ? "HOT RESERVOIR · NET HEAT CHANGE = 0!" : "HOT RESERVOIR", w / 2, 32);
+
+  tctx.fillStyle = "#eff6ff"; tctx.strokeStyle = "#bfdbfe";
+  tctx.fillRect(20, h - 44, w - 40, 34); tctx.strokeRect(20, h - 44, w - 40, 34);
+  tctx.fillStyle = "#2563eb";
+  tctx.fillText(coupled ? "COLD RESERVOIR · NET HEAT DRAINED!" : "COLD RESERVOIR", w / 2, h - 22);
+
+  const xI = w * 0.3, xR = w * 0.7, cy = h / 2;
+
+  // Draw Engine I
+  tctx.fillStyle = "#fff"; tctx.strokeStyle = "#0f172a"; tctx.lineWidth = 2.5;
+  tctx.beginPath(); tctx.arc(xI, cy, 30, 0, Math.PI * 2); tctx.fill(); tctx.stroke();
+  tctx.fillStyle = "#0f172a"; tctx.font = "800 15px system-ui, sans-serif";
+  tctx.fillText("I", xI, cy + 5);
+
+  // Draw Reversed R
+  tctx.fillStyle = coupled ? "#eff6ff" : "#fff";
+  tctx.strokeStyle = "#2563eb";
+  tctx.beginPath(); tctx.arc(xR, cy, 30, 0, Math.PI * 2); tctx.fill(); tctx.stroke();
+  tctx.fillStyle = "#2563eb";
+  tctx.fillText("R", xR, cy + 5);
+
+  // Arrows
+  tctx.font = "700 12px system-ui, sans-serif";
+  tctx.fillStyle = "#dc2626";
+  tctx.fillText("↓ Q", xI, 72);
+  tctx.fillText(coupled ? "↑ Q (cancels!)" : "↓ Q", xR, 72);
+
+  if (coupled) {
+    // Work link from I to R
+    tctx.strokeStyle = "#059669"; tctx.lineWidth = 3;
+    tctx.beginPath(); tctx.moveTo(xI + 32, cy); tctx.lineTo(xR - 32, cy); tctx.stroke();
+    tctx.fillStyle = "#059669";
+    tctx.fillText("Drives R →", w / 2, cy - 10);
+    tctx.fillText("Surplus W > 0 (Forbidden!)", xI - 10, cy + 50);
+  } else {
+    tctx.fillStyle = "#059669";
+    tctx.fillText("W (bigger)", xI + 65, cy + 4);
+    tctx.fillText("W (ideal)", xR - 65, cy + 4);
+  }
+}
+
+document.getElementById("coupleBtn").addEventListener("click", e => {
+  coupled = !coupled;
+  e.target.textContent = coupled ? "Uncouple Engines" : "Couple Challenger I + Reversed R";
+  document.getElementById("theoremCaption").innerHTML = coupled
+    ? "Contradiction! Hot reservoir has zero net change, yet surplus work is produced from the cold reservoir alone."
+    : "Step 1: Suppose challenger I beats reversible engine R using the same Q<sub>H</sub>.";
+  drawTheorem();
+});
+drawTheorem();
+
+/* =========================================================
+   06 · CARNOT REFRIGERATOR INTERACTIVE LAB
+   ========================================================= */
+const fCanvas = document.getElementById("fridgeCanvas");
+const fctx = fCanvas.getContext("2d");
+let fTC = 270, fTH = 300;
+
+function drawFridge() {
+  const copR = fTC / (fTH - fTC);
+  const copHP = fTH / (fTH - fTC);
+  document.getElementById("fValTC").textContent = `${fTC} K (${fTC - 273}°C)`;
+  document.getElementById("fValTH").textContent = `${fTH} K (${fTH - 273}°C)`;
+  document.getElementById("fridgeCopBadge").innerHTML = `COP<sub>Carnot,R</sub> = ${copR.toFixed(1)}`;
+
+  const w = fCanvas.width, h = fCanvas.height;
+  fctx.clearRect(0, 0, w, h);
+
+  // Left: Cold box
+  fctx.fillStyle = "#eff6ff"; fctx.strokeStyle = "#bfdbfe"; fctx.lineWidth = 2;
+  fctx.fillRect(16, 40, 150, 130); fctx.strokeRect(16, 40, 150, 130);
+  fctx.fillStyle = "#2563eb"; fctx.font = "800 13px system-ui, sans-serif"; fctx.textAlign = "center";
+  fctx.fillText("COLD INSIDE", 91, 92);
+  fctx.font = "700 14px system-ui, sans-serif";
+  fctx.fillText(`${fTC} K`, 91, 115);
+
+  // Center: Pump
+  fctx.fillStyle = "#fff"; fctx.strokeStyle = "#0f172a";
+  fctx.beginPath(); fctx.arc(w / 2, 105, 42, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+  fctx.fillStyle = "#0f172a"; fctx.font = "800 13px system-ui, sans-serif";
+  fctx.fillText("REVERSED", w / 2, 100);
+  fctx.fillText("CARNOT", w / 2, 118);
+
+  // Right: Hot room
+  fctx.fillStyle = "#fef2f2"; fctx.strokeStyle = "#fecaca";
+  fctx.fillRect(w - 166, 40, 150, 130); fctx.strokeRect(w - 166, 40, 150, 130);
+  fctx.fillStyle = "#dc2626"; fctx.font = "800 13px system-ui, sans-serif";
+  fctx.fillText("HOT ROOM", w - 91, 92);
+  fctx.font = "700 14px system-ui, sans-serif";
+  fctx.fillText(`${fTH} K`, w - 91, 115);
+
+  // Arrows & numbers (for W_in = 1.0 kJ)
+  fctx.fillStyle = "#2563eb"; fctx.font = "800 13px system-ui, sans-serif";
+  fctx.fillText(`→ +${copR.toFixed(1)} kJ →`, 222, 98);
+  fctx.fillStyle = "#dc2626";
+  fctx.fillText(`→ ${(copR + 1).toFixed(1)} kJ →`, w - 222, 98);
+  fctx.fillStyle = "#059669";
+  fctx.fillText("↑ Work in = 1.0 kJ", w / 2, 180);
+  fctx.fillStyle = "#475569"; fctx.font = "600 12px system-ui, sans-serif";
+  fctx.fillText(`Heat Pump COP = ${copHP.toFixed(1)}`, w / 2, 24);
+}
+
+document.getElementById("fSliderTC").addEventListener("input", e => {
+  fTC = +e.target.value;
+  if (fTC >= fTH - 5) { fTC = fTH - 5; e.target.value = fTC; }
+  drawFridge();
+});
+document.getElementById("fSliderTH").addEventListener("input", e => {
+  fTH = +e.target.value;
+  if (fTH <= fTC + 5) { fTH = fTC + 5; e.target.value = fTH; }
+  drawFridge();
+});
+drawFridge();
+
+/* =========================================================
+   08 · TAP-TO-REVEAL RECALL
+   ========================================================= */
+document.querySelectorAll(".recall-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.closest(".recall-item").classList.toggle("open");
+  });
+});
+</script>
+</body>
+</html>
