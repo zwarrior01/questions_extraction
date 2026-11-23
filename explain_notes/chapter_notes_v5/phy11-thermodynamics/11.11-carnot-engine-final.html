@@ -907,7 +907,8 @@
       T_{\mathrm{H}} &= 500\,\mathrm{K} \\[5pt]
       T_{\mathrm{C}} &= 300\,\mathrm{K} \\[5pt]
       \eta_{\mathrm{Carnot}} &= 1 - \frac{300}{500} \\[5pt]
-      &= 0.40 = 40\%
+      &= 0.40 \\[5pt]
+      &= 40\%
       \end{aligned}\]
     </div>
     <div class="predict-box">
@@ -1797,12 +1798,11 @@ document.getElementById("cancelBtn").addEventListener("click", e => {
   cancelled = !cancelled;
   const el = document.getElementById("cancelFactor");
   if (cancelled) {
-    el.style.textDecoration = "line-through";
-    el.style.opacity = "0.45";
+    // The two logarithms are identical, so their quotient equals exactly one.
+    el.innerHTML = "1";
     e.target.textContent = "Reset Ratio";
   } else {
-    el.style.textDecoration = "none";
-    el.style.opacity = "1";
+    el.innerHTML = "ln(V<sub>3</sub>/V<sub>4</sub>) / ln(V<sub>2</sub>/V<sub>1</sub>)";
     e.target.textContent = "Cancel Matching Logarithms";
   }
 });
