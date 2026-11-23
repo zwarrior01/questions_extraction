@@ -1631,7 +1631,8 @@ function renderThermo(){
     c.fillStyle='#1d2433';c.textAlign='center';c.font='800 14px system-ui';
     c.fillText(i?'B':'A',x,97);c.fillText(roundedTemp(temps[i]),x,143);
   });
-  const x=w/2;
+  // Move the sensing bulb into the selected beaker; in room mode it stays between them.
+  const x=thermo.body==='A'?xs[0]+33:thermo.body==='B'?xs[1]+33:w/2;
   c.fillStyle='#fff';c.strokeStyle='#7046d8';c.lineWidth=3;
   c.beginPath();c.roundRect(x-13,64,26,126,12);c.fill();c.stroke();
   c.fillStyle='#7046d8';c.fillRect(x-4,177-(thermo.reading/100)*91,8,(thermo.reading/100)*91);
@@ -1726,7 +1727,8 @@ function updateCopper(dt){
 function renderCopper(){
   const v=setupCanvas($('copper-canvas')),c=v.ctx,w=v.w,h=v.h;
   c.clearRect(0,0,w,h);
-  const gap=12,margin=18,bw=(w-2*margin-2*gap)/3;
+  // When thermal contact begins the three blocks visibly come together.
+  const gap=copper.progress>0 || copper.running ? 2 : 12,margin=18,bw=(w-2*margin-2*gap)/3;
   copper.temps.forEach((t,i)=>{
     const x=margin+i*(bw+gap), bh=46+copper.m[i]*12,y=172-bh;
     c.fillStyle=['#fdecef','#fdf0e1','#e8f5fc'][i];
