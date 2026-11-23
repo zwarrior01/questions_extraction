@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#133c4a">
+<meta name="description" content="NCERT Class XI Physics 11.11 Carnot Engine: a live, physically calculated P–V cycle, four processes, efficiency proof, Carnot theorem, reversible refrigerator and worked NCERT Exemplar.">
+<title>11.11 Carnot Engine | Class XI Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--ink:#183a47;--navy:#133c4a;--muted:#4e6b76;--edge:#d5e5e7;--paper:#f1f7f7;--warm:#ba562c;--cool:#2379a8;--adi:#7853a9;--good:#107c65;--sun:#e9ae44}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.64 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}h1,h2,h3{line-height:1.22;letter-spacing:-.026em}h1{font-size:clamp(32px,6.4vw,54px);margin:10px 0 14px}h2{font-size:clamp(23px,4.2vw,30px);margin:3px 0 13px}h3{font-size:18px;margin:0 0 9px}p{margin:0 0 12px}p:last-child{margin-bottom:0}a{color:#0b708a;text-underline-offset:3px;overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}ul,ol{padding-left:23px;margin:9px 0}li{margin:6px 0}strong{font-weight:800}
+nav{position:sticky;top:0;z-index:50;background:#f1f7f7f0;backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}.navin{max-width:1050px;margin:auto;display:flex;gap:7px;overflow-x:auto;padding:8px 13px;scrollbar-width:none}.navin a{text-decoration:none;flex:none;font-size:12px;font-weight:850;padding:6px 11px;background:white;color:#385f6b;border:1px solid var(--edge);border-radius:20px}
+main{max-width:1050px;margin:auto;padding:17px 13px 65px;display:grid;gap:17px;min-width:0}.hero{padding:clamp(25px,5vw,45px);background:radial-gradient(circle at 100% 0%,#3d8381,#1b6070 47%,#133c4a 89%);color:#fff;border-radius:24px}.hero .eyebrow{color:#aaf5e5}.hero p{color:#e6f5f4;max-width:750px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.chips span{border:1px solid #ffffff54;border-radius:22px;padding:4px 10px;font-size:12px;background:#ffffff1b;color:#f0fffc;font-weight:750}
+.card{min-width:0;padding:clamp(18px,3.4vw,29px);background:#fff;border:1px solid var(--edge);border-radius:20px;box-shadow:0 8px 23px #24536508;scroll-margin-top:73px}.eyebrow{text-transform:uppercase;letter-spacing:.11em;color:var(--good);font-size:11px;font-weight:900}.lead{font-size:15px;color:var(--muted)}.small{font-size:14px}.tiny{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.tile{background:#f8fcfd;border:1px solid var(--edge);padding:15px;border-radius:14px;min-width:0}.tile p,.tile li{font-size:14px}.tile.hot{background:#fff1e9;border-color:#efd0bb}.tile.cold{background:#edf6fc;border-color:#c5ddeb}.tile.adi{background:#f6f1fc;border-color:#e0d3eb}.tile.good{background:#e9f8f2;border-color:#bde2d3}.tile.caution{background:#fff7e9;border-color:#ead7b8}
+.callout{margin:13px 0;padding:12px 14px;border-left:4px solid var(--good);border-radius:0 11px 11px 0;background:#edf9f4;font-size:14px}.callout.warn{background:#fff5e9;border-left-color:#b76b32}.callout.link{background:#eaf4fd;border-left-color:var(--cool)}
+.board{background:#f7fbfc;border:1px solid var(--edge);border-left:5px solid var(--cool);border-radius:13px;min-width:0;padding:12px 13px;margin:12px 0;overflow-x:auto}.board.hot{border-left-color:var(--warm)}.board.adi{border-left-color:var(--adi)}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 0;margin:.4em 0}.board .katex-display>.katex{text-align:left;white-space:nowrap}.eqnote{font-size:12px;color:var(--muted);margin-top:7px}.mathrow{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.predict{border:1px solid var(--edge);border-radius:13px;overflow:hidden;margin:12px 0;background:#fcfefe}.predict summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;font-size:14px;font-weight:850;cursor:pointer}.predict summary::-webkit-details-marker{display:none}.predict summary::after{content:"Reveal +";color:var(--good);font-size:11px;flex:none}.predict[open] summary::after{content:"Hide −"}.reveal{background:#eef9f4;border-top:1px solid var(--edge);padding:13px 15px;font-size:14px}
+.lab{background:#f7fbfc;border:1px solid #cbdfe1;border-radius:17px;padding:clamp(12px,2.7vw,20px);margin:15px 0}.labhead{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}.tag{border-radius:20px;padding:4px 9px;font-size:11px;color:#126a55;font-weight:850;background:#def3e9}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.control{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px}.control label{font-size:13px;font-weight:850;display:block}.control output{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;display:block;margin:3px 0}.control input{width:100%;accent-color:var(--good);height:31px}.control small{display:block;font-size:11px;color:var(--muted)}
+.flowdiagram{display:grid;grid-template-columns:1fr;gap:5px;max-width:470px;margin:14px auto}.res{border-radius:12px;padding:10px 13px;text-align:center;font-size:13px;font-weight:800}.res.hot{background:#fff1e7;border:1px solid #edc4ad;color:#9f4622}.res.cold{background:#e8f4fb;border:1px solid #bfd9ea;color:#236e99}.flowmiddle{display:flex;gap:10px;justify-content:center;align-items:center}.engine{border-radius:17px;padding:14px 23px;background:#eaf8f2;border:2px solid #87cbb1;text-align:center;flex:0 1 210px;font-weight:900}.flowarrow{color:var(--warm);font-size:13px;text-align:center;font-weight:850}.flowarrow.down{color:var(--cool)}.outputwork{background:#f6f0fb;padding:11px;border-radius:12px;border:1px solid #ded2eb;color:#674497;font-size:13px;max-width:150px}.outputwork strong{display:block;font-size:16px}.livechips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.livechips span{background:white;border:1px solid var(--edge);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:800}.livechips .mainstat{background:#e7f8f0;color:#116c57;border-color:#a5d9c7}
+.stepbuttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}.stepbuttons button{background:white;border:1px solid #c9dce0;color:#355b68;border-radius:11px;min-height:54px;padding:8px;font-size:12px;font-weight:850;text-align:left}.stepbuttons button[aria-pressed=true]{background:#143e50;color:#fff;border-color:#143e50}.stepbuttons button span{display:block;font-size:11px;opacity:.86;font-weight:600}.plotbox{max-width:100%;overflow-x:auto;border:1px solid var(--edge);border-radius:14px;background:white}.plot{display:block;width:100%;height:auto;min-width:560px}.plot text{font-family:system-ui,-apple-system,sans-serif}.plot .grid{stroke:#e5eff0;stroke-dasharray:4 6}.plot .cyclepath{fill:none;stroke-width:5;stroke-linecap:round;transition:opacity .15s,stroke-width .15s}.plot .cyclepath.dim{opacity:.21;stroke-width:3}.plot .state{fill:white;stroke:#163d50;stroke-width:2.7}.plot .stateLabel{font-size:14px;font-weight:900;fill:#173c4b;paint-order:stroke;stroke:white;stroke-width:5}.legend{display:flex;gap:13px;flex-wrap:wrap;margin:12px 0;font-size:12px;color:var(--muted)}.swatch{width:12px;height:12px;display:inline-block;border-radius:4px;margin-right:4px;vertical-align:-1px}.legpanel{background:#eef7fa;border-left:4px solid var(--good);border-radius:0 11px 11px 0;padding:13px 15px;min-height:110px}.legpanel h3{margin:0 0 6px}.statline{display:flex;gap:9px;flex-wrap:wrap;font-size:13px;margin:10px 0}.statline span{border:1px solid #cbdee3;background:#fff;padding:5px 9px;border-radius:9px;font-weight:750}
+.compare{border-collapse:collapse;width:100%;min-width:575px;font-size:13px}.tablewrap{border:1px solid var(--edge);border-radius:12px;overflow-x:auto}.compare th,.compare td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--edge)}.compare th{background:#edf7f8;color:#386271}.compare tr:last-child td{border-bottom:0}
+.proofstep{display:flex;align-items:flex-start;gap:11px;margin:12px 0}.proofstep .num{width:28px;height:28px;flex:none;border-radius:50%;background:#d8f1e8;color:#167058;display:grid;place-items:center;font-weight:900;font-size:13px}.proofstep div{min-width:0;font-size:14px}
+.problem{border:1px solid var(--edge);border-radius:15px;margin:15px 0;overflow:hidden}.problemhead{padding:13px 15px;background:#edf7f8}.problemhead h3{margin:2px 0 4px}.solution{padding:13px 16px}.solution h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#55717a;margin:13px 0 4px}.solution h4:first-child{margin-top:0}.answer{border-left:4px solid var(--good);border-radius:0 9px 9px 0;background:#eaf8f1;font-weight:800;padding:11px 13px;margin:11px 0}.foot{font-size:12px;color:var(--muted);padding:5px 3px}.recall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recall .predict{margin:0}
+@media(max-width:760px){.two,.three,.controls,.recall{grid-template-columns:1fr}.stepbuttons{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:19px 15px}.board{font-size:14px}}@media(max-width:390px){.card{padding:16px 12px}.hero{padding:25px 19px}.board{padding:10px 6px}.predict summary{flex-wrap:wrap}.flowmiddle{gap:5px}.outputwork{padding:8px}.stepbuttons button{font-size:11px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigate the lesson"><div class="navin"><a href="#hook">Challenge</a><a href="#lab">Cycle lab</a><a href="#stages">Four steps</a><a href="#derive">Derive</a><a href="#limit">Carnot theorem</a><a href="#reverse">Refrigerator</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main>
+<header class="hero"><div class="eyebrow">NCERT · Class XI Physics · Chapter 11 · §11.11</div><h1>The <span style="color:#b7f5e4">Carnot</span> Engine</h1><p>Two engines use the same hot source and cold sink. One has perfect engineering; the other has an even better fuel. <strong>Can the better fuel beat nature's efficiency ceiling?</strong> Build a four-stroke ideal cycle to find out.</p><div class="chips"><span>Live \(P\)-\(V\) cycle</span><span>Four reversible steps</span><span>Board-style derivation</span><span>Worked Exemplar</span><span>Tap-to-reveal recall</span></div></header>
+
+<section class="card" id="hook"><div class="eyebrow">01 · Prediction experiment</div><h2>Why can't an engine use all its heat?</h2><p>A heat engine receives heat from a hot reservoir, produces useful work and rejects some heat to a cold reservoir. This is not a flaw in construction: for a cyclic engine operating between just two finite, positive temperatures, the <strong>second law</strong> puts a strict upper limit on efficiency.</p>
+<div class="two"><div class="tile hot"><h3>Hot reservoir</h3><p>A huge thermal store maintains temperature \(T_{\mathrm H}\). It supplies heat \(Q_{\mathrm H}\) without appreciably cooling.</p></div><div class="tile cold"><h3>Cold reservoir</h3><p>A thermal store at \(T_{\mathrm C}\) receives rejected heat \(Q_{\mathrm C}\). Always \(T_{\mathrm H}>T_{\mathrm C}>0\,\mathrm K\).</p></div></div>
+<details class="predict"><summary>Predict: Could a special working gas make \(Q_{\mathrm C}=0\) while the engine keeps cycling?</summary><div class="reveal"><strong>No.</strong> Then all the heat received from a single reservoir would turn into net work in a cycle. That contradicts the Kelvin–Planck statement (§11.9). A Carnot engine is the ideal, reversible engine that attains the highest <em>allowed</em> efficiency—not \(100\%\).</div></details>
+<div class="callout link"><strong>Connect the dots:</strong> §11.5 gives energy conservation, \(\Delta U=Q-W\). §11.9 limits possible directions of heat and work. §11.10 defines a truly reversible process (system <em>and surroundings</em> recover exactly). Carnot puts these ideas together in one perfect <em>limit</em> engine.</div></section>
+
+<section class="card" id="lab"><div class="eyebrow">02 · Live teaching laboratory</div><h2>Build an ideal Carnot cycle</h2><p class="lead">Change the temperatures and the expansion ratio. The \(P\)-\(V\) curves and heat/work calculations are generated from the ideal-gas equations, not hand-drawn animations. Each step is reversible and quasi-static.</p>
+<div class="lab"><div class="labhead"><strong>One mole of ideal gas · \(\gamma=1.4\)</strong><span class="tag">Real thermodynamic equations</span></div>
+<div class="controls">
+<div class="control"><label for="hotT">Hot reservoir · \(T_{\mathrm H}\)</label><output id="hotOut" for="hotT">500 K</output><input type="range" id="hotT" min="350" max="850" step="25" value="500"><small>Higher source temperature</small></div>
+<div class="control"><label for="coldT">Cold reservoir · \(T_{\mathrm C}\)</label><output id="coldOut" for="coldT">300 K</output><input type="range" id="coldT" min="150" max="650" step="25" value="300"><small>Always below hot temperature</small></div>
+<div class="control"><label for="ratio">Isothermal volume ratio · \(r\)</label><output id="ratioOut" for="ratio">2.0</output><input type="range" id="ratio" min="1.4" max="3" step="0.2" value="2"><small>\(r=V_2/V_1=V_3/V_4\)</small></div></div>
+<div class="flowdiagram" role="group" aria-label="Heat engine energy-flow diagram">
+<div class="res hot">HOT RESERVOIR · <span id="hotLabel">500</span> K</div><div class="flowarrow">↓ Heat in · <span id="hotHeat">2.881</span> kJ</div>
+<div class="flowmiddle"><div class="engine">REVERSIBLE<br>CARNOT ENGINE<br><span class="tiny">Returns to initial state</span></div><div class="outputwork">→ Work out<strong id="workHeat">1.153 kJ</strong></div></div>
+<div class="flowarrow down">↓ Rejected heat · <span id="coldHeat">1.729</span> kJ</div><div class="res cold">COLD RESERVOIR · <span id="coldLabel">300</span> K</div></div>
+<div class="livechips" aria-live="polite"><span class="mainstat">Ideal efficiency · <span id="effValue">40.0%</span></span><span>Net work · <span id="netValue">1.153 kJ</span></span><span>Cycle energy balance · <span id="balance">0.000 kJ</span></span></div>
+<div class="stepbuttons" aria-label="Choose one process of the cycle"><button data-step="0" type="button" aria-pressed="true">1 → 2 <span>Hot isothermal</span></button><button data-step="1" type="button" aria-pressed="false">2 → 3 <span>Adiabatic expansion</span></button><button data-step="2" type="button" aria-pressed="false">3 → 4 <span>Cold isothermal</span></button><button data-step="3" type="button" aria-pressed="false">4 → 1 <span>Adiabatic compression</span></button></div>
+<div class="plotbox"><svg class="plot" id="pvPlot" viewBox="0 0 720 430" role="img" aria-label="Calculated clockwise Carnot pressure-volume cycle, four states and four steps. The colored region enclosed is the positive net work done per cycle.">
+<defs><marker id="arrH" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ba562c"/></marker><marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#2379a8"/></marker><marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#7853a9"/></marker></defs>
+<rect x="0" y="0" width="720" height="430" fill="#ffffff"/><g id="plotGrid"></g><path id="areaFill" fill="#16a078" fill-opacity=".13"/><g id="curveGroup"><path id="c0" class="cyclepath" stroke="#ba562c"/><path id="c1" class="cyclepath" stroke="#7853a9"/><path id="c2" class="cyclepath" stroke="#2379a8"/><path id="c3" class="cyclepath" stroke="#7853a9"/></g><g id="arrows"></g><g id="states"></g><text x="22" y="37" font-size="15" font-weight="850" fill="#244757">Pressure \(P\)</text><text x="562" y="410" font-size="15" font-weight="850" fill="#244757">Volume \(V\)</text><text x="420" y="73" font-size="12" fill="#1b806a" font-weight="800">Enclosed area = net work</text><text x="420" y="91" font-size="11" fill="#5b7981">Clockwise · positive output</text></svg></div>
+<div class="legend"><span><i class="swatch" style="background:var(--warm)"></i>Heat input · isotherm</span><span><i class="swatch" style="background:var(--adi)"></i>No heat · adiabat</span><span><i class="swatch" style="background:var(--cool)"></i>Heat output · isotherm</span></div>
+<div class="legpanel" aria-live="polite"><h3 id="legTitle">1 → 2 · Isothermal expansion</h3><p id="legDesc">The gas expands in contact with the hot reservoir; heat enters and is converted into work while its temperature stays fixed.</p><div class="statline"><span id="legQ">Heat: +2.881 kJ</span><span id="legW">Work by gas: +2.881 kJ</span><span id="legDelta">Temperature: constant</span></div><p class="tiny" id="legHint">Only two isotherms exchange heat; adiabats change temperature without heat flow.</p></div>
+</div>
+<div class="callout warn"><strong>Read the graph correctly:</strong> Volume and pressure axes use relative scales so all four states remain visible. The calculated energies are absolute values for \(n=1\,\mathrm{mol}\), in joules/kilojoules. \(r\) changes heat and work, but <strong>not</strong> the Carnot efficiency at fixed reservoir temperatures.</div>
+<details class="predict"><summary>Predict: Double the expansion ratio \(r\) while keeping both temperatures fixed. Does the ideal efficiency rise?</summary><div class="reveal"><strong>No.</strong> More volume change increases both \(Q_{\mathrm H}\) and \(Q_{\mathrm C}\) in the same proportion \(\ln r\). Their <em>ratio</em> remains \(T_{\mathrm C}/T_{\mathrm H}\); efficiency stays unchanged. Try the slider.</div></details></section>
+
+<section class="card" id="stages"><div class="eyebrow">03 · Trace the four steps</div><h2>Two isotherms + two adiabats</h2><p>Follow the clockwise loop. <strong>Isothermal</strong> means temperature fixed; <strong>adiabatic</strong> means no heat is exchanged. All four changes are quasi-static and dissipation-free—the reversible idealisation.</p>
+<div class="two">
+<div class="tile hot"><h3>1 → 2 · Expand at \(T_{\mathrm H}\)</h3><p>The gas touches the <strong>hot reservoir</strong>, absorbs \(Q_{\mathrm H}\), expands and does work. An ideal gas has \(\Delta U=0\) along this isotherm.</p><div class="board hot">\[\begin{aligned}Q_{\mathrm H}&=W_{12}\\[5pt]&=nRT_{\mathrm H}\ln\frac{V_2}{V_1}\end{aligned}\]</div></div>
+<div class="tile adi"><h3>2 → 3 · Expand adiabatically</h3><p>Thermally insulated, the gas expands and does work <em>using its internal energy</em>, so its temperature falls from \(T_{\mathrm H}\) to \(T_{\mathrm C}\).</p><div class="board adi">\[\begin{aligned}Q_{23}&=0\\[5pt]W_{23}&=nC_V(T_{\mathrm H}-T_{\mathrm C})\\[5pt]&=\frac{nR(T_{\mathrm H}-T_{\mathrm C})}{\gamma-1}\end{aligned}\]</div></div>
+<div class="tile cold"><h3>3 → 4 · Compress at \(T_{\mathrm C}\)</h3><p>The environment compresses the gas while the <strong>cold reservoir</strong> removes heat \(Q_{\mathrm C}\). The gas stays at \(T_{\mathrm C}\).</p><div class="board">\[\begin{aligned}Q_{34}&=-Q_{\mathrm C}\\[5pt]W_{34}&=-nRT_{\mathrm C}\ln\frac{V_3}{V_4}\end{aligned}\]</div><p class="tiny">\(Q_{\mathrm C}>0\) names the <em>magnitude</em> of rejected heat; the signed heat to the gas is negative.</p></div>
+<div class="tile adi"><h3>4 → 1 · Compress adiabatically</h3><p>The gas is insulated again. Work done <em>on</em> it raises its internal energy, so the temperature returns to \(T_{\mathrm H}\) and state 1.</p><div class="board adi">\[\begin{aligned}Q_{41}&=0\\[5pt]W_{41}&=-nC_V(T_{\mathrm H}-T_{\mathrm C})\\[5pt]&=-\frac{nR(T_{\mathrm H}-T_{\mathrm C})}{\gamma-1}\end{aligned}\]</div></div>
+</div>
+<div class="callout"><strong>Important signs:</strong> The \(W\)'s above are <em>work done by the gas</em>: positive in expansion, negative in compression. The two adiabatic works cancel over the full ideal cycle. The enclosed \(P\)-\(V\) area is the net positive work.</div>
+<details class="predict"><summary>Predict: If the gas cools during 2 → 3, must heat have escaped?</summary><div class="reveal"><strong>No.</strong> Adiabatic means \(Q_{23}=0\). Energy leaves <em>as work</em> instead, so \(\Delta U=-W_{23}<0\). For an ideal gas, lower internal energy means lower temperature.</div></details>
+<div class="tablewrap"><table class="compare"><thead><tr><th>Stage</th><th>Contact</th><th>Heat into gas</th><th>Work by gas</th><th>Temperature</th></tr></thead><tbody>
+<tr><td>1 → 2</td><td>Hot bath</td><td>Positive</td><td>Positive</td><td>Fixed \(T_{\mathrm H}\)</td></tr>
+<tr><td>2 → 3</td><td>Insulated</td><td>Zero</td><td>Positive</td><td>Falls</td></tr>
+<tr><td>3 → 4</td><td>Cold bath</td><td>Negative</td><td>Negative</td><td>Fixed \(T_{\mathrm C}\)</td></tr>
+<tr><td>4 → 1</td><td>Insulated</td><td>Zero</td><td>Negative</td><td>Rises</td></tr></tbody></table></div></section>
+
+<section class="card" id="derive"><div class="eyebrow">04 · Board derivation · NCERT Eqs. 11.18–11.28</div><h2>Derive the famous efficiency formula</h2><p>For a cyclic engine, the gas returns to the <em>same internal energy</em>. Let all reservoir heats \(Q_{\mathrm H}\), \(Q_{\mathrm C}\) be positive magnitudes.</p>
+<div class="proofstep"><span class="num">1</span><div><strong>First law over a full cycle</strong><p>Net energy stored is zero, so the difference in heat transfers becomes useful work.</p></div></div>
+<div class="board">\[\begin{aligned}
+\Delta U_{\mathrm{cycle}}&=0\\[7pt]
+W_{\mathrm{net}}&=Q_{\mathrm H}-Q_{\mathrm C}\\[7pt]
+\eta&=\frac{W_{\mathrm{net}}}{Q_{\mathrm H}}\\[7pt]
+&=1-\frac{Q_{\mathrm C}}{Q_{\mathrm H}}
+\end{aligned}\]</div>
+<div class="proofstep"><span class="num">2</span><div><strong>Heat on the two isotherms</strong><p>Because the gas is ideal, its internal energy does not change at constant temperature.</p></div></div>
+<div class="board hot">\[\begin{aligned}
+Q_{\mathrm H}&=nRT_{\mathrm H}\ln\!\left(\frac{V_2}{V_1}\right)\\[8pt]
+Q_{\mathrm C}&=nRT_{\mathrm C}\ln\!\left(\frac{V_3}{V_4}\right)
+\end{aligned}\]</div>
+<div class="proofstep"><span class="num">3</span><div><strong>Use the two reversible adiabats</strong><p>For an ideal gas in reversible adiabatic motion, \(TV^{\gamma-1}\) stays constant. Both adiabats span the same pair of reservoir temperatures.</p></div></div>
+<div class="board adi">\[\begin{aligned}
+T_{\mathrm H}V_2^{\gamma-1}&=T_{\mathrm C}V_3^{\gamma-1}\\[8pt]
+\frac{V_3}{V_2}&=\left(\frac{T_{\mathrm H}}{T_{\mathrm C}}\right)^{\!\frac1{\gamma-1}}\\[12pt]
+T_{\mathrm C}V_4^{\gamma-1}&=T_{\mathrm H}V_1^{\gamma-1}\\[8pt]
+\frac{V_4}{V_1}&=\left(\frac{T_{\mathrm H}}{T_{\mathrm C}}\right)^{\!\frac1{\gamma-1}}\\[11pt]
+\frac{V_3}{V_2}&=\frac{V_4}{V_1}\\[8pt]
+\frac{V_3}{V_4}&=\frac{V_2}{V_1}
+\end{aligned}\]</div>
+<div class="proofstep"><span class="num">4</span><div><strong>Cancel the matching logarithms</strong><p>This is the secret: the two isothermal expansions/compressions have the <em>same volume ratio</em>, leaving only reservoir temperatures.</p></div></div>
+<div class="board hot">\[\begin{aligned}
+\frac{Q_{\mathrm C}}{Q_{\mathrm H}}
+&=\frac{nRT_{\mathrm C}\ln(V_3/V_4)}
+{nRT_{\mathrm H}\ln(V_2/V_1)}\\[10pt]
+&=\frac{T_{\mathrm C}}{T_{\mathrm H}}\\[10pt]
+\boxed{\eta_{\mathrm{Carnot}}&=1-\frac{T_{\mathrm C}}{T_{\mathrm H}}}
+\end{aligned}\]</div>
+<div class="callout"><strong>Must use kelvin!</strong> These are absolute thermodynamic temperatures. Example: \(T_{\mathrm H}=500\,\mathrm K\), \(T_{\mathrm C}=300\,\mathrm K\) gives \(\eta=0.40\), or <strong>40%</strong>. No choice of gas or expansion ratio can raise this ceiling.</div>
+<details class="predict"><summary>Predict: Could a heat engine be 100% efficient if its sink were at \(0^\circ\mathrm C\)?</summary><div class="reveal"><strong>No.</strong> \(0^\circ\mathrm C=273.15\,\mathrm K\), not zero kelvin. \(\eta=1-T_{\mathrm C}/T_{\mathrm H}\) remains less than 1. With a positive-temperature sink, perfect conversion is impossible.</div></details></section>
+
+<section class="card" id="limit"><div class="eyebrow">05 · Carnot theorem</div><h2>Why no real engine can beat it</h2><div class="two"><div class="tile good"><h3>Maximum, not average</h3><p>All <strong>reversible</strong> heat engines operating between the same two reservoirs have the same efficiency, independent of working substance. No other engine can be more efficient.</p></div><div class="tile caution"><h3>Real engines fall short</h3><p>Friction, finite-temperature heat transfer, turbulence, rapid processes and heat leakage introduce irreversibility. Therefore actual efficiency lies below the Carnot bound.</p></div></div>
+<h3 style="margin-top:17px">The clever contradiction (NCERT Fig. 11.10)</h3>
+<div class="three"><div class="tile"><strong>1 · Imagine a challenger</strong><p>An engine \(I\) supposedly produces more work than reversible engine \(R\) from the same \(Q_{\mathrm H}\).</p></div><div class="tile"><strong>2 · Reverse the ideal one</strong><p>Run \(R\) backward as a refrigerator and drive it using part of \(I\)'s extra work. Arrange equal and opposite transfers at the hot reservoir.</p></div><div class="tile"><strong>3 · Observe the result</strong><p>The hot reservoir has no net change, but net work remains. It can only have come from the <em>cold reservoir alone</em>—forbidden by the second law.</p></div></div>
+<div class="board">\[\begin{aligned}
+\eta_I&>\eta_R\quad\text{(assumption)}\\[7pt]
+W_I&>W_R\quad\text{(same hot heat)}\\[7pt]
+W_{\mathrm{surplus}}&=W_I-W_R\\[7pt]
+W_{\mathrm{surplus}}&>0\\[8pt]
+\therefore\quad \eta_I&\leq\eta_R\quad\text{(physical bound)}
+\end{aligned}\]</div>
+<div class="callout link"><strong>Daily life:</strong> Car engines, turbines and power stations are <em>not</em> Carnot engines; the Carnot formula is a best-case reference. Raising the hot temperature or lowering the cold temperature increases the possible ceiling, but engineering and material limits matter in practice.</div>
+<details class="predict"><summary>Predict: If a new engine claims higher efficiency just by changing its working fluid, with unchanged hot and cold reservoirs, can it beat Carnot?</summary><div class="reveal"><strong>No.</strong> A different fluid may improve an inefficient real machine, but can never raise the reversible upper bound for those two temperatures. This is Carnot's theorem.</div></details></section>
+
+<section class="card" id="reverse"><div class="eyebrow">06 · Turn the arrows around</div><h2>The Carnot refrigerator</h2><p>Each reversible step can be run backward. The machine <em>takes</em> work \(W_{\mathrm{in}}\), absorbs heat from the cold reservoir, and rejects even more heat to the hot reservoir. It is a refrigerator/heat pump—not a heat engine.</p>
+<div class="two"><div class="tile cold"><h3>Cooling performance</h3><p>Coefficient of performance (COP) measures the useful heat removed from the cold reservoir per unit work input.</p><div class="board">\[\begin{aligned}
+\mathrm{COP}_{\mathrm R}&=\frac{Q_{\mathrm C}}{W_{\mathrm{in}}}\\[7pt]
+W_{\mathrm{in}}&=Q_{\mathrm H}-Q_{\mathrm C}\\[7pt]
+\mathrm{COP}_{\mathrm{Carnot,R}}&=\frac{T_{\mathrm C}}{T_{\mathrm H}-T_{\mathrm C}}
+\end{aligned}\]</div></div>
+<div class="tile hot"><h3>Why COP may exceed 1</h3><p>A refrigerator does not <em>convert work into cold</em>. Work powers the transfer of existing heat from a colder to a hotter place, so \(Q_{\mathrm C}\) can be larger than the work supplied.</p><div class="board hot">\[\begin{aligned}
+Q_{\mathrm H}&=Q_{\mathrm C}+W_{\mathrm{in}}\\[7pt]
+\mathrm{COP}_{\mathrm{Carnot,HP}}&=\frac{T_{\mathrm H}}{T_{\mathrm H}-T_{\mathrm C}}
+\end{aligned}\]</div><p class="tiny">Heat pump COP counts heat delivered at the hot side.</p></div></div>
+<div class="callout warn"><strong>Do not mix up:</strong> Engine efficiency \(\eta=W_{\mathrm{out}}/Q_{\mathrm H}\) and refrigerator COP \(Q_{\mathrm C}/W_{\mathrm{in}}\) are different quantities. A real refrigerator has \(\mathrm{COP}_{\mathrm{actual}}\leq\mathrm{COP}_{\mathrm{Carnot,R}}\) between the same temperatures.</div>
+<details class="predict"><summary>Predict: Could a refrigerator remove 3 kJ of heat using only 1 kJ of electrical work?</summary><div class="reveal"><strong>Yes</strong>, if its COP is 3 and the reservoir temperatures permit it. It then rejects \(4\,\mathrm{kJ}\) to the surroundings. The extra energy is <em>moved heat</em>, not created energy.</div></details></section>
+
+<section class="card" id="exemplar"><div class="eyebrow">07 · NCERT Exemplar · Physics chapter 12 numbering</div><h2>Worked Exemplar: Carnot and its reverse</h2><p class="lead">In the NCERT textbook this is Chapter 11; the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">official Physics Exemplar question PDF</a> labels Thermodynamics <em>Chapter 12</em>. These are independently worked, section-linked problems. The chapter database record has no Exemplar answer-PDF link.</p>
+
+<article class="problem"><div class="problemhead"><div class="eyebrow">Exemplar 12.10 · Multiple correct</div><h3>Why can't a three-step cycle contain one isotherm and two adiabats?</h3><p class="small">Proposed cycle: 1 → 2 isothermal, 2 → 3 adiabatic, 3 → 1 adiabatic. Identify the impossible features from the official question.</p></div><div class="solution">
+<h4>Given</h4><p>A closed, nontrivial cyclic engine with heat transfer possible only on 1 → 2.</p>
+<h4>To find</h4><p>Correct reasons the cycle cannot exist.</p>
+<h4>Idea</h4><p>Use Kelvin–Planck and the uniqueness of a reversible ideal-gas adiabat through a state.</p>
+<h4>Steps</h4><div class="board">\[\begin{aligned}
+Q_{23}&=0\\[6pt]Q_{31}&=0\\[6pt]\Delta U_{\mathrm{cycle}}&=0\\[6pt]
+W_{\mathrm{net}}&=Q_{12}
+\end{aligned}\]</div><p>For the depicted work-producing cycle, this would convert the only heat input completely into work. Also, two <em>distinct</em> curves \(PV^\gamma=\text{constant}\) cannot intersect: each state fixes one constant. If their constants are equal, they are the same adiabat, giving no nontrivial closed cycle with the isotherm.</p>
+<h4>Answer</h4><div class="answer">Options (a) and (c). The isotherm and an adiabat <em>can</em> intersect, so (d) is false; complete work-to-heat conversion is allowed, so (b) is not a valid objection.</div></div></article>
+
+<article class="problem"><div class="problemhead"><div class="eyebrow">Exemplar 12.17 · Numerical</div><h3>A Carnot engine works between 500 K and 300 K, delivering 1 kJ each cycle. Find the heat transfers.</h3></div><div class="solution">
+<h4>Given</h4><p>\(T_{\mathrm H}=500\,\mathrm K\), \(T_{\mathrm C}=300\,\mathrm K\), \(W_{\mathrm{net}}=1000\,\mathrm J\).</p>
+<h4>To find</h4><p>Heat absorbed from the hot reservoir and heat rejected to the cold reservoir.</p><h4>Idea</h4><p>Find maximum efficiency from temperatures, then use the cycle's energy balance.</p>
+<h4>Steps</h4><div class="board">\[\begin{aligned}
+\eta&=1-\frac{T_{\mathrm C}}{T_{\mathrm H}}\\[7pt]
+&=1-\frac{300}{500}\\[7pt]
+&=0.40\\[10pt]
+Q_{\mathrm H}&=\frac{W_{\mathrm{net}}}{\eta}\\[7pt]
+&=\frac{1000}{0.40}\\[7pt]
+&=2500\,\mathrm J\\[10pt]
+Q_{\mathrm C}&=Q_{\mathrm H}-W_{\mathrm{net}}\\[7pt]
+&=2500-1000\\[7pt]
+&=1500\,\mathrm J
+\end{aligned}\]</div><h4>Answer</h4><div class="answer">Hot reservoir supplies \(2.5\,\mathrm{kJ}\); cold reservoir receives \(1.5\,\mathrm{kJ}\) per cycle. Efficiency = \(40\%\).</div></div></article>
+
+<article class="problem"><div class="problemhead"><div class="eyebrow">Exemplar 12.20 · Refrigerator · wording caveat</div><h3>A 1 kW refrigerator works between −3°C and 27°C, at “50% of a perfect engine.” How much heat can it remove per second?</h3></div><div class="solution">
+<h4>Given</h4><p>Input power \(=1\,\mathrm{kW}\); \(T_{\mathrm C}=270\,\mathrm K\); \(T_{\mathrm H}=300\,\mathrm K\). The phrase about “efficiency” is ambiguous for a refrigerator.</p>
+<h4>To find</h4><p>The physically consistent cooling rate if 50% refers to <em>the reversible refrigerator's COP</em>.</p>
+<h4>Idea</h4><p>For a refrigerator use COP, <strong>not heat-engine efficiency</strong>. First calculate the Carnot maximum COP.</p>
+<h4>Steps</h4><div class="board">\[\begin{aligned}
+\mathrm{COP}_{\mathrm{Carnot,R}}
+&=\frac{T_{\mathrm C}}{T_{\mathrm H}-T_{\mathrm C}}\\[7pt]
+&=\frac{270}{300-270}\\[7pt]
+&=9\\[10pt]
+\mathrm{COP}_{\mathrm{actual}}&=0.50(9)\\[7pt]
+&=4.5\\[10pt]
+\dot Q_{\mathrm C}&=\mathrm{COP}_{\mathrm{actual}}\dot W_{\mathrm{in}}\\[7pt]
+&=4.5(1\,\mathrm{kJ\,s^{-1}})\\[7pt]
+&=4.5\,\mathrm{kJ\,s^{-1}}
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer">Under the physically meaningful “half the Carnot refrigerator COP” interpretation, \(4.5\,\mathrm{kJ}\) is removed each second.</div>
+<div class="callout warn"><strong>Question-quality note:</strong> Some published solutions instead halve the <em>Carnot heat-engine efficiency</em> and report \(19\,\mathrm{kJ\,s^{-1}}\). That implies refrigerator COP = 19 when the reversible maximum is only 9; it therefore violates the second law for these reservoirs. The question's wording alone does not define a unique real-refrigerator performance. We use the explicitly stated, physically valid COP interpretation here.</div></div></article>
+
+<article class="problem"><div class="problemhead"><div class="eyebrow">Exemplar 12.21 · Concept check</div><h3>A refrigerator has COP = 5, and the room is at 27°C. Find its internal temperature.</h3></div><div class="solution">
+<h4>Given</h4><p>\(\mathrm{COP}_{\mathrm R}=5\), \(T_{\mathrm H}=300\,\mathrm K\).</p><h4>To find</h4><p>Cold-side temperature under the <em>reversible Carnot</em> assumption (needed for a unique answer).</p>
+<h4>Idea</h4><p>Set the measured COP equal to the Carnot refrigerator formula.</p>
+<h4>Steps</h4><div class="board">\[\begin{aligned}
+5&=\frac{T_{\mathrm C}}{300-T_{\mathrm C}}\\[8pt]
+5(300-T_{\mathrm C})&=T_{\mathrm C}\\[8pt]
+1500&=6T_{\mathrm C}\\[8pt]
+T_{\mathrm C}&=250\,\mathrm K\\[8pt]
+T_{\mathrm C}&\approx-23^\circ\mathrm C
+\end{aligned}\]</div>
+<h4>Answer</h4><div class="answer">If <em>reversible</em>, the inside is \(250\,\mathrm K\approx-23^\circ\mathrm C\). For a real refrigerator, COP 5 alone does not uniquely fix \(T_{\mathrm C}\); it implies \(T_{\mathrm C}\ge250\,\mathrm K\) when \(T_{\mathrm H}=300\,\mathrm K\).</div></div></article>
+
+<div class="callout link"><strong>Exam short rule:</strong> An engine between two reservoirs uses \(\eta_{\max}=1-T_{\mathrm C}/T_{\mathrm H}\). A <em>reversed</em> Carnot cycle uses \(\mathrm{COP}_{\mathrm R,\max}=T_{\mathrm C}/(T_{\mathrm H}-T_{\mathrm C})\). Temperatures always in kelvin.</div></section>
+
+<section class="card" id="recall"><div class="eyebrow">08 · Tap-to-reveal check</div><h2>Can you retrieve the idea without looking?</h2><p class="lead">Answer each in your head, then open it. These are memory checks, not another lecture.</p><div class="recall">
+<details class="predict"><summary>1 · Name the four Carnot processes in order.</summary><div class="reveal">Hot isothermal expansion; adiabatic expansion; cold isothermal compression; adiabatic compression.</div></details>
+<details class="predict"><summary>2 · Why does the area inside the \(P\)-\(V\) loop matter?</summary><div class="reveal">It is the <strong>net work per cycle</strong>. A clockwise loop has positive net work by the gas.</div></details>
+<details class="predict"><summary>3 · Which stages exchange heat?</summary><div class="reveal">Only the isotherms: 1 → 2 absorbs \(Q_{\mathrm H}\), 3 → 4 rejects \(Q_{\mathrm C}\). Both adiabats have \(Q=0\).</div></details>
+<details class="predict"><summary>4 · Write the Carnot efficiency and state its units.</summary><div class="reveal">\(\eta_{\mathrm{Carnot}}=1-T_{\mathrm C}/T_{\mathrm H}\). Dimensionless; often stated as a percentage. Temperatures must be in kelvin.</div></details>
+<details class="predict"><summary>5 · Is every slow engine a Carnot engine?</summary><div class="reveal">No. Reversibility requires no friction/dissipation and infinitesimal driving differences, not just slow motion. The Carnot cycle additionally uses two isotherms and two adiabats.</div></details>
+<details class="predict"><summary>6 · Why does a refrigerator need external work?</summary><div class="reveal">It moves heat from colder to hotter surroundings, opposite to spontaneous heat flow. Reversible operation gives the <strong>minimum</strong> work needed for fixed reservoirs and cooling duty.</div></details>
+</div><div class="callout link"><strong>What comes next?</strong> The chapter's summary reinforces the laws and their limits. Later, kinetic theory connects these temperature and pressure changes to the motion of gas molecules.</div></section>
+<footer class="foot">Primary reference: <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics Class XI, Chapter 11, §11.11, pp. 237–239</a>. Exemplar: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">Class XI Physics Exemplar, Thermodynamics (Chapter 12)</a>. The interactive model assumes one mole of ideal gas with constant \(\gamma=1.4\). Generated curves use \(PV=nRT\), \(PV^\gamma=\text{constant}\) and \(TV^{\gamma-1}=\text{constant}\); figures are original explanatory redrawings.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var R=8.314462618, gamma=1.4, chosen=0;
+var hot=document.getElementById("hotT"),cold=document.getElementById("coldT"),ratio=document.getElementById("ratio");
+var stages=[
+{title:"1 → 2 · Isothermal expansion",desc:"The gas expands against a nearly equal opposing pressure in contact with the hot reservoir. It absorbs heat, performs the same amount of work and remains at the hot temperature.",hint:"Heat enters at the hot isotherm; internal energy stays unchanged for an ideal gas."},
+{title:"2 → 3 · Reversible adiabatic expansion",desc:"Insulate the piston, let the gas expand slowly. Work comes from its internal energy; its temperature drops from hot to cold without any heat exchange.",hint:"Because the adiabatic wall blocks heat, Q = 0, even while temperature falls."},
+{title:"3 → 4 · Isothermal compression",desc:"Compress slowly while touching the cold bath. Work is done on the gas and the same energy leaves as heat. The temperature stays at the cold value.",hint:"Negative heat to the gas is positive rejected heat for the cold reservoir."},
+{title:"4 → 1 · Reversible adiabatic compression",desc:"Insulate again and slowly compress. Work done on the gas raises its temperature back to hot, completing the cycle and restoring the starting state.",hint:"The work input on this adiabat exactly matches the work output on the other."}
+];
+function $(id){return document.getElementById(id)}
+function fix(n,k){return n.toFixed(k)}
+function pointPath(coords){return coords.map(function(p,i){return (i?"L":"M")+fix(p[0],2)+" "+fix(p[1],2)}).join(" ")}
+function pointAt(fn,a,b,t){return fn(a+(b-a)*t)}
+function buildSegment(a,b,pressure,x,y){var out=[];for(var i=0;i<=70;i++){var v=a+(b-a)*i/70;out.push([x(v),y(pressure(v))]);}return out}
+function makeLine(svg,x1,y1,x2,y2,color,width){var ns="http://www.w3.org/2000/svg",line=document.createElementNS(ns,"line");line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);line.setAttribute("stroke",color);line.setAttribute("stroke-width",width||1);svg.appendChild(line);return line}
+function makeText(svg,x,y,s,size,fill,anchor){var ns="http://www.w3.org/2000/svg",t=document.createElementNS(ns,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("font-size",size);t.setAttribute("fill",fill);t.setAttribute("text-anchor",anchor||"start");t.textContent=s;svg.appendChild(t);return t}
+function render(){
+var th=Number(hot.value);
+cold.max=String(Math.min(650,th-25));if(Number(cold.value)>Number(cold.max))cold.value=cold.max;
+var tc=Number(cold.value),r=Number(ratio.value), k=Math.pow(th/tc,1/(gamma-1));
+var V=[1,r,r*k,k],P=V.map(function(v,i){return (i<2?th:tc)/v});
+var qh=R*th*Math.log(r),qc=R*tc*Math.log(r),wad=R*(th-tc)/(gamma-1),net=qh-qc,eff=100*net/qh;
+$("hotOut").textContent=th+" K";$("coldOut").textContent=tc+" K";$("ratioOut").textContent=fix(r,1);
+$("hotLabel").textContent=th;$("coldLabel").textContent=tc;
+$("hotHeat").textContent=fix(qh/1000,3);$("coldHeat").textContent=fix(qc/1000,3);
+$("workHeat").textContent=fix(net/1000,3)+" kJ";$("netValue").textContent=fix(net/1000,3)+" kJ";
+$("effValue").textContent=fix(eff,1)+"%";$("balance").textContent=fix((qh-qc-net)/1000,3)+" kJ";
+var mx=590, x0=84,y0=365,yTop=47,xMax=V[2]*1.10,yMax=P[0]*1.10;
+function x(v){return x0+(v/mx*0+v/xMax)*(mx-x0)}
+function y(p){return y0-(p/yMax)*(y0-yTop)}
+var segment=[
+ buildSegment(V[0],V[1],function(v){return th/v},x,y),
+ buildSegment(V[1],V[2],function(v){return P[1]*Math.pow(V[1]/v,gamma)},x,y),
+ buildSegment(V[2],V[3],function(v){return tc/v},x,y),
+ buildSegment(V[3],V[0],function(v){return P[3]*Math.pow(V[3]/v,gamma)},x,y)
+];
+var all=segment[0].concat(segment[1].slice(1),segment[2].slice(1),segment[3].slice(1));
+$("areaFill").setAttribute("d",pointPath(all)+" Z");
+for(var j=0;j<4;j++){var curve=$("c"+j);curve.setAttribute("d",pointPath(segment[j]));curve.classList.toggle("dim",j!==chosen);curve.setAttribute("stroke-width",j===chosen?"6":"3");}
+var grid=$("plotGrid");grid.replaceChildren();
+for(var t=0;t<=4;t++){var gy=y0-(y0-yTop)*t/4,gx=x0+(mx-x0)*t/4;var l=makeLine(grid,x0,gy,mx,gy,"#e5eff0");l.setAttribute("stroke-dasharray","3 6");var vl=makeLine(grid,gx,y0,gx,yTop,"#e5eff0");vl.setAttribute("stroke-dasharray","3 6")}
+makeLine(grid,x0,yTop,x0,y0,"#4e717e",2.6);makeLine(grid,x0,y0,mx+10,y0,"#4e717e",2.6);
+makeText(grid,x0-9,y0+18,"0",12,"#6a838b","end");
+makeText(grid,x0+195,y0+38,"relative volume",12,"#667f89");
+var nodes=$("states");nodes.replaceChildren();
+var ns="http://www.w3.org/2000/svg"; var dx=[-26,12,13,-30],dy=[-11,-10,20,18];
+for(var i=0;i<4;i++){var c=document.createElementNS(ns,"circle");c.setAttribute("class","state");c.setAttribute("cx",x(V[i]));c.setAttribute("cy",y(P[i]));c.setAttribute("r",5.5);nodes.appendChild(c);makeText(nodes,x(V[i])+dx[i],y(P[i])+dy[i],String(i+1),15,"#143e50")}
+var arrows=$("arrows");arrows.replaceChildren();
+var colors=["#ba562c","#7853a9","#2379a8","#7853a9"],markers=["arrH","arrA","arrC","arrA"];
+for(var z=0;z<4;z++){var path=document.createElementNS(ns,"path"),seg=segment[z],a=seg[29],b=seg[38];path.setAttribute("d","M"+fix(a[0],1)+" "+fix(a[1],1)+" L"+fix(b[0],1)+" "+fix(b[1],1));path.setAttribute("stroke",colors[z]);path.setAttribute("stroke-width",chosen===z?"4":"2.5");path.setAttribute("fill","none");path.setAttribute("marker-end","url(#"+markers[z]+")");path.setAttribute("opacity",chosen===z?"1":".55");arrows.appendChild(path)}
+$("legTitle").textContent=stages[chosen].title;$("legDesc").textContent=stages[chosen].desc;$("legHint").textContent=stages[chosen].hint;
+var Q=[qh,0,-qc,0],W=[qh,wad,-qc,-wad],change=["constant at "+th+" K","falls: "+th+" K to "+tc+" K","constant at "+tc+" K","rises: "+tc+" K to "+th+" K"];
+function signed(v){return (v>0?"+":"")+fix(v/1000,3)+" kJ"}
+$("legQ").textContent="Heat into gas: "+signed(Q[chosen]);$("legW").textContent="Work by gas: "+signed(W[chosen]);$("legDelta").textContent="Temperature: "+change[chosen];
+}
+hot.addEventListener("input",render);cold.addEventListener("input",render);ratio.addEventListener("input",render);
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){chosen=Number(b.dataset.step);document.querySelectorAll("[data-step]").forEach(function(v){v.setAttribute("aria-pressed",String(v===b))});render()})});
+render();
+window.addEventListener("load",function(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}});
+})();
+</script>
+</body>
+</html>
