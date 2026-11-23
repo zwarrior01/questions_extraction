@@ -690,7 +690,7 @@
           <button class="btn primary" id="hookRunBtn">Pump out the air &amp; Watch</button>
           <button class="btn" id="hookResetBtn">Refill air</button>
         </div>
-        <div class="viz-caption">Illustration only: all three processes can be present at once; arrow lengths do not measure rates.</div>
+        <div class="viz-caption">Schematic: the heater and detector are both inside the chamber. With air present, several mechanisms may transfer energy; pumping out the air leaves radiation across the gap. Wave lengths do not indicate heat-transfer rates.</div>
 
         <div class="why-box" id="hook-why">
           <strong>Yes — radiation.</strong> It is carried by electromagnetic waves. Conduction and convection need matter. Sunlight travels through the vacuum of space for the same reason.
@@ -720,7 +720,7 @@
         <div class="viz-frame">
           <canvas id="modesCanvas" width="720" height="200" aria-label="Microscopic animation of heat transfer modes"></canvas>
         </div>
-        <div class="viz-caption" id="modesCaption">Conduction: atoms vibrate faster at the hot end and pass kinetic energy to neighbours without leaving their spots.</div>
+        <div class="viz-caption" id="modesCaption">Conduction: neighbours exchange energy through particle vibrations; in metals, mobile electrons also carry heat. No bulk material flow.</div>
       </div>
 
       <div class="mode-strip">
@@ -796,14 +796,14 @@
             <div class="metric-s">Drop per metre</div>
           </div>
           <div class="metric">
-            <div class="metric-k">Speed relative to copper</div>
+            <div class="metric-k">Heat current vs copper</div>
             <div class="metric-v" id="rodRel">100%</div>
             <div class="metric-s">Same geometry</div>
           </div>
         </div>
       </div>
 
-      <p>Join a hot reservoir at \(100\,^\circ\text{C}\) to a cold reservoir at \(20\,^\circ\text{C}\) using a bar. At steady state, energy enters and leaves every small part at the same rate, so the temperature at each position stays constant even while heat flows. Copper carries heat much faster than insulating wood for the same geometry. Cross-sectional area \(A\) is perpendicular to heat flow.</p>
+      <p>Join a hot reservoir at \(100\,{}^\circ\text{C}\) to a cold reservoir at \(20\,{}^\circ\text{C}\) using a bar. At steady state, energy enters and leaves every small part at the same rate, so the temperature at each position stays constant even while heat flows. Copper carries heat much faster than insulating wood for the same geometry. Cross-sectional area \(A\) is perpendicular to heat flow.</p>
 
       <div class="eq-box cond">
         $$H = \frac{KA(T_h - T_c)}{L}$$
@@ -818,7 +818,7 @@
             <li>\(K\): thermal conductivity, \(\text{W m}^{-1}\text{ K}^{-1}\)</li>
             <li>\(A\): cross-section, \(\text{m}^2\)</li>
             <li>\(L\): length, \(\text{m}\)</li>
-            <li>\(T_h - T_c\): temperature difference (\(\text{K}\) or \(^\circ\text{C}\) interval)</li>
+            <li>\(T_h - T_c\): temperature difference (\(\text{K}\) or \({}^\circ\text{C}\) interval)</li>
           </ul>
         </div>
         <div class="mini-card">
@@ -908,7 +908,7 @@
           <span class="problem-num">NCERT Example 10.6 · Junction temperature</span>
         </div>
         <div class="meta-grid">
-          <div><strong>Given:</strong> Steel \(K_1 = 50.2\text{ W m}^{-1}\text{ K}^{-1}\), \(L_1 = 15\text{ cm}\), \(A_1 = 2A\). Copper \(K_2 = 385\text{ W m}^{-1}\text{ K}^{-1}\), \(L_2 = 10\text{ cm}\), \(A_2 = A\). Ends: \(300\,^\circ\text{C}\), \(0\,^\circ\text{C}\).</div>
+          <div><strong>Given:</strong> Steel \(K_1 = 50.2\text{ W m}^{-1}\text{ K}^{-1}\), \(L_1 = 15\text{ cm}\), \(A_1 = 2A\). Copper \(K_2 = 385\text{ W m}^{-1}\text{ K}^{-1}\), \(L_2 = 10\text{ cm}\), \(A_2 = A\). Ends: \(300\,{}^\circ\text{C}\), \(0\,{}^\circ\text{C}\).</div>
           <div><strong>To find:</strong> Junction temperature \(T\).</div>
           <div><strong>Idea:</strong> Equate the two heat currents in the steady state.</div>
         </div>
@@ -920,10 +920,10 @@
           \frac{50.2 \times 2(300 - T)}{15} &= \frac{385\,T}{10} \\
           100.4(300 - T) &= 577.5\,T \\
           30120 &= 677.9\,T \\
-          T &= 44.43\,^\circ\text{C}
+          T &= 44.43\,{}^\circ\text{C}
           \end{aligned}$$
         </div>
-        <div class="ans-bar">Answer: \(44.4\,^\circ\text{C}\). The greatest temperature drop occurs across the more resistive steel segment.</div>
+        <div class="ans-bar">Answer: \(44.4\,{}^\circ\text{C}\). The greatest temperature drop occurs across the more resistive steel segment.</div>
       </div>
 
       <div class="problem-card">
@@ -1299,9 +1299,11 @@
         <div class="board">
           <div class="board-title">Stepwise working</div>
           $$\begin{aligned}
-          \text{Warm object:} &\quad \text{metal} \to \text{skin faster than wood} \to \text{skin} \\
-          \text{Cold object:} &\quad \text{skin} \to \text{metal faster than skin} \to \text{wood} \\
-          \text{Actual temperatures} &= \text{the same for both}
+          \text{Warm metal:} &\quad \text{heat enters skin quickly} \\
+          \text{Warm wood:} &\quad \text{heat enters skin slowly} \\
+          \text{Cool metal:} &\quad \text{heat leaves skin quickly} \\
+          \text{Cool wood:} &\quad \text{heat leaves skin slowly} \\
+          \text{Object temperatures} &= \text{equal in each comparison}
           \end{aligned}$$
         </div>
         <div class="ans-bar">Answer: Metal transfers heat faster at the contact. It feels more intensely hot or cold although its thermometer temperature matches wood.</div>
@@ -1334,11 +1336,11 @@
         <div class="problem-head">
           <span class="problem-num">Exemplar 11.27 · Ideal high-temperature radiating sphere</span>
         </div>
-        <p style="margin:0 0 8px;font-size:0.92rem;">The Exemplar uses a hypothetical, briefly extremely hot blackbody sphere (radius \(0.5\text{ m}\), \(T = 10^6\text{ K}\)) to illustrate Stefan's law. Find its radiated power, the mass of water at \(30\,^\circ\text{C}\) that \(10\%\) of its energy in \(1\text{ s}\) could heat and vaporise, and the outgoing radiation momentum flux at \(1\text{ km}\). This is an idealised radiation calculation, not a real-world blast model.</p>
+        <p style="margin:0 0 8px;font-size:0.92rem;">The Exemplar uses a hypothetical, briefly extremely hot blackbody sphere (radius \(0.5\text{ m}\), \(T = 10^6\text{ K}\)) to illustrate Stefan's law. Find its radiated power, the mass of water at \(30\,{}^\circ\text{C}\) that \(10\%\) of its energy in \(1\text{ s}\) could heat and vaporise, and the outgoing radiation momentum flux at \(1\text{ km}\). This is an idealised radiation calculation, not a real-world blast model.</p>
         <div class="meta-grid">
           <div><strong>Given:</strong> \(r = 0.5\text{ m}\), \(T = 10^6\text{ K}\); \(\sigma = 5.67 \times 10^{-8}\text{ W m}^{-2}\text{ K}^{-4}\); \(s_w = 4186\text{ J kg}^{-1}\text{ K}^{-1}\); \(L_v = 2.26 \times 10^6\text{ J kg}^{-1}\); \(c = 3 \times 10^8\text{ m s}^{-1}\).</div>
           <div><strong>To find:</strong> (a) radiated power \(P\); (b) evaporated mass \(m\); (c) outward momentum rate per unit area at \(R = 1\text{ km}\).</div>
-          <div><strong>Idea:</strong> Use surface area \(4\pi r^2\) and \(P = \sigma A T^4\); heat to \(100\,^\circ\text{C}\) then vaporise the water; spread ideal isotropic power across a sphere of radius \(1\text{ km}\) and divide energy flux by \(c\).</div>
+          <div><strong>Idea:</strong> Use surface area \(4\pi r^2\) and \(P = \sigma A T^4\); heat to \(100\,{}^\circ\text{C}\) then vaporise the water; spread ideal isotropic power across a sphere of radius \(1\text{ km}\) and divide energy flux by \(c\).</div>
         </div>
         <div class="board">
           <div class="board-title">Steps (a) · Power (Blackbody sphere)</div>
@@ -1411,7 +1413,7 @@
         <div class="recall-ans">No. A body emits and absorbs radiation; both rates are equal in thermal equilibrium.</div>
       </div>
       <div class="recall-item">
-        <button class="recall-btn"><span>8. Can you substitute \(30\,^\circ\text{C}\) directly into a \(T^4\) law?</span><span class="recall-chevron">▼</span></button>
+        <button class="recall-btn"><span>8. Can you substitute \(30\,{}^\circ\text{C}\) directly into a \(T^4\) law?</span><span class="recall-chevron">▼</span></button>
         <div class="recall-ans">No. Fourth-power radiation laws require absolute temperature in kelvin.</div>
       </div>
     </section>
@@ -1474,7 +1476,7 @@
       // Glass chamber outline
       hCtx.strokeStyle = hookAir < 0.15 ? "#38bdf8" : "#94a3b8";
       hCtx.lineWidth = 3;
-      hCtx.strokeRect(120, 22, 470, 196);
+      hCtx.strokeRect(20, 22, 680, 196);
 
       // Label inside chamber
       hCtx.fillStyle = hookAir < 0.15 ? "#e2e8f0" : "#475569";
@@ -1573,6 +1575,14 @@
     document.getElementById("hookResetBtn").addEventListener("click", () => {
       hookPumping = false;
       hookAir = 1.0;
+      document.getElementById("pww-1").classList.remove("done");
+      document.getElementById("pww-1").classList.add("active");
+      document.getElementById("pww-2").classList.remove("active", "done");
+      document.getElementById("pww-3").classList.remove("active", "done");
+      document.getElementById("hook-why").classList.remove("show");
+      document.querySelectorAll("#hook-choices .choice-btn").forEach(btn =>
+        btn.classList.remove("selected-right", "selected-wrong")
+      );
     });
 
     /* ================= 2. THREE MODES ANIMATION ================= */
@@ -1681,7 +1691,7 @@
     drawModes();
 
     const modeCaptions = {
-      conduction: "Conduction: atoms vibrate faster at the hot end and pass kinetic energy to neighbours without leaving their spots.",
+      conduction: "Conduction: neighbours exchange energy through particle vibrations; in metals, mobile electrons also carry heat. No bulk material flow.",
       convection: "Convection: warm fluid expands, becomes less dense and rises, while cooler fluid moves in to replace it.",
       radiation: "Radiation: electromagnetic waves carry energy across empty space with no medium required."
     };
@@ -1939,6 +1949,12 @@
         const l3 = document.getElementById("thermosLine3");
         l3.textContent = d.l3;
         l3.setAttribute("fill", d.c);
+        ["vacuum", "silver", "stopper"].forEach(part => {
+          const elementId = { vacuum: "svgVacuum", silver: "svgSilver", stopper: "svgStopper" }[part];
+          const partSvg = document.getElementById(elementId);
+          partSvg.style.opacity = part === btn.dataset.part ? "1" : "0.65";
+          partSvg.setAttribute("stroke-width", part === btn.dataset.part ? "5" : (part === "silver" ? "3" : "2"));
+        });
       });
     });
 
@@ -2075,7 +2091,7 @@
       nCtx.fillText("Room: 293 K", 564, 90);
 
       // Outward arrow (top)
-      const outW = 3 + Math.max(1, (T - 260) / 14);
+      const outW = 2 + 4.5 * Math.pow(T / Ts, 4);
       nCtx.strokeStyle = "#e11d48";
       nCtx.lineWidth = outW;
       nCtx.beginPath();
@@ -2087,7 +2103,7 @@
       nCtx.fillText("Emitted by body →", 295, 50);
 
       // Inward arrow (bottom)
-      const inW = 3 + (293 - 260) / 14;
+      const inW = 2 + 4.5; // The 293 K surroundings emit at a fixed rate.
       nCtx.strokeStyle = "#0284c7";
       nCtx.lineWidth = inW;
       nCtx.beginPath();
