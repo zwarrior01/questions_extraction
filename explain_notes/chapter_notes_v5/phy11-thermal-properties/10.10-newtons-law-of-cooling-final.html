@@ -1,0 +1,3916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.10 Newton's Law of Cooling · NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --hot: #d95f18;
+    --hot-bg: #fff3eb;
+    --blue: #0b7fb8;
+    --blue-bg: #eaf4fb;
+    --violet: #7046d8;
+    --violet-bg: #f3effd;
+    --green: #0f9467;
+    --green-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bg: #fdf0e1;
+    --rose: #d6345a;
+    --rose-bg: #fdecf0;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Sticky section nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .topnav a:active, .topnav a:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 48px;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Typography */
+  .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-size: 25px; font-weight: 850; letter-spacing: -.02em; line-height: 1.15; margin-top: 3px; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill { font-size: 11px; font-weight: 700; color: var(--soft); background: var(--surface); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; }
+
+  .sec-head { margin-top: 8px; display: grid; gap: 2px; scroll-margin-top: 52px; }
+  .sec-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--amber); }
+  .sec-head h2 { font-size: 19px; font-weight: 850; letter-spacing: -.015em; line-height: 1.25; }
+
+  /* Panels & Stages (rolling-race-lab style) */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+  }
+  .step-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--amber); }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14px; font-weight: 800; color: var(--text); }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: default; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f9f7f2 65%, #efeae0 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas { width: 100%; display: block; }
+  .timer-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font: 800 12px ui-monospace, Menlo, monospace;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 10px;
+    padding: 6px 8px;
+    background: rgba(255,255,255,.88);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: -1px; }
+  .dash-dot { display: inline-block; width: 13px; height: 0; border-top: 2.5px dashed; margin-right: 4px; vertical-align: 3px; }
+
+  /* Prediction grids & buttons */
+  .pred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .pred-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .pbtn {
+    font: inherit;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 5px;
+    padding: 10px 6px 9px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .pbtn svg { width: 34px; height: 34px; }
+  .pbtn.selected { border-color: var(--text); background: #fff; box-shadow: 0 0 0 2px var(--text) inset; color: var(--text); }
+  .pbtn.correct { border-color: var(--green); background: var(--green-bg); color: #0d4f39; }
+  .pbtn.wrong { border-color: var(--amber); background: var(--amber-bg); color: #6b3d05; }
+
+  .btn {
+    font: inherit;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn.sm { min-height: 36px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: default; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row-flex { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Progress & comparison bars */
+  .track { display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .lane .bar { height: 11px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .12s linear; }
+  .lane .val { font: 800 12px ui-monospace, Menlo, monospace; color: var(--text); min-width: 56px; text-align: right; }
+
+  /* Callouts & verdicts */
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.45; }
+  .verdict.ok { background: var(--green-bg); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+  .note { background: var(--blue-bg); border-left: 4px solid var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text); }
+  .warn { background: var(--amber-bg); border-left: 4px solid var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #5c3605; }
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule { background: #fff; border: 1.5px solid var(--text); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13.5px; color: var(--text); }
+
+  /* Sliders & segmented controls */
+  .ctrl-grid { display: grid; gap: 10px; }
+  .sl { display: grid; gap: 2px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); font-weight: 600; }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--hot); }
+  .sl.blue label b { color: var(--blue); }
+  .sl.violet label b { color: var(--violet); }
+  input[type=range] { width: 100%; height: 28px; accent-color: var(--hot); cursor: pointer; }
+  .sl.blue input[type=range] { accent-color: var(--blue); }
+  .sl.violet input[type=range] { accent-color: var(--violet); }
+
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: #ece8df; padding: 4px; border-radius: 11px; }
+  .seg.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.09); }
+
+  /* Readout tiles */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+  .kpi span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .kpi b { display: block; font: 850 17px ui-monospace, Menlo, monospace; margin-top: 1px; color: var(--text); }
+  .kpi.hot b { color: var(--hot); }
+  .kpi.violet b { color: var(--violet); }
+  .kpi.blue b { color: var(--blue); }
+
+  /* Inline predict box */
+  .predict-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 9px;
+  }
+  .predict-q { font-size: 14px; font-weight: 800; color: var(--text); }
+  .predict-badge { font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--violet); }
+
+  /* Math boards (aligned equals) */
+  .board {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 11px;
+    padding: 11px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .board-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .eq-hero {
+    background: var(--surface);
+    border: 1.5px solid var(--text);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .eq-hero .katex-display { margin: 2px 0 6px !important; }
+  .eq-cap { font-size: 12px; color: var(--muted); }
+
+  /* Lists & structured solutions */
+  .clean-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .clean-list li { padding-left: 16px; position: relative; }
+  .clean-list li::before { content: "•"; position: absolute; left: 3px; color: var(--blue); font-weight: 900; }
+
+  .sol-meta { display: grid; gap: 8px; }
+  .sol-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13.5px; color: var(--soft); }
+  .sol-row b.lbl { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-right: 6px; }
+  .ans-box { background: var(--green-bg); border-left: 4px solid var(--green); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #0d4f39; }
+
+  /* Collapsible details */
+  details { border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+  details > summary { cursor: pointer; padding: 11px 12px; font-size: 13.5px; font-weight: 800; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "▸"; color: var(--muted); font-size: 14px; flex-shrink: 0; }
+  details[open] > summary::after { content: "▾"; color: var(--text); }
+  details > .in { padding: 0 12px 12px; display: grid; gap: 9px; font-size: 13.5px; color: var(--soft); }
+
+  /* Interactive statement chips (Exemplar 11.12) */
+  .stmt-list { display: grid; gap: 7px; }
+  .stmt-btn {
+    font: inherit;
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    cursor: pointer;
+    display: grid;
+    gap: 4px;
+  }
+  .stmt-btn .stmt-fb { font-size: 12.5px; display: none; }
+  .stmt-btn.rev { background: #fff; }
+  .stmt-btn.rev.is-true { border-color: var(--green); background: var(--green-bg); }
+  .stmt-btn.rev.is-false { border-color: var(--rose); background: var(--rose-bg); }
+  .stmt-btn.rev .stmt-fb { display: block; }
+
+  /* Half-life bars */
+  .hl-bars { display: grid; gap: 6px; }
+  .hl-row { display: grid; grid-template-columns: 74px 1fr 68px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .hl-track { height: 18px; background: #ece8df; border-radius: 6px; overflow: hidden; }
+  .hl-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--hot), #f08a34); transition: width .35s ease; }
+
+  /* Recall cards */
+  .recall-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .recall-q {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 12px 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .recall-q span.tag { font-size: 11px; font-weight: 800; color: var(--blue); background: var(--blue-bg); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+  .recall-a { padding: 0 13px 12px; font-size: 13.5px; color: var(--soft); border-top: 1px dashed var(--border); padding-top: 10px; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 4px 12px;
+    display: grid;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a href="#sec-hook">1 Hook</a>
+    <a href="#sec-lab">Cooling Lab</a>
+    <a href="#sec-law">2 The Law</a>
+    <a href="#sec-derive">3 Derivation</a>
+    <a href="#sec-graphs">4 Graphs</a>
+    <a href="#sec-ex108">5 Ex 10.8</a>
+    <a href="#sec-exemplar">6 Exemplar</a>
+    <a href="#sec-recall">7 Recall</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header>
+    <div class="kicker">NCERT · Class 11 Physics · Chapter 10 · Section 10.10</div>
+    <h1>Newton's Law of Cooling</h1>
+    <p class="sub">Hot tea cools quickly at first, then almost refuses to cool. Why does the same cup lose degrees more slowly as it approaches room temperature?</p>
+    <div class="pill-row">
+      <span class="pill">Predict–Watch–Why hook</span>
+      <span class="pill">Interactive cooling lab</span>
+      <span class="pill">Aligned maths</span>
+      <span class="pill">4 worked problems</span>
+      <span class="pill">Tap-to-reveal recall</span>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 01 / HOOK EXPERIMENT: PREDICT -> WATCH -> WHY             -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-hook">
+    <span class="sec-tag">01 / Hook · Predict → Watch → Why</span>
+    <h2>The Two-Cup Cooling Race</h2>
+  </div>
+
+  <nav class="steps" id="hook-steps">
+    <button data-s="1" class="on">1 Predict</button>
+    <button data-s="2" disabled>2 Watch</button>
+    <button data-s="3" disabled>3 Why?</button>
+  </nav>
+
+  <div class="stage-wrap">
+    <div class="timer-pill" id="hook-timer">t = 0.0 min</div>
+    <canvas id="hook-canvas" height="255"></canvas>
+    <div class="legend-bar">
+      <span><i class="dot" style="background:var(--hot)"></i>Cup A · 65 °C (40 °C above room)</span>
+      <span><i class="dot" style="background:var(--amber)"></i>Cup B · 35 °C (10 °C above room)</span>
+      <span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub> = 25 °C</span>
+    </div>
+  </div>
+
+  <!-- HOOK STEP 1: PREDICT -->
+  <section class="panel" id="hp1">
+    <div class="step-tag">Step 1 · Predict</div>
+    <h3>Same room (25 °C), identical cups. Which loses degrees faster at the start?</h3>
+    <p>Cup A is <strong>40 °C above</strong> room temperature. Cup B is <strong>10 °C above</strong> room temperature. Both have 300 g of water and the same heat-loss conditions.</p>
+    <div class="pred-grid" id="hook-pred">
+      <button class="pbtn" data-p="hot">
+        <svg viewBox="0 0 36 36"><path d="M12 7c0 2 2 2 2 4M18 5c0 2 2 2 2 4M24 7c0 2 2 2 2 4" stroke="#d95f18" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="14" width="20" height="17" rx="3" fill="#fff3eb" stroke="#d95f18" stroke-width="2"/><rect x="10" y="18" width="16" height="11" rx="1.5" fill="#d95f18"/></svg>
+        <span>Cup A (65 °C)<br>40 °C excess</span>
+      </button>
+      <button class="pbtn" data-p="warm">
+        <svg viewBox="0 0 36 36"><path d="M18 8c0 2 1.5 2 1.5 3.5" stroke="#c76f07" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="8" y="14" width="20" height="17" rx="3" fill="#fdf0e1" stroke="#c76f07" stroke-width="2"/><rect x="10" y="18" width="16" height="11" rx="1.5" fill="#e59a38"/></svg>
+        <span>Cup B (35 °C)<br>10 °C excess</span>
+      </button>
+      <button class="pbtn" data-p="same">
+        <svg viewBox="0 0 36 36"><rect x="8" y="13" width="20" height="3.5" rx="1.7" fill="#677085"/><rect x="8" y="21" width="20" height="3.5" rx="1.7" fill="#677085"/></svg>
+        <span>Same speed<br>equal °C/min</span>
+      </button>
+    </div>
+    <button class="btn go" id="hook-go" disabled>Pick your prediction first</button>
+  </section>
+
+  <!-- HOOK STEP 2: WATCH -->
+  <section class="panel" id="hp2" hidden>
+    <div class="step-tag">Step 2 · Watch (10-minute cooling race)</div>
+    <p>Watch the steam, heat-loss arrows, and thermometer levels. Notice how fast each cup's temperature drops.</p>
+    <div class="track">
+      <div class="lane">
+        <span><i class="dot" style="background:var(--hot)"></i>Cup A drop</span>
+        <div class="bar"><i id="hb-a" style="background:var(--hot)"></i></div>
+        <span class="val" id="hv-a">0.0 °C</span>
+      </div>
+      <div class="lane">
+        <span><i class="dot" style="background:var(--amber)"></i>Cup B drop</span>
+        <div class="bar"><i id="hb-b" style="background:var(--amber)"></i></div>
+        <span class="val" id="hv-b">0.0 °C</span>
+      </div>
+    </div>
+    <div class="row-2">
+      <button class="btn" id="hook-pause">Pause</button>
+      <button class="btn dark" id="hook-skip">Skip to result →</button>
+    </div>
+  </section>
+
+  <!-- HOOK STEP 3: WHY -->
+  <section class="panel" id="hp3" hidden>
+    <div class="step-tag">Step 3 · Why?</div>
+    <div class="verdict" id="hook-verdict"></div>
+    <div class="track">
+      <div class="lane">
+        <span><i class="dot" style="background:var(--hot)"></i>Cup A initial</span>
+        <div class="bar"><i style="width:100%; background:var(--hot)"></i></div>
+        <span class="val">3.25 °C/min</span>
+      </div>
+      <div class="lane">
+        <span><i class="dot" style="background:var(--amber)"></i>Cup B initial</span>
+        <div class="bar"><i style="width:25%; background:var(--amber)"></i></div>
+        <span class="val">0.81 °C/min</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>1. Four times the temperature gap.</strong> Cup A starts 40 °C above the room; Cup B starts only 10 °C above.</p>
+      <p><strong>2. Four times the heat-loss power.</strong> With the same mass, surface and conditions, Cup A loses <strong>68.0 W</strong> initially while Cup B loses <strong>17.0 W</strong> — so Cup A cools <strong>4× faster</strong> (3.25 °C/min vs 0.81 °C/min).</p>
+      <p><strong>3. Both slow down as they cool.</strong> After 10 min, Cup A dropped 22.3 °C while Cup B dropped 5.6 °C — still a 4 : 1 ratio, and both curves flatten toward 25 °C.</p>
+      <div class="rule">Key idea: cooling speed depends on the temperature excess ΔT = T<sub>2</sub> − T<sub>1</sub>, not on a fixed °C per minute.</div>
+    </div>
+    <div class="row-2">
+      <button class="btn" id="hook-again">↺ Replay race</button>
+      <a class="btn go" href="#sec-lab" style="text-decoration:none">Explore full lab ↓</a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE 30-MINUTE COOLING LAB (NCERT ACTIVITY)        -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-lab">
+    <span class="sec-tag">01B / Interactive Calorimeter Lab</span>
+    <h2>Follow a cooling cup for 30 minutes</h2>
+  </div>
+
+  <section class="panel">
+    <p class="small">NCERT's activity puts about 300 mL of water in a lidded calorimeter with a stirrer and thermometer. Measure room temperature, heat the water to about 40 °C above it, stir gently, and read every minute until ~5 °C above room. <em>This curve is a calculated prediction from the exponential model, not lab data.</em></p>
+
+    <div class="seg" id="lab-mode">
+      <button data-m="temp" class="on">Temperature vs time</button>
+      <button data-m="log">Log excess vs time</button>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="lab-canvas" height="235"></canvas>
+      <div class="legend-bar" id="lab-legend">
+        <span><i class="dot" style="background:var(--hot)"></i>Water T<sub>2</sub>(t)</span>
+        <span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub></span>
+        <span><i class="dash-dot" style="border-color:var(--violet)"></i>Instantaneous tangent</span>
+      </div>
+    </div>
+
+    <div class="sl violet">
+      <label>Time since heating stopped <b id="lab-t-val">0 min</b></label>
+      <input type="range" id="lab-t" min="0" max="30" step="0.5" value="0">
+    </div>
+    <div class="row-flex" id="lab-t-presets">
+      <button class="btn sm" data-t="0">Start</button>
+      <button class="btn sm" data-t="5">5 min</button>
+      <button class="btn sm" data-t="10">10 min</button>
+      <button class="btn sm" data-t="20">20 min</button>
+      <button class="btn sm" data-t="30">30 min</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi hot"><span>Water now · T<sub>2</sub></span><b id="kpi-t2">65.0 °C</b></div>
+      <div class="kpi blue"><span>Excess · ΔT</span><b id="kpi-dt">40.0 °C</b></div>
+      <div class="kpi violet"><span>Cooling speed</span><b id="kpi-rate">3.25 °C/min</b></div>
+      <div class="kpi"><span>Heat loss</span><b id="kpi-pow">68.0 W</b></div>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="sl blue">
+        <label>Room temperature T<sub>1</sub> <b id="lab-t1-val">25 °C</b></label>
+        <input type="range" id="lab-t1" min="15" max="35" step="1" value="25">
+      </div>
+      <div class="sl">
+        <label>Starting water temperature T<sub>2</sub>(0) <b id="lab-t0-val">65 °C</b></label>
+        <input type="range" id="lab-t0" min="55" max="95" step="1" value="65">
+      </div>
+      <div class="sl">
+        <label>Mass of water m <b id="lab-m-val">300 g</b></label>
+        <input type="range" id="lab-m" min="200" max="600" step="50" value="300">
+      </div>
+      <div>
+        <div class="small" style="margin-bottom:5px; font-weight:700;">Heat-loss conditions (modelled conductance k)</div>
+        <div class="seg cols-3" id="lab-cond">
+          <button data-k="0.85">Insulated<br>(0.5× k)</button>
+          <button data-k="1.70" class="on">Ordinary cup<br>(reference)</button>
+          <button data-k="3.40">Moving air<br>(2× k)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="small">Assumptions: water specific heat 4180 J kg<sup>−1</sup> K<sup>−1</sup>; fixed surroundings; uniform water temperature; constant effective heat-loss conductance k for the chosen condition.</p>
+
+    <!-- INLINE PREDICT #2: DOUBLE MASS -->
+    <div class="predict-box" id="pred-mass">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">With the same cup surface, will twice as much water cool faster or slower?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="wrong">Faster (°C/min)</button>
+        <button class="pbtn" data-ans="right">Slower (°C/min)</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 02 / THE LAW: SHOW HEAT FLOW FIRST, THEN EXPLAIN          -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-law">
+    <span class="sec-tag">02 / The Law · Show first, explain second</span>
+    <h2>More temperature gap, more heat lost per second</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Interactive heat-flow visual -->
+    <div class="stage-wrap">
+      <canvas id="flow-canvas" height="205"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Object T<sub>2</sub></span>
+        <span><i class="dot" style="background:var(--blue)"></i>Surroundings T<sub>1</sub> = 25 °C</span>
+        <span id="flow-dir-lbl">Net heat flows OUT</span>
+      </div>
+    </div>
+
+    <div class="sl">
+      <label>Drag object temperature T<sub>2</sub> <b id="flow-t2-val">75 °C</b></label>
+      <input type="range" id="flow-t2" min="5" max="90" step="1" value="75">
+    </div>
+    <div class="row-flex" id="flow-presets">
+      <button class="btn sm" data-v="80">Hot water (80 °C)</button>
+      <button class="btn sm" data-v="35">Approaching room (35 °C)</button>
+      <button class="btn sm" data-v="25">Equilibrium (25 °C)</button>
+      <button class="btn sm" data-v="10">Cold drink (10 °C)</button>
+    </div>
+
+    <div class="explain">
+      <p><strong>Hot water:</strong> Early in cooling, T<sub>2</sub> is much higher than T<sub>1</sub>. Heat loss is high, so the curve falls steeply.</p>
+      <p><strong>Approaching room temperature:</strong> The temperature gap shrinks. Heat flows out more slowly, making the curve gradually flatten.</p>
+      <p><strong>Thermal equilibrium:</strong> At T<sub>2</sub> = T<sub>1</sub> the net heat flow is zero in the ideal model. The curve approaches this level asymptotically.</p>
+    </div>
+
+    <div class="eq-hero">
+      $$-\frac{dQ}{dt} = k(T_2 - T_1)$$
+      <div class="eq-cap">NCERT Eq. (10.19) · Here Q is the thermal energy of the cooling body, so dQ/dt is negative while cooling.</div>
+    </div>
+
+    <p>T<sub>2</sub> is the object's temperature; T<sub>1</sub> is the constant surrounding temperature. The positive constant k describes overall heat transfer (units: W K<sup>−1</sup>). For a fixed surface and transfer mechanism, increasing exposed area generally increases k.</p>
+
+    <div class="row-2">
+      <div class="sol-row">
+        <b class="lbl">What stays the same?</b>
+        <ul class="clean-list" style="margin-top:6px;">
+          <li>Surroundings remain at a fixed temperature T<sub>1</sub>.</li>
+          <li>Body is approximately uniform in temperature (well mixed).</li>
+          <li>Mass, specific heat and effective k stay roughly constant.</li>
+        </ul>
+      </div>
+      <div class="sol-row">
+        <b class="lbl">Where is it useful?</b>
+        <ul class="clean-list" style="margin-top:6px;">
+          <li>A cup of tea cooling on a table.</li>
+          <li>Heat loss through room walls.</li>
+          <li>A radiator cooling toward room temperature.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn">
+      <strong>Validity matters:</strong> Newton's proportionality law is an approximation, most accurate for relatively small temperature differences. Real cooling combines conduction, convection and radiation. Radiation alone follows a fourth-power law (T<sup>4</sup>), and evaporation, wind or changing contact can alter k. Never assume the simple exponential law is exact for every hot object.
+    </div>
+
+    <!-- INLINE PREDICT #3: COLD DRINK -->
+    <div class="predict-box" id="pred-cold">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">Could a cold drink placed in a warm room follow this law?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="right">Yes, approximately</button>
+        <button class="pbtn" data-ans="wrong">No, only hot objects</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 03 / DERIVATION: FRACTIONAL DECAY VISUAL + ALIGNED BOARDS -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-derive">
+    <span class="sec-tag">03 / Derive it · Visual first, aligned boards second</span>
+    <h2>From specific heat to the exponential curve</h2>
+  </div>
+
+  <section class="panel">
+    <h3>Why exponential? Equal fractions lost in equal times</h3>
+    <p class="small">Tap a step to watch a 40 °C excess halve every half-life t<sub>1/2</sub>. The <em>fraction</em> lost is always 50%, even though the <em>degrees</em> lost shrink each time.</p>
+
+    <div class="hl-bars" id="hl-bars">
+      <div class="hl-row"><span>t = 0</span><div class="hl-track"><div class="hl-fill" style="width:100%"></div></div><span>ΔT = 40 °C</span></div>
+      <div class="hl-row"><span>t = 1 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:50%"></div></div><span>ΔT = 20 °C</span></div>
+      <div class="hl-row"><span>t = 2 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:25%"></div></div><span>ΔT = 10 °C</span></div>
+      <div class="hl-row"><span>t = 3 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:12.5%"></div></div><span>ΔT = 5 °C</span></div>
+    </div>
+    <div class="note">
+      <strong>Conceptual checkpoint:</strong> The body does not lose equal degrees in equal minutes. Instead it loses approximately the same <strong>fraction</strong> of the remaining temperature excess in equal time intervals.
+    </div>
+
+    <p>Recall §10.6: changing the temperature of mass m and specific heat capacity s changes thermal energy. Here dT<sub>2</sub> is negative as the body cools; the minus sign in Newton's law makes outward heat-loss power positive.</p>
+
+    <div class="board">
+      <div class="board-title">Board 1 · Energy rate and separation of variables</div>
+      $$\begin{aligned}
+      dQ &= m s \, dT_2 \\
+      \frac{dQ}{dt} &= m s \frac{dT_2}{dt} \\
+      -m s \frac{dT_2}{dt} &= k(T_2 - T_1) \\
+      \frac{dT_2}{T_2 - T_1} &= -\frac{k}{ms} \, dt \\
+      \frac{dT_2}{T_2 - T_1} &= -K \, dt
+      \end{aligned}$$
+    </div>
+
+    <p>Define the cooling constant K with units of reciprocal time. Unlike k, K also depends on the body's thermal mass (ms).</p>
+
+    <div class="eq-hero">
+      $$K = \frac{k}{ms}$$
+      <div class="eq-cap">For k in W K<sup>−1</sup>, m in kg, and s in J kg<sup>−1</sup> K<sup>−1</sup>, K is in s<sup>−1</sup>.</div>
+    </div>
+
+    <p>Integrate between t = 0 and time t. Write the logarithm as a ratio of temperature differences so its argument is dimensionless. Define the initial excess temperature as ΔT<sub>0</sub>.</p>
+
+    <div class="board">
+      <div class="board-title">Board 2 · Integrate and apply the initial condition</div>
+      $$\begin{aligned}
+      \Delta T_0 &= T_2(0) - T_1 \\
+      \ln\!\left(\frac{T_2 - T_1}{\Delta T_0}\right) &= -Kt \\
+      \frac{T_2 - T_1}{\Delta T_0} &= e^{-Kt} \\
+      T_2 - T_1 &= \Delta T_0 \, e^{-Kt} \\
+      T_2(t) &= T_1 + \Delta T_0 \, e^{-Kt}
+      \end{aligned}$$
+    </div>
+
+    <div class="eq-hero">
+      $$T_2(t) = T_1 + \Delta T_0 \, e^{-Kt}$$
+      <div class="eq-cap">NCERT Eq. (10.23) · C′ in the textbook is the initial excess ΔT<sub>0</sub>.</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 04 / READ THE GRAPHS LIKE AN EXAMINER                     -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-graphs">
+    <span class="sec-tag">04 / Read the graphs like an examiner</span>
+    <h2>Curved temperature graph, straight logarithm graph</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Synchronized Dual Graph Visualizer -->
+    <div class="stage-wrap">
+      <canvas id="exam-canvas" height="225"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Graph A: T<sub>2</sub> vs t</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Graph B: ln(ΔT / ΔT<sub>0</sub>) vs t</span>
+        <span><i class="dash-dot" style="border-color:var(--green)"></i>Half-life t<sub>1/2</sub></span>
+      </div>
+    </div>
+
+    <div class="sl violet">
+      <label>Cooling constant K (change slope) <b id="exam-k-val">0.080 min<sup>−1</sup> · t<sub>1/2</sub> = 8.7 min</b></label>
+      <input type="range" id="exam-k" min="0.04" max="0.20" step="0.01" value="0.08">
+    </div>
+
+    <div class="row-2">
+      <div class="sol-row">
+        <b class="lbl">Graph A · T<sub>2</sub> vs t</b>
+        <p class="small" style="margin-top:4px;">Starts at T<sub>2</sub>(0), falls steeply, and flattens toward T<sub>1</sub>. The tangent slope gives the negative instantaneous cooling speed.</p>
+      </div>
+      <div class="sol-row">
+        <b class="lbl">Graph B · log excess vs t</b>
+        <p class="small" style="margin-top:4px;">Straight line through the origin with slope −K. This straight-line verification is NCERT Fig. 10.20.</p>
+      </div>
+    </div>
+
+    <div class="eq-hero">
+      $$\ln\!\left(\frac{T_2 - T_1}{\Delta T_0}\right) = -Kt$$
+      <div class="eq-cap">Equivalent to NCERT Eq. (10.22), after subtracting the initial intercept to make the logarithm dimensionless.</div>
+    </div>
+
+    <!-- Compact SVG schematic of NCERT Fig 10.20 apparatus -->
+    <div class="sol-row" style="display:grid; grid-template-columns:108px 1fr; gap:10px; align-items:center;">
+      <svg viewBox="0 0 110 100" width="108" height="98" aria-label="NCERT Fig 10.20 water-jacket calorimeter schematic">
+        <!-- Outer water jacket -->
+        <rect x="8" y="24" width="94" height="68" rx="6" fill="#eaf4fb" stroke="#0b7fb8" stroke-width="2"/>
+        <!-- Inner calorimeter -->
+        <rect x="26" y="34" width="58" height="46" rx="4" fill="#fff3eb" stroke="#d95f18" stroke-width="2"/>
+        <rect x="28" y="48" width="54" height="30" rx="2" fill="#f29b5c" opacity=".55"/>
+        <!-- Lid -->
+        <rect x="22" y="30" width="66" height="5" rx="2" fill="#3b4456"/>
+        <!-- Thermometer -->
+        <rect x="46" y="8" width="4" height="58" rx="2" fill="#ffffff" stroke="#1d2433" stroke-width="1.2"/>
+        <circle cx="48" cy="66" r="4" fill="#d6345a"/>
+        <rect x="47.2" y="28" width="1.6" height="36" fill="#d6345a"/>
+        <!-- Stirrer -->
+        <line x1="65" y1="12" x2="65" y2="66" stroke="#3b4456" stroke-width="2"/>
+        <ellipse cx="65" cy="66" rx="8" ry="2.5" fill="none" stroke="#3b4456" stroke-width="1.8"/>
+        <text x="55" y="90" text-anchor="middle" font-size="8" font-weight="700" fill="#0b7fb8">Water jacket (T₁)</text>
+      </svg>
+      <p class="small"><strong>NCERT Fig. 10.20 apparatus:</strong> A double-walled vessel with a water jacket surrounding the hot-water calorimeter. The jacket keeps the surrounding temperature T<sub>1</sub> nearly constant while you record T<sub>2</sub> every minute.</p>
+    </div>
+
+    <!-- INLINE PREDICT #4: TWICE AS STEEP -->
+    <div class="predict-box" id="pred-slope">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">If the straight-line log graph becomes twice as steep, what happened to K?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="right">K doubled</button>
+        <button class="pbtn" data-ans="wrong">K was halved</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+
+    <div class="eq-hero">
+      $$t_{1/2} = \frac{\ln 2}{K}$$
+      <div class="eq-cap">Exam shortcut: time to halve the excess ΔT (not time to halve the absolute temperature).</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 05 / NCERT WORKED EXAMPLE 10.8                            -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-ex108">
+    <span class="sec-tag">05 / NCERT Worked Example</span>
+    <h2>Example 10.8 · How long for the next two degrees?</h2>
+  </div>
+
+  <section class="panel">
+    <p><strong>Problem:</strong> A pan cools from 94 °C to 86 °C in 2 min in a room at 20 °C. Find the approximate time to cool from 71 °C to 69 °C.</p>
+
+    <!-- Visual timeline of the two intervals -->
+    <div class="stage-wrap">
+      <canvas id="ex108-canvas" height="195"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Interval 1: 94 → 86 °C (ΔT<sub>1</sub> = 70 °C)</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Interval 2: 71 → 69 °C (ΔT<sub>2</sub> = 50 °C)</span>
+      </div>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Room temperature T<sub>1</sub> = 20 °C. First interval: 8 °C fall (94 °C → 86 °C) in 2 min. Second interval: 2 °C fall (71 °C → 69 °C) over an unknown time t.</div>
+      <div class="sol-row"><b class="lbl">To find</b>Approximate time t for the second cooling interval.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>For each short interval, use the average temperature excess to approximate its cooling rate. The same cooling constant K applies to both intervals.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Average-excess method (NCERT)</div>
+      $$\begin{aligned}
+      T_{\text{avg},1} &= \frac{94 + 86}{2}\text{ }^\circ\text{C} \\
+      T_{\text{avg},1} &= 90\text{ }^\circ\text{C} \\
+      \Delta T_1 &= (90 - 20)\text{ }^\circ\text{C} \\
+      \Delta T_1 &= 70\text{ }^\circ\text{C} \\
+      r_1 &= \frac{8\text{ }^\circ\text{C}}{2\text{ min}} \\
+      r_1 &= 4\text{ }^\circ\text{C/min} \\
+      K &= \frac{4\text{ }^\circ\text{C/min}}{70\text{ }^\circ\text{C}} \\
+      K &= \frac{2}{35}\text{ min}^{-1} \\
+      T_{\text{avg},2} &= \frac{71 + 69}{2}\text{ }^\circ\text{C} \\
+      T_{\text{avg},2} &= 70\text{ }^\circ\text{C} \\
+      \Delta T_2 &= (70 - 20)\text{ }^\circ\text{C} \\
+      \Delta T_2 &= 50\text{ }^\circ\text{C} \\
+      r_2 &= K \times 50\text{ }^\circ\text{C} \\
+      r_2 &= \frac{20}{7}\text{ }^\circ\text{C/min} \\
+      t &= \frac{2\text{ }^\circ\text{C}}{20/7\text{ }^\circ\text{C/min}} \\
+      t &= 0.70\text{ min} \\
+      t &= 42\text{ s}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: 42 seconds.</strong> The smaller two-degree drop still takes substantial time because the pan is now closer to room temperature, so its cooling rate has dropped.
+    </div>
+
+    <details>
+      <summary>Extra precision: Does solving the exact exponential law change 42 s?</summary>
+      <div class="in">
+        <p>It gives <strong>41.96 s</strong> — essentially the same answer here. The exact calculation compares endpoint excesses (74 °C → 66 °C, and 51 °C → 49 °C) instead of interval averages.</p>
+        <div class="board">
+          <div class="board-title">Exact exponential check</div>
+          $$\begin{aligned}
+          K &= \frac{\ln(74 / 66)}{2\text{ min}} \\
+          K &= 0.057205\text{ min}^{-1} \\
+          t &= \frac{\ln(51 / 49)}{K} \\
+          t &= 0.69933\text{ min} \\
+          t &= 41.96\text{ s}
+          \end{aligned}$$
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 06 / NCERT EXEMPLAR (11.8, 11.12, 11.21)                  -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-exemplar">
+    <span class="sec-tag">06 / Apply it · NCERT Exemplar</span>
+    <h2>Three directly relevant Exemplar questions</h2>
+  </div>
+  <p class="small" style="margin-top:-8px;">Note: NCERT Exemplar labels this chapter <strong>Chapter 11</strong> (Thermal Properties of Matter), whereas the textbook section is <strong>10.10</strong>. Questions 11.8, 11.12 and 11.21 test Newton's Law of Cooling directly.</p>
+
+  <!-- EXEMPLAR 11.8 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.8 · Surface area &amp; cooling speed</div>
+    <h3>Which shape cools fastest?</h3>
+    <p>A sphere, a cube and a thin circular plate have the same mass and material and start at the same high temperature. Which cools fastest and which slowest?</p>
+
+    <!-- Interactive Shape Cooling Race -->
+    <div class="stage-wrap">
+      <canvas id="shape-canvas" height="175"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--rose)"></i>Thin plate (largest area)</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Cube (intermediate)</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Sphere (smallest area)</span>
+      </div>
+    </div>
+    <button class="btn go sm" id="shape-run">▶ Cool all three shapes</button>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Same mass m, same material (same s), same initial temperature T<sub>2</sub>(0); three different shapes under comparable surface heat-transfer conditions.</div>
+      <div class="sol-row"><b class="lbl">To find</b>The order of cooling rates (fastest to slowest).</div>
+      <div class="sol-row"><b class="lbl">Idea</b>For equal thermal mass ms and temperature excess ΔT, a larger exposed surface area gives a larger conductance k. For a fixed volume, a sphere has the least surface area and a thin plate has the most.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Same excess ΔT and thermal mass ms</div>
+      $$\begin{aligned}
+      \text{Cooling speed} &= \frac{k\,\Delta T}{ms} \\
+      k &\propto \text{Exposed surface area (all else equal)} \\
+      A_{\text{plate}} &> A_{\text{cube}} > A_{\text{sphere}} \\
+      \left|\frac{dT_2}{dt}\right|_{\text{plate}} &> \left|\frac{dT_2}{dt}\right|_{\text{cube}} > \left|\frac{dT_2}{dt}\right|_{\text{sphere}}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: Option (c) — Thin plate cools fastest, sphere cools slowest</strong> (the cube lies between them). This idealised area argument assumes comparable heat-transfer coefficients; actual cooling can also depend on airflow and internal temperature gradients.
+    </div>
+  </section>
+
+  <!-- EXEMPLAR 11.12 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.12 · Conceptual multi-select</div>
+    <h3>Why does hot milk cool on a table?</h3>
+    <p>Evaluate each statement for hot milk cooling in a cooler room. Tap each card to test your reasoning.</p>
+
+    <!-- Visual: Hot milk with 3 modes & two-way radiation -->
+    <div class="stage-wrap">
+      <canvas id="milk-canvas" height="165"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Net heat OUT (conduction + convection + radiation)</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Smaller heat IN from room</span>
+      </div>
+    </div>
+
+    <div class="stmt-list" id="milk-stmts">
+      <button class="stmt-btn" data-ok="false">
+        <span><strong>(a)</strong> Cooling rate remains constant.</span>
+        <span class="stmt-fb"><strong>False:</strong> the cooling rate decreases as the milk approaches room temperature.</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(b)</strong> Temperature falls exponentially.</span>
+        <span class="stmt-fb"><strong>True (in textbook shorthand):</strong> specifically, the excess temperature T<sub>2</sub> − T<sub>1</sub> decays exponentially toward zero, so T<sub>2</sub> tends to T<sub>1</sub> (not 0 K).</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(c)</strong> Heat travels both ways, but net flow is outward.</span>
+        <span class="stmt-fb"><strong>True:</strong> thermal exchange occurs in both directions; because milk is hotter, net heat transfer is outward to the cooler surroundings.</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(d)</strong> Conduction, convection and radiation all contribute.</span>
+        <span class="stmt-fb"><strong>True:</strong> conduction into the cup/table, rising convection currents in air, and thermal radiation all carry energy away.</span>
+      </button>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Hot milk on a table in cooler surroundings; choose every physically correct option under the Newtonian approximation.</div>
+      <div class="sol-row"><b class="lbl">To find</b>The correct statements and the physical reason for each.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>Cooling rate is proportional to remaining excess ΔT, not constant; energy exchange is two-way with net loss; multiple heat-transfer modes act together.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Exponential decay of excess temperature</div>
+      $$\begin{aligned}
+      \frac{dT_2}{dt} &= -K(T_2 - T_1) \\
+      T_2(t) - T_1 &= \Delta T_0 \, e^{-Kt}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: Options (b), (c) and (d).</strong> Statement (b) is correctly understood as exponential decay of excess temperature above room temperature.
+    </div>
+  </section>
+
+  <!-- EXEMPLAR 11.21 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.21 · Mix first or wait first?</div>
+    <h3>When should Ramesh add cold water?</h3>
+    <p>One-third of a bucket contains hot water. Ramesh must add the remaining two-thirds as room-temperature water, but will bathe in 5–10 minutes. Should he add the cold water now or just before bathing?</p>
+
+    <!-- Interactive Two-Bucket Simulator -->
+    <div class="stage-wrap">
+      <canvas id="bucket-canvas" height="205"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--green)"></i>Option (i): Mix first, then wait</span>
+        <span><i class="dot" style="background:var(--rose)"></i>Option (ii): Wait hot, then mix</span>
+      </div>
+    </div>
+
+    <div class="sl">
+      <label>Waiting time before bath t <b id="bkt-t-val">8 min</b></label>
+      <input type="range" id="bkt-t" min="0" max="15" step="0.5" value="8">
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi" style="border-color:var(--green)"><span style="color:var(--green)">Option (i) final bath T</span><b id="bkt-t1" style="color:var(--green)">35.7 °C</b></div>
+      <div class="kpi" style="border-color:var(--rose)"><span style="color:var(--rose)">Option (ii) final bath T</span><b id="bkt-t2" style="color:var(--rose)">29.7 °C</b></div>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Mass m of hot water at T<sub>h</sub>; add mass 2m of cold water at room temperature T<sub>1</sub>. Cooling happens for time t.</div>
+      <div class="sol-row"><b class="lbl">To find</b>Which order keeps the final bath water warmer after time t.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>Mixing immediately reduces the temperature gap with the room and triples the thermal mass (3ms). Under the same effective conductance k, the mixture cools three times more slowly in its exponent.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Option (i) · Mix first, then wait time t</div>
+      $$\begin{aligned}
+      T_{\text{mix},0} &= \frac{m T_h + 2m T_1}{3m} \\
+      T_{\text{mix},0} - T_1 &= \frac{T_h - T_1}{3} \\
+      \Delta T_{\text{i}}(t) &= \frac{T_h - T_1}{3} \, e^{-kt/(3ms)}
+      \end{aligned}$$
+    </div>
+
+    <div class="board">
+      <div class="board-title">Option (ii) · Wait time t with hot water, then mix</div>
+      $$\begin{aligned}
+      T_{\text{hot}}(t) - T_1 &= (T_h - T_1) \, e^{-kt/(ms)} \\
+      \Delta T_{\text{ii}}(t) &= \frac{T_h - T_1}{3} \, e^{-kt/(ms)}
+      \end{aligned}$$
+    </div>
+
+    <p class="small">For any positive waiting time t, the negative exponent in Option (i) has a smaller magnitude (one-third as large), so ΔT<sub>i</sub>(t) &gt; ΔT<sub>ii</sub>(t).</p>
+
+    <div class="ans-box">
+      <strong>Answer: Option (i) — add the cold water first.</strong> This is the NCERT Exemplar conclusion for the idealised comparison. In a real bucket, exposed surface area, evaporation and effective conductance may change with water depth; the simple model holds those effects comparable.
+    </div>
+    <p class="small">Reference: NCERT Exemplar Physics, <em>Thermal Properties of Matter</em> (labelled Chapter 11 in the Exemplar edition; textbook section 10.10).</p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 07 / QUICK RECALL · TAP TO REVEAL                         -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-recall">
+    <span class="sec-tag">07 / Quick recall · Tap to reveal</span>
+    <h2>Can you explain it without looking?</h2>
+  </div>
+
+  <div class="row-2" style="align-items:center;">
+    <span class="small" id="recall-prog" style="font-weight:800;">0 of 6 revealed</span>
+    <button class="btn sm" id="recall-all">Reveal all answers</button>
+  </div>
+
+  <div style="display:grid; gap:8px;" id="recall-list">
+    <div class="recall-card">
+      <button class="recall-q"><span>1. Why is a cooling graph steep initially but almost horizontal near room temperature?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>Because heat-loss power is approximately proportional to the temperature excess ΔT = T<sub>2</sub> − T<sub>1</sub>. That gap is largest initially and approaches zero near thermal equilibrium.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>2. Which quantity decreases exponentially: temperature or temperature excess?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>Temperature excess</strong> above fixed surroundings (T<sub>2</sub> − T<sub>1</sub>). The body's temperature tends toward room temperature T<sub>1</sub>, not toward absolute zero.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>3. What is the slope of the natural-log excess versus time graph?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>It is <strong>−K</strong> when the vertical coordinate is ln(ΔT / ΔT<sub>0</sub>) and the time unit matches K.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>4. What happens to K when mass doubles but k and s remain constant?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>K is halved</strong>, since K = k / (ms). The body cools more slowly in fractional excess temperature per unit time.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>5. Does doubling the initial temperature excess double the time to reach room temperature exactly?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>No.</strong> The exponential curve approaches room temperature asymptotically; exact equality is never reached in finite time in this ideal model. Time to reach a specified non-zero excess can be calculated.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>6. Which earlier chapters help here, and what comes next?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>Specific heat (§10.6) connects heat loss to temperature change; heat-transfer mechanisms (§10.9) explain what contributes to k. Later, Thermodynamics studies energy exchange and thermal processes in a broader framework.</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <strong>One-line takeaway:</strong> Heat-loss rate depends on how far the object's temperature is from its surroundings. Constant fractional loss of that excess creates an exponential cooling curve.
+  </div>
+
+  <footer>
+    <span>NCERT Class 11 Physics · Section 10.10 · Constant surroundings and fixed effective heat-transfer coefficient.</span>
+    <span>All interactive graphics and simulations are embedded in this page.</span>
+  </footer>
+</main>
+
+<script>
+// ================= UTILITIES =================
+const $ = id => document.getElementById(id);
+const S_WATER = 4180; // J kg^-1 K^-1
+
+function prepCanvas(canvas, cssH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.parentElement.clientWidth || 360;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h: cssH };
+}
+
+function drawSub(ctx, base, sub, x, y, fontBase, color, align = 'left') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = fontBase;
+  const bw = ctx.measureText(base).width;
+  const subFont = fontBase.replace(/(\d+(?:\.\d+)?)px/, (_, n) => (parseFloat(n) * 0.72).toFixed(1) + 'px');
+  ctx.font = subFont;
+  const sw = ctx.measureText(sub).width;
+  let sx = x;
+  if (align === 'center') sx = x - (bw + sw) / 2;
+  else if (align === 'right') sx = x - (bw + sw);
+  ctx.font = fontBase;
+  ctx.textAlign = 'left';
+  ctx.fillText(base, sx, y);
+  ctx.font = subFont;
+  ctx.fillText(sub, sx + bw, y + 3);
+  ctx.restore();
+}
+
+// ================= 1. HOOK EXPERIMENT (TWO-CUP RACE) =================
+const HOOK = {
+  T1: 25, T0A: 65, T0B: 35, m: 0.300, k: 1.70, dur: 10, // minutes
+  t: 0, state: 'ready', pred: null, lastTs: 0, steamPhase: 0
+};
+HOOK.Kmin = (HOOK.k / (HOOK.m * S_WATER)) * 60; // ~0.08134 min^-1
+
+function hookTemp(T0, tMin) {
+  return HOOK.T1 + (T0 - HOOK.T1) * Math.exp(-HOOK.Kmin * tMin);
+}
+
+function drawCup(ctx, cx, cy, T, T1, color, label, phase) {
+  const exc = Math.max(0, T - T1);
+  const ratio = Math.min(1, exc / 40);
+  // Steam wisps proportional to excess temperature
+  const wisps = ratio > 0.08 ? Math.max(1, Math.round(ratio * 4)) : 0;
+  ctx.save();
+  for (let i = 0; i < wisps; i++) {
+    const ox = (i - (wisps - 1) / 2) * 11;
+    const p = (phase + i * 0.37) % 1;
+    const wy = cy - 4 - p * (14 + ratio * 18);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = (1 - p) * (0.25 + 0.55 * ratio);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx + ox, wy + 8);
+    ctx.quadraticCurveTo(cx + ox + Math.sin(p * 6 + i) * 4, wy + 3, cx + ox, wy - 3);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Outward heat arrows on sides
+  const arrowLen = 6 + ratio * 18;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.25 + 0.7 * ratio;
+  ctx.lineWidth = 1.8;
+  [-1, 1].forEach(dir => {
+    const x1 = cx + dir * 28;
+    const x2 = x1 + dir * arrowLen;
+    ctx.beginPath();
+    ctx.moveTo(x1, cy + 20);
+    ctx.lineTo(x2, cy + 20);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, cy + 20);
+    ctx.lineTo(x2 - dir * 5, cy + 16.5);
+    ctx.lineTo(x2 - dir * 5, cy + 23.5);
+    ctx.closePath();
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // Cup body
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(cx - 24, cy, 48, 44, [3, 3, 8, 8]);
+  ctx.fill();
+  ctx.stroke();
+
+  // Water fill
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.22 + 0.55 * ratio;
+  ctx.beginPath();
+  ctx.roundRect(cx - 21, cy + 9, 42, 32, [2, 2, 6, 6]);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Mini thermometer inside cup
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 1.1;
+  ctx.fillRect(cx + 12, cy - 12, 5, 42);
+  ctx.strokeRect(cx + 12, cy - 12, 5, 42);
+  const mercH = Math.max(4, ((T - 20) / 50) * 34);
+  ctx.fillStyle = color;
+  ctx.fillRect(cx + 13.2, cy + 30 - mercH, 2.6, mercH);
+  ctx.beginPath();
+  ctx.arc(cx + 14.5, cy + 32, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Labels
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 12.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, cx, cy + 59);
+  ctx.fillStyle = color;
+  ctx.font = '800 13px ui-monospace, Menlo, monospace';
+  ctx.fillText(T.toFixed(1) + ' °C', cx, cy + 74);
+}
+
+function drawHook() {
+  const canvas = $('hook-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 255);
+  ctx.clearRect(0, 0, w, h);
+
+  const TA = hookTemp(HOOK.T0A, HOOK.t);
+  const TB = hookTemp(HOOK.T0B, HOOK.t);
+
+  // Top half: two cups
+  drawCup(ctx, w * 0.28, 36, TA, HOOK.T1, '#d95f18', 'Cup A', HOOK.steamPhase);
+  drawCup(ctx, w * 0.72, 36, TB, HOOK.T1, '#c76f07', 'Cup B', HOOK.steamPhase + 0.4);
+
+  // Bottom half: live dual cooling graph
+  const gx = 42, gy = 132, gw = w - 58, gh = 98;
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(gx, gy, gw, gh, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  const yMap = T => gy + gh - ((T - 20) / 50) * gh;
+  const xMap = t => gx + (t / HOOK.dur) * gw;
+
+  // Room T1 dashed line
+  ctx.save();
+  ctx.strokeStyle = '#0b7fb8';
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(gx, yMap(HOOK.T1));
+  ctx.lineTo(gx + gw, yMap(HOOK.T1));
+  ctx.stroke();
+  ctx.restore();
+
+  // Y-axis ticks
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  [25, 45, 65].forEach(val => {
+    ctx.fillText(val + '°', gx - 5, yMap(val) + 3);
+  });
+  ctx.textAlign = 'center';
+  ctx.fillText('0 min', gx + 12, gy + gh + 13);
+  ctx.fillText('5 min', gx + gw / 2, gy + gh + 13);
+  ctx.fillText('10 min', gx + gw - 12, gy + gh + 13);
+
+  // Plot curves up to current HOOK.t
+  const plotCurve = (T0, col) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    const steps = 60;
+    for (let i = 0; i <= steps; i++) {
+      const ti = (i / steps) * HOOK.t;
+      const px = xMap(ti), py = yMap(hookTemp(T0, ti));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Moving dot
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(xMap(HOOK.t), yMap(hookTemp(T0, HOOK.t)), 4.2, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  plotCurve(HOOK.T0A, '#d95f18');
+  plotCurve(HOOK.T0B, '#c76f07');
+
+  // Update timer & watch bars
+  $('hook-timer').textContent = 't = ' + HOOK.t.toFixed(1) + ' min';
+  const dropA = HOOK.T0A - TA;
+  const dropB = HOOK.T0B - TB;
+  $('hb-a').style.width = Math.min(100, (dropA / 24) * 100).toFixed(1) + '%';
+  $('hb-b').style.width = Math.min(100, (dropB / 24) * 100).toFixed(1) + '%';
+  $('hv-a').textContent = '−' + dropA.toFixed(1) + ' °C';
+  $('hv-b').textContent = '−' + dropB.toFixed(1) + ' °C';
+}
+
+function setHookStep(s) {
+  [1, 2, 3].forEach(i => $('hp' + i).hidden = i !== s);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const bs = +b.dataset.s;
+    b.classList.toggle('on', bs === s);
+    if (bs === 2) b.disabled = HOOK.state === 'ready';
+    if (bs === 3) b.disabled = HOOK.state !== 'done';
+  });
+}
+
+function finishHook() {
+  HOOK.t = HOOK.dur;
+  HOOK.state = 'done';
+  drawHook();
+  const right = HOOK.pred === 'hot';
+  const v = $('hook-verdict');
+  v.className = 'verdict ' + (right ? 'ok' : 'bad');
+  v.innerHTML = right
+    ? '<strong>✅ Spot on!</strong> Cup A (40 °C excess) cooled <strong>4× faster</strong> at the start than Cup B (10 °C excess).'
+    : '<strong>💡 Surprising, right?</strong> Cup A (40 °C excess) actually cooled <strong>4× faster</strong> at the start than Cup B (10 °C excess).';
+  setHookStep(3);
+}
+
+$('hook-pred').querySelectorAll('.pbtn').forEach(b => {
+  b.onclick = () => {
+    HOOK.pred = b.dataset.p;
+    $('hook-pred').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+    $('hook-go').disabled = false;
+    $('hook-go').textContent = '▶ Start 10-min cooling race';
+  };
+});
+$('hook-go').onclick = () => {
+  if (!HOOK.pred) return;
+  HOOK.t = 0;
+  HOOK.state = 'run';
+  $('hook-pause').textContent = 'Pause';
+  setHookStep(2);
+};
+$('hook-pause').onclick = () => {
+  if (HOOK.state === 'run') { HOOK.state = 'pause'; $('hook-pause').textContent = '▶ Resume'; }
+  else if (HOOK.state === 'pause') { HOOK.state = 'run'; $('hook-pause').textContent = 'Pause'; }
+};
+$('hook-skip').onclick = finishHook;
+$('hook-again').onclick = () => {
+  HOOK.t = 0; HOOK.state = 'ready'; HOOK.pred = null;
+  $('hook-pred').querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected'));
+  $('hook-go').disabled = true; $('hook-go').textContent = 'Pick your prediction first';
+  drawHook();
+  setHookStep(1);
+};
+$('hook-steps').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { if (!b.disabled) setHookStep(+b.dataset.s); };
+});
+
+// ================= 2. FULL 30-MIN COOLING LAB =================
+const LAB = { T1: 25, T0: 65, m: 300, k: 1.70, t: 0, mode: 'temp' };
+
+function updateLab() {
+  const mKg = LAB.m / 1000;
+  const Ksec = LAB.k / (mKg * S_WATER);
+  const Kmin = Ksec * 60;
+  const dT0 = Math.max(1, LAB.T0 - LAB.T1);
+  const dT = dT0 * Math.exp(-Kmin * LAB.t);
+  const T2 = LAB.T1 + dT;
+  const rate = Kmin * dT; // °C/min
+  const power = LAB.k * dT; // W
+
+  $('lab-t-val').textContent = LAB.t.toFixed(1).replace(/\.0$/, '') + ' min';
+  $('lab-t1-val').textContent = LAB.T1 + ' °C';
+  $('lab-t0-val').textContent = LAB.T0 + ' °C';
+  $('lab-m-val').textContent = LAB.m + ' g';
+
+  $('kpi-t2').textContent = T2.toFixed(1) + ' °C';
+  $('kpi-dt').textContent = dT.toFixed(1) + ' °C';
+  $('kpi-rate').textContent = rate.toFixed(2) + ' °C/min';
+  $('kpi-pow').textContent = power.toFixed(1) + ' W';
+
+  const canvas = $('lab-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 235);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 48, r: 16, t: 18, b: 30 };
+  const gw = w - pad.l - pad.r, gh = h - pad.t - pad.b;
+  const xMap = t => pad.l + (t / 30) * gw;
+
+  // Background plot box
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(pad.l, pad.t, gw, gh, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  // X ticks
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  [0, 5, 10, 15, 20, 25, 30].forEach(tm => {
+    const x = xMap(tm);
+    ctx.fillText(tm, x, h - 12);
+    ctx.strokeStyle = '#ece8df';
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + gh); ctx.stroke();
+  });
+  ctx.fillText('time (min)', pad.l + gw / 2, h - 1);
+
+  if (LAB.mode === 'temp') {
+    const yMin = 10, yMax = 100;
+    const yMap = v => pad.t + gh - ((v - yMin) / (yMax - yMin)) * gh;
+
+    ctx.textAlign = 'right';
+    [20, 40, 60, 80, 100].forEach(val => {
+      const y = yMap(val);
+      ctx.fillStyle = '#677085';
+      ctx.fillText(val + '°', pad.l - 6, y + 3.5);
+      ctx.strokeStyle = '#ece8df';
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gw, y); ctx.stroke();
+    });
+
+    // Room T1 line
+    ctx.save();
+    ctx.strokeStyle = '#0b7fb8';
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, yMap(LAB.T1));
+    ctx.lineTo(pad.l + gw, yMap(LAB.T1));
+    ctx.stroke();
+    ctx.restore();
+    drawSub(ctx, 'T', '1', pad.l + gw - 26, yMap(LAB.T1) - 5, '800 11px sans-serif', '#0b7fb8');
+
+    // Exponential curve
+    ctx.strokeStyle = '#d95f18';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    for (let i = 0; i <= 90; i++) {
+      const ti = (i / 90) * 30;
+      const yi = LAB.T1 + dT0 * Math.exp(-Kmin * ti);
+      if (i === 0) ctx.moveTo(xMap(ti), yMap(yi));
+      else ctx.lineTo(xMap(ti), yMap(yi));
+    }
+    ctx.stroke();
+
+    // Tangent at selected t
+    const span = 5.5;
+    const tA = Math.max(0, LAB.t - span);
+    const tB = Math.min(30, LAB.t + span);
+    const yA = T2 - rate * (tA - LAB.t);
+    const yB = T2 - rate * (tB - LAB.t);
+    ctx.save();
+    ctx.strokeStyle = '#7046d8';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xMap(tA), Math.max(pad.t, Math.min(pad.t + gh, yMap(yA))));
+    ctx.lineTo(xMap(tB), Math.max(pad.t, Math.min(pad.t + gh, yMap(yB))));
+    ctx.stroke();
+    ctx.restore();
+
+    // Selected point
+    ctx.fillStyle = '#d95f18';
+    ctx.beginPath();
+    ctx.arc(xMap(LAB.t), yMap(T2), 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    $('lab-legend').innerHTML =
+      '<span><i class="dot" style="background:var(--hot)"></i>Water T<sub>2</sub>(t)</span>' +
+      '<span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub></span>' +
+      '<span><i class="dash-dot" style="border-color:var(--violet)"></i>Tangent (−' + rate.toFixed(2) + ' °C/min)</span>';
+  } else {
+    // Log excess vs time: y = ln(dT/dT0) = -Kmin * t
+    const yMin = -5.5, yMax = 0.2;
+    const yMap = v => pad.t + gh - ((v - yMin) / (yMax - yMin)) * gh;
+
+    ctx.textAlign = 'right';
+    [0, -1, -2, -3, -4, -5].forEach(val => {
+      const y = yMap(val);
+      ctx.fillStyle = '#677085';
+      ctx.fillText(val.toString(), pad.l - 6, y + 3.5);
+      ctx.strokeStyle = '#ece8df';
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gw, y); ctx.stroke();
+    });
+
+    // Straight line
+    ctx.strokeStyle = '#7046d8';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(xMap(0), yMap(0));
+    const endY = -Kmin * 30;
+    const clampedT = endY < yMin ? -yMin / Kmin : 30;
+    ctx.lineTo(xMap(clampedT), yMap(-Kmin * clampedT));
+    ctx.stroke();
+
+    // Selected point
+    const ly = -Kmin * LAB.t;
+    if (ly >= yMin) {
+      ctx.fillStyle = '#7046d8';
+      ctx.beginPath();
+      ctx.arc(xMap(LAB.t), yMap(ly), 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Slope badge
+    ctx.fillStyle = '#7046d8';
+    ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('slope = −K = −' + Kmin.toFixed(3) + ' min⁻¹', pad.l + gw - 8, pad.t + 18);
+
+    $('lab-legend').innerHTML =
+      '<span><i class="dot" style="background:var(--violet)"></i>ln(ΔT / ΔT<sub>0</sub>) = −Kt</span>' +
+      '<span>Straight line through (0, 0)</span>';
+  }
+}
+
+$('lab-mode').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    LAB.mode = b.dataset.m;
+    $('lab-mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    updateLab();
+  };
+});
+$('lab-t').oninput = e => { LAB.t = parseFloat(e.target.value); updateLab(); };
+$('lab-t1').oninput = e => {
+  LAB.T1 = parseInt(e.target.value, 10);
+  if (LAB.T0 <= LAB.T1 + 5) { LAB.T0 = LAB.T1 + 5; $('lab-t0').value = LAB.T0; }
+  updateLab();
+};
+$('lab-t0').oninput = e => { LAB.T0 = parseInt(e.target.value, 10); updateLab(); };
+$('lab-m').oninput = e => { LAB.m = parseInt(e.target.value, 10); updateLab(); };
+$('lab-cond').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    LAB.k = parseFloat(b.dataset.k);
+    $('lab-cond').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    updateLab();
+  };
+});
+$('lab-t-presets').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { LAB.t = parseFloat(b.dataset.t); $('lab-t').value = LAB.t; updateLab(); };
+});
+
+// ================= 3. SECTION 02 HEAT-FLOW VISUAL =================
+const FLOW = { T2: 75, T1: 25, phase: 0 };
+
+function drawFlow() {
+  const canvas = $('flow-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 205);
+  ctx.clearRect(0, 0, w, h);
+
+  const dT = FLOW.T2 - FLOW.T1;
+  const absDT = Math.abs(dT);
+  const cx = w / 2, cy = h / 2 - 4;
+  const r = 42;
+
+  // Ambient room background tint
+  ctx.fillStyle = 'rgba(11, 127, 184, 0.06)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Room temp badge
+  drawSub(ctx, 'Room T', '1', 12, 22, '800 12px -apple-system, sans-serif', '#0b7fb8');
+  ctx.fillStyle = '#0b7fb8';
+  ctx.font = '800 12px ui-monospace, Menlo, monospace';
+  ctx.fillText('= 25 °C', 60, 22);
+
+  // Animated arrows (outward if dT > 0, inward if dT < 0)
+  if (absDT > 0.5) {
+    const count = 8;
+    const speed = Math.min(1, absDT / 55);
+    const col = dT > 0 ? '#d95f18' : '#0b7fb8';
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.lineWidth = 1.6 + speed * 1.8;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2;
+      const p = (FLOW.phase * (0.6 + speed * 1.1) + (i % 2) * 0.5) % 1;
+      const rStart = dT > 0 ? r + 8 + p * 30 : r + 48 - p * 30;
+      const len = 10 + speed * 16;
+      const rEnd = dT > 0 ? rStart + len : rStart - len;
+      const x1 = cx + Math.cos(ang) * rStart, y1 = cy + Math.sin(ang) * rStart;
+      const x2 = cx + Math.cos(ang) * rEnd, y2 = cy + Math.sin(ang) * rEnd;
+      ctx.globalAlpha = Math.sin(p * Math.PI) * (0.35 + 0.65 * speed);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const headAng = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 6 * Math.cos(headAng - 0.5), y2 - 6 * Math.sin(headAng - 0.5));
+      ctx.lineTo(x2 - 6 * Math.cos(headAng + 0.5), y2 - 6 * Math.sin(headAng + 0.5));
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Object circle
+  const objCol = dT > 1 ? '#d95f18' : (dT < -1 ? '#0b7fb8' : '#0f9467');
+  ctx.fillStyle = objCol;
+  ctx.globalAlpha = 0.16 + Math.min(0.65, absDT / 75);
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = objCol;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Text inside object
+  drawSub(ctx, 'T', '2', cx, cy - 8, '800 13px -apple-system, sans-serif', '#1d2433', 'center');
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 16px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(FLOW.T2 + ' °C', cx, cy + 12);
+
+  // Status caption at bottom
+  ctx.font = '800 12px -apple-system, sans-serif';
+  ctx.fillStyle = objCol;
+  let status = '';
+  if (dT > 20) status = 'Large gap (ΔT = +' + dT + ' °C) → High heat loss OUT';
+  else if (dT > 0) status = 'Small gap (ΔT = +' + dT + ' °C) → Gentle heat loss OUT';
+  else if (dT === 0) status = 'Thermal equilibrium (ΔT = 0 °C) → Zero net heat flow';
+  else status = 'Colder than room (ΔT = ' + dT + ' °C) → Net heat flows IN (warms up)';
+  ctx.fillText(status, cx, h - 10);
+
+  $('flow-t2-val').textContent = FLOW.T2 + ' °C';
+  $('flow-dir-lbl').textContent = dT > 0 ? 'Net heat OUT' : (dT < 0 ? 'Net heat IN' : 'Zero net flow');
+}
+
+$('flow-t2').oninput = e => { FLOW.T2 = parseInt(e.target.value, 10); drawFlow(); };
+$('flow-presets').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { FLOW.T2 = parseInt(b.dataset.v, 10); $('flow-t2').value = FLOW.T2; drawFlow(); };
+});
+
+// ================= 4. SECTION 04 DUAL EXAMINER GRAPH =================
+function drawExamGraphs() {
+  const K = parseFloat($('exam-k').value);
+  const tHalf = Math.LN2 / K;
+  $('exam-k-val').innerHTML = K.toFixed(3) + ' min<sup>−1</sup> · t<sub>1/2</sub> = ' + tHalf.toFixed(1) + ' min';
+
+  const canvas = $('exam-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 225);
+  ctx.clearRect(0, 0, w, h);
+
+  const gap = 14;
+  const boxW = (w - 36 - gap) / 2;
+  const topY = 24, boxH = h - 54;
+
+  // Left: Graph A (T2 vs t)
+  const ax = 24;
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(ax, topY, boxW, boxH, 8); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('A · Temperature vs t', ax + boxW / 2, 15);
+
+  const yA = T => topY + boxH - ((T - 20) / 55) * boxH;
+  const xA = t => ax + (t / 25) * boxW;
+
+  // T1 dashed
+  ctx.save();
+  ctx.strokeStyle = '#0b7fb8'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(ax, yA(25)); ctx.lineTo(ax + boxW, yA(25)); ctx.stroke();
+  ctx.restore();
+
+  // Curve A
+  ctx.strokeStyle = '#d95f18'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const ti = (i / 50) * 25;
+    const T = 25 + 40 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xA(ti), yA(T)); else ctx.lineTo(xA(ti), yA(T));
+  }
+  ctx.stroke();
+
+  // Half-life marker on A
+  if (tHalf <= 25) {
+    ctx.save();
+    ctx.strokeStyle = '#0f9467'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xA(tHalf), topY + boxH); ctx.lineTo(xA(tHalf), yA(45)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0f9467';
+    ctx.beginPath(); ctx.arc(xA(tHalf), yA(45), 4, 0, Math.PI * 2); ctx.fill();
+    drawSub(ctx, 't', '1/2', xA(tHalf), topY + boxH + 13, '800 10.5px sans-serif', '#0f9467', 'center');
+  }
+
+  // Right: Graph B (ln ratio vs t)
+  const bx = ax + boxW + gap;
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(bx, topY, boxW, boxH, 8); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('B · ln(ΔT/ΔT₀) vs t', bx + boxW / 2, 15);
+
+  const yB = v => topY + boxH - ((v - (-4.5)) / 4.7) * boxH;
+  const xB = t => bx + (t / 25) * boxW;
+
+  // Zero line
+  ctx.strokeStyle = '#e3dfd5'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(bx, yB(0)); ctx.lineTo(bx + boxW, yB(0)); ctx.stroke();
+
+  // Straight line
+  ctx.strokeStyle = '#7046d8'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(xB(0), yB(0));
+  const tEnd = Math.min(25, 4.5 / K);
+  ctx.lineTo(xB(tEnd), yB(-K * tEnd));
+  ctx.stroke();
+
+  // Half-life marker on B (at y = -ln 2 = -0.693)
+  if (tHalf <= 25) {
+    ctx.save();
+    ctx.strokeStyle = '#0f9467'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xB(tHalf), topY + boxH); ctx.lineTo(xB(tHalf), yB(-Math.LN2)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0f9467';
+    ctx.beginPath(); ctx.arc(xB(tHalf), yB(-Math.LN2), 4, 0, Math.PI * 2); ctx.fill();
+    drawSub(ctx, 't', '1/2', xB(tHalf), topY + boxH + 13, '800 10.5px sans-serif', '#0f9467', 'center');
+  }
+
+  ctx.fillStyle = '#7046d8';
+  ctx.font = '800 10.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('slope = −' + K.toFixed(2), bx + boxW - 6, topY + boxH - 8);
+}
+$('exam-k').oninput = drawExamGraphs;
+
+// ================= 5. EXAMPLE 10.8 TIMELINE VISUAL =================
+function drawEx108() {
+  const canvas = $('ex108-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 195);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 42, r: 16, t: 16, b: 28 };
+  const gw = w - pad.l - pad.r, gh = h - pad.t - pad.b;
+  const K = Math.log(74 / 66) / 2; // 0.057205 min^-1
+  const tMax = 10;
+  const xMap = t => pad.l + (t / tMax) * gw;
+  const yMap = T => pad.t + gh - ((T - 20) / 80) * gh;
+
+  ctx.fillStyle = 'rgba(255,255,255,0.84)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.beginPath(); ctx.roundRect(pad.l, pad.t, gw, gh, 8); ctx.fill(); ctx.stroke();
+
+  // Grid & labels
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  [20, 50, 70, 94].forEach(v => {
+    ctx.fillText(v + '°', pad.l - 5, yMap(v) + 3);
+  });
+
+  // Full curve
+  ctx.strokeStyle = '#c9c2b2';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 80; i++) {
+    const ti = (i / 80) * tMax;
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Highlight Interval 1 (t = 0 to 2 min: 94 -> 86)
+  ctx.strokeStyle = '#d95f18';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const ti = (i / 20) * 2;
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Highlight Interval 2 (71 -> 69 °C)
+  const t2a = Math.log(74 / 51) / K;
+  const t2b = Math.log(74 / 49) / K;
+  ctx.strokeStyle = '#7046d8';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const ti = t2a + (i / 20) * (t2b - t2a);
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Annotations
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#d95f18';
+  ctx.fillText('94→86 °C (2 min)', xMap(2.2), yMap(89));
+  ctx.fillStyle = '#7046d8';
+  ctx.fillText('71→69 °C (42 s)', xMap(t2b) + 6, yMap(70) + 4);
+
+  ctx.fillStyle = '#677085';
+  ctx.textAlign = 'center';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  [0, 2, 4, 6, 8, 10].forEach(tm => ctx.fillText(tm + 'm', xMap(tm), h - 10));
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.10 Newton's Law of Cooling · NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --hot: #d95f18;
+    --hot-bg: #fff3eb;
+    --blue: #0b7fb8;
+    --blue-bg: #eaf4fb;
+    --violet: #7046d8;
+    --violet-bg: #f3effd;
+    --green: #0f9467;
+    --green-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bg: #fdf0e1;
+    --rose: #d6345a;
+    --rose-bg: #fdecf0;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Sticky section nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .topnav a:active, .topnav a:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 48px;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Typography */
+  .kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-size: 25px; font-weight: 850; letter-spacing: -.02em; line-height: 1.15; margin-top: 3px; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill { font-size: 11px; font-weight: 700; color: var(--soft); background: var(--surface); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; }
+
+  .sec-head { margin-top: 8px; display: grid; gap: 2px; scroll-margin-top: 52px; }
+  .sec-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--amber); }
+  .sec-head h2 { font-size: 19px; font-weight: 850; letter-spacing: -.015em; line-height: 1.25; }
+
+  /* Panels & Stages (rolling-race-lab style) */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+  }
+  .step-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--amber); }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14px; font-weight: 800; color: var(--text); }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: default; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f9f7f2 65%, #efeae0 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas { width: 100%; display: block; }
+  .timer-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font: 800 12px ui-monospace, Menlo, monospace;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 10px;
+    padding: 6px 8px;
+    background: rgba(255,255,255,.88);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: -1px; }
+  .dash-dot { display: inline-block; width: 13px; height: 0; border-top: 2.5px dashed; margin-right: 4px; vertical-align: 3px; }
+
+  /* Prediction grids & buttons */
+  .pred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .pred-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .pbtn {
+    font: inherit;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 5px;
+    padding: 10px 6px 9px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .pbtn svg { width: 34px; height: 34px; }
+  .pbtn.selected { border-color: var(--text); background: #fff; box-shadow: 0 0 0 2px var(--text) inset; color: var(--text); }
+  .pbtn.correct { border-color: var(--green); background: var(--green-bg); color: #0d4f39; }
+  .pbtn.wrong { border-color: var(--amber); background: var(--amber-bg); color: #6b3d05; }
+
+  .btn {
+    font: inherit;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn.sm { min-height: 36px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: default; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row-flex { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Progress & comparison bars */
+  .track { display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .lane .bar { height: 11px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .12s linear; }
+  .lane .val { font: 800 12px ui-monospace, Menlo, monospace; color: var(--text); min-width: 56px; text-align: right; }
+
+  /* Callouts & verdicts */
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.45; }
+  .verdict.ok { background: var(--green-bg); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+  .note { background: var(--blue-bg); border-left: 4px solid var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text); }
+  .warn { background: var(--amber-bg); border-left: 4px solid var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #5c3605; }
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule { background: #fff; border: 1.5px solid var(--text); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13.5px; color: var(--text); }
+
+  /* Sliders & segmented controls */
+  .ctrl-grid { display: grid; gap: 10px; }
+  .sl { display: grid; gap: 2px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); font-weight: 600; }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--hot); }
+  .sl.blue label b { color: var(--blue); }
+  .sl.violet label b { color: var(--violet); }
+  input[type=range] { width: 100%; height: 28px; accent-color: var(--hot); cursor: pointer; }
+  .sl.blue input[type=range] { accent-color: var(--blue); }
+  .sl.violet input[type=range] { accent-color: var(--violet); }
+
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: #ece8df; padding: 4px; border-radius: 11px; }
+  .seg.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.09); }
+
+  /* Readout tiles */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+  .kpi span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .kpi b { display: block; font: 850 17px ui-monospace, Menlo, monospace; margin-top: 1px; color: var(--text); }
+  .kpi.hot b { color: var(--hot); }
+  .kpi.violet b { color: var(--violet); }
+  .kpi.blue b { color: var(--blue); }
+
+  /* Inline predict box */
+  .predict-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 9px;
+  }
+  .predict-q { font-size: 14px; font-weight: 800; color: var(--text); }
+  .predict-badge { font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--violet); }
+
+  /* Math boards (aligned equals) */
+  .board {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 11px;
+    padding: 11px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .board-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .eq-hero {
+    background: var(--surface);
+    border: 1.5px solid var(--text);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .eq-hero .katex-display { margin: 2px 0 6px !important; }
+  .eq-cap { font-size: 12px; color: var(--muted); }
+
+  /* Lists & structured solutions */
+  .clean-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .clean-list li { padding-left: 16px; position: relative; }
+  .clean-list li::before { content: "•"; position: absolute; left: 3px; color: var(--blue); font-weight: 900; }
+
+  .sol-meta { display: grid; gap: 8px; }
+  .sol-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13.5px; color: var(--soft); }
+  .sol-row b.lbl { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-right: 6px; }
+  .ans-box { background: var(--green-bg); border-left: 4px solid var(--green); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #0d4f39; }
+
+  /* Collapsible details */
+  details { border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+  details > summary { cursor: pointer; padding: 11px 12px; font-size: 13.5px; font-weight: 800; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "▸"; color: var(--muted); font-size: 14px; flex-shrink: 0; }
+  details[open] > summary::after { content: "▾"; color: var(--text); }
+  details > .in { padding: 0 12px 12px; display: grid; gap: 9px; font-size: 13.5px; color: var(--soft); }
+
+  /* Interactive statement chips (Exemplar 11.12) */
+  .stmt-list { display: grid; gap: 7px; }
+  .stmt-btn {
+    font: inherit;
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    cursor: pointer;
+    display: grid;
+    gap: 4px;
+  }
+  .stmt-btn .stmt-fb { font-size: 12.5px; display: none; }
+  .stmt-btn.rev { background: #fff; }
+  .stmt-btn.rev.is-true { border-color: var(--green); background: var(--green-bg); }
+  .stmt-btn.rev.is-false { border-color: var(--rose); background: var(--rose-bg); }
+  .stmt-btn.rev .stmt-fb { display: block; }
+
+  /* Half-life bars */
+  .hl-bars { display: grid; gap: 6px; }
+  .hl-row { display: grid; grid-template-columns: 74px 1fr 68px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .hl-track { height: 18px; background: #ece8df; border-radius: 6px; overflow: hidden; }
+  .hl-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--hot), #f08a34); transition: width .35s ease; }
+
+  /* Recall cards */
+  .recall-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .recall-q {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 12px 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .recall-q span.tag { font-size: 11px; font-weight: 800; color: var(--blue); background: var(--blue-bg); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+  .recall-a { padding: 0 13px 12px; font-size: 13.5px; color: var(--soft); border-top: 1px dashed var(--border); padding-top: 10px; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 4px 12px;
+    display: grid;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a href="#sec-hook">1 Hook</a>
+    <a href="#sec-lab">Cooling Lab</a>
+    <a href="#sec-law">2 The Law</a>
+    <a href="#sec-derive">3 Derivation</a>
+    <a href="#sec-graphs">4 Graphs</a>
+    <a href="#sec-ex108">5 Ex 10.8</a>
+    <a href="#sec-exemplar">6 Exemplar</a>
+    <a href="#sec-recall">7 Recall</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header>
+    <div class="kicker">NCERT · Class 11 Physics · Chapter 10 · Section 10.10</div>
+    <h1>Newton's Law of Cooling</h1>
+    <p class="sub">Hot tea cools quickly at first, then almost refuses to cool. Why does the same cup lose degrees more slowly as it approaches room temperature?</p>
+    <div class="pill-row">
+      <span class="pill">Predict–Watch–Why hook</span>
+      <span class="pill">Interactive cooling lab</span>
+      <span class="pill">Aligned maths</span>
+      <span class="pill">4 worked problems</span>
+      <span class="pill">Tap-to-reveal recall</span>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 01 / HOOK EXPERIMENT: PREDICT -> WATCH -> WHY             -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-hook">
+    <span class="sec-tag">01 / Hook · Predict → Watch → Why</span>
+    <h2>The Two-Cup Cooling Race</h2>
+  </div>
+
+  <nav class="steps" id="hook-steps">
+    <button data-s="1" class="on">1 Predict</button>
+    <button data-s="2" disabled>2 Watch</button>
+    <button data-s="3" disabled>3 Why?</button>
+  </nav>
+
+  <div class="stage-wrap">
+    <div class="timer-pill" id="hook-timer">t = 0.0 min</div>
+    <canvas id="hook-canvas" height="255"></canvas>
+    <div class="legend-bar">
+      <span><i class="dot" style="background:var(--hot)"></i>Cup A · 65 °C (40 °C above room)</span>
+      <span><i class="dot" style="background:var(--amber)"></i>Cup B · 35 °C (10 °C above room)</span>
+      <span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub> = 25 °C</span>
+    </div>
+  </div>
+
+  <!-- HOOK STEP 1: PREDICT -->
+  <section class="panel" id="hp1">
+    <div class="step-tag">Step 1 · Predict</div>
+    <h3>Same room (25 °C), identical cups. Which loses degrees faster at the start?</h3>
+    <p>Cup A is <strong>40 °C above</strong> room temperature. Cup B is <strong>10 °C above</strong> room temperature. Both have 300 g of water and the same heat-loss conditions.</p>
+    <div class="pred-grid" id="hook-pred">
+      <button class="pbtn" data-p="hot">
+        <svg viewBox="0 0 36 36"><path d="M12 7c0 2 2 2 2 4M18 5c0 2 2 2 2 4M24 7c0 2 2 2 2 4" stroke="#d95f18" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="14" width="20" height="17" rx="3" fill="#fff3eb" stroke="#d95f18" stroke-width="2"/><rect x="10" y="18" width="16" height="11" rx="1.5" fill="#d95f18"/></svg>
+        <span>Cup A (65 °C)<br>40 °C excess</span>
+      </button>
+      <button class="pbtn" data-p="warm">
+        <svg viewBox="0 0 36 36"><path d="M18 8c0 2 1.5 2 1.5 3.5" stroke="#c76f07" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="8" y="14" width="20" height="17" rx="3" fill="#fdf0e1" stroke="#c76f07" stroke-width="2"/><rect x="10" y="18" width="16" height="11" rx="1.5" fill="#e59a38"/></svg>
+        <span>Cup B (35 °C)<br>10 °C excess</span>
+      </button>
+      <button class="pbtn" data-p="same">
+        <svg viewBox="0 0 36 36"><rect x="8" y="13" width="20" height="3.5" rx="1.7" fill="#677085"/><rect x="8" y="21" width="20" height="3.5" rx="1.7" fill="#677085"/></svg>
+        <span>Same speed<br>equal °C/min</span>
+      </button>
+    </div>
+    <button class="btn go" id="hook-go" disabled>Pick your prediction first</button>
+  </section>
+
+  <!-- HOOK STEP 2: WATCH -->
+  <section class="panel" id="hp2" hidden>
+    <div class="step-tag">Step 2 · Watch (10-minute cooling race)</div>
+    <p>Watch the steam, heat-loss arrows, and thermometer levels. Notice how fast each cup's temperature drops.</p>
+    <div class="track">
+      <div class="lane">
+        <span><i class="dot" style="background:var(--hot)"></i>Cup A drop</span>
+        <div class="bar"><i id="hb-a" style="background:var(--hot)"></i></div>
+        <span class="val" id="hv-a">0.0 °C</span>
+      </div>
+      <div class="lane">
+        <span><i class="dot" style="background:var(--amber)"></i>Cup B drop</span>
+        <div class="bar"><i id="hb-b" style="background:var(--amber)"></i></div>
+        <span class="val" id="hv-b">0.0 °C</span>
+      </div>
+    </div>
+    <div class="row-2">
+      <button class="btn" id="hook-pause">Pause</button>
+      <button class="btn dark" id="hook-skip">Skip to result →</button>
+    </div>
+  </section>
+
+  <!-- HOOK STEP 3: WHY -->
+  <section class="panel" id="hp3" hidden>
+    <div class="step-tag">Step 3 · Why?</div>
+    <div class="verdict" id="hook-verdict"></div>
+    <div class="track">
+      <div class="lane">
+        <span><i class="dot" style="background:var(--hot)"></i>Cup A initial</span>
+        <div class="bar"><i style="width:100%; background:var(--hot)"></i></div>
+        <span class="val">3.25 °C/min</span>
+      </div>
+      <div class="lane">
+        <span><i class="dot" style="background:var(--amber)"></i>Cup B initial</span>
+        <div class="bar"><i style="width:25%; background:var(--amber)"></i></div>
+        <span class="val">0.81 °C/min</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>1. Four times the temperature gap.</strong> Cup A starts 40 °C above the room; Cup B starts only 10 °C above.</p>
+      <p><strong>2. Four times the heat-loss power.</strong> With the same mass, surface and conditions, Cup A loses <strong>68.0 W</strong> initially while Cup B loses <strong>17.0 W</strong> — so Cup A cools <strong>4× faster</strong> (3.25 °C/min vs 0.81 °C/min).</p>
+      <p><strong>3. Both slow down as they cool.</strong> After 10 min, Cup A dropped 22.3 °C while Cup B dropped 5.6 °C — still a 4 : 1 ratio, and both curves flatten toward 25 °C.</p>
+      <div class="rule">Key idea: cooling speed depends on the temperature excess ΔT = T<sub>2</sub> − T<sub>1</sub>, not on a fixed °C per minute.</div>
+    </div>
+    <div class="row-2">
+      <button class="btn" id="hook-again">↺ Replay race</button>
+      <a class="btn go" href="#sec-lab" style="text-decoration:none">Explore full lab ↓</a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE 30-MINUTE COOLING LAB (NCERT ACTIVITY)        -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-lab">
+    <span class="sec-tag">01B / Interactive Calorimeter Lab</span>
+    <h2>Follow a cooling cup for 30 minutes</h2>
+  </div>
+
+  <section class="panel">
+    <p class="small">NCERT's activity puts about 300 mL of water in a lidded calorimeter with a stirrer and thermometer. Measure room temperature, heat the water to about 40 °C above it, stir gently, and read every minute until ~5 °C above room. <em>This curve is a calculated prediction from the exponential model, not lab data.</em></p>
+
+    <div class="seg" id="lab-mode">
+      <button data-m="temp" class="on">Temperature vs time</button>
+      <button data-m="log">Log excess vs time</button>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="lab-canvas" height="235"></canvas>
+      <div class="legend-bar" id="lab-legend">
+        <span><i class="dot" style="background:var(--hot)"></i>Water T<sub>2</sub>(t)</span>
+        <span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub></span>
+        <span><i class="dash-dot" style="border-color:var(--violet)"></i>Instantaneous tangent</span>
+      </div>
+    </div>
+
+    <div class="sl violet">
+      <label>Time since heating stopped <b id="lab-t-val">0 min</b></label>
+      <input type="range" id="lab-t" min="0" max="30" step="0.5" value="0">
+    </div>
+    <div class="row-flex" id="lab-t-presets">
+      <button class="btn sm" data-t="0">Start</button>
+      <button class="btn sm" data-t="5">5 min</button>
+      <button class="btn sm" data-t="10">10 min</button>
+      <button class="btn sm" data-t="20">20 min</button>
+      <button class="btn sm" data-t="30">30 min</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi hot"><span>Water now · T<sub>2</sub></span><b id="kpi-t2">65.0 °C</b></div>
+      <div class="kpi blue"><span>Excess · ΔT</span><b id="kpi-dt">40.0 °C</b></div>
+      <div class="kpi violet"><span>Cooling speed</span><b id="kpi-rate">3.25 °C/min</b></div>
+      <div class="kpi"><span>Heat loss</span><b id="kpi-pow">68.0 W</b></div>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="sl blue">
+        <label>Room temperature T<sub>1</sub> <b id="lab-t1-val">25 °C</b></label>
+        <input type="range" id="lab-t1" min="15" max="35" step="1" value="25">
+      </div>
+      <div class="sl">
+        <label>Starting water temperature T<sub>2</sub>(0) <b id="lab-t0-val">65 °C</b></label>
+        <input type="range" id="lab-t0" min="55" max="95" step="1" value="65">
+      </div>
+      <div class="sl">
+        <label>Mass of water m <b id="lab-m-val">300 g</b></label>
+        <input type="range" id="lab-m" min="200" max="600" step="50" value="300">
+      </div>
+      <div>
+        <div class="small" style="margin-bottom:5px; font-weight:700;">Heat-loss conditions (modelled conductance k)</div>
+        <div class="seg cols-3" id="lab-cond">
+          <button data-k="0.85">Insulated<br>(0.5× k)</button>
+          <button data-k="1.70" class="on">Ordinary cup<br>(reference)</button>
+          <button data-k="3.40">Moving air<br>(2× k)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="small">Assumptions: water specific heat 4180 J kg<sup>−1</sup> K<sup>−1</sup>; fixed surroundings; uniform water temperature; constant effective heat-loss conductance k for the chosen condition.</p>
+
+    <!-- INLINE PREDICT #2: DOUBLE MASS -->
+    <div class="predict-box" id="pred-mass">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">With the same cup surface, will twice as much water cool faster or slower?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="wrong">Faster (°C/min)</button>
+        <button class="pbtn" data-ans="right">Slower (°C/min)</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 02 / THE LAW: SHOW HEAT FLOW FIRST, THEN EXPLAIN          -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-law">
+    <span class="sec-tag">02 / The Law · Show first, explain second</span>
+    <h2>More temperature gap, more heat lost per second</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Interactive heat-flow visual -->
+    <div class="stage-wrap">
+      <canvas id="flow-canvas" height="205"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Object T<sub>2</sub></span>
+        <span><i class="dot" style="background:var(--blue)"></i>Surroundings T<sub>1</sub> = 25 °C</span>
+        <span id="flow-dir-lbl">Net heat flows OUT</span>
+      </div>
+    </div>
+
+    <div class="sl">
+      <label>Drag object temperature T<sub>2</sub> <b id="flow-t2-val">75 °C</b></label>
+      <input type="range" id="flow-t2" min="5" max="90" step="1" value="75">
+    </div>
+    <div class="row-flex" id="flow-presets">
+      <button class="btn sm" data-v="80">Hot water (80 °C)</button>
+      <button class="btn sm" data-v="35">Approaching room (35 °C)</button>
+      <button class="btn sm" data-v="25">Equilibrium (25 °C)</button>
+      <button class="btn sm" data-v="10">Cold drink (10 °C)</button>
+    </div>
+
+    <div class="explain">
+      <p><strong>Hot water:</strong> Early in cooling, T<sub>2</sub> is much higher than T<sub>1</sub>. Heat loss is high, so the curve falls steeply.</p>
+      <p><strong>Approaching room temperature:</strong> The temperature gap shrinks. Heat flows out more slowly, making the curve gradually flatten.</p>
+      <p><strong>Thermal equilibrium:</strong> At T<sub>2</sub> = T<sub>1</sub> the net heat flow is zero in the ideal model. The curve approaches this level asymptotically.</p>
+    </div>
+
+    <div class="eq-hero">
+      $$-\frac{dQ}{dt} = k(T_2 - T_1)$$
+      <div class="eq-cap">NCERT Eq. (10.19) · Here Q is the thermal energy of the cooling body, so dQ/dt is negative while cooling.</div>
+    </div>
+
+    <p>T<sub>2</sub> is the object's temperature; T<sub>1</sub> is the constant surrounding temperature. The positive constant k describes overall heat transfer (units: W K<sup>−1</sup>). For a fixed surface and transfer mechanism, increasing exposed area generally increases k.</p>
+
+    <div class="row-2">
+      <div class="sol-row">
+        <b class="lbl">What stays the same?</b>
+        <ul class="clean-list" style="margin-top:6px;">
+          <li>Surroundings remain at a fixed temperature T<sub>1</sub>.</li>
+          <li>Body is approximately uniform in temperature (well mixed).</li>
+          <li>Mass, specific heat and effective k stay roughly constant.</li>
+        </ul>
+      </div>
+      <div class="sol-row">
+        <b class="lbl">Where is it useful?</b>
+        <ul class="clean-list" style="margin-top:6px;">
+          <li>A cup of tea cooling on a table.</li>
+          <li>Heat loss through room walls.</li>
+          <li>A radiator cooling toward room temperature.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn">
+      <strong>Validity matters:</strong> Newton's proportionality law is an approximation, most accurate for relatively small temperature differences. Real cooling combines conduction, convection and radiation. Radiation alone follows a fourth-power law (T<sup>4</sup>), and evaporation, wind or changing contact can alter k. Never assume the simple exponential law is exact for every hot object.
+    </div>
+
+    <!-- INLINE PREDICT #3: COLD DRINK -->
+    <div class="predict-box" id="pred-cold">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">Could a cold drink placed in a warm room follow this law?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="right">Yes, approximately</button>
+        <button class="pbtn" data-ans="wrong">No, only hot objects</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 03 / DERIVATION: FRACTIONAL DECAY VISUAL + ALIGNED BOARDS -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-derive">
+    <span class="sec-tag">03 / Derive it · Visual first, aligned boards second</span>
+    <h2>From specific heat to the exponential curve</h2>
+  </div>
+
+  <section class="panel">
+    <h3>Why exponential? Equal fractions lost in equal times</h3>
+    <p class="small">Tap a step to watch a 40 °C excess halve every half-life t<sub>1/2</sub>. The <em>fraction</em> lost is always 50%, even though the <em>degrees</em> lost shrink each time.</p>
+
+    <div class="hl-bars" id="hl-bars">
+      <div class="hl-row"><span>t = 0</span><div class="hl-track"><div class="hl-fill" style="width:100%"></div></div><span>ΔT = 40 °C</span></div>
+      <div class="hl-row"><span>t = 1 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:50%"></div></div><span>ΔT = 20 °C</span></div>
+      <div class="hl-row"><span>t = 2 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:25%"></div></div><span>ΔT = 10 °C</span></div>
+      <div class="hl-row"><span>t = 3 t<sub>1/2</sub></span><div class="hl-track"><div class="hl-fill" style="width:12.5%"></div></div><span>ΔT = 5 °C</span></div>
+    </div>
+    <div class="note">
+      <strong>Conceptual checkpoint:</strong> The body does not lose equal degrees in equal minutes. Instead it loses approximately the same <strong>fraction</strong> of the remaining temperature excess in equal time intervals.
+    </div>
+
+    <p>Recall §10.6: changing the temperature of mass m and specific heat capacity s changes thermal energy. Here dT<sub>2</sub> is negative as the body cools; the minus sign in Newton's law makes outward heat-loss power positive.</p>
+
+    <div class="board">
+      <div class="board-title">Board 1 · Energy rate and separation of variables</div>
+      $$\begin{aligned}
+      dQ &= m s \, dT_2 \\
+      \frac{dQ}{dt} &= m s \frac{dT_2}{dt} \\
+      -m s \frac{dT_2}{dt} &= k(T_2 - T_1) \\
+      \frac{dT_2}{T_2 - T_1} &= -\frac{k}{ms} \, dt \\
+      \frac{dT_2}{T_2 - T_1} &= -K \, dt
+      \end{aligned}$$
+    </div>
+
+    <p>Define the cooling constant K with units of reciprocal time. Unlike k, K also depends on the body's thermal mass (ms).</p>
+
+    <div class="eq-hero">
+      $$K = \frac{k}{ms}$$
+      <div class="eq-cap">For k in W K<sup>−1</sup>, m in kg, and s in J kg<sup>−1</sup> K<sup>−1</sup>, K is in s<sup>−1</sup>.</div>
+    </div>
+
+    <p>Integrate between t = 0 and time t. Write the logarithm as a ratio of temperature differences so its argument is dimensionless. Define the initial excess temperature as ΔT<sub>0</sub>.</p>
+
+    <div class="board">
+      <div class="board-title">Board 2 · Integrate and apply the initial condition</div>
+      $$\begin{aligned}
+      \Delta T_0 &= T_2(0) - T_1 \\
+      \ln\!\left(\frac{T_2 - T_1}{\Delta T_0}\right) &= -Kt \\
+      \frac{T_2 - T_1}{\Delta T_0} &= e^{-Kt} \\
+      T_2 - T_1 &= \Delta T_0 \, e^{-Kt} \\
+      T_2(t) &= T_1 + \Delta T_0 \, e^{-Kt}
+      \end{aligned}$$
+    </div>
+
+    <div class="eq-hero">
+      $$T_2(t) = T_1 + \Delta T_0 \, e^{-Kt}$$
+      <div class="eq-cap">NCERT Eq. (10.23) · C′ in the textbook is the initial excess ΔT<sub>0</sub>.</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 04 / READ THE GRAPHS LIKE AN EXAMINER                     -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-graphs">
+    <span class="sec-tag">04 / Read the graphs like an examiner</span>
+    <h2>Curved temperature graph, straight logarithm graph</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Synchronized Dual Graph Visualizer -->
+    <div class="stage-wrap">
+      <canvas id="exam-canvas" height="225"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Graph A: T<sub>2</sub> vs t</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Graph B: ln(ΔT / ΔT<sub>0</sub>) vs t</span>
+        <span><i class="dash-dot" style="border-color:var(--green)"></i>Half-life t<sub>1/2</sub></span>
+      </div>
+    </div>
+
+    <div class="sl violet">
+      <label>Cooling constant K (change slope) <b id="exam-k-val">0.080 min<sup>−1</sup> · t<sub>1/2</sub> = 8.7 min</b></label>
+      <input type="range" id="exam-k" min="0.04" max="0.20" step="0.01" value="0.08">
+    </div>
+
+    <div class="row-2">
+      <div class="sol-row">
+        <b class="lbl">Graph A · T<sub>2</sub> vs t</b>
+        <p class="small" style="margin-top:4px;">Starts at T<sub>2</sub>(0), falls steeply, and flattens toward T<sub>1</sub>. The tangent slope gives the negative instantaneous cooling speed.</p>
+      </div>
+      <div class="sol-row">
+        <b class="lbl">Graph B · log excess vs t</b>
+        <p class="small" style="margin-top:4px;">Straight line through the origin with slope −K. This straight-line verification is NCERT Fig. 10.20.</p>
+      </div>
+    </div>
+
+    <div class="eq-hero">
+      $$\ln\!\left(\frac{T_2 - T_1}{\Delta T_0}\right) = -Kt$$
+      <div class="eq-cap">Equivalent to NCERT Eq. (10.22), after subtracting the initial intercept to make the logarithm dimensionless.</div>
+    </div>
+
+    <!-- Compact SVG schematic of NCERT Fig 10.20 apparatus -->
+    <div class="sol-row" style="display:grid; grid-template-columns:108px 1fr; gap:10px; align-items:center;">
+      <svg viewBox="0 0 110 100" width="108" height="98" aria-label="NCERT Fig 10.20 water-jacket calorimeter schematic">
+        <!-- Outer water jacket -->
+        <rect x="8" y="24" width="94" height="68" rx="6" fill="#eaf4fb" stroke="#0b7fb8" stroke-width="2"/>
+        <!-- Inner calorimeter -->
+        <rect x="26" y="34" width="58" height="46" rx="4" fill="#fff3eb" stroke="#d95f18" stroke-width="2"/>
+        <rect x="28" y="48" width="54" height="30" rx="2" fill="#f29b5c" opacity=".55"/>
+        <!-- Lid -->
+        <rect x="22" y="30" width="66" height="5" rx="2" fill="#3b4456"/>
+        <!-- Thermometer -->
+        <rect x="46" y="8" width="4" height="58" rx="2" fill="#ffffff" stroke="#1d2433" stroke-width="1.2"/>
+        <circle cx="48" cy="66" r="4" fill="#d6345a"/>
+        <rect x="47.2" y="28" width="1.6" height="36" fill="#d6345a"/>
+        <!-- Stirrer -->
+        <line x1="65" y1="12" x2="65" y2="66" stroke="#3b4456" stroke-width="2"/>
+        <ellipse cx="65" cy="66" rx="8" ry="2.5" fill="none" stroke="#3b4456" stroke-width="1.8"/>
+        <text x="55" y="90" text-anchor="middle" font-size="8" font-weight="700" fill="#0b7fb8">Water jacket (T₁)</text>
+      </svg>
+      <p class="small"><strong>NCERT Fig. 10.20 apparatus:</strong> A double-walled vessel with a water jacket surrounding the hot-water calorimeter. The jacket keeps the surrounding temperature T<sub>1</sub> nearly constant while you record T<sub>2</sub> every minute.</p>
+    </div>
+
+    <!-- INLINE PREDICT #4: TWICE AS STEEP -->
+    <div class="predict-box" id="pred-slope">
+      <span class="predict-badge">Predict right here</span>
+      <div class="predict-q">If the straight-line log graph becomes twice as steep, what happened to K?</div>
+      <div class="pred-grid cols-2">
+        <button class="pbtn" data-ans="right">K doubled</button>
+        <button class="pbtn" data-ans="wrong">K was halved</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+
+    <div class="eq-hero">
+      $$t_{1/2} = \frac{\ln 2}{K}$$
+      <div class="eq-cap">Exam shortcut: time to halve the excess ΔT (not time to halve the absolute temperature).</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 05 / NCERT WORKED EXAMPLE 10.8                            -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-ex108">
+    <span class="sec-tag">05 / NCERT Worked Example</span>
+    <h2>Example 10.8 · How long for the next two degrees?</h2>
+  </div>
+
+  <section class="panel">
+    <p><strong>Problem:</strong> A pan cools from 94 °C to 86 °C in 2 min in a room at 20 °C. Find the approximate time to cool from 71 °C to 69 °C.</p>
+
+    <!-- Visual timeline of the two intervals -->
+    <div class="stage-wrap">
+      <canvas id="ex108-canvas" height="195"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Interval 1: 94 → 86 °C (ΔT<sub>1</sub> = 70 °C)</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Interval 2: 71 → 69 °C (ΔT<sub>2</sub> = 50 °C)</span>
+      </div>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Room temperature T<sub>1</sub> = 20 °C. First interval: 8 °C fall (94 °C → 86 °C) in 2 min. Second interval: 2 °C fall (71 °C → 69 °C) over an unknown time t.</div>
+      <div class="sol-row"><b class="lbl">To find</b>Approximate time t for the second cooling interval.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>For each short interval, use the average temperature excess to approximate its cooling rate. The same cooling constant K applies to both intervals.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Average-excess method (NCERT)</div>
+      $$\begin{aligned}
+      T_{\text{avg},1} &= \frac{94 + 86}{2}\text{ }^\circ\text{C} \\
+      T_{\text{avg},1} &= 90\text{ }^\circ\text{C} \\
+      \Delta T_1 &= (90 - 20)\text{ }^\circ\text{C} \\
+      \Delta T_1 &= 70\text{ }^\circ\text{C} \\
+      r_1 &= \frac{8\text{ }^\circ\text{C}}{2\text{ min}} \\
+      r_1 &= 4\text{ }^\circ\text{C/min} \\
+      K &= \frac{4\text{ }^\circ\text{C/min}}{70\text{ }^\circ\text{C}} \\
+      K &= \frac{2}{35}\text{ min}^{-1} \\
+      T_{\text{avg},2} &= \frac{71 + 69}{2}\text{ }^\circ\text{C} \\
+      T_{\text{avg},2} &= 70\text{ }^\circ\text{C} \\
+      \Delta T_2 &= (70 - 20)\text{ }^\circ\text{C} \\
+      \Delta T_2 &= 50\text{ }^\circ\text{C} \\
+      r_2 &= K \times 50\text{ }^\circ\text{C} \\
+      r_2 &= \frac{20}{7}\text{ }^\circ\text{C/min} \\
+      t &= \frac{2\text{ }^\circ\text{C}}{20/7\text{ }^\circ\text{C/min}} \\
+      t &= 0.70\text{ min} \\
+      t &= 42\text{ s}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: 42 seconds.</strong> The smaller two-degree drop still takes substantial time because the pan is now closer to room temperature, so its cooling rate has dropped.
+    </div>
+
+    <details>
+      <summary>Extra precision: Does solving the exact exponential law change 42 s?</summary>
+      <div class="in">
+        <p>It gives <strong>41.96 s</strong> — essentially the same answer here. The exact calculation compares endpoint excesses (74 °C → 66 °C, and 51 °C → 49 °C) instead of interval averages.</p>
+        <div class="board">
+          <div class="board-title">Exact exponential check</div>
+          $$\begin{aligned}
+          K &= \frac{\ln(74 / 66)}{2\text{ min}} \\
+          K &= 0.057205\text{ min}^{-1} \\
+          t &= \frac{\ln(51 / 49)}{K} \\
+          t &= 0.69933\text{ min} \\
+          t &= 41.96\text{ s}
+          \end{aligned}$$
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 06 / NCERT EXEMPLAR (11.8, 11.12, 11.21)                  -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-exemplar">
+    <span class="sec-tag">06 / Apply it · NCERT Exemplar</span>
+    <h2>Three directly relevant Exemplar questions</h2>
+  </div>
+  <p class="small" style="margin-top:-8px;">Note: NCERT Exemplar labels this chapter <strong>Chapter 11</strong> (Thermal Properties of Matter), whereas the textbook section is <strong>10.10</strong>. Questions 11.8, 11.12 and 11.21 test Newton's Law of Cooling directly.</p>
+
+  <!-- EXEMPLAR 11.8 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.8 · Surface area &amp; cooling speed</div>
+    <h3>Which shape cools fastest?</h3>
+    <p>A sphere, a cube and a thin circular plate have the same mass and material and start at the same high temperature. Which cools fastest and which slowest?</p>
+
+    <!-- Interactive Shape Cooling Race -->
+    <div class="stage-wrap">
+      <canvas id="shape-canvas" height="175"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--rose)"></i>Thin plate (largest area)</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Cube (intermediate)</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Sphere (smallest area)</span>
+      </div>
+    </div>
+    <button class="btn go sm" id="shape-run">▶ Cool all three shapes</button>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Same mass m, same material (same s), same initial temperature T<sub>2</sub>(0); three different shapes under comparable surface heat-transfer conditions.</div>
+      <div class="sol-row"><b class="lbl">To find</b>The order of cooling rates (fastest to slowest).</div>
+      <div class="sol-row"><b class="lbl">Idea</b>For equal thermal mass ms and temperature excess ΔT, a larger exposed surface area gives a larger conductance k. For a fixed volume, a sphere has the least surface area and a thin plate has the most.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Same excess ΔT and thermal mass ms</div>
+      $$\begin{aligned}
+      \text{Cooling speed} &= \frac{k\,\Delta T}{ms} \\
+      k &\propto \text{Exposed surface area (all else equal)} \\
+      A_{\text{plate}} &> A_{\text{cube}} > A_{\text{sphere}} \\
+      \left|\frac{dT_2}{dt}\right|_{\text{plate}} &> \left|\frac{dT_2}{dt}\right|_{\text{cube}} > \left|\frac{dT_2}{dt}\right|_{\text{sphere}}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: Option (c) — Thin plate cools fastest, sphere cools slowest</strong> (the cube lies between them). This idealised area argument assumes comparable heat-transfer coefficients; actual cooling can also depend on airflow and internal temperature gradients.
+    </div>
+  </section>
+
+  <!-- EXEMPLAR 11.12 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.12 · Conceptual multi-select</div>
+    <h3>Why does hot milk cool on a table?</h3>
+    <p>Evaluate each statement for hot milk cooling in a cooler room. Tap each card to test your reasoning.</p>
+
+    <!-- Visual: Hot milk with 3 modes & two-way radiation -->
+    <div class="stage-wrap">
+      <canvas id="milk-canvas" height="165"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--hot)"></i>Net heat OUT (conduction + convection + radiation)</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Smaller heat IN from room</span>
+      </div>
+    </div>
+
+    <div class="stmt-list" id="milk-stmts">
+      <button class="stmt-btn" data-ok="false">
+        <span><strong>(a)</strong> Cooling rate remains constant.</span>
+        <span class="stmt-fb"><strong>False:</strong> the cooling rate decreases as the milk approaches room temperature.</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(b)</strong> Temperature falls exponentially.</span>
+        <span class="stmt-fb"><strong>True (in textbook shorthand):</strong> specifically, the excess temperature T<sub>2</sub> − T<sub>1</sub> decays exponentially toward zero, so T<sub>2</sub> tends to T<sub>1</sub> (not 0 K).</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(c)</strong> Heat travels both ways, but net flow is outward.</span>
+        <span class="stmt-fb"><strong>True:</strong> thermal exchange occurs in both directions; because milk is hotter, net heat transfer is outward to the cooler surroundings.</span>
+      </button>
+      <button class="stmt-btn" data-ok="true">
+        <span><strong>(d)</strong> Conduction, convection and radiation all contribute.</span>
+        <span class="stmt-fb"><strong>True:</strong> conduction into the cup/table, rising convection currents in air, and thermal radiation all carry energy away.</span>
+      </button>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Hot milk on a table in cooler surroundings; choose every physically correct option under the Newtonian approximation.</div>
+      <div class="sol-row"><b class="lbl">To find</b>The correct statements and the physical reason for each.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>Cooling rate is proportional to remaining excess ΔT, not constant; energy exchange is two-way with net loss; multiple heat-transfer modes act together.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Steps · Exponential decay of excess temperature</div>
+      $$\begin{aligned}
+      \frac{dT_2}{dt} &= -K(T_2 - T_1) \\
+      T_2(t) - T_1 &= \Delta T_0 \, e^{-Kt}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      <strong>Answer: Options (b), (c) and (d).</strong> Statement (b) is correctly understood as exponential decay of excess temperature above room temperature.
+    </div>
+  </section>
+
+  <!-- EXEMPLAR 11.21 -->
+  <section class="panel">
+    <div class="step-tag">Exemplar 11.21 · Mix first or wait first?</div>
+    <h3>When should Ramesh add cold water?</h3>
+    <p>One-third of a bucket contains hot water. Ramesh must add the remaining two-thirds as room-temperature water, but will bathe in 5–10 minutes. Should he add the cold water now or just before bathing?</p>
+
+    <!-- Interactive Two-Bucket Simulator -->
+    <div class="stage-wrap">
+      <canvas id="bucket-canvas" height="205"></canvas>
+      <div class="legend-bar">
+        <span><i class="dot" style="background:var(--green)"></i>Option (i): Mix first, then wait</span>
+        <span><i class="dot" style="background:var(--rose)"></i>Option (ii): Wait hot, then mix</span>
+      </div>
+    </div>
+
+    <div class="sl">
+      <label>Waiting time before bath t <b id="bkt-t-val">8 min</b></label>
+      <input type="range" id="bkt-t" min="0" max="15" step="0.5" value="8">
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi" style="border-color:var(--green)"><span style="color:var(--green)">Option (i) final bath T</span><b id="bkt-t1" style="color:var(--green)">35.7 °C</b></div>
+      <div class="kpi" style="border-color:var(--rose)"><span style="color:var(--rose)">Option (ii) final bath T</span><b id="bkt-t2" style="color:var(--rose)">29.7 °C</b></div>
+    </div>
+
+    <div class="sol-meta">
+      <div class="sol-row"><b class="lbl">Given</b>Mass m of hot water at T<sub>h</sub>; add mass 2m of cold water at room temperature T<sub>1</sub>. Cooling happens for time t.</div>
+      <div class="sol-row"><b class="lbl">To find</b>Which order keeps the final bath water warmer after time t.</div>
+      <div class="sol-row"><b class="lbl">Idea</b>Mixing immediately reduces the temperature gap with the room and triples the thermal mass (3ms). Under the same effective conductance k, the mixture cools three times more slowly in its exponent.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Option (i) · Mix first, then wait time t</div>
+      $$\begin{aligned}
+      T_{\text{mix},0} &= \frac{m T_h + 2m T_1}{3m} \\
+      T_{\text{mix},0} - T_1 &= \frac{T_h - T_1}{3} \\
+      \Delta T_{\text{i}}(t) &= \frac{T_h - T_1}{3} \, e^{-kt/(3ms)}
+      \end{aligned}$$
+    </div>
+
+    <div class="board">
+      <div class="board-title">Option (ii) · Wait time t with hot water, then mix</div>
+      $$\begin{aligned}
+      T_{\text{hot}}(t) - T_1 &= (T_h - T_1) \, e^{-kt/(ms)} \\
+      \Delta T_{\text{ii}}(t) &= \frac{T_h - T_1}{3} \, e^{-kt/(ms)}
+      \end{aligned}$$
+    </div>
+
+    <p class="small">For any positive waiting time t, the negative exponent in Option (i) has a smaller magnitude (one-third as large), so ΔT<sub>i</sub>(t) &gt; ΔT<sub>ii</sub>(t).</p>
+
+    <div class="ans-box">
+      <strong>Answer: Option (i) — add the cold water first.</strong> This is the NCERT Exemplar conclusion for the idealised comparison. In a real bucket, exposed surface area, evaporation and effective conductance may change with water depth; the simple model holds those effects comparable.
+    </div>
+    <p class="small">Reference: NCERT Exemplar Physics, <em>Thermal Properties of Matter</em> (labelled Chapter 11 in the Exemplar edition; textbook section 10.10).</p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 07 / QUICK RECALL · TAP TO REVEAL                         -->
+  <!-- ========================================================= -->
+  <div class="sec-head" id="sec-recall">
+    <span class="sec-tag">07 / Quick recall · Tap to reveal</span>
+    <h2>Can you explain it without looking?</h2>
+  </div>
+
+  <div class="row-2" style="align-items:center;">
+    <span class="small" id="recall-prog" style="font-weight:800;">0 of 6 revealed</span>
+    <button class="btn sm" id="recall-all">Reveal all answers</button>
+  </div>
+
+  <div style="display:grid; gap:8px;" id="recall-list">
+    <div class="recall-card">
+      <button class="recall-q"><span>1. Why is a cooling graph steep initially but almost horizontal near room temperature?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>Because heat-loss power is approximately proportional to the temperature excess ΔT = T<sub>2</sub> − T<sub>1</sub>. That gap is largest initially and approaches zero near thermal equilibrium.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>2. Which quantity decreases exponentially: temperature or temperature excess?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>Temperature excess</strong> above fixed surroundings (T<sub>2</sub> − T<sub>1</sub>). The body's temperature tends toward room temperature T<sub>1</sub>, not toward absolute zero.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>3. What is the slope of the natural-log excess versus time graph?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>It is <strong>−K</strong> when the vertical coordinate is ln(ΔT / ΔT<sub>0</sub>) and the time unit matches K.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>4. What happens to K when mass doubles but k and s remain constant?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>K is halved</strong>, since K = k / (ms). The body cools more slowly in fractional excess temperature per unit time.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>5. Does doubling the initial temperature excess double the time to reach room temperature exactly?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden><strong>No.</strong> The exponential curve approaches room temperature asymptotically; exact equality is never reached in finite time in this ideal model. Time to reach a specified non-zero excess can be calculated.</div>
+    </div>
+    <div class="recall-card">
+      <button class="recall-q"><span>6. Which earlier chapters help here, and what comes next?</span><span class="tag">Reveal</span></button>
+      <div class="recall-a" hidden>Specific heat (§10.6) connects heat loss to temperature change; heat-transfer mechanisms (§10.9) explain what contributes to k. Later, Thermodynamics studies energy exchange and thermal processes in a broader framework.</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <strong>One-line takeaway:</strong> Heat-loss rate depends on how far the object's temperature is from its surroundings. Constant fractional loss of that excess creates an exponential cooling curve.
+  </div>
+
+  <footer>
+    <span>NCERT Class 11 Physics · Section 10.10 · Constant surroundings and fixed effective heat-transfer coefficient.</span>
+    <span>All interactive graphics and simulations are embedded in this page.</span>
+  </footer>
+</main>
+
+<script>
+// ================= UTILITIES =================
+const $ = id => document.getElementById(id);
+const S_WATER = 4180; // J kg^-1 K^-1
+
+function prepCanvas(canvas, cssH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.parentElement.clientWidth || 360;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h: cssH };
+}
+
+function drawSub(ctx, base, sub, x, y, fontBase, color, align = 'left') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = fontBase;
+  const bw = ctx.measureText(base).width;
+  const subFont = fontBase.replace(/(\d+(?:\.\d+)?)px/, (_, n) => (parseFloat(n) * 0.72).toFixed(1) + 'px');
+  ctx.font = subFont;
+  const sw = ctx.measureText(sub).width;
+  let sx = x;
+  if (align === 'center') sx = x - (bw + sw) / 2;
+  else if (align === 'right') sx = x - (bw + sw);
+  ctx.font = fontBase;
+  ctx.textAlign = 'left';
+  ctx.fillText(base, sx, y);
+  ctx.font = subFont;
+  ctx.fillText(sub, sx + bw, y + 3);
+  ctx.restore();
+}
+
+// ================= 1. HOOK EXPERIMENT (TWO-CUP RACE) =================
+const HOOK = {
+  T1: 25, T0A: 65, T0B: 35, m: 0.300, k: 1.70, dur: 10, // minutes
+  t: 0, state: 'ready', pred: null, lastTs: 0, steamPhase: 0
+};
+HOOK.Kmin = (HOOK.k / (HOOK.m * S_WATER)) * 60; // ~0.08134 min^-1
+
+function hookTemp(T0, tMin) {
+  return HOOK.T1 + (T0 - HOOK.T1) * Math.exp(-HOOK.Kmin * tMin);
+}
+
+function drawCup(ctx, cx, cy, T, T1, color, label, phase) {
+  const exc = Math.max(0, T - T1);
+  const ratio = Math.min(1, exc / 40);
+  // Steam wisps proportional to excess temperature
+  const wisps = ratio > 0.08 ? Math.max(1, Math.round(ratio * 4)) : 0;
+  ctx.save();
+  for (let i = 0; i < wisps; i++) {
+    const ox = (i - (wisps - 1) / 2) * 11;
+    const p = (phase + i * 0.37) % 1;
+    const wy = cy - 4 - p * (14 + ratio * 18);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = (1 - p) * (0.25 + 0.55 * ratio);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx + ox, wy + 8);
+    ctx.quadraticCurveTo(cx + ox + Math.sin(p * 6 + i) * 4, wy + 3, cx + ox, wy - 3);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Outward heat arrows on sides
+  const arrowLen = 6 + ratio * 18;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.25 + 0.7 * ratio;
+  ctx.lineWidth = 1.8;
+  [-1, 1].forEach(dir => {
+    const x1 = cx + dir * 28;
+    const x2 = x1 + dir * arrowLen;
+    ctx.beginPath();
+    ctx.moveTo(x1, cy + 20);
+    ctx.lineTo(x2, cy + 20);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, cy + 20);
+    ctx.lineTo(x2 - dir * 5, cy + 16.5);
+    ctx.lineTo(x2 - dir * 5, cy + 23.5);
+    ctx.closePath();
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // Cup body
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(cx - 24, cy, 48, 44, [3, 3, 8, 8]);
+  ctx.fill();
+  ctx.stroke();
+
+  // Water fill
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.22 + 0.55 * ratio;
+  ctx.beginPath();
+  ctx.roundRect(cx - 21, cy + 9, 42, 32, [2, 2, 6, 6]);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Mini thermometer inside cup
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 1.1;
+  ctx.fillRect(cx + 12, cy - 12, 5, 42);
+  ctx.strokeRect(cx + 12, cy - 12, 5, 42);
+  const mercH = Math.max(4, ((T - 20) / 50) * 34);
+  ctx.fillStyle = color;
+  ctx.fillRect(cx + 13.2, cy + 30 - mercH, 2.6, mercH);
+  ctx.beginPath();
+  ctx.arc(cx + 14.5, cy + 32, 3.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Labels
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 12.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, cx, cy + 59);
+  ctx.fillStyle = color;
+  ctx.font = '800 13px ui-monospace, Menlo, monospace';
+  ctx.fillText(T.toFixed(1) + ' °C', cx, cy + 74);
+}
+
+function drawHook() {
+  const canvas = $('hook-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 255);
+  ctx.clearRect(0, 0, w, h);
+
+  const TA = hookTemp(HOOK.T0A, HOOK.t);
+  const TB = hookTemp(HOOK.T0B, HOOK.t);
+
+  // Top half: two cups
+  drawCup(ctx, w * 0.28, 36, TA, HOOK.T1, '#d95f18', 'Cup A', HOOK.steamPhase);
+  drawCup(ctx, w * 0.72, 36, TB, HOOK.T1, '#c76f07', 'Cup B', HOOK.steamPhase + 0.4);
+
+  // Bottom half: live dual cooling graph
+  const gx = 42, gy = 132, gw = w - 58, gh = 98;
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(gx, gy, gw, gh, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  const yMap = T => gy + gh - ((T - 20) / 50) * gh;
+  const xMap = t => gx + (t / HOOK.dur) * gw;
+
+  // Room T1 dashed line
+  ctx.save();
+  ctx.strokeStyle = '#0b7fb8';
+  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(gx, yMap(HOOK.T1));
+  ctx.lineTo(gx + gw, yMap(HOOK.T1));
+  ctx.stroke();
+  ctx.restore();
+
+  // Y-axis ticks
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  [25, 45, 65].forEach(val => {
+    ctx.fillText(val + '°', gx - 5, yMap(val) + 3);
+  });
+  ctx.textAlign = 'center';
+  ctx.fillText('0 min', gx + 12, gy + gh + 13);
+  ctx.fillText('5 min', gx + gw / 2, gy + gh + 13);
+  ctx.fillText('10 min', gx + gw - 12, gy + gh + 13);
+
+  // Plot curves up to current HOOK.t
+  const plotCurve = (T0, col) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    const steps = 60;
+    for (let i = 0; i <= steps; i++) {
+      const ti = (i / steps) * HOOK.t;
+      const px = xMap(ti), py = yMap(hookTemp(T0, ti));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Moving dot
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(xMap(HOOK.t), yMap(hookTemp(T0, HOOK.t)), 4.2, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  plotCurve(HOOK.T0A, '#d95f18');
+  plotCurve(HOOK.T0B, '#c76f07');
+
+  // Update timer & watch bars
+  $('hook-timer').textContent = 't = ' + HOOK.t.toFixed(1) + ' min';
+  const dropA = HOOK.T0A - TA;
+  const dropB = HOOK.T0B - TB;
+  $('hb-a').style.width = Math.min(100, (dropA / 24) * 100).toFixed(1) + '%';
+  $('hb-b').style.width = Math.min(100, (dropB / 24) * 100).toFixed(1) + '%';
+  $('hv-a').textContent = '−' + dropA.toFixed(1) + ' °C';
+  $('hv-b').textContent = '−' + dropB.toFixed(1) + ' °C';
+}
+
+function setHookStep(s) {
+  [1, 2, 3].forEach(i => $('hp' + i).hidden = i !== s);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const bs = +b.dataset.s;
+    b.classList.toggle('on', bs === s);
+    if (bs === 2) b.disabled = HOOK.state === 'ready';
+    if (bs === 3) b.disabled = HOOK.state !== 'done';
+  });
+}
+
+function finishHook() {
+  HOOK.t = HOOK.dur;
+  HOOK.state = 'done';
+  drawHook();
+  const right = HOOK.pred === 'hot';
+  const v = $('hook-verdict');
+  v.className = 'verdict ' + (right ? 'ok' : 'bad');
+  v.innerHTML = right
+    ? '<strong>✅ Spot on!</strong> Cup A (40 °C excess) cooled <strong>4× faster</strong> at the start than Cup B (10 °C excess).'
+    : '<strong>💡 Surprising, right?</strong> Cup A (40 °C excess) actually cooled <strong>4× faster</strong> at the start than Cup B (10 °C excess).';
+  setHookStep(3);
+}
+
+$('hook-pred').querySelectorAll('.pbtn').forEach(b => {
+  b.onclick = () => {
+    HOOK.pred = b.dataset.p;
+    $('hook-pred').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+    $('hook-go').disabled = false;
+    $('hook-go').textContent = '▶ Start 10-min cooling race';
+  };
+});
+$('hook-go').onclick = () => {
+  if (!HOOK.pred) return;
+  HOOK.t = 0;
+  HOOK.state = 'run';
+  $('hook-pause').textContent = 'Pause';
+  setHookStep(2);
+};
+$('hook-pause').onclick = () => {
+  if (HOOK.state === 'run') { HOOK.state = 'pause'; $('hook-pause').textContent = '▶ Resume'; }
+  else if (HOOK.state === 'pause') { HOOK.state = 'run'; $('hook-pause').textContent = 'Pause'; }
+};
+$('hook-skip').onclick = finishHook;
+$('hook-again').onclick = () => {
+  HOOK.t = 0; HOOK.state = 'ready'; HOOK.pred = null;
+  $('hook-pred').querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected'));
+  $('hook-go').disabled = true; $('hook-go').textContent = 'Pick your prediction first';
+  drawHook();
+  setHookStep(1);
+};
+$('hook-steps').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { if (!b.disabled) setHookStep(+b.dataset.s); };
+});
+
+// ================= 2. FULL 30-MIN COOLING LAB =================
+const LAB = { T1: 25, T0: 65, m: 300, k: 1.70, t: 0, mode: 'temp' };
+
+function updateLab() {
+  const mKg = LAB.m / 1000;
+  const Ksec = LAB.k / (mKg * S_WATER);
+  const Kmin = Ksec * 60;
+  const dT0 = Math.max(1, LAB.T0 - LAB.T1);
+  const dT = dT0 * Math.exp(-Kmin * LAB.t);
+  const T2 = LAB.T1 + dT;
+  const rate = Kmin * dT; // °C/min
+  const power = LAB.k * dT; // W
+
+  $('lab-t-val').textContent = LAB.t.toFixed(1).replace(/\.0$/, '') + ' min';
+  $('lab-t1-val').textContent = LAB.T1 + ' °C';
+  $('lab-t0-val').textContent = LAB.T0 + ' °C';
+  $('lab-m-val').textContent = LAB.m + ' g';
+
+  $('kpi-t2').textContent = T2.toFixed(1) + ' °C';
+  $('kpi-dt').textContent = dT.toFixed(1) + ' °C';
+  $('kpi-rate').textContent = rate.toFixed(2) + ' °C/min';
+  $('kpi-pow').textContent = power.toFixed(1) + ' W';
+
+  const canvas = $('lab-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 235);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 48, r: 16, t: 18, b: 30 };
+  const gw = w - pad.l - pad.r, gh = h - pad.t - pad.b;
+  const xMap = t => pad.l + (t / 30) * gw;
+
+  // Background plot box
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(pad.l, pad.t, gw, gh, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  // X ticks
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  [0, 5, 10, 15, 20, 25, 30].forEach(tm => {
+    const x = xMap(tm);
+    ctx.fillText(tm, x, h - 12);
+    ctx.strokeStyle = '#ece8df';
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + gh); ctx.stroke();
+  });
+  ctx.fillText('time (min)', pad.l + gw / 2, h - 1);
+
+  if (LAB.mode === 'temp') {
+    const yMin = 10, yMax = 100;
+    const yMap = v => pad.t + gh - ((v - yMin) / (yMax - yMin)) * gh;
+
+    ctx.textAlign = 'right';
+    [20, 40, 60, 80, 100].forEach(val => {
+      const y = yMap(val);
+      ctx.fillStyle = '#677085';
+      ctx.fillText(val + '°', pad.l - 6, y + 3.5);
+      ctx.strokeStyle = '#ece8df';
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gw, y); ctx.stroke();
+    });
+
+    // Room T1 line
+    ctx.save();
+    ctx.strokeStyle = '#0b7fb8';
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, yMap(LAB.T1));
+    ctx.lineTo(pad.l + gw, yMap(LAB.T1));
+    ctx.stroke();
+    ctx.restore();
+    drawSub(ctx, 'T', '1', pad.l + gw - 26, yMap(LAB.T1) - 5, '800 11px sans-serif', '#0b7fb8');
+
+    // Exponential curve
+    ctx.strokeStyle = '#d95f18';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    for (let i = 0; i <= 90; i++) {
+      const ti = (i / 90) * 30;
+      const yi = LAB.T1 + dT0 * Math.exp(-Kmin * ti);
+      if (i === 0) ctx.moveTo(xMap(ti), yMap(yi));
+      else ctx.lineTo(xMap(ti), yMap(yi));
+    }
+    ctx.stroke();
+
+    // Tangent at selected t
+    const span = 5.5;
+    const tA = Math.max(0, LAB.t - span);
+    const tB = Math.min(30, LAB.t + span);
+    const yA = T2 - rate * (tA - LAB.t);
+    const yB = T2 - rate * (tB - LAB.t);
+    ctx.save();
+    ctx.strokeStyle = '#7046d8';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xMap(tA), Math.max(pad.t, Math.min(pad.t + gh, yMap(yA))));
+    ctx.lineTo(xMap(tB), Math.max(pad.t, Math.min(pad.t + gh, yMap(yB))));
+    ctx.stroke();
+    ctx.restore();
+
+    // Selected point
+    ctx.fillStyle = '#d95f18';
+    ctx.beginPath();
+    ctx.arc(xMap(LAB.t), yMap(T2), 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    $('lab-legend').innerHTML =
+      '<span><i class="dot" style="background:var(--hot)"></i>Water T<sub>2</sub>(t)</span>' +
+      '<span><i class="dash-dot" style="border-color:var(--blue)"></i>Room T<sub>1</sub></span>' +
+      '<span><i class="dash-dot" style="border-color:var(--violet)"></i>Tangent (−' + rate.toFixed(2) + ' °C/min)</span>';
+  } else {
+    // Log excess vs time: y = ln(dT/dT0) = -Kmin * t
+    const yMin = -5.5, yMax = 0.2;
+    const yMap = v => pad.t + gh - ((v - yMin) / (yMax - yMin)) * gh;
+
+    ctx.textAlign = 'right';
+    [0, -1, -2, -3, -4, -5].forEach(val => {
+      const y = yMap(val);
+      ctx.fillStyle = '#677085';
+      ctx.fillText(val.toString(), pad.l - 6, y + 3.5);
+      ctx.strokeStyle = '#ece8df';
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gw, y); ctx.stroke();
+    });
+
+    // Straight line
+    ctx.strokeStyle = '#7046d8';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(xMap(0), yMap(0));
+    const endY = -Kmin * 30;
+    const clampedT = endY < yMin ? -yMin / Kmin : 30;
+    ctx.lineTo(xMap(clampedT), yMap(-Kmin * clampedT));
+    ctx.stroke();
+
+    // Selected point
+    const ly = -Kmin * LAB.t;
+    if (ly >= yMin) {
+      ctx.fillStyle = '#7046d8';
+      ctx.beginPath();
+      ctx.arc(xMap(LAB.t), yMap(ly), 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Slope badge
+    ctx.fillStyle = '#7046d8';
+    ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('slope = −K = −' + Kmin.toFixed(3) + ' min⁻¹', pad.l + gw - 8, pad.t + 18);
+
+    $('lab-legend').innerHTML =
+      '<span><i class="dot" style="background:var(--violet)"></i>ln(ΔT / ΔT<sub>0</sub>) = −Kt</span>' +
+      '<span>Straight line through (0, 0)</span>';
+  }
+}
+
+$('lab-mode').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    LAB.mode = b.dataset.m;
+    $('lab-mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    updateLab();
+  };
+});
+$('lab-t').oninput = e => { LAB.t = parseFloat(e.target.value); updateLab(); };
+$('lab-t1').oninput = e => {
+  LAB.T1 = parseInt(e.target.value, 10);
+  if (LAB.T0 <= LAB.T1 + 5) { LAB.T0 = LAB.T1 + 5; $('lab-t0').value = LAB.T0; }
+  updateLab();
+};
+$('lab-t0').oninput = e => { LAB.T0 = parseInt(e.target.value, 10); updateLab(); };
+$('lab-m').oninput = e => { LAB.m = parseInt(e.target.value, 10); updateLab(); };
+$('lab-cond').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    LAB.k = parseFloat(b.dataset.k);
+    $('lab-cond').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    updateLab();
+  };
+});
+$('lab-t-presets').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { LAB.t = parseFloat(b.dataset.t); $('lab-t').value = LAB.t; updateLab(); };
+});
+
+// ================= 3. SECTION 02 HEAT-FLOW VISUAL =================
+const FLOW = { T2: 75, T1: 25, phase: 0 };
+
+function drawFlow() {
+  const canvas = $('flow-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 205);
+  ctx.clearRect(0, 0, w, h);
+
+  const dT = FLOW.T2 - FLOW.T1;
+  const absDT = Math.abs(dT);
+  const cx = w / 2, cy = h / 2 - 4;
+  const r = 42;
+
+  // Ambient room background tint
+  ctx.fillStyle = 'rgba(11, 127, 184, 0.06)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Room temp badge
+  drawSub(ctx, 'Room T', '1', 12, 22, '800 12px -apple-system, sans-serif', '#0b7fb8');
+  ctx.fillStyle = '#0b7fb8';
+  ctx.font = '800 12px ui-monospace, Menlo, monospace';
+  ctx.fillText('= 25 °C', 60, 22);
+
+  // Animated arrows (outward if dT > 0, inward if dT < 0)
+  if (absDT > 0.5) {
+    const count = 8;
+    const speed = Math.min(1, absDT / 55);
+    const col = dT > 0 ? '#d95f18' : '#0b7fb8';
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.lineWidth = 1.6 + speed * 1.8;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2;
+      const p = (FLOW.phase * (0.6 + speed * 1.1) + (i % 2) * 0.5) % 1;
+      const rStart = dT > 0 ? r + 8 + p * 30 : r + 48 - p * 30;
+      const len = 10 + speed * 16;
+      const rEnd = dT > 0 ? rStart + len : rStart - len;
+      const x1 = cx + Math.cos(ang) * rStart, y1 = cy + Math.sin(ang) * rStart;
+      const x2 = cx + Math.cos(ang) * rEnd, y2 = cy + Math.sin(ang) * rEnd;
+      ctx.globalAlpha = Math.sin(p * Math.PI) * (0.35 + 0.65 * speed);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const headAng = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 6 * Math.cos(headAng - 0.5), y2 - 6 * Math.sin(headAng - 0.5));
+      ctx.lineTo(x2 - 6 * Math.cos(headAng + 0.5), y2 - 6 * Math.sin(headAng + 0.5));
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Object circle
+  const objCol = dT > 1 ? '#d95f18' : (dT < -1 ? '#0b7fb8' : '#0f9467');
+  ctx.fillStyle = objCol;
+  ctx.globalAlpha = 0.16 + Math.min(0.65, absDT / 75);
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = objCol;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Text inside object
+  drawSub(ctx, 'T', '2', cx, cy - 8, '800 13px -apple-system, sans-serif', '#1d2433', 'center');
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 16px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(FLOW.T2 + ' °C', cx, cy + 12);
+
+  // Status caption at bottom
+  ctx.font = '800 12px -apple-system, sans-serif';
+  ctx.fillStyle = objCol;
+  let status = '';
+  if (dT > 20) status = 'Large gap (ΔT = +' + dT + ' °C) → High heat loss OUT';
+  else if (dT > 0) status = 'Small gap (ΔT = +' + dT + ' °C) → Gentle heat loss OUT';
+  else if (dT === 0) status = 'Thermal equilibrium (ΔT = 0 °C) → Zero net heat flow';
+  else status = 'Colder than room (ΔT = ' + dT + ' °C) → Net heat flows IN (warms up)';
+  ctx.fillText(status, cx, h - 10);
+
+  $('flow-t2-val').textContent = FLOW.T2 + ' °C';
+  $('flow-dir-lbl').textContent = dT > 0 ? 'Net heat OUT' : (dT < 0 ? 'Net heat IN' : 'Zero net flow');
+}
+
+$('flow-t2').oninput = e => { FLOW.T2 = parseInt(e.target.value, 10); drawFlow(); };
+$('flow-presets').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { FLOW.T2 = parseInt(b.dataset.v, 10); $('flow-t2').value = FLOW.T2; drawFlow(); };
+});
+
+// ================= 4. SECTION 04 DUAL EXAMINER GRAPH =================
+function drawExamGraphs() {
+  const K = parseFloat($('exam-k').value);
+  const tHalf = Math.LN2 / K;
+  $('exam-k-val').innerHTML = K.toFixed(3) + ' min<sup>−1</sup> · t<sub>1/2</sub> = ' + tHalf.toFixed(1) + ' min';
+
+  const canvas = $('exam-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 225);
+  ctx.clearRect(0, 0, w, h);
+
+  const gap = 14;
+  const boxW = (w - 36 - gap) / 2;
+  const topY = 24, boxH = h - 54;
+
+  // Left: Graph A (T2 vs t)
+  const ax = 24;
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(ax, topY, boxW, boxH, 8); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('A · Temperature vs t', ax + boxW / 2, 15);
+
+  const yA = T => topY + boxH - ((T - 20) / 55) * boxH;
+  const xA = t => ax + (t / 25) * boxW;
+
+  // T1 dashed
+  ctx.save();
+  ctx.strokeStyle = '#0b7fb8'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(ax, yA(25)); ctx.lineTo(ax + boxW, yA(25)); ctx.stroke();
+  ctx.restore();
+
+  // Curve A
+  ctx.strokeStyle = '#d95f18'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const ti = (i / 50) * 25;
+    const T = 25 + 40 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xA(ti), yA(T)); else ctx.lineTo(xA(ti), yA(T));
+  }
+  ctx.stroke();
+
+  // Half-life marker on A
+  if (tHalf <= 25) {
+    ctx.save();
+    ctx.strokeStyle = '#0f9467'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xA(tHalf), topY + boxH); ctx.lineTo(xA(tHalf), yA(45)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0f9467';
+    ctx.beginPath(); ctx.arc(xA(tHalf), yA(45), 4, 0, Math.PI * 2); ctx.fill();
+    drawSub(ctx, 't', '1/2', xA(tHalf), topY + boxH + 13, '800 10.5px sans-serif', '#0f9467', 'center');
+  }
+
+  // Right: Graph B (ln ratio vs t)
+  const bx = ax + boxW + gap;
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(bx, topY, boxW, boxH, 8); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('B · ln(ΔT/ΔT₀) vs t', bx + boxW / 2, 15);
+
+  const yB = v => topY + boxH - ((v - (-4.5)) / 4.7) * boxH;
+  const xB = t => bx + (t / 25) * boxW;
+
+  // Zero line
+  ctx.strokeStyle = '#e3dfd5'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(bx, yB(0)); ctx.lineTo(bx + boxW, yB(0)); ctx.stroke();
+
+  // Straight line
+  ctx.strokeStyle = '#7046d8'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(xB(0), yB(0));
+  const tEnd = Math.min(25, 4.5 / K);
+  ctx.lineTo(xB(tEnd), yB(-K * tEnd));
+  ctx.stroke();
+
+  // Half-life marker on B (at y = -ln 2 = -0.693)
+  if (tHalf <= 25) {
+    ctx.save();
+    ctx.strokeStyle = '#0f9467'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xB(tHalf), topY + boxH); ctx.lineTo(xB(tHalf), yB(-Math.LN2)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0f9467';
+    ctx.beginPath(); ctx.arc(xB(tHalf), yB(-Math.LN2), 4, 0, Math.PI * 2); ctx.fill();
+    drawSub(ctx, 't', '1/2', xB(tHalf), topY + boxH + 13, '800 10.5px sans-serif', '#0f9467', 'center');
+  }
+
+  ctx.fillStyle = '#7046d8';
+  ctx.font = '800 10.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('slope = −' + K.toFixed(2), bx + boxW - 6, topY + boxH - 8);
+}
+$('exam-k').oninput = drawExamGraphs;
+
+// ================= 5. EXAMPLE 10.8 TIMELINE VISUAL =================
+function drawEx108() {
+  const canvas = $('ex108-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 195);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 42, r: 16, t: 16, b: 28 };
+  const gw = w - pad.l - pad.r, gh = h - pad.t - pad.b;
+  const K = Math.log(74 / 66) / 2; // 0.057205 min^-1
+  const tMax = 10;
+  const xMap = t => pad.l + (t / tMax) * gw;
+  const yMap = T => pad.t + gh - ((T - 20) / 80) * gh;
+
+  ctx.fillStyle = 'rgba(255,255,255,0.84)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.beginPath(); ctx.roundRect(pad.l, pad.t, gw, gh, 8); ctx.fill(); ctx.stroke();
+
+  // Grid & labels
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  [20, 50, 70, 94].forEach(v => {
+    ctx.fillText(v + '°', pad.l - 5, yMap(v) + 3);
+  });
+
+  // Full curve
+  ctx.strokeStyle = '#c9c2b2';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 80; i++) {
+    const ti = (i / 80) * tMax;
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Highlight Interval 1 (t = 0 to 2 min: 94 -> 86)
+  ctx.strokeStyle = '#d95f18';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const ti = (i / 20) * 2;
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Highlight Interval 2 (71 -> 69 °C)
+  const t2a = Math.log(74 / 51) / K;
+  const t2b = Math.log(74 / 49) / K;
+  ctx.strokeStyle = '#7046d8';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const ti = t2a + (i / 20) * (t2b - t2a);
+    const T = 20 + 74 * Math.exp(-K * ti);
+    if (i === 0) ctx.moveTo(xMap(ti), yMap(T)); else ctx.lineTo(xMap(ti), yMap(T));
+  }
+  ctx.stroke();
+
+  // Annotations
+  ctx.font = '800 11px -apple-system, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#d95f18';
+  ctx.fillText('94→86 °C (2 min)', xMap(2.2), yMap(89));
+  ctx.fillStyle = '#7046d8';
+  ctx.fillText('71→69 °C (42 s)', xMap(t2b) + 6, yMap(70) + 4);
+
+  ctx.fillStyle = '#677085';
+  ctx.textAlign = 'center';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  [0, 2, 4, 6, 8, 10].forEach(tm => ctx.fillText(tm + 'm', xMap(tm), h - 10));
+}
+
+// ================= 6. EXEMPLAR 11.8: SHAPE COOLING RACE =================
+const SHAPES = { t: 0, running: false };
+function drawShapes() {
+  const canvas = $('shape-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 175);
+  ctx.clearRect(0, 0, w, h);
+
+  const items = [
+    { name: 'Thin plate', K: 0.34, col: '#d6345a', x: w * 0.20, kind: 'plate' },
+    { name: 'Cube',       K: 0.16, col: '#c76f07', x: w * 0.50, kind: 'cube' },
+    { name: 'Sphere',     K: 0.11, col: '#0b7fb8', x: w * 0.80, kind: 'sphere' }
+  ];
+
+  items.forEach(it => {
+    const T = 25 + 65 * Math.exp(-it.K * SHAPES.t);
+    const hotFrac = (T - 25) / 65;
+
+    ctx.save();
+    ctx.fillStyle = it.col;
+    ctx.strokeStyle = '#1d2433';
+    ctx.lineWidth = 1.6;
+    ctx.globalAlpha = 0.28 + 0.72 * hotFrac;
+
+    if (it.kind === 'plate') {
+      ctx.beginPath(); ctx.ellipse(it.x, 58, 36, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (it.kind === 'cube') {
+      ctx.fillRect(it.x - 19, 39, 38, 38); ctx.strokeRect(it.x - 19, 39, 38, 38);
+    } else {
+      ctx.beginPath(); ctx.arc(it.x, 58, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Temp bar underneath
+    const bx = it.x - 32, by = 98, bw = 64;
+    ctx.fillStyle = '#ece8df';
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, 9, 4); ctx.fill();
+    ctx.fillStyle = it.col;
+    ctx.beginPath(); ctx.roundRect(bx, by, Math.max(4, bw * hotFrac), 9, 4); ctx.fill();
+
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 12px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(it.name, it.x, 126);
+    ctx.fillStyle = it.col;
+    ctx.font = '800 12.5px ui-monospace, Menlo, monospace';
+    ctx.fillText(T.toFixed(1) + ' °C', it.x, 144);
+  });
+
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('t = ' + SHAPES.t.toFixed(1) + ' min (T₁ = 25 °C)', 10, 16);
+}
+
+$('shape-run').onclick = () => {
+  SHAPES.t = 0;
+  SHAPES.running = true;
+  $('shape-run').textContent = 'Cooling…';
+};
+
+// ================= 7. EXEMPLAR 11.12: HOT MILK MODES =================
+let milkPhase = 0;
+function drawMilk() {
+  const canvas = $('milk-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 165);
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w / 2, tableY = 126;
+  // Table
+  ctx.fillStyle = '#dfd8c8';
+  ctx.fillRect(0, tableY, w, h - tableY);
+  ctx.strokeStyle = '#c5bca9'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, tableY); ctx.lineTo(w, tableY); ctx.stroke();
+
+  // Cup of milk
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(cx - 30, 68, 60, 58, [4, 4, 10, 10]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fdf4e3';
+  ctx.fillRect(cx - 27, 78, 54, 44);
+
+  // Convection plumes (rising)
+  for (let i = -1; i <= 1; i++) {
+    const p = (milkPhase + (i + 1) * 0.31) % 1;
+    const x = cx + i * 16;
+    const y = 62 - p * 40;
+    ctx.strokeStyle = '#d95f18';
+    ctx.globalAlpha = 1 - p;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y + 10); ctx.quadraticCurveTo(x + Math.sin(p * 8) * 5, y + 4, x, y - 4); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#d95f18';
+  ctx.font = '800 10.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Convection (rising warm air)', cx, 18);
+
+  // Radiation wavy arrows OUT (left & right) + smaller IN (blue)
+  [-1, 1].forEach(dir => {
+    const x0 = cx + dir * 36;
+    const x1 = x0 + dir * 46;
+    ctx.strokeStyle = '#d95f18'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, 92); ctx.lineTo(x1, 92); ctx.stroke();
+    ctx.fillStyle = '#d95f18';
+    ctx.beginPath(); ctx.moveTo(x1, 92); ctx.lineTo(x1 - dir * 6, 88); ctx.lineTo(x1 - dir * 6, 96); ctx.closePath(); ctx.fill();
+
+    // Smaller inward blue arrow
+    ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x1, 106); ctx.lineTo(x0 + dir * 16, 106); ctx.stroke();
+    ctx.fillStyle = '#0b7fb8';
+    ctx.beginPath(); ctx.moveTo(x0 + dir * 16, 106); ctx.lineTo(x0 + dir * 22, 102.5); ctx.lineTo(x0 + dir * 22, 109.5); ctx.closePath(); ctx.fill();
+  });
+
+  ctx.fillStyle = '#3b4456';
+  ctx.font = '800 10.5px -apple-system, sans-serif';
+  ctx.fillText('Conduction into table', cx, tableY + 22);
+}
+
+$('milk-stmts').querySelectorAll('.stmt-btn').forEach(b => {
+  b.onclick = () => {
+    b.classList.add('rev', b.dataset.ok === 'true' ? 'is-true' : 'is-false');
+  };
+});
+
+// ================= 8. EXEMPLAR 11.21: RAMESH'S BUCKET =================
+function drawBuckets() {
+  const tWait = parseFloat($('bkt-t').value);
+  $('bkt-t-val').textContent = tWait.toFixed(1).replace(/\.0$/, '') + ' min';
+
+  const Th = 80, T1 = 20, Kbase = 0.09; // k/(ms) = 0.09 min^-1
+  const Ti = T1 + ((Th - T1) / 3) * Math.exp(-(Kbase / 3) * tWait);
+  const Tii = T1 + ((Th - T1) / 3) * Math.exp(-Kbase * tWait);
+  $('bkt-t1').textContent = Ti.toFixed(1) + ' °C';
+  $('bkt-t2').textContent = Tii.toFixed(1) + ' °C';
+
+  const canvas = $('bucket-canvas');
+  const { ctx, w, h } = prepCanvas(canvas, 205);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 42, r: 16, t: 18, b: 30 };
+  const gw = w - pad.l - pad.r, gh = h - pad.t - pad.b;
+  const xMap = t => pad.l + (t / 15) * gw;
+  const yMap = T => pad.t + gh - ((T - 18) / 26) * gh;
+
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.strokeStyle = '#e3dfd5';
+  ctx.beginPath(); ctx.roundRect(pad.l, pad.t, gw, gh, 8); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'right';
+  [20, 30, 40].forEach(v => {
+    ctx.fillText(v + '°', pad.l - 5, yMap(v) + 3);
+    ctx.strokeStyle = '#ece8df';
+    ctx.beginPath(); ctx.moveTo(pad.l, yMap(v)); ctx.lineTo(pad.l + gw, yMap(v)); ctx.stroke();
+  });
+
+  // Curves of final bath temperature vs wait time t
+  const drawOpt = (mult, col) => {
+    ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const ti = (i / 60) * 15;
+      const Tf = T1 + 20 * Math.exp(-Kbase * mult * ti);
+      if (i === 0) ctx.moveTo(xMap(ti), yMap(Tf)); else ctx.lineTo(xMap(ti), yMap(Tf));
+    }
+    ctx.stroke();
+  };
+  drawOpt(1 / 3, '#0f9467');
+  drawOpt(1, '#d6345a');
+
+  // Vertical wait-time line
+  ctx.save();
+  ctx.strokeStyle = '#3b4456'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(xMap(tWait), pad.t); ctx.lineTo(xMap(tWait), pad.t + gh); ctx.stroke();
+  ctx.restore();
+
+  // Dots
+  ctx.fillStyle = '#0f9467'; ctx.beginPath(); ctx.arc(xMap(tWait), yMap(Ti), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d6345a'; ctx.beginPath(); ctx.arc(xMap(tWait), yMap(Tii), 5, 0, Math.PI * 2); ctx.fill();
+
+  // X ticks
+  ctx.fillStyle = '#677085'; ctx.textAlign = 'center';
+  [0, 5, 10, 15].forEach(tm => ctx.fillText(tm + ' min', xMap(tm), h - 10));
+}
+$('bkt-t').oninput = drawBuckets;
+
+// ================= INLINE PREDICTIONS =================
+function wirePredict(boxId, rightHTML, wrongHTML, actionBtn) {
+  const box = $(boxId);
+  const verdict = box.querySelector('.verdict');
+  box.querySelectorAll('.pbtn').forEach(b => {
+    b.onclick = () => {
+      const ok = b.dataset.ans === 'right';
+      box.querySelectorAll('.pbtn').forEach(x => {
+        x.classList.remove('correct', 'wrong');
+        if (x === b) x.classList.add(ok ? 'correct' : 'wrong');
+      });
+      verdict.hidden = false;
+      verdict.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      verdict.innerHTML = (ok ? rightHTML : wrongHTML) + (actionBtn ? '<div style="margin-top:8px;">' + actionBtn.html + '</div>' : '');
+      if (actionBtn) {
+        const btn = verdict.querySelector('button');
+        if (btn) btn.onclick = actionBtn.fn;
+      }
+    };
+  });
+}
+
+wirePredict(
+  'pred-mass',
+  '<strong>✅ Correct! Slower in °C/min.</strong> The same heat loss is shared by more heat capacity. Doubling mass halves the cooling constant K = k/(ms) in this simplified model (assuming unchanged surface conductance).',
+  '<strong>💡 Actually, slower in °C/min.</strong> The same heat loss is shared by twice the thermal mass. Doubling mass halves K = k/(ms) when surface conductance is unchanged.',
+  { html: '<button class="btn sm dark">Set lab mass to 600 g ↑</button>', fn: () => { LAB.m = 600; $('lab-m').value = 600; updateLab(); $('sec-lab').scrollIntoView({ behavior: 'smooth' }); } }
+);
+
+wirePredict(
+  'pred-cold',
+  '<strong>✅ Yes, approximately!</strong> The sign of (T<sub>2</sub> − T<sub>1</sub>) reverses: net heat flows <em>into</em> the drink, so its temperature rises toward room temperature with the same exponential form.',
+  '<strong>💡 It actually can!</strong> When T<sub>2</sub> &lt; T<sub>1</sub>, the sign reverses so net heat flows <em>into</em> the drink. Its temperature rises toward room temperature with the same exponential form.',
+  { html: '<button class="btn sm dark">Test 10 °C cold drink above ↑</button>', fn: () => { FLOW.T2 = 10; $('flow-t2').value = 10; drawFlow(); $('sec-law').scrollIntoView({ behavior: 'smooth' }); } }
+);
+
+wirePredict(
+  'pred-slope',
+  '<strong>✅ Right! K doubled.</strong> The straight-line slope is −K, so twice as steep means K doubled — the body loses its remaining excess twice as fast.',
+  '<strong>💡 Not quite — K doubled.</strong> Because the slope of ln(ΔT/ΔT<sub>0</sub>) vs t is −K, a steeper line means a larger K and faster cooling.',
+  { html: '<button class="btn sm dark">Double K on the graph above ↑</button>', fn: () => { $('exam-k').value = '0.16'; drawExamGraphs(); $('sec-graphs').scrollIntoView({ behavior: 'smooth' }); } }
+);
+
+// ================= RECALL CARDS =================
+const recallCards = Array.from($('recall-list').querySelectorAll('.recall-card'));
+function updateRecallProg() {
+  const openCount = recallCards.filter(c => !c.querySelector('.recall-a').hidden).length;
+  $('recall-prog').textContent = openCount + ' of ' + recallCards.length + ' revealed';
+  $('recall-all').textContent = openCount === recallCards.length ? 'Hide all answers' : 'Reveal all answers';
+}
+recallCards.forEach(c => {
+  const btn = c.querySelector('.recall-q');
+  const ans = c.querySelector('.recall-a');
+  const tag = c.querySelector('.tag');
+  btn.onclick = () => {
+    ans.hidden = !ans.hidden;
+    tag.textContent = ans.hidden ? 'Reveal' : 'Hide';
+    updateRecallProg();
+  };
+});
+$('recall-all').onclick = () => {
+  const allOpen = recallCards.every(c => !c.querySelector('.recall-a').hidden);
+  recallCards.forEach(c => {
+    c.querySelector('.recall-a').hidden = allOpen;
+    c.querySelector('.tag').textContent = allOpen ? 'Reveal' : 'Hide';
+  });
+  updateRecallProg();
+};
+
+// ================= ANIMATION LOOP & INIT =================
+let lastFrame = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+
+  HOOK.steamPhase = (HOOK.steamPhase + dt * 0.55) % 1;
+  if (HOOK.state === 'run') {
+    HOOK.t += dt * 1.85; // 10 min race in ~5.4 s
+    if (HOOK.t >= HOOK.dur) finishHook();
+    else drawHook();
+  } else {
+    drawHook();
+  }
+
+  FLOW.phase = (FLOW.phase + dt * 0.7) % 1;
+  drawFlow();
+
+  milkPhase = (milkPhase + dt * 0.45) % 1;
+  drawMilk();
+
+  if (SHAPES.running) {
+    SHAPES.t += dt * 2.2;
+    if (SHAPES.t >= 10) {
+      SHAPES.t = 10;
+      SHAPES.running = false;
+      $('shape-run').textContent = '↺ Replay shape race';
+    }
+    drawShapes();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+function renderAllStatic() {
+  drawHook();
+  updateLab();
+  drawFlow();
+  drawExamGraphs();
+  drawEx108();
+  drawShapes();
+  drawMilk();
+  drawBuckets();
+}
+
+window.addEventListener('resize', renderAllStatic);
+window.addEventListener('DOMContentLoaded', () => {
+  renderAllStatic();
+  requestAnimationFrame(loop);
+});
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
