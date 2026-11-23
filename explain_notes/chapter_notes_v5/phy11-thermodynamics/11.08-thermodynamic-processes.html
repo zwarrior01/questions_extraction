@@ -50,7 +50,7 @@ W&=\int_{V_1}^{V_2}P\,dV
 <div class="controls"><div class="control"><label for="factor">End-state factor <span class="tiny" id="factorMeaning">(volume ratio)</span></label><output for="factor" id="factorOutput">1.50×</output><input id="factor" type="range" min="0.60" max="1.80" step="0.05" value="1.50"><div class="bounds"><span>0.60×</span><span>1.80×</span></div></div><div class="control"><div class="flag">Keep this in mind</div><p id="modeHint" class="small" style="margin-top:8px">Temperature stays at 300 K. During expansion, heat enters to replace the energy spent on work.</p></div></div>
 <svg class="graph" id="pvGraph" viewBox="0 0 660 326" role="img" aria-label="Pressure versus volume graph with dynamically updated thermodynamic process curves">
 <g id="gridLines"></g><path class="axis" d="M70 20 V276 H620" fill="none"/><text x="337" y="312" text-anchor="middle" font-size="13">Volume, L</text><text x="20" y="150" text-anchor="middle" transform="rotate(-90 20 150)" font-size="13">Pressure, kPa</text>
-<path id="refIso" fill="none" stroke="#127e75" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/><path id="refAdi" fill="none" stroke="#c75e37" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/><path id="refBar" fill="none" stroke="#2776a6" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/>
+<path id="refIso" fill="none" stroke="#127e75" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/><path id="refAdi" fill="none" stroke="#c75e37" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/><path id="refBar" fill="none" stroke="#2776a6" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/><path id="refChore" fill="none" stroke="#7355a6" stroke-width="2" stroke-dasharray="6 5" opacity=".45"/>
 <path id="workArea" fill="#d1e7e3" opacity=".65"/><path id="selectedPath" fill="none" stroke="#127e75" stroke-width="4" stroke-linecap="round"/>
 <circle id="initialPoint" r="5" fill="#193f4f" stroke="#fff" stroke-width="2"/><circle id="finalPoint" r="6" fill="#c75e37" stroke="#fff" stroke-width="2"/><text id="initialTag" font-size="12" font-weight="800">Start</text><text id="finalTag" font-size="12" font-weight="800">End</text>
 </svg><div class="legend"><span><i class="swatch" style="border-color:#127e75"></i>Isotherm</span><span><i class="swatch" style="border-color:#c75e37"></i>Adiabat</span><span><i class="swatch" style="border-color:#2776a6"></i>Isobar</span><span><i class="swatch" style="border-color:#7355a6"></i>Isochore: vertical</span></div>
@@ -238,7 +238,7 @@ function put(id,v){$(id).textContent=v;}
 var pistonStates={
  balanced:{top:81,height:125,mass:true,outside:"Matches gas pressure",inside:"Uniform pressure",inside2:"and temperature",moving:false,status:"Initially: no net pressure force on the piston, and no temperature difference across the thermal boundary. The gas has a well-defined equilibrium state."},
  sudden:{top:43,height:163,mass:false,outside:"Suddenly reduced",inside:"Nonuniform during",inside2:"fast motion",moving:true,status:"Sudden removal: the piston accelerates and pressure gradients may arise. There is not necessarily a single equilibrium gas pressure or temperature during this rapid transition."},
- gentle:{top:56,height:150,mass:true,outside:"Only a tiny bit lower",inside:"Near-equilibrium",inside2:"at every step",moving:false,status:"Quasi-static idealisation: change the outside pressure in infinitesimal steps and allow equilibration. The gas traces a series of nearly equilibrium states, so a meaningful P–V path is defined."}
+ gentle:{top:70,height:136,mass:true,outside:"Only a tiny bit lower",inside:"Near-equilibrium",inside2:"at every step",moving:false,status:"Quasi-static idealisation: change the outside pressure in infinitesimal steps and allow equilibration. The gas traces a series of nearly equilibrium states, so a meaningful P–V path is defined."}
 };
 document.querySelectorAll("button[data-piston]").forEach(function(b){b.addEventListener("click",function(){
 var k=b.getAttribute("data-piston"),s=pistonStates[k];
@@ -266,6 +266,7 @@ function yPos(p){return 276-p/350*240;}
 function xy(v,p){return [xPos(v),yPos(p)];}
 function pathPoints(points){return points.map(function(pt,i){var a=xy(pt[0],pt[1]);return(i?"L":"M")+a[0].toFixed(2)+" "+a[1].toFixed(2);}).join(" ");}
 function sampled(m,end){var out=[];var N=65;for(var i=0;i<=N;i++){var ratio=1+(end-1)*i/N,v=V1*ratio,p=m==="isothermal"?P1/ratio:m==="adiabatic"?P1/Math.pow(ratio,gamma):P1;out.push([v,p]);}return out;}
+function sampledAll(m){var out=[];for(var i=0;i<=90;i++){var rr=.6+1.2*i/90,vv=V1*rr,pp=m==="isothermal"?P1/rr:m==="adiabatic"?P1/Math.pow(rr,gamma):P1;out.push([vv,pp]);}return out;}
 function pointTag(id,p,left,up){$(id).setAttribute("x",xPos(p[0])+left);$(id).setAttribute("y",yPos(p[1])+up);}
 function setPath(el,points){$(el).setAttribute("d",pathPoints(points));}
 function initGrid(){var g=$("gridLines"),ns="http://www.w3.org/2000/svg";
@@ -275,7 +276,7 @@ function add(tag,attrs,txt){var e=document.createElementNS(ns,tag);Object.keys(a
 function update(){var r=+$("factor").value,m=current,V2=m==="isochoric"?V1:V1*r,T2=m==="isothermal"?T1:m==="adiabatic"?T1*Math.pow(r,1-gamma):T1*r;var P2=n*R*T2/V2;
 var dU=n*cv*(T2-T1),W=m==="isothermal"?n*R*T1*Math.log(r):m==="adiabatic"?-dU:m==="isobaric"?P1*(V2-V1):0,Q=dU+W;
 var selected=m==="isochoric"?[[V1,P1],[V1,P2]]:sampled(m,r);
-setPath("refIso",sampled("isothermal",1.8));setPath("refAdi",sampled("adiabatic",1.8));setPath("refBar",sampled("isobaric",1.8));setPath("selectedPath",selected);
+setPath("refIso",sampledAll("isothermal"));setPath("refAdi",sampledAll("adiabatic"));setPath("refBar",sampledAll("isobaric"));setPath("refChore",[[V1,P1*.6],[V1,P1*1.8]]);setPath("selectedPath",selected);
 var start=[V1,P1],end=[V2,P2],a=xy(V1,P1),b=xy(V2,P2);
 $("initialPoint").setAttribute("cx",a[0]);$("initialPoint").setAttribute("cy",a[1]);$("finalPoint").setAttribute("cx",b[0]);$("finalPoint").setAttribute("cy",b[1]);
 pointTag("initialTag",start,-38,-12);pointTag("finalTag",end,9,-10);
