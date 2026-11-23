@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11.4 Heat, Internal Energy and Work | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+
+    /* Consistent Physics Colour Coding */
+    --u-color: #2563eb;
+    --u-bg: #eff6ff;
+    --u-border: #bfdbfe;
+
+    --q-color: #ea580c;
+    --q-bg: #fff7ed;
+    --q-border: #fed7aa;
+
+    --w-color: #059669;
+    --w-bg: #ecfdf5;
+    --w-border: #a7f3d0;
+
+    --cool-color: #0284c7;
+    --cool-bg: #f0f9ff;
+    --warn-color: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky Top Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--ink-2); text-decoration: none;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--surface-2);
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover, .nav-pill:focus { background: var(--u-bg); color: var(--u-color); }
+
+  /* Layout */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 14px 64px;
+  }
+  @media (min-width: 640px) {
+    main { padding: 28px 24px 80px; }
+  }
+
+  /* Hero Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--u-color);
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-size: clamp(1.65rem, 5vw, 2.25rem);
+    line-height: 1.18; letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .hero-lead {
+    color: var(--ink-2); font-size: 1.02rem; margin-bottom: 14px;
+  }
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .chip {
+    font-size: 0.76rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+
+  /* Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    scroll-margin-top: 64px;
+  }
+  @media (min-width: 640px) {
+    section { padding: 26px 24px; }
+  }
+  .sec-kicker {
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  section h2 {
+    font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+    line-height: 1.25; margin-bottom: 12px;
+  }
+  section h3 {
+    font-size: 1.05rem; margin: 16px 0 6px;
+  }
+  p { margin-bottom: 10px; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+
+  /* Colour Badges */
+  .tag-u { color: var(--u-color); background: var(--u-bg); border: 1px solid var(--u-border); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 0.9em; }
+  .tag-q { color: var(--q-color); background: var(--q-bg); border: 1px solid var(--q-border); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 0.9em; }
+  .tag-w { color: var(--w-color); background: var(--w-bg); border: 1px solid var(--w-border); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 0.9em; }
+
+  /* Predict -> Watch -> Why Lab Box */
+  .pww-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    padding: 14px;
+    margin: 14px 0;
+  }
+  .pww-step-bar {
+    display: flex; gap: 6px; margin-bottom: 12px;
+  }
+  .pww-pill {
+    flex: 1; text-align: center; font-size: 0.78rem; font-weight: 700;
+    padding: 6px 8px; border-radius: 8px;
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .pww-pill.active {
+    background: var(--u-color); color: #fff; border-color: var(--u-color);
+  }
+  .pww-pill.done {
+    background: var(--w-bg); color: var(--w-color); border-color: var(--w-border);
+  }
+
+  .choice-grid {
+    display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 12px;
+  }
+  @media (min-width: 560px) {
+    .choice-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .choice-btn {
+    text-align: left; cursor: pointer;
+    background: var(--surface); color: var(--ink);
+    border: 2px solid var(--border); border-radius: 10px;
+    padding: 11px 12px; font-size: 0.92rem; font-weight: 600;
+    min-height: 46px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .choice-btn:hover { border-color: var(--u-color); }
+  .choice-btn.selected { border-color: var(--u-color); background: var(--u-bg); color: var(--u-color); }
+  .choice-btn.correct { border-color: var(--w-color); background: var(--w-bg); color: var(--w-color); }
+  .choice-btn.wrong { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 0.92rem; font-weight: 700;
+    padding: 10px 16px; min-height: 44px;
+    border-radius: 10px; border: 1px solid transparent;
+    cursor: pointer; transition: transform 0.08s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--u-color); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface-2); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Visual Stage */
+  .visual-stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin: 12px 0;
+  }
+  canvas.sim-canvas {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+  .stage-caption {
+    font-size: 0.82rem; color: var(--muted);
+    margin-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+
+  /* Inline Predict Card */
+  .predict-card {
+    margin-top: 16px;
+    border: 1px solid var(--u-border);
+    background: var(--u-bg);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .predict-label {
+    font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--u-color); margin-bottom: 4px;
+  }
+  .predict-q { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .predict-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .predict-opt {
+    min-height: 40px; padding: 7px 14px; border-radius: 8px;
+    background: var(--surface); border: 1.5px solid var(--u-border);
+    color: var(--ink); font-weight: 600; font-size: 0.88rem; cursor: pointer;
+  }
+  .predict-opt.picked-right { background: var(--w-bg); border-color: var(--w-color); color: var(--w-color); }
+  .predict-opt.picked-wrong { background: #fef2f2; border-color: #dc2626; color: #b91c1c; }
+  .predict-ans {
+    display: none; margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--u-border);
+    font-size: 0.92rem; color: var(--ink-2);
+  }
+  .predict-ans.open { display: block; }
+
+  /* Why Box */
+  .why-box {
+    display: none;
+    margin-top: 12px;
+    background: var(--w-bg);
+    border: 1px solid var(--w-border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .why-box.open { display: block; }
+  .why-title { font-weight: 800; color: var(--w-color); margin-bottom: 4px; font-size: 0.92rem; }
+
+  /* Two-Column Cards */
+  .grid-2 {
+    display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0;
+  }
+  @media (min-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .mini-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    background: var(--bg);
+  }
+  .mini-card.u-tint { background: var(--u-bg); border-color: var(--u-border); }
+  .mini-card.q-tint { background: var(--q-bg); border-color: var(--q-border); }
+  .mini-card.w-tint { background: var(--w-bg); border-color: var(--w-border); }
+
+  .grid-3 {
+    display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0;
+  }
+  @media (min-width: 620px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* Controls */
+  .ctrl-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0;
+  }
+  .mode-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .mode-btn {
+    min-height: 46px; padding: 8px 10px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    font-weight: 700; font-size: 0.85rem; color: var(--ink-2);
+    cursor: pointer; text-align: center;
+    transition: all 0.15s;
+  }
+  .mode-btn.active-q { background: var(--q-bg); border-color: var(--q-color); color: var(--q-color); }
+  .mode-btn.active-w { background: var(--w-bg); border-color: var(--w-color); color: var(--w-color); }
+  .mode-btn.active-cool { background: var(--cool-bg); border-color: var(--cool-color); color: var(--cool-color); }
+
+  .slider-wrap {
+    background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .slider-head {
+    display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px;
+  }
+  input[type="range"] {
+    width: 100%; accent-color: var(--u-color); height: 28px; cursor: pointer;
+  }
+
+  /* Energy Ledger */
+  .ledger-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
+  }
+  .ledger-cell {
+    border-radius: 10px; padding: 10px 8px; text-align: center;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .ledger-cell.q { background: var(--q-bg); border-color: var(--q-border); }
+  .ledger-cell.w { background: var(--w-bg); border-color: var(--w-border); }
+  .ledger-cell.u { background: var(--u-bg); border-color: var(--u-border); }
+  .ledger-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+  .ledger-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+  .ledger-cell.q .ledger-val { color: var(--q-color); }
+  .ledger-cell.w .ledger-val { color: var(--w-color); }
+  .ledger-cell.u .ledger-val { color: var(--u-color); }
+
+  /* Board-Aligned Math Block (Dynamic JS + Static) */
+  .math-board {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--u-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .aligned-calc {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 8px;
+    row-gap: 4px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.05rem;
+    align-items: baseline;
+    justify-content: start;
+  }
+  .aligned-calc .lhs { text-align: right; font-weight: 600; color: var(--ink); }
+  .aligned-calc .eq { text-align: center; font-weight: 700; color: var(--muted); }
+  .aligned-calc .rhs { text-align: left; color: var(--ink); }
+
+  /* Callout */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: #78350f;
+  }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 0.9rem;
+    min-width: 340px;
+  }
+  th, td {
+    text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); font-weight: 700; color: var(--ink); }
+
+  /* Lists */
+  ul.clean { padding-left: 20px; margin: 8px 0 12px; color: var(--ink-2); }
+  ul.clean li { margin-bottom: 6px; }
+
+  /* Exemplar Cards */
+  .exemplar-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .exemplar-head {
+    background: var(--surface-2);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--u-color); background: var(--u-bg);
+    border: 1px solid var(--u-border);
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .ex-q { font-weight: 700; color: var(--ink); font-size: 1rem; }
+  .exemplar-body { padding: 14px; }
+  .ex-sub {
+    font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--muted);
+    margin: 10px 0 4px;
+  }
+  .ex-sub:first-child { margin-top: 0; }
+  .ex-ans {
+    margin-top: 12px; padding: 10px 12px;
+    background: var(--w-bg); border: 1px solid var(--w-border);
+    border-radius: 8px; color: #065f46; font-size: 0.93rem;
+  }
+
+  /* Recall Cards */
+  .recall-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .recall-btn {
+    width: 100%; text-align: left; background: var(--surface);
+    border: none; padding: 13px 14px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 0.95rem; font-weight: 700; color: var(--ink);
+    min-height: 48px;
+  }
+  .recall-btn:hover { background: var(--bg); }
+  .recall-chev {
+    flex: 0 0 auto; font-size: 0.8rem; color: var(--u-color);
+    font-weight: 800; transition: transform 0.2s;
+  }
+  .recall-item.open .recall-chev { transform: rotate(180deg); }
+  .recall-ans {
+    display: none; padding: 0 14px 14px;
+    color: var(--ink-2); font-size: 0.93rem;
+    border-top: 1px solid var(--border); padding-top: 10px;
+    background: var(--bg);
+  }
+  .recall-item.open .recall-ans { display: block; }
+
+  /* Chapter Strip */
+  .chapter-strip {
+    display: grid; grid-template-columns: 1fr; gap: 8px; margin: 16px 0;
+  }
+  @media (min-width: 600px) {
+    .chapter-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  .strip-box {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    background: var(--bg); font-size: 0.85rem;
+  }
+  .strip-box.current {
+    background: var(--u-bg); border-color: var(--u-border);
+  }
+  .strip-k { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .strip-box.current .strip-k { color: var(--u-color); }
+
+  footer.sources {
+    font-size: 0.84rem; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 16px;
+  }
+  footer.sources h3 { font-size: 0.92rem; color: var(--ink); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#lesson-start">Skip to lesson</a>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a class="nav-pill" href="#hook">Start here</a>
+    <a class="nav-pill" href="#inside">Inside the system</a>
+    <a class="nav-pill" href="#two-ways">Two ways in</a>
+    <a class="nav-pill" href="#lab">Try the piston</a>
+    <a class="nav-pill" href="#traps">Exam traps</a>
+    <a class="nav-pill" href="#exemplar">Exemplar</a>
+    <a class="nav-pill" href="#recall">Recall</a>
+  </div>
+</nav>
+
+<main id="lesson-start">
+  <header class="hero">
+    <div class="eyebrow">Class 11 Physics · Thermodynamics · NCERT §11.4</div>
+    <h1>Heat, Internal Energy and Work</h1>
+    <p class="hero-lead">Two completely different actions can increase a gas’s internal energy. So what exactly is the gas storing — and what is simply crossing its boundary?</p>
+    <div class="chip-row">
+      <span class="chip">One key distinction</span>
+      <span class="chip">Interactive piston</span>
+      <span class="chip">Exemplar practice</span>
+      <span class="chip">NEET / JEE foundations</span>
+    </div>
+  </header>
+
+  <!-- SECTION 01: HOOK EXPERIMENT (PREDICT -> WATCH -> WHY) -->
+  <section id="hook">
+    <div class="sec-kicker">01 / Hook · Predict · Watch · Why</div>
+    <h2>Same warmer gas. Two different causes.</h2>
+    <p>Imagine two identical cylinders of gas at the same starting temperature. We want to increase the gas’s internal energy (<span class="tag-u">U</span>).</p>
+
+    <div class="pww-box">
+      <div class="pww-step-bar">
+        <div class="pww-pill active" id="pww-s1">1. Predict</div>
+        <div class="pww-pill" id="pww-s2">2. Watch</div>
+        <div class="pww-pill" id="pww-s3">3. Why</div>
+      </div>
+
+      <p style="font-weight:700; color:var(--ink); margin-bottom:6px;">Does the gas need to receive heat for its internal energy to increase?</p>
+      <div class="choice-grid" id="hook-choices">
+        <button class="choice-btn" data-ans="onlyA" onclick="pickHook(this)">Only Cylinder A (hot plate) — heating is required</button>
+        <button class="choice-btn" data-ans="onlyB" onclick="pickHook(this)">Only Cylinder B (piston) — compression is required</button>
+        <button class="choice-btn" data-ans="both" onclick="pickHook(this)">Both A and B — heat is NOT required</button>
+        <button class="choice-btn" data-ans="neither" onclick="pickHook(this)">Neither — sealed gas energy cannot change</button>
+      </div>
+
+      <div class="visual-stage">
+        <canvas id="hookCanvas" class="sim-canvas" width="760" height="260" aria-label="Dual cylinder experiment comparing heating vs compression"></canvas>
+        <div class="stage-caption">
+          <span><strong>A · Thermal contact:</strong> hot surroundings → gas (rigid conducting wall)</span>
+          <span><strong>B · Mechanical action:</strong> moving piston → gas (insulated wall)</span>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <button class="btn btn-primary" id="hookRunBtn" onclick="runHookSim()" disabled>▶ Watch Experiment</button>
+        <button class="btn btn-secondary" onclick="resetHookSim()">↺ Reset</button>
+      </div>
+
+      <div class="why-box" id="hookWhy">
+        <div class="why-title" id="hookVerdict">Why?</div>
+        <p><strong>No — the gas does not need to receive heat for its internal energy to increase.</strong> In Cylinder A, energy enters as <span class="tag-q">heat (Q)</span> across a conducting wall because of a temperature difference, with no boundary motion. In Cylinder B, the walls are insulated so no heat crosses, yet pushing the piston inward does <span class="tag-w">work (W)</span> on the gas. In both cylinders, the molecules end up moving faster: internal energy <span class="tag-u">U</span> rises either way. Heat and work are different mechanisms of energy transfer; neither is the energy stored in the gas.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Connection:</strong> §11.2–11.3 established temperature and the direction of spontaneous heat flow. This section asks a new question: <em>What changes inside the system when energy is transferred?</em>
+    </div>
+  </section>
+
+  <!-- SECTION 02: INTERNAL ENERGY & COM FRAME -->
+  <section id="inside">
+    <div class="sec-kicker">02 / What's actually stored?</div>
+    <h2>Internal energy belongs to the state</h2>
+
+    <!-- SHOW FIRST: Interactive COM Frame Visual -->
+    <div class="visual-stage">
+      <canvas id="comCanvas" class="sim-canvas" width="760" height="220" aria-label="Gas box moving across room vs internal molecular motion"></canvas>
+      <div class="ctrl-row" style="margin-top:10px; justify-content:space-between;">
+        <div style="flex:1; min-width:210px;">
+          <label for="boxSpeed" style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:4px;">
+            Whole-box speed (macroscopic): <span id="boxSpeedVal">0 m/s (at rest)</span>
+          </label>
+          <input type="range" id="boxSpeed" min="0" max="100" value="0" oninput="updateBoxSpeed(this.value)">
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag-u">Internal energy U: Unchanged</span>
+          <span class="chip" id="macroKeTag">Box KE<sub>COM</sub>: 0 J</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLAIN SECOND -->
+    <p>A gas contains an enormous number of molecules. They translate, rotate, vibrate, and interact. Add up their microscopic kinetic and potential energies in the <strong>centre-of-mass (COM) frame</strong>: that is internal energy, symbol <span class="tag-u">U</span>. Think about motion <em>within</em> the box, not the box’s journey.</p>
+
+    <div class="math-board">
+      $$U = \text{microscopic kinetic energy} + \text{microscopic potential energy}$$
+    </div>
+
+    <ul class="clean">
+      <li><strong>Microscopic KE:</strong> random translational, rotational, and vibrational motion.</li>
+      <li><strong>Microscopic PE:</strong> energy of molecular interactions (and internal modes).</li>
+      <li><strong>Not included:</strong> kinetic energy of the whole box translating through the room.</li>
+    </ul>
+
+    <h3>State variable means “current condition, not travel history”</h3>
+    <p>For a fixed amount and composition of substance, once the equilibrium state is specified, $U$ has a definite value. Its change from state $A$ to $B$ depends only on the endpoints, not the route taken:</p>
+    <div class="math-board">
+      $$\Delta U = U_B - U_A$$
+    </div>
+    <p>Pressure $P$, volume $V$, temperature $T$, and internal energy $U$ are examples of <strong>state variables</strong>. For an ideal gas of fixed amount, $U$ depends only on $T$ (this special result is developed later).</p>
+
+    <!-- INLINE PREDICTION -->
+    <div class="predict-card">
+      <div class="predict-label">Predict · Check your intuition</div>
+      <div class="predict-q">If the same sealed gas box moves past you at high speed, does its internal energy automatically increase?</div>
+      <div class="predict-opts">
+        <button class="predict-opt" onclick="checkPredict(this, false, 'p-com')">Yes, faster box means higher U</button>
+        <button class="predict-opt" onclick="checkPredict(this, true, 'p-com')">No, U stays unchanged</button>
+      </div>
+      <div class="predict-ans" id="p-com">
+        <strong>No.</strong> Translational kinetic energy of the box’s centre of mass is external/macroscopic motion. If its molecular motion relative to the centre of mass and its interactions are unchanged, $U$ is unchanged. This is the point of NCERT Fig. 11.3.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: ENERGY IN SYSTEM VS ENERGY IN TRANSIT -->
+  <section id="two-ways">
+    <div class="sec-kicker">03 / The big distinction</div>
+    <h2>Energy in the system vs energy in transit</h2>
+
+    <!-- SHOW FIRST: Interactive Boundary Visual -->
+    <div class="visual-stage">
+      <canvas id="boundaryCanvas" class="sim-canvas" width="760" height="210" aria-label="Energy crossing system boundary as heat or work vs stored as internal energy"></canvas>
+      <div class="ctrl-row" style="margin-top:8px;">
+        <button class="btn btn-secondary" id="bndQBtn" onclick="setBoundaryMode('Q')">Show Heat (Q) crossing</button>
+        <button class="btn btn-secondary" id="bndWBtn" onclick="setBoundaryMode('W')">Show Work (W) crossing</button>
+        <button class="btn btn-primary" id="bndBothBtn" onclick="setBoundaryMode('both')">Show Both</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card u-tint">
+        <div class="tag-u" style="display:inline-block; margin-bottom:6px;">U · Internal energy</div>
+        <p style="font-size:0.88rem;"><strong>Stored state property.</strong> What the system <em>has</em> in its current state.</p>
+      </div>
+      <div class="mini-card q-tint">
+        <div class="tag-q" style="display:inline-block; margin-bottom:6px;">Q · Heat</div>
+        <p style="font-size:0.88rem;"><strong>Transfer mechanism.</strong> Energy crossing due to a temperature difference.</p>
+      </div>
+      <div class="mini-card w-tint">
+        <div class="tag-w" style="display:inline-block; margin-bottom:6px;">W · Work</div>
+        <p style="font-size:0.88rem;"><strong>Transfer mechanism.</strong> Energy crossing by other means, e.g. piston motion.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Language test:</strong> “The gas <em>has</em> internal energy” is correct. “The gas <em>has</em> heat” or “the gas <em>has</em> work” is not thermodynamically precise. Heat and work describe transfers during a process, not contents sitting inside the gas.
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h3 style="margin-top:0; color:var(--q-color);">Heat: why does it cross?</h3>
+        <p style="font-size:0.9rem;">Because the interacting regions differ in temperature. Net heat flows spontaneously from hotter to colder until they reach thermal equilibrium, provided a conducting path exists. At an insulating wall, there is no heat transfer through that wall. “Heat” is the name of the energy transfer, not a separate fluid.</p>
+      </div>
+      <div class="mini-card">
+        <h3 style="margin-top:0; color:var(--w-color);">Work: why does it cross?</h3>
+        <p style="font-size:0.9rem;">Because of a mechanical or other non-thermal interaction. A descending piston compresses the gas; a rising piston can be lifted by the gas. Force acting through displacement is one example of work. An insulated cylinder can exchange work while exchanging no heat.</p>
+      </div>
+    </div>
+
+    <!-- INLINE PREDICTION -->
+    <div class="predict-card">
+      <div class="predict-label">Predict · Check your intuition</div>
+      <div class="predict-q">An insulated cylinder is compressed by a piston. Is the energy entering the gas “heat”?</div>
+      <div class="predict-opts">
+        <button class="predict-opt" onclick="checkPredict(this, false, 'p-ins')">Yes, because the gas gets warmer</button>
+        <button class="predict-opt" onclick="checkPredict(this, true, 'p-ins')">No, it enters as work</button>
+      </div>
+      <div class="predict-ans" id="p-ins">
+        <strong>No.</strong> The walls prevent heat exchange; energy is transferred by <strong>work on the gas</strong>. The energy stored after compression is part of the gas’s internal energy.
+      </div>
+    </div>
+
+    <h3>Preview of §11.5 (energy conservation)</h3>
+    <div class="math-board">
+      $$\begin{aligned}
+      \Delta U &= Q + W_{\text{on}} \\
+      \Delta U &= Q - W_{\text{by}}
+      \end{aligned}$$
+    </div>
+    <p style="font-size:0.92rem;">Here $Q$ is positive into the system; $W_{\text{on}}$ is positive for work done <em>on</em> it, while $W_{\text{by}}$ is positive for work done <em>by</em> it. These equations express the same physics with opposite work-sign conventions. NCERT writes $\Delta Q = \Delta U + \Delta W$ with $\Delta W$ as work done by the system.</p>
+  </section>
+
+  <!-- SECTION 04: INTERACTIVE LAB -->
+  <section id="lab">
+    <div class="sec-kicker">04 / Interactive lab</div>
+    <h2>One gas. Four energy transfers.</h2>
+    <p>Choose what happens to the gas, then change the energy magnitude. Follow the arrows and compare the energy ledger. The system is the gas; the piston and heat source are its surroundings.</p>
+
+    <div class="mode-grid" role="group" aria-label="Gas process modes">
+      <button class="mode-btn active-q" id="m-heat" onclick="setLabMode('heat')">🔥 Heat gas · piston locked</button>
+      <button class="mode-btn" id="m-comp" onclick="setLabMode('comp')">⬇ Compress · insulated</button>
+      <button class="mode-btn" id="m-cool" onclick="setLabMode('cool')">❄ Cool gas · piston locked</button>
+      <button class="mode-btn" id="m-exp" onclick="setLabMode('exp')">⬆ Expand · insulated</button>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="slider-head">
+        <span>Amount of transferred energy</span>
+        <span id="energyVal" style="color:var(--u-color);">150 J</span>
+      </div>
+      <input type="range" id="energySlider" min="50" max="300" step="10" value="150" oninput="updateLabEnergy(this.value)">
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted);">
+        <span>50 J</span><span>300 J</span>
+      </div>
+    </div>
+
+    <div class="visual-stage">
+      <canvas id="labCanvas" class="sim-canvas" width="760" height="250" aria-label="Interactive gas cylinder simulation"></canvas>
+      <div class="stage-caption">
+        <span id="labWallBadge"><strong>Conducting wall</strong> · Piston locked</span>
+        <span>Conceptual model · joules</span>
+      </div>
+    </div>
+
+    <div class="ledger-grid">
+      <div class="ledger-cell q">
+        <div class="ledger-lbl">Heat Q into gas</div>
+        <div class="ledger-val" id="ledQ">+150 J</div>
+      </div>
+      <div class="ledger-cell w">
+        <div class="ledger-lbl">Work W<sub>on</sub> on gas</div>
+        <div class="ledger-val" id="ledW">0 J</div>
+      </div>
+      <div class="ledger-cell u">
+        <div class="ledger-lbl">Stored change ΔU</div>
+        <div class="ledger-val" id="ledU">+150 J</div>
+      </div>
+    </div>
+
+    <div class="math-board">
+      <div class="aligned-calc" id="labCalc">
+        <span class="lhs">ΔU</span><span class="eq">=</span><span class="rhs">Q + W<sub>on</sub></span>
+        <span class="lhs"></span><span class="eq">=</span><span class="rhs">(+150 J) + (0 J)</span>
+        <span class="lhs"></span><span class="eq">=</span><span class="rhs"><strong>+150 J</strong></span>
+      </div>
+    </div>
+
+    <p id="labExplain">The gas absorbs heat across a conducting wall. With a rigid boundary there is no piston work; the energy added increases internal energy.</p>
+
+    <div class="callout" style="font-size:0.84rem;">
+      <strong>Model limits:</strong> Energy conservation is exact for the stated closed-system scenarios. The piston displacement is qualitative, not to scale or computed from a gas equation of state. The slider changes energy, not measured temperature. Rigid means zero boundary work; insulated means zero heat transfer. In the insulated steps, changes in kinetic energy of the piston are ignored by considering start/end states at rest. For a fixed ideal gas, positive change in internal energy corresponds to a temperature rise.
+    </div>
+
+    <!-- INLINE PREDICTION -->
+    <div class="predict-card">
+      <div class="predict-label">Predict · Try it in the lab above</div>
+      <div class="predict-q">Can an insulated expanding gas cool even though no heat leaves it?</div>
+      <div class="predict-opts">
+        <button class="predict-opt" onclick="checkPredict(this, true, 'p-exp')">Yes, its internal energy drops</button>
+        <button class="predict-opt" onclick="checkPredict(this, false, 'p-exp')">No, cooling requires heat loss</button>
+      </div>
+      <div class="predict-ans" id="p-exp">
+        <strong>Yes.</strong> The gas does work on the surroundings. With no heat entering, it spends internal energy doing that work, so its internal energy decreases; for an ideal gas its temperature falls. Try <strong>“⬆ Expand · insulated”</strong> above to see it happen.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: SIDE-BY-SIDE COMPARISON & PATHS -->
+  <section id="traps">
+    <div class="sec-kicker">05 / Side-by-side comparison</div>
+    <h2>Never mix up a state with a path</h2>
+
+    <!-- SHOW FIRST: Interactive Two-Path Visual -->
+    <div class="visual-stage">
+      <canvas id="pathCanvas" class="sim-canvas" width="760" height="215" aria-label="Two different thermodynamic paths between State A and State B with the same change in internal energy"></canvas>
+      <div class="ctrl-row" style="margin-top:8px;">
+        <button class="btn btn-primary" id="pathABtn" onclick="setPathView('A')">Highlight Path A</button>
+        <button class="btn btn-secondary" id="pathBBtn" onclick="setPathView('B')">Highlight Path B</button>
+        <button class="btn btn-secondary" id="pathBothBtn" onclick="setPathView('both')">Compare Both</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h3 style="margin-top:0;">Path A</h3>
+        <div class="math-board" style="margin:8px 0 0;">
+          $$\begin{aligned}
+          Q_A &= 200\text{ J} \\
+          W_{\text{by},A} &= 50\text{ J} \\
+          \Delta U &= 150\text{ J}
+          \end{aligned}$$
+        </div>
+      </div>
+      <div class="mini-card">
+        <h3 style="margin-top:0;">Path B</h3>
+        <div class="math-board" style="margin:8px 0 0;">
+          $$\begin{aligned}
+          Q_B &= 100\text{ J} \\
+          W_{\text{by},B} &= -50\text{ J} \\
+          \Delta U &= 150\text{ J}
+          \end{aligned}$$
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:0.9rem;">These are illustrative energy budgets for two different paths between common endpoints, not claims that the two budgets alone specify the endpoints. Negative work by the gas means work is done on it. Detailed pressure–volume paths come in §11.7–11.8.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Internal energy $U$</th>
+            <th>Heat $Q$ / Work $W$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>What is it?</strong></td>
+            <td>Energy stored in the state</td>
+            <td>Energy transferred during a change</td>
+          </tr>
+          <tr>
+            <td><strong>Depends on?</strong></td>
+            <td>Only initial and final states for $\Delta U$</td>
+            <td>How the change happens (path)</td>
+          </tr>
+          <tr>
+            <td><strong>Can a system “have” it?</strong></td>
+            <td>Yes</td>
+            <td>No: we describe heat supplied or work performed</td>
+          </tr>
+          <tr>
+            <td><strong>SI unit</strong></td>
+            <td>Joule (J)</td>
+            <td>Joule (J) — same unit does not mean same idea</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <strong>Common exam traps:</strong>
+      <ul class="clean" style="margin-bottom:0; color:#78350f;">
+        <li>(1) Hot does <strong>not</strong> mean “contains heat”.</li>
+        <li>(2) An <strong>adiabatic</strong> process means no heat transfer, not “no temperature change”.</li>
+        <li>(3) A high-speed object is not necessarily internally hotter.</li>
+        <li>(4) $U$ is a state variable, whereas $Q$ and $W$ are not.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 06: NCERT EXEMPLAR -->
+  <section id="exemplar">
+    <div class="sec-kicker">06 / NCERT Exemplar · solved in coaching style</div>
+    <h2>Apply the idea to real questions</h2>
+    <p>These questions are from the chapter’s Physics Exemplar. Questions 12.12, 12.15, and 12.16 directly test this section’s distinction; 12.13 uses the next section’s energy-balance equation as a bridge.</p>
+
+    <!-- Exemplar 12.12 -->
+    <article class="exemplar-card">
+      <div class="exemplar-head">
+        <span class="ex-badge">Exemplar 12.12 · Concept</span>
+        <div class="ex-q">Can a system be heated while its temperature stays constant?</div>
+      </div>
+      <div class="exemplar-body">
+        <div class="ex-sub">Given</div>
+        <p>Energy is supplied to a system as heat, yet its temperature may not change.</p>
+        <div class="ex-sub">To find</div>
+        <p>Whether that is possible, with a physical example.</p>
+        <div class="ex-sub">Idea</div>
+        <p>Temperature is not the same as total internal energy. Absorbed energy can change the phase or be transferred out as mechanical work.</p>
+        <div class="ex-sub">Steps</div>
+        <ul class="clean">
+          <li>Consider ice at its melting point under fixed pressure.</li>
+          <li>As heat is supplied, ice melts; the energy primarily changes molecular arrangement and intermolecular potential energy.</li>
+          <li>During the phase change, the temperature stays at the melting point under equilibrium conditions.</li>
+          <li>Alternatively, an ideal gas in an isothermal expansion may absorb heat while doing an equal amount of work, so its internal energy and temperature stay unchanged.</li>
+        </ul>
+        <div class="ex-ans"><strong>Answer:</strong> Yes. Melting at constant temperature is a standard example. Heat entering does not guarantee a temperature rise.</div>
+      </div>
+    </article>
+
+    <!-- Exemplar 12.15 -->
+    <article class="exemplar-card">
+      <div class="exemplar-head">
+        <span class="ex-badge">Exemplar 12.15 · Concept</span>
+        <div class="ex-q">Can gas temperature rise without adding heat?</div>
+      </div>
+      <div class="exemplar-body">
+        <div class="ex-sub">Given</div>
+        <p>A gas receives no heat from its surroundings.</p>
+        <div class="ex-sub">To find</div>
+        <p>Whether its temperature can increase.</p>
+        <div class="ex-sub">Idea</div>
+        <p>Work can enter through an insulated movable piston; for an ideal gas an increase in internal energy means a temperature rise.</p>
+        <div class="ex-sub">Steps</div>
+        <ul class="clean">
+          <li>Put the gas in a cylinder with insulating walls and a movable piston.</li>
+          <li>Push the piston inward: the surroundings do positive work on the gas.</li>
+          <li>The insulation prevents heat exchange, so the supplied mechanical work raises the gas’s internal energy.</li>
+          <li>For a fixed amount of ideal gas, increased internal energy implies increased temperature.</li>
+        </ul>
+        <div class="math-board">
+          $$\begin{aligned}
+          Q &= 0 \\
+          \Delta U &= W_{\text{on}} \\
+          \Delta U &> 0 \quad \text{(for compression with positive net work on the gas)}
+          \end{aligned}$$
+        </div>
+        <div class="ex-ans"><strong>Answer:</strong> Yes. Adiabatic compression can raise a gas’s temperature without transferring any heat.</div>
+      </div>
+    </article>
+
+    <!-- Exemplar 12.16 -->
+    <article class="exemplar-card">
+      <div class="exemplar-head">
+        <span class="ex-badge">Exemplar 12.16 · Everyday physics</span>
+        <div class="ex-q">Why does air pressure in a moving car tyre increase?</div>
+      </div>
+      <div class="exemplar-body">
+        <div class="ex-sub">Given</div>
+        <p>During driving, an inflated car tyre undergoes repeated flexing and deformation.</p>
+        <div class="ex-sub">To find</div>
+        <p>The reason for a possible increase in tyre pressure.</p>
+        <div class="ex-sub">Idea</div>
+        <p>Mechanical energy is dissipated through tyre flexing and friction, warming the tyre and the enclosed air. For roughly fixed air amount and approximately fixed volume, pressure grows with absolute temperature.</p>
+        <div class="ex-sub">Steps</div>
+        <ul class="clean">
+          <li>Tyre flexing and road contact convert some mechanical energy into internal energy of the tyre and air.</li>
+          <li>The enclosed air usually becomes warmer during driving.</li>
+          <li>Assuming negligible air leakage and approximately constant tyre volume, use the ideal-gas relation:</li>
+        </ul>
+        <div class="math-board">
+          $$\begin{aligned}
+          PV &= nRT \\
+          P &= \left(\frac{nR}{V}\right) T
+          \end{aligned}$$
+        </div>
+        <div class="ex-ans"><strong>Answer:</strong> Pressure often increases because the air warms. The approximate $P \propto T$ relationship assumes nearly constant volume and air mass; the actual tyre expands slightly, so the increase is not given exactly by that simple proportion.</div>
+      </div>
+    </article>
+
+    <!-- Exemplar 12.13 -->
+    <article class="exemplar-card">
+      <div class="exemplar-head">
+        <span class="ex-badge">Exemplar 12.13 · Bridge to first law</span>
+        <div class="ex-q">Path 1 absorbs $1000\text{ J}$; its work by the gas exceeds path 2 by $100\text{ J}$. Find heat in path 2.</div>
+      </div>
+      <div class="exemplar-body">
+        <div class="ex-sub">Given</div>
+        <p>Two processes share the same start and end states. Heat supplied on path 1 is $Q_1 = 1000\text{ J}$. Work by the gas is $100\text{ J}$ greater along path 1.</p>
+        <div class="ex-sub">To find</div>
+        <p>Net heat supplied to the gas on path 2, $Q_2$.</p>
+        <div class="ex-sub">Idea</div>
+        <p>The change in internal energy is path-independent. Use the first law with work by the system positive.</p>
+        <div class="ex-sub">Steps</div>
+        <div class="math-board">
+          $$\begin{aligned}
+          W_1 &= W_2 + 100\text{ J} \\
+          \Delta U &= Q_1 - W_1 \\
+          \Delta U &= Q_2 - W_2 \\
+          Q_2 &= Q_1 - W_1 + W_2 \\
+          Q_2 &= 1000\text{ J} - 100\text{ J} \\
+          Q_2 &= 900\text{ J}
+          \end{aligned}$$
+        </div>
+        <div class="ex-ans"><strong>Answer:</strong> $900\text{ J}$ of heat is supplied on path 2. More work done by the gas along path 1 requires more heat for the same change in stored energy.</div>
+      </div>
+    </article>
+
+    <p style="font-size:0.84rem; color:var(--muted);">Note: Exemplar numbering uses Chapter 12 in the Exemplar volume; the 2026–27 Class 11 Physics textbook labels Thermodynamics Chapter 11. Those numbering systems are not a mistake.</p>
+  </section>
+
+  <!-- SECTION 07: QUICK RECALL -->
+  <section id="recall">
+    <div class="sec-kicker">07 / Quick recall · tap to reveal</div>
+    <h2>Can you explain it without looking up?</h2>
+
+    <div class="recall-item">
+      <button class="recall-btn" onclick="toggleRecall(this)">
+        <span>1. What exactly is included in a system's internal energy?</span>
+        <span class="recall-chev">▼</span>
+      </button>
+      <div class="recall-ans">Microscopic molecular kinetic and potential energies in the frame where the system's centre of mass is at rest; not the translational kinetic energy of the whole system.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-btn" onclick="toggleRecall(this)">
+        <span>2. What makes energy transfer “heat” rather than “work”?</span>
+        <span class="recall-chev">▼</span>
+      </button>
+      <div class="recall-ans">Heat is transfer caused by a temperature difference. Work is energy transfer by other interactions, such as a piston moving under a force.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-btn" onclick="toggleRecall(this)">
+        <span>3. Which of U, Q and W is a state variable?</span>
+        <span class="recall-chev">▼</span>
+      </button>
+      <div class="recall-ans">$U$ is a state variable. Heat ($Q$) and work ($W$) are path-dependent energy transfers.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-btn" onclick="toggleRecall(this)">
+        <span>4. Does “adiabatic” mean the temperature is constant?</span>
+        <span class="recall-chev">▼</span>
+      </button>
+      <div class="recall-ans">No. It means no heat transfer through the boundary. Compression or expansion can change the internal energy and temperature even while the process is adiabatic.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-btn" onclick="toggleRecall(this)">
+        <span>5. If the gas does work on its surroundings with no heat entering, what happens to its internal energy?</span>
+        <span class="recall-chev">▼</span>
+      </button>
+      <div class="recall-ans">Its internal energy decreases. For a fixed amount of ideal gas this also means its temperature decreases.</div>
+    </div>
+
+    <div class="chapter-strip">
+      <div class="strip-box">
+        <div class="strip-k">Before · §11.3</div>
+        <div>How do we identify equal temperatures?</div>
+      </div>
+      <div class="strip-box current">
+        <div class="strip-k">Here · §11.4</div>
+        <div>What is stored? How does it transfer?</div>
+      </div>
+      <div class="strip-box">
+        <div class="strip-k">Next · §11.5</div>
+        <div>How does energy balance quantitatively?</div>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--u-bg); border-color:var(--u-border);">
+      <strong>30-second recap:</strong> Temperature controls the direction of spontaneous heat flow. Internal energy belongs to the state. Heat and work belong to a process. Both can change internal energy, but neither is a substance stored inside an object.
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h3>Sources &amp; alignment</h3>
+    <ul class="clean" style="margin-bottom:8px;">
+      <li>NCERT Class 11 Physics, Thermodynamics, §11.4 (printed pp. 229–230): concept, Figs. 11.3 and 11.4, state-variable distinction.</li>
+      <li>NCERT Physics Exemplar, Thermodynamics: problems 12.12, 12.13, 12.15 and 12.16.</li>
+    </ul>
+    <p style="font-size:0.8rem;">This page contains an illustrative energy-ledger model, not experimental data.</p>
+  </footer>
+</main>
+
+<script>
+/* ---------- 1. HOOK EXPERIMENT (PREDICT -> WATCH -> WHY) ---------- */
+let hookPicked = null;
+let hookProgress = 0; // 0 to 1
+let hookRunning = false;
+
+const hookParticlesA = Array.from({length: 18}, () => ({
+  x: 65 + Math.random() * 210,
+  y: 75 + Math.random() * 115,
+  vx: (Math.random() - 0.5) * 1.4,
+  vy: (Math.random() - 0.5) * 1.4
+}));
+const hookParticlesB = Array.from({length: 18}, () => ({
+  x: 455 + Math.random() * 210,
+  y: 75 + Math.random() * 115,
+  vx: (Math.random() - 0.5) * 1.4,
+  vy: (Math.random() - 0.5) * 1.4
+}));
+
+function pickHook(btn) {
+  document.querySelectorAll('#hook-choices .choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  hookPicked = btn.dataset.ans;
+  document.getElementById('hookRunBtn').disabled = false;
+  document.getElementById('pww-s1').className = 'pww-pill done';
+  document.getElementById('pww-s2').className = 'pww-pill active';
+}
+
+function runHookSim() {
+  if (!hookPicked) return;
+  hookRunning = true;
+  hookProgress = 0;
+  document.getElementById('hookRunBtn').disabled = true;
+}
+
+function resetHookSim() {
+  hookRunning = false;
+  hookProgress = 0;
+  document.getElementById('hookWhy').classList.remove('open');
+  document.getElementById('hookRunBtn').disabled = !hookPicked;
+  document.getElementById('pww-s2').className = hookPicked ? 'pww-pill active' : 'pww-pill';
+  document.getElementById('pww-s3').className = 'pww-pill';
+  document.querySelectorAll('#hook-choices .choice-btn').forEach(b => {
+    b.classList.remove('correct', 'wrong');
+  });
+}
+
+function finishHookSim() {
+  hookRunning = false;
+  document.getElementById('pww-s2').className = 'pww-pill done';
+  document.getElementById('pww-s3').className = 'pww-pill active';
+  const why = document.getElementById('hookWhy');
+  why.classList.add('open');
+  const verdict = document.getElementById('hookVerdict');
+  document.querySelectorAll('#hook-choices .choice-btn').forEach(b => {
+    if (b.dataset.ans === 'both') b.classList.add('correct');
+    else if (b.dataset.ans === hookPicked) b.classList.add('wrong');
+  });
+  verdict.textContent = hookPicked === 'both'
+    ? 'Spot on! Both cylinders warm up — here is why:'
+    : 'Not quite — both cylinders warmed up! Here is why:';
+}
+
+function drawHook() {
+  const c = document.getElementById('hookCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  if (hookRunning) {
+    hookProgress = Math.min(1, hookProgress + 0.008);
+    if (hookProgress >= 1) finishHookSim();
+  }
+
+  const speedMult = 1 + hookProgress * 2.2;
+  const tempC = Math.round(25 + hookProgress * 45);
+  const heatColor = `rgb(${Math.round(37 + hookProgress * 197)}, ${Math.round(99 - hookProgress * 11)}, ${Math.round(235 - hookProgress * 223)})`;
+
+  // --- Cylinder A (Thermal contact, rigid) ---
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(50, 50, 240, 155);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(50, 50, 240, 155);
+
+  // Hot plate under A
+  ctx.fillStyle = hookProgress > 0.05 ? '#ea580c' : '#cbd5e1';
+  ctx.fillRect(70, 212, 200, 14);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('A · Hot plate (Conducting wall)', 52, 34);
+  ctx.fillStyle = heatColor;
+  ctx.fillText(`Gas: ${tempC} °C`, 220, 34);
+
+  if (hookProgress > 0.05) {
+    ctx.fillStyle = '#ea580c';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('▲  ▲  ▲  Heat Q entering', 100, 244);
+  }
+
+  hookParticlesA.forEach(p => {
+    p.x += p.vx * speedMult;
+    p.y += p.vy * speedMult;
+    if (p.x < 58 || p.x > 282) p.vx *= -1;
+    if (p.y < 58 || p.y > 197) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = heatColor;
+    ctx.fill();
+  });
+
+  // --- Cylinder B (Insulated, moving piston) ---
+  const pistonY = 50 + hookProgress * 55;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(440, 50, 240, 155);
+  // Thick insulated walls
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(440, 50, 240, 155);
+
+  // Piston head
+  ctx.fillStyle = '#059669';
+  ctx.fillRect(444, pistonY, 232, 16);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(552, 18, 16, pistonY - 18);
+
+  ctx.fillStyle = '#0f
+JavaScript
+172a';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('B · Piston (Insulated wall)', 438, 34);
+  ctx.fillStyle = heatColor;
+  ctx.fillText(`Gas: ${tempC} °C`, 612, 34);
+
+  if (hookProgress > 0.05) {
+    ctx.fillStyle = '#059669';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('⬇ Work W on gas (Q = 0)', 488, 244);
+  }
+
+  hookParticlesB.forEach(p => {
+    p.x += p.vx * speedMult;
+    p.y += p.vy * speedMult;
+    if (p.x < 450 || p.x > 670) p.vx *= -1;
+    if (p.y < pistonY + 22) { p.y = pistonY + 22; p.vy = Math.abs(p.vy); }
+    if (p.y > 197) p.vy = -Math.abs(p.vy);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = heatColor;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawHook);
+}
+
+/* ---------- 2. COM FRAME SIMULATION ---------- */
+let boxSpeed = 0;
+let boxX = 80;
+const comParticles = Array.from({length: 16}, () => ({
+  rx: 15 + Math.random() * 170,
+  ry: 15 + Math.random() * 90,
+  vx: (Math.random() - 0.5) * 2.2,
+  vy: (Math.random() - 0.5) * 2.2
+}));
+
+function updateBoxSpeed(val) {
+  boxSpeed = Number(val);
+  document.getElementById('boxSpeedVal').textContent = boxSpeed === 0 ? '0 m/s (at rest)' : `${boxSpeed} m/s`;
+  const ke = Math.round(0.5 * 2 * boxSpeed * boxSpeed);
+  document.getElementById('macroKeTag').innerHTML = `Box KE<sub>COM</sub>: ${ke} J`;
+}
+
+function drawCOM() {
+  const c = document.getElementById('comCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Road / room reference ticks
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(20, 178);
+  ctx.lineTo(740, 178);
+  ctx.stroke();
+
+  if (boxSpeed > 0) {
+    boxX += boxSpeed * 0.06;
+    if (boxX > 760) boxX = -210;
+  }
+
+  // Box
+  ctx.fillStyle = '#eff6ff';
+  ctx.strokeStyle = '#2563eb';
+  ctx.lineWidth = 3;
+  ctx.fillRect(boxX, 50, 200, 120);
+  ctx.strokeRect(boxX, 50, 200, 120);
+
+  // Molecules relative to box
+  comParticles.forEach(p => {
+    p.rx += p.vx;
+    p.ry += p.vy;
+    if (p.rx < 10 || p.rx > 190) p.vx *= -1;
+    if (p.ry < 10 || p.ry > 110) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(boxX + p.rx, 50 + p.ry, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#2563eb';
+    ctx.fill();
+  });
+
+  // Velocity arrow for whole box
+  if (boxSpeed > 0) {
+    const len = 25 + boxSpeed * 0.7;
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(boxX + 206, 110);
+    ctx.lineTo(boxX + 206 + len, 110);
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`v = ${boxSpeed} m/s`, boxX + 210, 100);
+  }
+
+  ctx.fillStyle = '#475569';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Molecular motion inside the box (COM frame) stays identical regardless of box speed.', 24, 202);
+
+  requestAnimationFrame(drawCOM);
+}
+
+/* ---------- 3. SYSTEM BOUNDARY VISUAL ---------- */
+let bndMode = 'both';
+let bndTick = 0;
+
+function setBoundaryMode(m) {
+  bndMode = m;
+  document.getElementById('bndQBtn').className = m === 'Q' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('bndWBtn').className = m === 'W' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('bndBothBtn').className = m === 'both' ? 'btn btn-primary' : 'btn btn-secondary';
+}
+
+function drawBoundary() {
+  const c = document.getElementById('boundaryCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  bndTick += 0.04;
+
+  // Surroundings label
+  ctx.fillStyle = '#64748b';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('SURROUNDINGS', 24, 24);
+  ctx.fillText('SURROUNDINGS', 636, 24);
+
+  // System box
+  ctx.fillStyle = '#eff6ff';
+  ctx.strokeStyle = '#2563eb';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 5]);
+  ctx.fillRect(230, 35, 300, 140);
+  ctx.strokeRect(230, 35, 300, 140);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#1e40af';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('SYSTEM (Gas)', 326, 74);
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('Stores Internal Energy U', 292, 104);
+  ctx.font = '12px sans-serif';
+  ctx.fillStyle = '#334155';
+  ctx.fillText('(State property inside boundary)', 288, 128);
+
+  const shift = (bndTick * 18) % 50;
+
+  if (bndMode === 'Q' || bndMode === 'both') {
+    ctx.strokeStyle = '#ea580c';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(110 + shift * 0.5, 105);
+    ctx.lineTo(222, 105);
+    ctx.stroke();
+    ctx.fillStyle = '#ea580c';
+    ctx.beginPath();
+    ctx.moveTo(228, 105); ctx.lineTo(214, 97); ctx.lineTo(214, 113); ctx.fill();
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Heat Q (ΔT)', 110, 88);
+    ctx.font = '12px sans-serif';
+    ctx.fillText('Energy in transit', 108, 130);
+  }
+
+  if (bndMode === 'W' || bndMode === 'both') {
+    ctx.strokeStyle = '#059669';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(650 - shift * 0.5, 105);
+    ctx.lineTo(538, 105);
+    ctx.stroke();
+    ctx.fillStyle = '#059669';
+    ctx.beginPath();
+    ctx.moveTo(532, 105); ctx.lineTo(546, 97); ctx.lineTo(546, 113); ctx.fill();
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Work W (Force)', 548, 88);
+    ctx.font = '12px sans-serif';
+    ctx.fillText('Energy in transit', 548, 130);
+  }
+
+  requestAnimationFrame(drawBoundary);
+}
+
+/* ---------- 4. INTERACTIVE GAS-CYLINDER LAB ---------- */
+let labMode = 'heat';
+let labEnergy = 150;
+const labParticles = Array.from({length: 22}, () => ({
+  x: 260 + Math.random() * 240,
+  y: 95 + Math.random() * 100,
+  vx: (Math.random() - 0.5) * 2,
+  vy: (Math.random() - 0.5) * 2
+}));
+
+const labMeta = {
+  heat: {
+    wall: 'Conducting wall · Piston locked',
+    explain: 'The gas absorbs heat across a conducting wall. With a rigid boundary there is no piston work; the energy added increases internal energy.',
+    btnClass: 'active-q'
+  },
+  comp: {
+    wall: 'Insulated wall · Piston pushed inward',
+    explain: 'No heat crosses the insulated walls (Q = 0). Pushing the piston inward does positive work on the gas, increasing its internal energy.',
+    btnClass: 'active-w'
+  },
+  cool: {
+    wall: 'Conducting wall · Piston locked',
+    explain: 'Heat leaves the gas across a conducting wall into cooler surroundings. With the piston locked (W = 0), internal energy decreases.',
+    btnClass: 'active-cool'
+  },
+  exp: {
+    wall: 'Insulated wall · Piston pushed outward',
+    explain: 'No heat enters the insulated cylinder (Q = 0). The expanding gas does work on the surroundings (negative work on the gas), so its internal energy decreases.',
+    btnClass: 'active-w'
+  }
+};
+
+function setLabMode(m) {
+  labMode = m;
+  ['heat', 'comp', 'cool', 'exp'].forEach(k => {
+    const b = document.getElementById('m-' + k);
+    b.className = 'mode-btn' + (k === m ? ' ' + labMeta[k].btnClass : '');
+  });
+  updateLabLedger();
+}
+
+function updateLabEnergy(val) {
+  labEnergy = Number(val);
+  document.getElementById('energyVal').textContent = `${labEnergy} J`;
+  updateLabLedger();
+}
+
+function fmtSign(n) {
+  if (n > 0) return `+${n} J`;
+  if (n < 0) return `−${Math.abs(n)} J`;
+  return '0 J';
+}
+
+function updateLabLedger() {
+  let Q = 0, Won = 0;
+  if (labMode === 'heat') Q = labEnergy;
+  if (labMode === 'cool') Q = -labEnergy;
+  if (labMode === 'comp') Won = labEnergy;
+  if (labMode === 'exp') Won = -labEnergy;
+  const dU = Q + Won;
+
+  document.getElementById('labWallBadge').innerHTML = `<strong>${labMeta[labMode].wall}</strong>`;
+  document.getElementById('labExplain').textContent = labMeta[labMode].explain;
+  document.getElementById('ledQ').textContent = fmtSign(Q);
+  document.getElementById('ledW').textContent = fmtSign(Won);
+  document.getElementById('ledU').textContent = fmtSign(dU);
+
+  document.getElementById('labCalc').innerHTML = `
+    <span class="lhs">ΔU</span><span class="eq">=</span><span class="rhs">Q + W<sub>on</sub></span>
+    <span class="lhs"></span><span class="eq">=</span><span class="rhs">(${fmtSign(Q)}) + (${fmtSign(Won)})</span>
+    <span class="lhs"></span><span class="eq">=</span><span class="rhs"><strong>${fmtSign(dU)}</strong></span>
+  `;
+}
+
+function drawLab() {
+  const c = document.getElementById('labCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  const frac = (labEnergy - 50) / 250; // 0 to 1
+  let pistonY = 75;
+  let speedMult = 1.2;
+  let dotColor = '#2563eb';
+
+  if (labMode === 'heat') {
+    speedMult = 1.5 + frac * 1.8;
+    dotColor = '#ea580c';
+  } else if (labMode === 'cool') {
+    speedMult = Math.max(0.45, 1.0 - frac * 0.5);
+    dotColor = '#0284c7';
+  } else if (labMode === 'comp') {
+    pistonY = 75 + 22 + frac * 42;
+    speedMult = 1.5 + frac * 1.8;
+    dotColor = '#ea580c';
+  } else if (labMode === 'exp') {
+    pistonY = 75 - (10 + frac * 28);
+    speedMult = Math.max(0.45, 1.0 - frac * 0.5);
+    dotColor = '#0284c7';
+  }
+
+  const insulated = (labMode === 'comp' || labMode === 'exp');
+
+  // Cylinder walls
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(240, 40, 280, 175);
+  ctx.strokeStyle = insulated ? '#64748b' : '#334155';
+  ctx.lineWidth = insulated ? 9 : 3;
+  ctx.strokeRect(240, 40, 280, 175);
+
+  // Piston
+  ctx.fillStyle = insulated ? '#059669' : '#94a3b8';
+  ctx.fillRect(244, pistonY, 272, 16);
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(372, 10, 16, Math.max(4, pistonY - 10));
+
+  // Lock pins if rigid
+  if (!insulated) {
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(228, pistonY + 4, 14, 8);
+    ctx.fillRect(518, pistonY + 4, 14, 8);
+  }
+
+  // Arrows / Indicators
+  ctx.font = 'bold 13px sans-serif';
+  if (labMode === 'heat') {
+    ctx.fillStyle = '#ea580c';
+    ctx.fillRect(270, 222, 220, 12);
+    ctx.fillText(`🔥 Heat Q = +${labEnergy} J entering`, 540, 130);
+  } else if (labMode === 'cool') {
+    ctx.fillStyle = '#0284c7';
+    ctx.fillRect(270, 222, 220, 12);
+    ctx.fillText(`❄ Heat Q = −${labEnergy} J leaving`, 540, 130);
+  } else if (labMode === 'comp') {
+    ctx.fillStyle = '#059669';
+    ctx.fillText(`⬇ Work on gas = +${labEnergy} J`, 540, 115);
+    ctx.fillStyle = '#64748b';
+    ctx.fillText('Insulated (Q = 0)', 540, 138);
+  } else if (labMode === 'exp') {
+    ctx.fillStyle = '#059669';
+    ctx.fillText(`⬆ Gas does work (${labEnergy} J)`, 540, 115);
+    ctx.fillStyle = '#64748b';
+    ctx.fillText('Insulated (Q = 0)', 540, 138);
+  }
+
+  // Particles
+  labParticles.forEach(p => {
+    p.x += p.vx * speedMult;
+    p.y += p.vy * speedMult;
+    if (p.x < 252 || p.x > 508) p.vx *= -1;
+    if (p.y < pistonY + 22) { p.y = pistonY + 22; p.vy = Math.abs(p.vy); }
+    if (p.y > 206) { p.y = 206; p.vy = -Math.abs(p.vy); }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = dotColor;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawLab);
+}
+
+/* ---------- 5. TWO PATHS VISUAL ---------- */
+let pathView = 'both';
+function setPathView(v) {
+  pathView = v;
+  document.getElementById('pathABtn').className = v === 'A' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('pathBBtn').className = v === 'B' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('pathBothBtn').className = v === 'both' ? 'btn btn-primary' : 'btn btn-secondary';
+  drawPaths();
+}
+
+function drawPaths() {
+  const c = document.getElementById('pathCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Path A (upper curve)
+  ctx.strokeStyle = pathView === 'B' ? '#cbd5e1' : '#ea580c';
+  ctx.lineWidth = pathView === 'A' ? 5 : 3.5;
+  ctx.beginPath();
+  ctx.moveTo(140, 145);
+  ctx.quadraticCurveTo(380, 20, 620, 75);
+  ctx.stroke();
+
+  // Path B (lower curve)
+  ctx.strokeStyle = pathView === 'A' ? '#cbd5e1' : '#059669';
+  ctx.lineWidth = pathView === 'B' ? 5 : 3.5;
+  ctx.beginPath();
+  ctx.moveTo(140, 145);
+  ctx.quadraticCurveTo(380, 200, 620, 75);
+  ctx.stroke();
+
+  // Labels
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillStyle = pathView === 'B' ? '#94a3b8' : '#ea580c';
+  ctx.fillText('Path A: Q = 200 J, W(by) = 50 J  →  ΔU = 150 J', 250, 48);
+
+  ctx.fillStyle = pathView === 'A' ? '#94a3b8' : '#059669';
+  ctx.fillText('Path B: Q = 100 J, W(by) = −50 J  →  ΔU = 150 J', 245, 178);
+
+  // State A & State B nodes
+  [[140, 145, 'State A'], [620, 75, 'State B']].forEach(([x, y, lbl]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 11, 0, Math.PI * 2);
+    ctx.fillStyle = '#2563eb';
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(lbl, x - 24, y + 28);
+  });
+}
+
+/* ---------- INLINE PREDICTIONS & RECALL ---------- */
+function checkPredict(btn, isCorrect, ansId) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.predict-opt').forEach(b => {
+    b.classList.remove('picked-right', 'picked-wrong');
+  });
+  btn.classList.add(isCorrect ? 'picked-right' : 'picked-wrong');
+  document.getElementById(ansId).classList.add('open');
+}
+
+function toggleRecall(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+
+/* ---------- INIT ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  updateLabLedger();
+  drawHook();
+  drawCOM();
+  drawBoundary();
+  drawLab();
+  drawPaths();
+});
+</script>
+</body>
+</html>
