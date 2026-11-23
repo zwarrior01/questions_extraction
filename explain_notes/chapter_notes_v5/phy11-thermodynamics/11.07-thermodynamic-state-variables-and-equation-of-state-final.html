@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>11.7 Thermodynamic State Variables &amp; Equation of State | Class 11 Physics</title>
+
+  <!-- KaTeX for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      /* Consistent physics color coding */
+      --c-p: #2563eb;       /* Pressure: Blue */
+      --c-p-bg: #eff6ff;
+      --c-v: #0d9488;       /* Volume: Teal */
+      --c-v-bg: #f0fdfa;
+      --c-t: #d97706;       /* Temperature: Amber */
+      --c-t-bg: #fffbeb;
+      --c-u: #7c3aed;       /* Internal Energy: Violet */
+      --c-u-bg: #f5f3ff;
+      --c-qw: #e11d48;      /* Heat & Work: Rose */
+      --c-qw-bg: #fff1f2;
+      --c-ok: #059669;      /* Correct / Equilibrium: Emerald */
+      --c-ok-bg: #ecfdf5;
+      --c-warn: #dc2626;    /* Warning / Non-equilibrium: Red */
+      --c-warn-bg: #fef2f2;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    body {
+      padding-bottom: 64px;
+    }
+
+    /* Sticky mobile-first nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pill:hover, .nav-pill:focus {
+      background: var(--c-p);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Hero header */
+    .hero {
+      padding: 18px 0 12px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--c-p);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Section cards */
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 62px;
+    }
+    .sec-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    p {
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Predict -> Watch -> Why flow */
+    .pww-step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .pww-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-predict { background: var(--c-t-bg); color: var(--c-t); }
+    .badge-watch { background: var(--c-p-bg); color: var(--c-p); }
+    .badge-why { background: var(--c-ok-bg); color: var(--c-ok); }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--c-p); background: var(--c-p-bg); }
+    .opt-btn.selected-correct {
+      border-color: var(--c-ok);
+      background: var(--c-ok-bg);
+      color: #065f46;
+    }
+    .opt-btn.selected-wrong {
+      border-color: var(--c-warn);
+      background: var(--c-warn-bg);
+      color: #991b1b;
+    }
+
+    /* Canvas & Interactive boxes */
+    .sim-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      touch-action: pan-y;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary {
+      background: var(--c-p);
+      border-color: var(--c-p);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #1d4ed8; }
+    .btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    /* Readout pills */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .readout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .readout-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-light);
+      display: block;
+    }
+    .readout-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      display: block;
+    }
+    .val-p { color: var(--c-p); }
+    .val-v { color: var(--c-v); }
+    .val-t { color: var(--c-t); }
+    .val-u { color: var(--c-u); }
+    .val-qw { color: var(--c-qw); }
+    .val-ok { color: var(--c-ok); }
+    .val-warn { color: var(--c-warn); }
+
+    /* Mini variable grid */
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .var-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .var-card.p-card { border-left: 4px solid var(--c-p); }
+    .var-card.v-card { border-left: 4px solid var(--c-v); }
+    .var-card.t-card { border-left: 4px solid var(--c-t); }
+    .var-card.u-card { border-left: 4px solid var(--c-u); }
+    .var-card.qw-card { border-left: 4px solid var(--c-qw); }
+    .var-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    /* Sliders */
+    .slider-group {
+      margin-bottom: 12px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+      accent-color: var(--c-p);
+    }
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* Callouts & Math boards */
+    .math-board {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--c-p);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .math-board-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-p);
+      margin-bottom: 6px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+    .callout-info { background: var(--c-p-bg); border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .callout-warn { background: var(--c-t-bg); border: 1px solid #fde68a; color: #92400e; }
+    .callout-danger { background: var(--c-warn-bg); border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Inline Predict reveal */
+    .predict-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: #fffbeb;
+      margin: 12px 0;
+    }
+    .predict-q {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    .predict-ans {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #fde68a;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .predict-ans.open { display: block; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      background: var(--surface-alt);
+    }
+
+    /* Accordions (Exemplar & Recall) */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      padding: 14px;
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--c-p);
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; }
+    details[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .details-body {
+      padding: 14px;
+      font-size: 0.93rem;
+    }
+    .ex-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--c-p);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .ex-sub {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin: 10px 0 4px;
+    }
+
+    /* SVG diagrams inside Exemplar */
+    .mini-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 8px auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="top-nav" aria-label="Section navigation">
+    <div class="nav-inner">
+      <a class="nav-pill" href="#sec-experiment">Experiment</a>
+      <a class="nav-pill" href="#sec-state">State</a>
+      <a class="nav-pill" href="#sec-equation">Equation</a>
+      <a class="nav-pill" href="#sec-isotherm">Isotherm</a>
+      <a class="nav-pill" href="#sec-types">Two types</a>
+      <a class="nav-pill" href="#sec-exemplar">Exemplar</a>
+      <a class="nav-pill" href="#sec-recall">Recall</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="kicker">Class 11 Physics · Chapter 11 · NCERT §11.7</div>
+      <h1>Thermodynamic State Variables &amp; Equation of State</h1>
+      <p class="hero-sub">Billions of molecules, yet only a few numbers can describe the entire gas — provided it is in equilibrium. What can those numbers tell us, and when do they stop working?</p>
+      <div class="tag-row">
+        <span class="chip">Partition thought experiment</span>
+        <span class="chip">Interactive gas law</span>
+        <span class="chip">Isotherm graph</span>
+        <span class="chip">Extensive vs intensive</span>
+        <span class="chip">NCERT Exemplar</span>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         01 · HOOK EXPERIMENT (PREDICT -> WATCH -> WHY)
+    ====================================================== -->
+    <section id="sec-experiment">
+      <div class="sec-num">01 · Hook Experiment</div>
+      <h2>The partition disappears. What happens to pressure?</h2>
+      <p>Gas starts confined to the left half of an insulated, rigid box; the right half is evacuated (NCERT Fig. 11.6(a)). Suddenly, the partition is removed.</p>
+
+      <!-- Step 1: PREDICT -->
+      <div class="pww-step">
+        <span class="pww-badge badge-predict">1 · Predict</span>
+        <div class="predict-q">During the sudden rush into the empty half, can we describe the whole gas with one uniform value of \(P\)?</div>
+        <div class="opt-grid" id="hook-options">
+          <button class="opt-btn" data-choice="yes">Yes — pressure drops smoothly everywhere at once.</button>
+          <button class="opt-btn" data-choice="no">No — pressure differs from one region to another during the rush.</button>
+          <button class="opt-btn" data-choice="zero">Yes — pressure immediately becomes zero everywhere.</button>
+        </div>
+        <div id="hook-predict-msg" style="margin-top:8px; font-size:0.88rem; font-weight:600; display:none;"></div>
+      </div>
+
+      <!-- Step 2: WATCH -->
+      <div class="pww-step">
+        <span class="pww-badge badge-watch">2 · Watch</span>
+        <div class="sim-box" style="margin-bottom:0;">
+          <div class="sim-header">
+            <span>Free expansion · Insulated rigid box</span>
+            <span id="fe-stage-label" style="color:var(--c-ok);">1 · Before</span>
+          </div>
+          <canvas id="feCanvas" width="680" height="220"></canvas>
+          <div class="readout-grid">
+            <div class="readout">
+              <span class="readout-label">Occupied space</span>
+              <span class="readout-val val-v" id="fe-space">Left half</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">One uniform <i>P</i>?</span>
+              <span class="readout-val val-ok" id="fe-unif">Yes</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Equilibrium?</span>
+              <span class="readout-val val-ok" id="fe-eq">Yes</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="fe-run-btn">Remove Partition &amp; Watch</button>
+            <button class="btn" id="fe-snap-1">1 · Before</button>
+            <button class="btn" id="fe-snap-2">2 · Expanding</button>
+            <button class="btn" id="fe-snap-3">3 · Settled</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: WHY -->
+      <div class="pww-step" id="hook-why-box">
+        <span class="pww-badge badge-why">3 · Why</span>
+        <p style="margin-bottom:8px; color:var(--text);"><strong>No.</strong> During the rush, molecules pile up unevenly — the left side still has a much higher density and collision rate than the right. Pressure differs from one region to another, so no single \(P\) describes the whole gas.</p>
+        <p style="margin-bottom:8px;">Only <strong>before</strong> removal and <strong>after</strong> equilibrium is re-established can we assign uniform macroscopic state variables. For insulated free expansion of an ideal gas, initial and final gas temperatures are equal (\(T_f = T_i\)), and final pressure settles to half the initial pressure, but intermediate pressures are not uniform.</p>
+        <div class="callout callout-info" style="margin-bottom:0;">
+          <strong>Link back:</strong> §11.2–11.3 taught thermal equilibrium. A thermodynamic equilibrium state also requires <strong>mechanical equilibrium</strong>; macroscopic properties do not evolve with time.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         02 · SNAPSHOT VS JOURNEY (STATE VS PATH)
+    ====================================================== -->
+    <section id="sec-state">
+      <div class="sec-num">02 · Snapshot versus journey</div>
+      <h2>Which numbers specify a state?</h2>
+
+      <!-- Interactive Visual First -->
+      <div class="card">
+        <div class="sim-header">
+          <span>Interactive \(P\)–\(V\) Route Explorer · Fixed endpoints \(A \to B\)</span>
+          <span id="route-status" style="color:var(--c-p);">Route 1 (High)</span>
+        </div>
+        <canvas id="routeCanvas" width="680" height="240"></canvas>
+        <div class="btn-row">
+          <button class="btn active" id="btn-route-1">Take Route 1 (High arch)</button>
+          <button class="btn" id="btn-route-2">Take Route 2 (Low arch)</button>
+        </div>
+        <div class="readout-grid">
+          <div class="readout">
+            <span class="readout-label">Change &Delta;<i>U</i> = <i>U</i><sub>B</sub> &minus; <i>U</i><sub>A</sub></span>
+            <span class="readout-val val-u" id="route-du">+300 J</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Work done <i>W</i> (area)</span>
+            <span class="readout-val val-qw" id="route-w">620 J</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Heat added <i>Q</i></span>
+            <span class="readout-val val-qw" id="route-q">920 J</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Short Explanation Second -->
+      <p>Notice that switching routes changes the shaded area (\(W\)) and the heat needed (\(Q\)), yet \(\Delta U = U_B - U_A\) stays locked at \(+300\,\mathrm{J}\). For a simple equilibrium gas, pressure, volume, temperature, amount, and composition describe its macroscopic condition. Internal energy is also a state property; it does not remember how the gas got there.</p>
+
+      <div class="var-grid">
+        <div class="var-card p-card">
+          <span class="var-tag">Mechanical state</span>
+          <h3>Pressure \(P\)</h3>
+          <p style="margin:0; font-size:0.86rem;">Force per area; unit \(\mathrm{Pa}\).</p>
+        </div>
+        <div class="var-card v-card">
+          <span class="var-tag">Space occupied</span>
+          <h3>Volume \(V\)</h3>
+          <p style="margin:0; font-size:0.86rem;">Unit \(\mathrm{m^3}\).</p>
+        </div>
+        <div class="var-card t-card">
+          <span class="var-tag">Thermal state</span>
+          <h3>Temperature \(T\)</h3>
+          <p style="margin:0; font-size:0.86rem;">Absolute temperature in kelvin (\(\mathrm{K}\)).</p>
+        </div>
+        <div class="var-card u-card">
+          <span class="var-tag">State property</span>
+          <h3>Internal energy \(U\)</h3>
+          <p style="margin:0; font-size:0.86rem;">\(\Delta U = U_f - U_i\) is fixed between endpoints, regardless of route.</p>
+        </div>
+        <div class="var-card qw-card">
+          <span class="var-tag">Not state properties</span>
+          <h3>Heat \(Q\) &amp; Work \(W\)</h3>
+          <p style="margin:0; font-size:0.86rem;">Energy transfers during a process; they depend on the path taken.</p>
+        </div>
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-q">Predict: Two routes have identical start and finish. Can \(\Delta U\) differ?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>No.</strong> \(U_f - U_i\) is fixed by the endpoints. The route can change \(Q\) and \(W\), but the first law always gives the same difference:
+          \[Q - W = \Delta U\]
+          (using work \(W\) done by the gas).
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Guardrail:</strong> \(U\) is a state variable for <em>any</em> thermodynamic system, but the special relation that internal energy depends on temperature alone applies to an <strong>ideal gas</strong> at fixed amount/composition — not to all real materials.
+      </div>
+    </section>
+
+    <!-- =====================================================
+         03 · EQUATION OF STATE
+    ====================================================== -->
+    <section id="sec-equation">
+      <div class="sec-num">03 · Equation of state</div>
+      <h2>Three readings, only two independent choices</h2>
+
+      <!-- Interactive Visual First: Live Piston + Calculator -->
+      <div class="card">
+        <div class="sim-header">
+          <span>Interactive Ideal-Gas Piston &amp; Calculator</span>
+          <span>Equilibrium · Ideal gas</span>
+        </div>
+        <canvas id="pistonCanvas" width="680" height="190"></canvas>
+
+        <div style="margin-top:12px;">
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Amount <i>&mu;</i></span>
+              <span class="val-u" id="lbl-mu">1.00 mol</span>
+            </div>
+            <input type="range" id="sl-mu" min="0.5" max="2.0" step="0.05" value="1.00" />
+            <div class="slider-bounds"><span>0.5 mol</span><span>2.0 mol</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Temperature <i>T</i></span>
+              <span class="val-t" id="lbl-t">300 K</span>
+            </div>
+            <input type="range" id="sl-t" min="200" max="450" step="5" value="300" />
+            <div class="slider-bounds"><span>200 K</span><span>450 K</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span>Volume <i>V</i></span>
+              <span class="val-v" id="lbl-v">25.0 L</span>
+            </div>
+            <input type="range" id="sl-v" min="10" max="50" step="0.5" value="25" />
+            <div class="slider-bounds"><span>10 L</span><span>50 L</span></div>
+          </div>
+        </div>
+
+        <div class="readout-grid">
+          <div class="readout">
+            <span class="readout-label">Computed <i>P</i></span>
+            <span class="readout-val val-p" id="out-p">99.8 kPa</span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">SI volume</span>
+            <span class="readout-val val-v" id="out-vsi">0.0250 m<sup>3</sup></span>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Check <i>PV</i> / (<i>&mu;R</i>)</span>
+            <span class="readout-val val-t" id="out-check">300 K</span>
+          </div>
+        </div>
+        <p style="font-size:0.84rem; margin:10px 0 0; color:var(--text-light);">Choose amount, absolute temperature, and volume; pressure is the computed output. These are possible equilibrium states, not a prescribed heating or compression path.</p>
+      </div>
+
+      <!-- Explanation & Equations Second -->
+      <p>An equation of state links equilibrium state variables. For an ideal gas:</p>
+      <div class="math-board">
+        \[\boxed{PV = \mu RT}\]
+        <p style="font-size:0.84rem; text-align:center; margin:4px 0 0;">
+          \(P\) pressure (\(\mathrm{Pa}\)) · \(V\) volume (\(\mathrm{m^3}\)) · \(\mu\) amount (\(\mathrm{mol}\)) · \(T\) temperature (\(\mathrm{K}\)) · \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\)
+        </p>
+      </div>
+
+      <div class="math-board">
+        <div class="math-board-title">Find the missing quantity</div>
+        \[\begin{aligned}
+          PV &= \mu RT \\[6pt]
+          P &= \frac{\mu RT}{V} \\[6pt]
+          T &= \frac{PV}{\mu R}
+        \end{aligned}\]
+      </div>
+      <p>At fixed \(\mu\), only two of \(P, V, T\) are independent. Specifying two determines the third. Real gases may follow more complicated equations of state.</p>
+
+      <!-- Board Example -->
+      <div class="card">
+        <div class="math-board-title" style="margin-bottom:4px;">Board example · Reduce volume at the same temperature</div>
+        <p style="font-size:0.92rem;">One mole at \(300\,\mathrm{K}\) occupies \(25\,\mathrm{L}\). Find its initial pressure, then the pressure at \(12.5\,\mathrm{L}\) if temperature stays constant.</p>
+        <div class="math-board" style="margin-bottom:10px;">
+          \[\begin{aligned}
+            V_i &= 25\,\mathrm{L} \\[5pt]
+                &= 0.025\,\mathrm{m^3} \\[5pt]
+            P_i &= \frac{\mu RT}{V_i} \\[5pt]
+                &= \frac{(1)(8.314)(300)}{0.025} \\[5pt]
+                &= 99\,768\,\mathrm{Pa} \\[5pt]
+                &\approx 99.8\,\mathrm{kPa}
+          \end{aligned}\]
+        </div>
+        <div class="math-board" style="margin-bottom:8px;">
+          \[\begin{aligned}
+            P_f V_f &= P_i V_i \\[5pt]
+            P_f &= P_i \frac{V_i}{V_f} \\[5pt]
+                &= 99.768 \times \frac{25}{12.5}\,\mathrm{kPa} \\[5pt]
+                &\approx 199.5\,\mathrm{kPa}
+          \end{aligned}\]
+        </div>
+        <p style="font-size:0.84rem; margin:0; color:var(--text-light);">The two endpoints are equilibrium states. We have not assumed the rapid compression between them stays at equilibrium.</p>
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-q">Predict: At fixed \(\mu\) and \(V\), what happens if kelvin temperature doubles?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>Pressure doubles.</strong> Since \(P = (\mu R / V)T\), \(P \propto T\). Always use kelvin, not Celsius, to compare ratios.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         04 · ISOTHERM GRAPH
+    ====================================================== -->
+    <section id="sec-isotherm">
+      <div class="sec-num">04 · See the same equation in a graph</div>
+      <h2>An isotherm means fixed temperature</h2>
+
+      <!-- Interactive Visual First -->
+      <div class="card">
+        <div class="sim-header">
+          <span>Live \(P\)–\(V\) Diagram · Linked to sliders above</span>
+          <span id="iso-pt-label" style="color:var(--c-p);">Point: 25.0 L, 99.8 kPa</span>
+        </div>
+        <canvas id="isoCanvas" width="680" height="270"></canvas>
+        <div class="btn-row">
+          <button class="btn" onclick="setTempPreset(200)">200 K</button>
+          <button class="btn" onclick="setTempPreset(300)">300 K</button>
+          <button class="btn" onclick="setTempPreset(400)">400 K</button>
+          <button class="btn" onclick="setTempPreset(450)">450 K</button>
+        </div>
+        <p style="font-size:0.82rem; margin:10px 0 0; color:var(--text-light);">
+          <strong style="color:var(--c-p);">━━ Selected isotherm</strong> &nbsp;|&nbsp;
+          <strong style="color:var(--text-light);">┄┄ 300 K reference (same <i>&mu;</i>)</strong>
+        </p>
+      </div>
+
+      <!-- Explanation Second -->
+      <p>For a fixed amount of ideal gas, \(P\) varies inversely with \(V\) along a constant-temperature curve (an <strong>isotherm</strong>). This is Boyle's law.</p>
+
+      <div class="math-board">
+        <div class="math-board-title">Derive the isotherm shape</div>
+        \[\begin{aligned}
+          PV &= \mu RT \\[5pt]
+          PV &= K \\[5pt]
+          P &= \frac{K}{V}
+        \end{aligned}\]
+      </div>
+      <p>For one curve, \(K = \mu RT\) is fixed. A higher temperature gives a higher isotherm at the same volume. Each point shows an equilibrium state; to treat a continuous curve as an actual path, the process must be close to quasi-static (§11.8).</p>
+
+      <div class="predict-box">
+        <div class="predict-q">Predict: Which curve is higher at the same \(V\), \(300\,\mathrm{K}\) or \(400\,\mathrm{K}\)?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>\(400\,\mathrm{K}\).</strong> Increasing \(T\) increases \(P\) when \(\mu\) and \(V\) are unchanged, lifting the entire hyperbola upward.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05 · EXTENSIVE VS INTENSIVE
+    ====================================================== -->
+    <section id="sec-types">
+      <div class="sec-num">05 · Equal-halves thought experiment</div>
+      <h2>Does the quantity shrink when you split the system?</h2>
+
+      <!-- Interactive Visual First: Split the Box -->
+      <div class="card">
+        <div class="sim-header">
+          <span>Split the gas calculator sample · Ideal equal division</span>
+          <span id="split-badge" style="color:var(--c-p);">Showing: Whole</span>
+        </div>
+        <canvas id="splitCanvas" width="680" height="170"></canvas>
+        <div class="btn-row">
+          <button class="btn active" id="btn-whole">Show whole</button>
+          <button class="btn" id="btn-half">Show one half</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Original sample</th>
+                <th id="th-disp">Displayed: whole</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><i>&mu;</i></strong> · extensive</td>
+                <td id="orig-mu">1.00 mol</td>
+                <td id="disp-mu" class="val-u" style="font-weight:700;">1.00 mol</td>
+              </tr>
+              <tr>
+                <td><strong><i>V</i></strong> · extensive</td>
+                <td id="orig-v">25.0 L</td>
+                <td id="disp-v" class="val-v" style="font-weight:700;">25.0 L</td>
+              </tr>
+              <tr>
+                <td><strong><i>U</i></strong> · extensive*</td>
+                <td id="orig-u">3741 J</td>
+                <td id="disp-u" class="val-u" style="font-weight:700;">3741 J</td>
+              </tr>
+              <tr>
+                <td><strong><i>P</i></strong> · intensive</td>
+                <td id="orig-p">99.8 kPa</td>
+                <td id="disp-p" class="val-p" style="font-weight:700;">99.8 kPa</td>
+              </tr>
+              <tr>
+                <td><strong><i>T</i></strong> · intensive</td>
+                <td id="orig-t">300 K</td>
+                <td id="disp-t" class="val-t" style="font-weight:700;">300 K</td>
+              </tr>
+              <tr>
+                <td><strong><i>&rho;</i></strong> · intensive</td>
+                <td>Unchanged</td>
+                <td class="val-ok" style="font-weight:700;">Unchanged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-light); margin:0;">*For numeric illustration only, assume a monatomic ideal gas with \(U = \tfrac{3}{2}\mu RT\). Regardless of gas type, the internal energy of independent equal subsystems is additive.</p>
+      </div>
+
+      <!-- Explanation Second -->
+      <div class="var-grid">
+        <div class="var-card u-card">
+          <span class="var-tag">Scales with amount</span>
+          <h3>Extensive</h3>
+          <p style="font-size:0.88rem; margin-bottom:6px;">\(V\) volume, \(M\) mass, \(\mu\) moles, \(U\) internal energy.</p>
+          \[X_{\mathrm{half}} = \tfrac{1}{2} X_{\mathrm{whole}}\]
+        </div>
+        <div class="var-card p-card">
+          <span class="var-tag">Stays unchanged</span>
+          <h3>Intensive</h3>
+          <p style="font-size:0.88rem; margin-bottom:6px;">\(P\) pressure, \(T\) temperature, \(\rho\) density.</p>
+          \[Y_{\mathrm{half}} = Y_{\mathrm{whole}}\]
+        </div>
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-q">Predict: When mass halves, does density \(\rho = M/V\) also halve?</div>
+        <button class="btn" onclick="togglePredict(this)">Reveal answer</button>
+        <div class="predict-ans">
+          <strong>No.</strong> Volume \(V\) halves along with mass \(M\), so the ratio \(\rho = M/V\) remains unchanged.
+        </div>
+      </div>
+
+      <div class="math-board">
+        <div class="math-board-title">Check consistency using the first law</div>
+        \[\begin{aligned}
+          \Delta Q &= \Delta U + P\Delta V \\[5pt]
+          \Delta Q_{\mathrm{half}} &= \tfrac{1}{2}\Delta Q_{\mathrm{whole}} \\[5pt]
+          \Delta U_{\mathrm{half}} &= \tfrac{1}{2}\Delta U_{\mathrm{whole}} \\[5pt]
+          P\Delta V_{\mathrm{half}} &= \tfrac{1}{2} P\Delta V_{\mathrm{whole}}
+        \end{aligned}\]
+      </div>
+      <p>For corresponding processes of equal halves, each energy transfer scales with size; \(P\) remains intensive. Heat and work can be extensive transfers without being state variables.</p>
+
+      <div class="callout callout-danger">
+        <strong>Important:</strong> The free-expansion experiment is non-equilibrium in its middle stage. Do not put that intermediate stage on an equilibrium \(P\)–\(V\) curve.
+      </div>
+    </section>
+
+    <!-- =====================================================
+         06 · NCERT EXEMPLAR · FULLY SOLVED
+    ====================================================== -->
+    <section id="sec-exemplar">
+      <div class="sec-num">06 · NCERT Exemplar · fully solved</div>
+      <h2>Five problems that connect directly to this section</h2>
+      <p>The Exemplar keeps older Chapter 12 numbering for Thermodynamics. Tap each problem to reveal the full <strong>Given → To find → Idea → Steps → Answer</strong> solution.</p>
+
+      <!-- Exemplar 12.3 -->
+      <details>
+        <summary>
+          <div>
+            <span class="ex-meta">Exemplar 12.3 · MCQ I</span>
+            Convert an isothermal \(P\)–\(V\) plot into a \(T\)–\(P\) plot
+          </div>
+        </summary>
+        <div class="details-body">
+          <svg class="mini-svg" viewBox="0 0 320 130" aria-label="P-V isotherm to T-P vertical line">
+            <!-- Left: P-V -->
+            <line x1="30" y1="105" x2="140" y2="105" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="30" y1="105" x2="30" y2="18" stroke="#64748b" stroke-width="1.5"/>
+            <text x="18" y="24" font-size="11" font-weight="700" fill="#2563eb">P</text>
+            <text x="132" y="120" font-size="11" font-weight="700" fill="#0d9488">V</text>
+            <path d="M 48 32 Q 70 72 122 88" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <circle cx="54" cy="41" r="3.5" fill="#0f172a"/><text x="60" y="38" font-size="10" font-weight="700">1</text>
+            <circle cx="112" cy="84" r="3.5" fill="#0f172a"/><text x="116" y="79" font-size="10" font-weight="700">2</text>
+            <!-- Arrow -->
+            <text x="150" y="66" font-size="16" font-weight="700" fill="#64748b">→</text>
+            <!-- Right: T-P -->
+            <line x1="185" y1="105" x2="295" y2="105" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="185" y1="105" x2="185" y2="18" stroke="#64748b" stroke-width="1.5"/>
+            <text x="172" y="24" font-size="11" font-weight="700" fill="#d97706">T</text>
+            <text x="288" y="120" font-size="11" font-weight="700" fill="#2563eb">P</text>
+            <line x1="215" y1="58" x2="272" y2="58" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="272" cy="58" r="3.5" fill="#0f172a"/><text x="270" y="48" font-size="10" font-weight="700">1</text>
+            <circle cx="215" cy="58" r="3.5" fill="#0f172a"/><text x="212" y="48" font-size="10" font-weight="700">2</text>
+          </svg>
+
+          <div class="ex-sub">Given</div>
+          <p>For one fixed amount of ideal gas, the given curve satisfies \(P = K/V\). From state 1 to 2, volume increases and pressure falls (Exemplar Figs. 12.2–12.3).</p>
+
+          <div class="ex-sub">To find</div>
+          <p>Choose the matching \(T\)–\(P\) graph.</p>
+
+          <div class="ex-sub">Idea</div>
+          <p>The product \(PV\) is constant; the ideal-gas equation then fixes \(T\).</p>
+
+          <div class="ex-sub">Steps</div>
+          <div class="math-board">
+            \[\begin{aligned}
+              PV &= K \\[5pt]
+              \mu RT &= K \\[5pt]
+              T &= \frac{K}{\mu R} \\[5pt]
+              T_1 &= T_2 \\[5pt]
+              P_2 &< P_1
+            \end{aligned}\]
+          </div>
+
+          <div class="ex-sub">Answer</div>
+          <p style="margin-bottom:0;"><strong>Option (c), diagram (iii).</strong> Temperature is constant, and point 2 lies to the left of point 1 on a \(T\)–\(P\) plot because its pressure is lower.</p>
+        </div>
+      </details>
+
+      <!-- Exemplar 12.9 -->
+      <details>
+        <summary>
+          <div>
+            <span class="ex-meta">Exemplar 12.9 · MCQ II</span>
+            Four different \(P\)–\(V\) routes from A to B
+          </div>
+        </summary>
+        <div class="details-body">
+          <svg class="mini-svg" viewBox="0 0 320 130" aria-label="Four P-V paths from A to B">
+            <line x1="40" y1="108" x2="290" y2="108" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="40" y1="108" x2="40" y2="16" stroke="#64748b" stroke-width="1.5"/>
+            <text x="26" y="24" font-size="11" font-weight="700" fill="#2563eb">P</text>
+            <text x="282" y="122" font-size="11" font-weight="700" fill="#0d9488">V</text>
+            <path d="M 75 76 Q 165 12 255 56" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <path d="M 75 76 Q 165 44 255 56" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+            <path d="M 75 76 L 255 56" fill="none" stroke="#d97706" stroke-width="1.8"/>
+            <path d="M 75 76 Q 165 96 255 56" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+            <circle cx="75" cy="76" r="4" fill="#0f172a"/><text x="64" y="92" font-size="11" font-weight="700">A</text>
+            <circle cx="255" cy="56" r="4" fill="#0f172a"/><text x="260" y="52" font-size="11" font-weight="700">B</text>
+            <text x="160" y="34" font-size="10" font-weight="700" fill="#2563eb">I</text>
+            <text x="160" y="53" font-size="10" font-weight="700" fill="#0d9488">II</text>
+            <text x="160" y="70" font-size="10" font-weight="700" fill="#d97706">III</text>
+            <text x="160" y="94" font-size="10" font-weight="700" fill="#e11d48">IV</text>
+          </svg>
+
+          <div class="ex-sub">Given</div>
+          <p>Paths I–IV join the same equilibrium endpoints A and B. Path I lies above the others (Exemplar Fig. 12.5).</p>
+
+          <div class="ex-sub">To find</div>
+          <p>Which claims about \(\Delta U\) and work are correct?</p>
+
+          <div class="ex-sub">Idea</div>
+          <p>Internal energy is a state property; work done by the gas in quasi-static expansion is the area under the curve.</p>
+
+          <div class="ex-sub">Steps</div>
+          <div class="math-board">
+            \[\begin{aligned}
+              \Delta U_{\mathrm{I}} &= U_B - U_A \\[5pt]
+              \Delta U_{\mathrm{II}} &= U_B - U_A \\[5pt]
+              \Delta U_{\mathrm{III}} &= U_B - U_A \\[5pt]
+              \Delta U_{\mathrm{IV}} &= U_B - U_A
+            \end{aligned}\]
+          </div>
+          <div class="math-board">
+            \[\begin{aligned}
+              W_{\mathrm{I}} &= \int_{V_A}^{V_B} P_{\mathrm{I}}(V)\,dV \\[5pt]
+              W_{\mathrm{I}} &> W_{\mathrm{II}} \\[5pt]
+              W_{\mathrm{I}} &> W_{\mathrm{III}} \\[5pt]
+              W_{\mathrm{I}} &> W_{\mathrm{IV}}
+            \end{aligned}\]
+          </div>
+
+          <div class="ex-sub">Answer</div>
+          <p style="margin-bottom:0;"><strong>Options (b) and (c).</strong> \(\Delta U\) is identical for all four paths; work is greatest along the uppermost path I. The lowest work is not path II.</p>
+        </div>
+      </details>
+
+      <!-- Exemplar 12.13 -->
+      <details>
+        <summary>
+          <div>
+            <span class="ex-meta">Exemplar 12.13 · Very short answer</span>
+            Why the same end states can require different heat
+          </div>
+        </summary>
+        <div class="details-body">
+          <div class="ex-sub">Given</div>
+          <p>Heat supplied on path 1 is \(1000\,\mathrm{J}\). Work done by the gas on path 1 exceeds work on path 2 by \(100\,\mathrm{J}\). Both paths have the same start and finish.</p>
+
+          <div class="ex-sub">To find</div>
+          <p>Heat exchanged along path 2.</p>
+
+          <div class="ex-sub">Idea</div>
+          <p>Equal endpoints imply equal \(\Delta U\); apply the first law to both routes.</p>
+
+          <div class="ex-sub">Steps</div>
+          <div class="math-board">
+            \[\begin{aligned}
+              Q_1 &= \Delta U + W_1 \\[5pt]
+              Q_2 &= \Delta U + W_2 \\[5pt]
+              Q_1 - Q_2 &= W_1 - W_2 \\[5pt]
+              1000 - Q_2 &= 100 \\[5pt]
+              Q_2 &= 900\,\mathrm{J}
+            \end{aligned}\]
+          </div>
+
+          <div class="ex-sub">Answer</div>
+          <p style="margin-bottom:0;"><strong>\(900\,\mathrm{J}\)</strong> is supplied to the gas on path 2. Different paths can transfer different heat while having the same \(\Delta U\).</p>
+        </div>
+      </details>
+
+      <!-- Exemplar 12.22 -->
+      <details>
+        <summary>
+          <div>
+            <span class="ex-meta">Exemplar 12.22 · Short answer</span>
+            Same initial gas, two expansions: isobaric or isothermal?
+          </div>
+        </summary>
+        <div class="details-body">
+          <svg class="mini-svg" viewBox="0 0 320 130" aria-label="Isobaric vs Isothermal expansion">
+            <line x1="40" y1="108" x2="290" y2="108" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="40" y1="108" x2="40" y2="16" stroke="#64748b" stroke-width="1.5"/>
+            <text x="26" y="24" font-size="11" font-weight="700" fill="#2563eb">P</text>
+            <text x="282" y="122" font-size="11" font-weight="700" fill="#0d9488">V</text>
+            <!-- Shaded difference -->
+            <path d="M 80 38 L 240 38 L 240 82 Q 145 72 80 38 Z" fill="rgba(37, 99, 235, 0.14)"/>
+            <!-- Isobaric -->
+            <line x1="80" y1="38" x2="240" y2="38" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Isothermal -->
+            <path d="M 80 38 Q 145 72 240 82" fill="none" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="80" cy="38" r="3.5" fill="#0f172a"/>
+            <line x1="80" y1="38" x2="80" y2="108" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+            <line x1="240" y1="38" x2="240" y2="108" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+            <text x="74" y="122" font-size="10" fill="#475569">Vᵢ</text>
+            <text x="234" y="122" font-size="10" fill="#475569">Vf</text>
+            <text x="140" y="30" font-size="10" font-weight="700" fill="#2563eb">Isobaric (higher)</text>
+            <text x="135" y="92" font-size="10" font-weight="700" fill="#d97706">Isothermal</text>
+          </svg>
+
+          <div class="ex-sub">Given</div>
+          <p>An ideal gas expands from \((P_i, V_i, T_i)\) to a common \(V_f > V_i\), once at constant temperature and once at constant pressure.</p>
+
+          <div class="ex-sub">To find</div>
+          <p>Sketch the two \(P\)–\(V\) curves; identify which has greater work done by the gas.</p>
+
+          <div class="ex-sub">Idea</div>
+          <p>At constant pressure, the \(P\)–\(V\) curve is horizontal. The isotherm bends down as \(P \propto 1/V\). The horizontal path is higher, so the area beneath it is greater.</p>
+
+          <div class="ex-sub">Steps</div>
+          <div class="math-board">
+            \[\begin{aligned}
+              W_{\mathrm{isobaric}} &= P_i(V_f - V_i) \\[6pt]
+              W_{\mathrm{isothermal}} &= \int_{V_i}^{V_f} \frac{\mu RT_i}{V}\,dV \\[6pt]
+              &= P_i V_i \ln\!\left(\frac{V_f}{V_i}\right)
+            \end{aligned}\]
+          </div>
+          <div class="math-board">
+            \[\begin{aligned}
+              r &= \frac{V_f}{V_i} \\[5pt]
+              W_{\mathrm{isobaric}} &= P_i V_i (r - 1) \\[5pt]
+              W_{\mathrm{isothermal}} &= P_i V_i \ln r \\[5pt]
+              r - 1 &> \ln r \quad (r > 1)
+            \end{aligned}\]
+          </div>
+
+          <div class="ex-sub">Answer</div>
+          <p style="margin-bottom:0;"><strong>Isobaric expansion does more work.</strong> Both curves start at the same \((P_i, V_i)\); isobaric pressure stays above isothermal pressure as volume increases. The integral is a preview of §11.8.</p>
+        </div>
+      </details>
+
+      <!-- Exemplar 12.23(b) -->
+      <details>
+        <summary>
+          <div>
+            <span class="ex-meta">Exemplar 12.23(b) · Long answer (state-law part)</span>
+            Find a temperature ratio from a \(P\)–\(V\) power relation
+          </div>
+        </summary>
+        <div class="details-body">
+          <div class="ex-sub">Given</div>
+          <p>One mole of ideal gas follows \(PV^{1/2} = K\), and \(V_2 = 2V_1\).</p>
+
+          <div class="ex-sub">To find</div>
+          <p>The ratio \(T_1 / T_2\).</p>
+
+          <div class="ex-sub">Idea</div>
+          <p>Eliminate \(P\) by combining the given path relation with \(PV = RT\).</p>
+
+          <div class="ex-sub">Steps</div>
+          <div class="math-board">
+            \[\begin{aligned}
+              PV^{1/2} &= K \\[5pt]
+              P &= \frac{K}{V^{1/2}} \\[5pt]
+              PV &= RT \\[5pt]
+              RT &= K V^{1/2} \\[5pt]
+              T &= \frac{K}{R} V^{1/2} \\[6pt]
+              \frac{T_1}{T_2} &= \sqrt{\frac{V_1}{V_2}} \\[5pt]
+              &= \sqrt{\frac{V_1}{2V_1}} \\[5pt]
+              &= \boxed{\frac{1}{\sqrt{2}}}
+            \end{aligned}\]
+          </div>
+
+          <div class="ex-sub">Answer</div>
+          <p style="margin-bottom:0;"><strong>\(T_1 / T_2 = 1 / \sqrt{2}\).</strong> Temperature rises by a factor of \(\sqrt{2}\). Only part (b) belongs squarely to the equation-of-state idea; parts (a) and (c) use §11.8 process/work ideas.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- =====================================================
+         07 · FAST RECALL
+    ====================================================== -->
+    <section id="sec-recall">
+      <div class="sec-num">07 · Fast recall</div>
+      <h2>Tap only after you predict</h2>
+
+      <details>
+        <summary>1 · Gas suddenly expands into vacuum. Are all intermediate states equilibrium states?</summary>
+        <div class="details-body"><strong>No.</strong> Pressure need not be spatially uniform during the rush. Only initial and final equilibria can be assigned state variables.</div>
+      </details>
+
+      <details>
+        <summary>2 · At fixed \(\mu\), how many of \(P, V, T\) can you set independently?</summary>
+        <div class="details-body"><strong>Two.</strong> The third obeys \(PV = \mu RT\).</div>
+      </details>
+
+      <details>
+        <summary>3 · Divide one uniform gas into equal halves. Which halve: \(U, V, P, T, \rho\)?</summary>
+        <div class="details-body"><strong>\(U, V\) halve</strong> (extensive). <strong>\(P, T, \rho\) stay unchanged</strong> (intensive).</div>
+      </details>
+
+      <details>
+        <summary>4 · Is heat a state variable because it appears in \(\Delta Q = \Delta U + \Delta W\)?</summary>
+        <div class="details-body"><strong>No.</strong> Heat and work are path-dependent energy transfers. Their difference \(\Delta U\) is path-independent.</div>
+      </details>
+
+      <details>
+        <summary>5 · What does one isotherm on a \(P\)–\(V\) plot hold fixed?</summary>
+        <div class="details-body"><strong>Temperature.</strong> For a fixed amount of ideal gas, \(PV\) is constant on that curve.</div>
+      </details>
+
+      <div class="callout callout-info" style="margin-top:18px;">
+        <strong>Next, in §11.8 Thermodynamic Processes:</strong> the curves become more than geometry — learn quasi-static paths and why area under a \(P\)–\(V\) curve represents work.
+      </div>
+    </section>
+
+    <footer>
+      <strong>Source references:</strong> NCERT Class 11 Physics Part II, Chapter 11, §11.7, pages 232–233 (2026–27 reprint); NCERT Exemplar Chapter 12 Thermodynamics. Illustrations are conceptual interactive redrawings. Typeset maths rendered with KaTeX.
+    </footer>
+  </main>
+
+  <script>
+    const R = 8.314;
+
+    /* =====================================================
+       INLINE PREDICT TOGGLE
+    ===================================================== */
+    function togglePredict(btn) {
+      const ans = btn.nextElementSibling;
+      const open = ans.classList.toggle('open');
+      btn.textContent = open ? 'Hide answer' : 'Reveal answer';
+    }
+
+    /* =====================================================
+       01 · HOOK EXPERIMENT: PREDICT + FREE EXPANSION SIM
+    ===================================================== */
+    const hookBtns = document.querySelectorAll('#hook-options .opt-btn');
+    const hookMsg = document.getElementById('hook-predict-msg');
+    hookBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hookBtns.forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+        const c = btn.dataset.choice;
+        hookMsg.style.display = 'block';
+        if (c === 'no') {
+          btn.classList.add('selected-correct');
+          hookMsg.style.color = '#065f46';
+          hookMsg.textContent = 'Good instinct! Now tap "Remove Partition & Watch" below to see why.';
+        } else {
+          btn.classList.add('selected-wrong');
+          hookMsg.style.color = '#991b1b';
+          hookMsg.textContent = 'Interesting prediction — tap "Remove Partition & Watch" below to test it!';
+        }
+      });
+    });
+
+    const feCanvas = document.getElementById('feCanvas');
+    const feCtx = feCanvas.getContext('2d');
+    const feParticles = [];
+    const FE_N = 65;
+    let feState = 'before'; // 'before' | 'expanding' | 'settled'
+    let feTimer = 0;
+
+    function initFE(mode) {
+      feState = mode;
+      feTimer = 0;
+      feParticles.length = 0;
+      const W = feCanvas.width, H = feCanvas.height;
+      const pad = 16;
+      for (let i = 0; i < FE_N; i++) {
+        let x;
+        if (mode === 'before') {
+          x = pad + Math.random() * (W / 2 - pad * 1.5);
+        } else if (mode === 'expanding') {
+          // Skewed toward left + rushing across middle
+          x = pad + Math.pow(Math.random(), 1.6) * (W - pad * 2);
+        } else {
+          x = pad + Math.random() * (W - pad * 2);
+        }
+        const y = pad + Math.random() * (H - pad * 2);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.4 + Math.random() * 1.6;
+        feParticles.push({
+          x, y,
+          vx: mode === 'expanding' ? Math.abs(Math.cos(angle)) * speed * 1.15 : Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed
+        });
+      }
+      updateFEReadouts();
+    }
+
+    function updateFEReadouts() {
+      const stageLbl = document.getElementById('fe-stage-label');
+      const spaceEl = document.getElementById('fe-space');
+      const unifEl = document.getElementById('fe-unif');
+      const eqEl = document.getElementById('fe-eq');
+
+      if (feState === 'before') {
+        stageLbl.textContent = '1 · Before';
+        stageLbl.style.color = 'var(--c-ok)';
+        spaceEl.textContent = 'Left half';
+        unifEl.textContent = 'Yes';
+        unifEl.className = 'readout-val val-ok';
+        eqEl.textContent = 'Yes';
+        eqEl.className = 'readout-val val-ok';
+      } else if (feState === 'expanding') {
+        stageLbl.textContent = '2 · Expanding (Non-equilibrium!)';
+        stageLbl.style.color = 'var(--c-warn)';
+        spaceEl.textContent = 'Rushing right';
+        unifEl.textContent = 'No';
+        unifEl.className = 'readout-val val-warn';
+        eqEl.textContent = 'No';
+        eqEl.className = 'readout-val val-warn';
+      } else {
+        stageLbl.textContent = '3 · Settled';
+        stageLbl.style.color = 'var(--c-ok)';
+        spaceEl.textContent = 'Full box';
+        unifEl.textContent = 'Yes';
+        unifEl.className = 'readout-val val-ok';
+        eqEl.textContent = 'Yes';
+        eqEl.className = 'readout-val val-ok';
+      }
+    }
+
+    function stepFE() {
+      const W = feCanvas.width, H = feCanvas.height;
+      const pad = 12;
+      const mid = W / 2;
+
+      if (feState === 'expanding') {
+        feTimer++;
+        if (feTimer > 190) {
+          feState = 'settled';
+          updateFEReadouts();
+        }
+      }
+
+      feCtx.clearRect(0, 0, W, H);
+
+      // Insulated box border
+      feCtx.strokeStyle = '#334155';
+      feCtx.lineWidth = 6;
+      feCtx.strokeRect(4, 4, W - 8, H - 8);
+
+      // Vacuum shading if before
+      if (feState === 'before') {
+        feCtx.fillStyle = '#f1f5f9';
+        feCtx.fillRect(mid, 7, mid - 7, H - 14);
+        feCtx.fillStyle = '#94a3b8';
+        feCtx.font = '700 15px sans-serif';
+        feCtx.textAlign = 'center';
+        feCtx.fillText('VACUUM', mid + mid / 2, H / 2 + 5);
+      }
+
+      // Count left vs right particles
+      let leftCount = 0, rightCount = 0;
+
+      for (const p of feParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < pad) { p.y = pad; p.vy *= -1; }
+        if (p.y > H - pad) { p.y = H - pad; p.vy *= -1; }
+        if (p.x < pad) { p.x = pad; p.vx *= -1; }
+
+        if (feState === 'before') {
+          if (p.x > mid - pad) { p.x = mid - pad; p.vx *= -1; }
+        } else {
+          if (p.x > W - pad) { p.x = W - pad; p.vx *= -1; }
+        }
+
+        if (p.x < mid) leftCount++; else rightCount++;
+
+        feCtx.beginPath();
+        feCtx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        feCtx.fillStyle = '#2563eb';
+        feCtx.fill();
+      }
+
+      // Partition wall
+      if (feState === 'before') {
+        feCtx.strokeStyle = '#dc2626';
+        feCtx.lineWidth = 5;
+        feCtx.beginPath();
+        feCtx.moveTo(mid, 7);
+        feCtx.lineTo(mid, H - 7);
+        feCtx.stroke();
+      } else {
+        feCtx.strokeStyle = '#cbd5e1';
+        feCtx.setLineDash([5, 5]);
+        feCtx.lineWidth = 2;
+        feCtx.beginPath();
+        feCtx.moveTo(mid, 10);
+        feCtx.lineTo(mid, H - 10);
+        feCtx.stroke();
+        feCtx.setLineDash([]);
+      }
+
+      // Local pressure bars
+      const pLeft = Math.round((leftCount / FE_N) * 100);
+      const pRight = Math.round((rightCount / FE_N) * 100);
+      feCtx.fillStyle = 'rgba(255,255,255,0.88)';
+      feCtx.fillRect(14, 12, 130, 26);
+      feCtx.fillRect(W - 144, 12, 130, 26);
+      feCtx.font = '700 12px sans-serif';
+      feCtx.textAlign = 'left';
+      feCtx.fillStyle = '#1e293b';
+      feCtx.fillText('Left density: ' + pLeft + '%', 22, 29);
+      feCtx.fillText('Right density: ' + pRight + '%', W - 136, 29);
+
+      requestAnimationFrame(stepFE);
+    }
+
+    document.getElementById('fe-run-btn').addEventListener('click', () => {
+      if (feState !== 'before') initFE('before');
+      setTimeout(() => {
+        feState = 'expanding';
+        feTimer = 0;
+        updateFEReadouts();
+      }, 120);
+    });
+    document.getElementById('fe-snap-1').addEventListener('click', () => initFE('before'));
+    document.getElementById('fe-snap-2').addEventListener('click', () => initFE('expanding'));
+    document.getElementById('fe-snap-3').addEventListener('click', () => initFE('settled'));
+
+    initFE('before');
+    stepFE();
+
+    /* =====================================================
+       02 · ROUTE EXPLORER (STATE VS PATH)
+    ===================================================== */
+    const routeCanvas = document.getElementById('routeCanvas');
+    const rCtx = routeCanvas.getContext('2d');
+    let activeRoute = 1;
+
+    function drawRoute() {
+      const W = routeCanvas.width, H = routeCanvas.height;
+      rCtx.clearRect(0, 0, W, H);
+
+      const ox = 56, oy = H - 36, gx = W - 36, gy = 26;
+
+      // Axes
+      rCtx.strokeStyle = '#64748b';
+      rCtx.lineWidth = 2;
+      rCtx.beginPath();
+      rCtx.moveTo(ox, gy);
+      rCtx.lineTo(ox, oy);
+      rCtx.lineTo(gx, oy);
+      rCtx.stroke();
+
+      rCtx.fillStyle = '#2563eb';
+      rCtx.font = '700 14px sans-serif';
+      rCtx.fillText('P', ox - 22, gy + 10);
+      rCtx.fillStyle = '#0d9488';
+      rCtx.fillText('V', gx - 8, oy + 24);
+
+      const ax = ox + 75, ay = oy - 65;
+      const bx = gx - 75, by = oy - 125;
+
+      // Shaded area under active route
+      rCtx.beginPath();
+      rCtx.moveTo(ax, oy);
+      rCtx.lineTo(ax, ay);
+      if (activeRoute === 1) {
+        rCtx.quadraticCurveTo((ax + bx) / 2, gy + 6, bx, by);
+      } else {
+        rCtx.quadraticCurveTo((ax + bx) / 2, oy - 32, bx, by);
+      }
+      rCtx.lineTo(bx, oy);
+      rCtx.closePath();
+      rCtx.fillStyle = activeRoute === 1 ? 'rgba(225, 29, 72, 0.14)' : 'rgba(13, 148, 136, 0.16)';
+      rCtx.fill();
+
+      // Inactive route dashed
+      rCtx.beginPath();
+      rCtx.moveTo(ax, ay);
+      if (activeRoute === 1) {
+        rCtx.quadraticCurveTo((ax + bx) / 2, oy - 32, bx, by);
+      } else {
+        rCtx.quadraticCurveTo((ax + bx) / 2, gy + 6, bx, by);
+      }
+      rCtx.strokeStyle = '#cbd5e1';
+      rCtx.setLineDash([6, 6]);
+      rCtx.lineWidth = 2.5;
+      rCtx.stroke();
+      rCtx.setLineDash([]);
+
+      // Active route solid
+      rCtx.beginPath();
+      rCtx.moveTo(ax, ay);
+      if (activeRoute === 1) {
+        rCtx.quadraticCurveTo((ax + bx) / 2, gy + 6, bx, by);
+      } else {
+        rCtx.quadraticCurveTo((ax + bx) / 2, oy - 32, bx, by);
+      }
+      rCtx.strokeStyle = activeRoute === 1 ? '#e11d48' : '#0d9488';
+      rCtx.lineWidth = 3.5;
+      rCtx.stroke();
+
+      // Endpoints A and B
+      rCtx.fillStyle = '#7c3aed';
+      rCtx.beginPath(); rCtx.arc(ax, ay, 6, 0, Math.PI * 2); rCtx.fill();
+      rCtx.beginPath(); rCtx.arc(bx, by, 6, 0, Math.PI * 2); rCtx.fill();
+
+      rCtx.fillStyle = '#0f172a';
+      rCtx.font = '700 14px sans-serif';
+      rCtx.fillText('A (Start)', ax - 24, ay - 14);
+      rCtx.fillText('B (Finish)', bx - 20, by - 14);
+
+      rCtx.fillStyle = activeRoute === 1 ? '#be123c' : '#0f766e';
+      rCtx.font = '700 13px sans-serif';
+      rCtx.fillText(activeRoute === 1 ? 'Larger area = More work W' : 'Smaller area = Less work W', (ax + bx) / 2 - 80, oy - 14);
+    }
+
+    document.getElementById('btn-route-1').addEventListener('click', () => {
+      activeRoute = 1;
+      document.getElementById('btn-route-1').classList.add('active');
+      document.getElementById('btn-route-2').classList.remove('active');
+      document.getElementById('route-status').textContent = 'Route 1 (High)';
+      document.getElementById('route-du').textContent = '+300 J';
+      document.getElementById('route-w').textContent = '620 J';
+      document.getElementById('route-q').textContent = '920 J';
+      drawRoute();
+    });
+    document.getElementById('btn-route-2').addEventListener('click', () => {
+      activeRoute = 2;
+      document.getElementById('btn-route-2').classList.add('active');
+      document.getElementById('btn-route-1').classList.remove('active');
+      document.getElementById('route-status').textContent = 'Route 2 (Low)';
+      document.getElementById('route-du').textContent = '+300 J';
+      document.getElementById('route-w').textContent = '280 J';
+      document.getElementById('route-q').textContent = '580 J';
+      drawRoute();
+    });
+    drawRoute();
+
+    /* =====================================================
+       03, 04, 05 · LINKED GAS CALCULATOR, PISTON, ISOTHERM & SPLIT
+    ===================================================== */
+    const slMu = document.getElementById('sl-mu');
+    const slT = document.getElementById('sl-t');
+    const slV = document.getElementById('sl-v');
+
+    let gasState = { mu: 1.00, T: 300, V: 25.0, splitHalf: false };
+
+    function setTempPreset(tVal) {
+      slT.value = tVal;
+      updateAllGas();
+    }
+
+    function updateAllGas() {
+      gasState.mu = parseFloat(slMu.value);
+      gasState.T = parseFloat(slT.value);
+      gasState.V = parseFloat(slV.value);
+
+      const Vsi = gasState.V / 1000;
+      const Ppa = (gasState.mu * R * gasState.T) / Vsi;
+      const Pkpa = Ppa / 1000;
+      const checkT = (Ppa * Vsi) / (gasState.mu * R);
+      const U = 1.5 * gasState.mu * R * gasState.T;
+
+      // Section 3 labels
+      document.getElementById('lbl-mu').textContent = gasState.mu.toFixed(2) + ' mol';
+      document.getElementById('lbl-t').textContent = gasState.T.toFixed(0) + ' K';
+      document.getElementById('lbl-v').textContent = gasState.V.toFixed(1) + ' L';
+
+      document.getElementById('out-p').textContent = Pkpa.toFixed(1) + ' kPa';
+      document.getElementById('out-vsi').innerHTML = Vsi.toFixed(4) + ' m<sup>3</sup>';
+      document.getElementById('out-check').textContent = checkT.toFixed(0) + ' K';
+
+      // Section 4 label
+      document.getElementById('iso-pt-label').textContent =
+        'Point: ' + gasState.V.toFixed(1) + ' L, ' + Pkpa.toFixed(1) + ' kPa';
+
+      // Section 5 table
+      const factor = gasState.splitHalf ? 0.5 : 1;
+      document.getElementById('orig-mu').textContent = gasState.mu.toFixed(2) + ' mol';
+      document.getElementById('disp-mu').textContent = (gasState.mu * factor).toFixed(2) + ' mol';
+      document.getElementById('orig-v').textContent = gasState.V.toFixed(1) + ' L';
+      document.getElementById('disp-v').textContent = (gasState.V * factor).toFixed(1) + ' L';
+      document.getElementById('orig-u').textContent = Math.round(U) + ' J';
+      document.getElementById('disp-u').textContent = Math.round(U * factor) + ' J';
+      document.getElementById('orig-p').textContent = Pkpa.toFixed(1) + ' kPa';
+      document.getElementById('disp-p').textContent = Pkpa.toFixed(1) + ' kPa';
+      document.getElementById('orig-t').textContent = gasState.T.toFixed(0) + ' K';
+      document.getElementById('disp-t').textContent = gasState.T.toFixed(0) + ' K';
+
+      drawIsotherm();
+      drawSplitBox();
+    }
+
+    slMu.addEventListener('input', updateAllGas);
+    slT.addEventListener('input', updateAllGas);
+    slV.addEventListener('input', updateAllGas);
+
+    // Piston Animation
+    const pistonCanvas = document.getElementById('pistonCanvas');
+    const pCtx = pistonCanvas.getContext('2d');
+    const pistonDots = [];
+    for (let i = 0; i < 60; i++) {
+      pistonDots.push({
+        rx: Math.random(),
+        ry: Math.random(),
+        vx: (Math.random() - 0.5) * 0.018,
+        vy: (Math.random() - 0.5) * 0.045
+      });
+    }
+
+    function animatePiston() {
+      const W = pistonCanvas.width, H = pistonCanvas.height;
+      pCtx.clearRect(0, 0, W, H);
+
+      const cylX = 24, cylY = 24, cylW = W - 48, cylH = H - 48;
+      // Piston position scales with V (10 L to 50 L)
+      const fracV = (gasState.V - 10) / 40;
+      const pistonX = cylX + 90 + fracV * (cylW - 120);
+
+      // Cylinder walls
+      pCtx.fillStyle = '#f8fafc';
+      pCtx.fillRect(cylX, cylY, cylW, cylH);
+      pCtx.strokeStyle = '#334155';
+      pCtx.lineWidth = 4;
+      pCtx.strokeRect(cylX, cylY, cylW, cylH);
+
+      // Active particle count scales with mu
+      const activeN = Math.round(gasState.mu * 30);
+      const speedScale = Math.sqrt(gasState.T / 300);
+
+      // Color shifts from cool blue (200 K) to warm amber/red (450 K)
+      const tNorm = (gasState.T - 200) / 250;
+      const rCol = Math.round(37 + tNorm * 195);
+      const gCol = Math.round(99 + (1 - Math.abs(tNorm - 0.5) * 2) * 50);
+      const bCol = Math.round(235 - tNorm * 190);
+      const dotColor = `rgb(${rCol},${gCol},${bCol})`;
+
+      for (let i = 0; i < activeN; i++) {
+        const d = pistonDots[i];
+        d.rx += d.vx * speedScale;
+        d.ry += d.vy * speedScale;
+        if (d.rx < 0.03) { d.rx = 0.03; d.vx *= -1; }
+        if (d.rx > 0.97) { d.rx = 0.97; d.vx *= -1; }
+        if (d.ry < 0.06) { d.ry = 0.06; d.vy *= -1; }
+        if (d.ry > 0.94) { d.ry = 0.94; d.vy *= -1; }
+
+        const px = cylX + 6 + d.rx * (pistonX - cylX - 16);
+        const py = cylY + 6 + d.ry * (cylH - 12);
+
+        pCtx.beginPath();
+        pCtx.arc(px, py, 4.2, 0, Math.PI * 2);
+        pCtx.fillStyle = dotColor;
+        pCtx.fill();
+      }
+
+      // Movable piston head & rod
+      pCtx.fillStyle = '#475569';
+      pCtx.fillRect(pistonX, cylY + 2, 16, cylH - 4);
+      pCtx.fillStyle = '#94a3b8';
+      pCtx.fillRect(pistonX + 16, cylY + cylH / 2 - 7, cylX + cylW - pistonX - 16, 14);
+
+      requestAnimationFrame(animatePiston);
+    }
+
+    // Isotherm Graph
+    const isoCanvas = document.getElementById('isoCanvas');
+    const iCtx = isoCanvas.getContext('2d');
+
+    function drawIsotherm() {
+      const W = isoCanvas.width, H = isoCanvas.height;
+      iCtx.clearRect(0, 0, W, H);
+
+      const ox = 62, oy = H - 38, gx = W - 26, gy = 22;
+      const plotW = gx - ox, plotH = oy - gy;
+
+      const vMin = 5, vMax = 55;
+      const pMax = 500; // kPa
+
+      const toX = v => ox + ((v - vMin) / (vMax - vMin)) * plotW;
+      const toY = p => oy - (Math.min(p, pMax) / pMax) * plotH;
+
+      // Grid lines
+      iCtx.strokeStyle = '#e2e8f0';
+      iCtx.lineWidth = 1;
+      for (let p = 100; p <= 400; p += 100) {
+        const y = toY(p);
+        iCtx.beginPath(); iCtx.moveTo(ox, y); iCtx.lineTo(gx, y); iCtx.stroke();
+        iCtx.fillStyle = '#64748b';
+        iCtx.font = '600 11px sans-serif';
+        iCtx.textAlign = 'right';
+        iCtx.fillText(p + ' kPa', ox - 6, y + 4);
+      }
+      for (let v = 10; v <= 50; v += 10) {
+        const x = toX(v);
+        iCtx.beginPath(); iCtx.moveTo(x, gy); iCtx.lineTo(x, oy); iCtx.stroke();
+        iCtx.fillStyle = '#64748b';
+        iCtx.textAlign = 'center';
+        iCtx.fillText(v + ' L', x, oy + 16);
+      }
+
+      // Axes
+      iCtx.strokeStyle = '#475569';
+      iCtx.lineWidth = 2;
+      iCtx.beginPath();
+      iCtx.moveTo(ox, gy); iCtx.lineTo(ox, oy); iCtx.lineTo(gx, oy);
+      iCtx.stroke();
+
+      // Reference 300 K isotherm (dashed)
+      iCtx.beginPath();
+      let started = false;
+      for (let v = 8; v <= 52; v += 0.5) {
+        const p = (gasState.mu * R * 300) / v; // kPa since V in L
+        if (p <= pMax) {
+          const x = toX(v), y = toY(p);
+          if (!started) { iCtx.moveTo(x, y); started = true; }
+          else iCtx.lineTo(x, y);
+        }
+      }
+      iCtx.strokeStyle = '#94a3b8';
+      iCtx.setLineDash([6, 5]);
+      iCtx.lineWidth = 2;
+      iCtx.stroke();
+      iCtx.setLineDash([]);
+
+      // Selected T isotherm (solid)
+      iCtx.beginPath();
+      started = false;
+      for (let v = 8; v <= 52; v += 0.5) {
+        const p = (gasState.mu * R * gasState.T) / v;
+        if (p <= pMax) {
+          const x = toX(v), y = toY(p);
+          if (!started) { iCtx.moveTo(x, y); started = true; }
+          else iCtx.lineTo(x, y);
+        }
+      }
+      iCtx.strokeStyle = '#2563eb';
+      iCtx.lineWidth = 3;
+      iCtx.stroke();
+
+      // Current equilibrium point
+      const curP = (gasState.mu * R * gasState.T) / gasState.V;
+      if (curP <= pMax) {
+        const px = toX(gasState.V), py = toY(curP);
+        iCtx.fillStyle = '#dc2626';
+        iCtx.beginPath();
+        iCtx.arc(px, py, 6.5, 0, Math.PI * 2);
+        iCtx.fill();
+        iCtx.strokeStyle = '#ffffff';
+        iCtx.lineWidth = 2;
+        iCtx.stroke();
+      }
+    }
+
+    // Split Box Canvas
+    const splitCanvas = document.getElementById('splitCanvas');
+    const sCtx = splitCanvas.getContext('2d');
+    const splitDots = [];
+    for (let i = 0; i < 44; i++) {
+      splitDots.push({
+        x: 0.04 + Math.random() * 0.92,
+        y: 0.1 + Math.random() * 0.8
+      });
+    }
+
+    function drawSplitBox() {
+      const W = splitCanvas.width, H = splitCanvas.height;
+      sCtx.clearRect(0, 0, W, H);
+      const bx = 24, by = 18, bw = W - 48, bh = H - 36;
+      const mid = bx + bw / 2;
+
+      // Box background
+      sCtx.fillStyle = '#eff6ff';
+      sCtx.fillRect(bx, by, bw, bh);
+
+      // If half mode, fade out right half
+      if (gasState.splitHalf) {
+        sCtx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+        sCtx.fillRect(mid, by, bw / 2, bh);
+      }
+
+      // Draw molecules
+      for (const d of splitDots) {
+        const px = bx + d.x * bw;
+        const py = by + d.y * bh;
+        const inRight = px > mid;
+        sCtx.beginPath();
+        sCtx.arc(px, py, 4.2, 0, Math.PI * 2);
+        sCtx.fillStyle = (gasState.splitHalf && inRight) ? '#cbd5e1' : '#2563eb';
+        sCtx.fill();
+      }
+
+      // Box outline
+      sCtx.strokeStyle = '#334155';
+      sCtx.lineWidth = 3.5;
+      sCtx.strokeRect(bx, by, bw, bh);
+
+      // Center divider
+      if (gasState.splitHalf) {
+        sCtx.strokeStyle = '#7c3aed';
+        sCtx.lineWidth = 4;
+        sCtx.beginPath();
+        sCtx.moveTo(mid, by - 6);
+        sCtx.lineTo(mid, by + bh + 6);
+        sCtx.stroke();
+
+        sCtx.fillStyle = '#7c3aed';
+        sCtx.font = '700 13px sans-serif';
+        sCtx.textAlign = 'center';
+        sCtx.fillText('One half selected (½ V, ½ μ, ½ U · same P, T, ρ)', bx + bw / 4, by + bh - 10);
+      } else {
+        sCtx.fillStyle = '#1e3a8a';
+        sCtx.font = '700 13px sans-serif';
+        sCtx.textAlign = 'center';
+        sCtx.fillText('Whole uniform equilibrium gas', bx + bw / 2, by + bh - 10);
+      }
+    }
+
+    document.getElementById('btn-whole').addEventListener('click', () => {
+      gasState.splitHalf = false;
+      document.getElementById('btn-whole').classList.add('active');
+      document.getElementById('btn-half').classList.remove('active');
+      document.getElementById('split-badge').textContent = 'Showing: Whole';
+      document.getElementById('th-disp').textContent = 'Displayed: whole';
+      updateAllGas();
+    });
+    document.getElementById('btn-half').addEventListener('click', () => {
+      gasState.splitHalf = true;
+      document.getElementById('btn-half').classList.add('active');
+      document.getElementById('btn-whole').classList.remove('active');
+      document.getElementById('split-badge').textContent = 'Showing: One half';
+      document.getElementById('th-disp').textContent = 'Displayed: one half';
+      updateAllGas();
+    });
+
+    updateAllGas();
+    animatePiston();
+  </script>
+</body>
+</html>
