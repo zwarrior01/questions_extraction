@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.9 Second Law of Thermodynamics · Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --hot:#dc2626;--hot-bg:#fef2f2;--cold:#2563eb;--cold-bg:#eff6ff;
+  --work:#d97706;--work-bg:#fffbeb;--ok:#059669;--ok-bg:#ecfdf5;
+  --no:#e11d48;--no-bg:#fff1f2;--acc:#0f766e;--acc-bg:#f0fdfa;
+  --r:14px;--sh:0 2px 10px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-tap-highlight-color:transparent}
+.nav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:99px;transition:.15s}
+.nav a:hover,.nav a:focus{color:var(--acc);border-color:var(--acc)}
+main{max-width:740px;margin:0 auto;padding:14px 12px 64px}
+header.hero{background:linear-gradient(135deg,#fff 0%,#f0fdfa 100%);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;margin-bottom:18px;box-shadow:var(--sh)}
+.eyebrow{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+h1{font-size:1.55rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.22rem;line-height:1.25;margin:4px 0 10px}
+h3{font-size:1rem;margin:12px 0 6px}
+p{margin:0 0 10px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.74rem;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--muted);padding:4px 9px;border-radius:99px}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh);scroll-margin-top:58px}
+.lab{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 12px}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:8px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer;transition:.15s;min-height:40px}
+button.btn:active{transform:scale(.98)}
+button.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.btn.ok{background:var(--ok-bg);color:var(--ok);border-color:#a7f3d0}
+button.btn.no{background:var(--no-bg);color:var(--no);border-color:#fecdd3}
+.badge{display:inline-block;font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:99px;vertical-align:middle}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-no{background:var(--no-bg);color:var(--no)}
+.b-hot{background:var(--hot-bg);color:var(--hot)}
+.b-cold{background:var(--cold-bg);color:var(--cold)}
+.b-work{background:var(--work-bg);color:var(--work)}
+.status{font-size:.88rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;margin-top:8px}
+.status.ok{background:var(--ok-bg);border-color:#a7f3d0;color:#065f46}
+.status.no{background:var(--no-bg);border-color:#fecdd3;color:#9f1239}
+.board{background:#fafaf9;border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0;overflow-x:auto}
+.board-t{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-bottom:4px}
+.predict{border:1px dashed #94a3b8;border-radius:12px;padding:11px 12px;margin-top:12px;background:#fcfcfd}
+.predict-q{font-weight:600;font-size:.9rem;margin-bottom:6px}
+.predict-a{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem}
+.predict.open .predict-a{display:block}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+@media(min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.box.no-b{border-color:#fecdd3;background:var(--no-bg)}
+.box.ok-b{border-color:#a7f3d0;background:var(--ok-bg)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.m .k{font-size:.72rem;color:var(--muted);font-weight:600}
+.m .v{font-size:1.05rem;font-weight:800;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer}
+.tbl-wrap{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:700;font-size:.78rem;text-transform:uppercase;color:var(--muted)}
+details.ex{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+details.ex summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::after{content:"+";font-size:1.2rem;color:var(--acc);font-weight:700}
+details.ex[open] summary::after{content:"−"}
+.ex-body{padding:12px 14px;border-top:1px solid var(--line);font-size:.9rem}
+.ex-tag{font-size:.72rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 3px}
+.ex-tag:first-child{margin-top:0}
+.recall-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff;transition:.15s}
+.recall-card:hover{border-color:var(--acc)}
+.recall-q{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}
+.recall-q span:last-child{color:var(--acc);font-size:.78rem;white-space:nowrap}
+.recall-a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.9rem;color:#1e293b}
+.recall-card.open .recall-a{display:block}
+.note{font-size:.82rem;color:var(--muted);background:#f1f5f9;border-radius:10px;padding:10px 12px;margin-top:12px}
+svg{width:100%;height:auto;display:block}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.dash{stroke-dasharray:6 6;animation:flow 1s linear infinite}
+.dash-slow{stroke-dasharray:6 6;animation:flow 1.8s linear infinite}
+@keyframes jiggle{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.5px)}75%{transform:translate(-1.5px,1.5px)}}
+.jiggle{animation:jiggle .35s infinite}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#s1">Watch</a>
+  <a href="#s2">Two laws</a>
+  <a href="#s3">Engine lab</a>
+  <a href="#s4">Kelvin–Planck</a>
+  <a href="#s5">Clausius</a>
+  <a href="#s6">Equivalence</a>
+  <a href="#s7">Exam traps</a>
+  <a href="#s8">Exemplar</a>
+  <a href="#s9">Recall</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Class XI Physics · Chapter 11 · NCERT §11.9</div>
+  <h1>Second Law of Thermodynamics</h1>
+  <p>Energy is never lost. So why can a warm table not launch a book upward by cooling itself? Why does a fridge need electricity? One law explains what nature allows—not just what energy adds up to.</p>
+  <div class="chips">
+    <span class="chip">Predict · Watch · Why</span>
+    <span class="chip">Live engine lab</span>
+    <span class="chip">Two equivalent statements</span>
+    <span class="chip">Exemplar solutions</span>
+    <span class="chip">Tap-to-reveal recall</span>
+  </div>
+</header>
+
+<!-- 01 HOOK EXPERIMENT -->
+<section class="sec" id="s1">
+  <div class="eyebrow">01 · Hook experiment · Predict → Watch → Why</div>
+  <h2>Can a book jump up all by itself?</h2>
+  <p>NCERT's opening thought experiment: a book rests on a warm table. First predict, then run both energy transfers.</p>
+
+  <div class="lab">
+    <div class="lab-head">
+      <span>Step 1 · Predict</span>
+      <span>Table loses 50 J thermal → Book gains 50 J PE?</span>
+    </div>
+    <p style="font-size:.88rem;margin-bottom:6px">If the table lost exactly as much thermal energy as the book gained in height, would the book's spontaneous jump be allowed?</p>
+    <div class="btn-row" id="hook-pred">
+      <button class="btn" data-p="yes">Yes — energy is conserved</button>
+      <button class="btn" data-p="no">No — nature forbids it</button>
+    </div>
+    <div id="hook-pred-fb" class="status" style="display:none"></div>
+
+    <div class="lab-head" style="margin-top:12px">
+      <span>Step 2 · Watch the simulation</span>
+      <span>Model of a thought experiment</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn active" id="btn-book-a">A · Book stays</button>
+      <button class="btn" id="btn-book-b">B · Book jumps itself</button>
+    </div>
+
+    <svg viewBox="0 0 360 175" aria-label="Book on warm table simulation">
+      <rect x="0" y="0" width="360" height="175" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <!-- Table -->
+      <rect x="45" y="122" width="270" height="22" rx="4" id="tbl-top" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+      <rect x="65" y="144" width="12" height="24" fill="#94a3b8"/>
+      <rect x="283" y="144" width="12" height="24" fill="#94a3b8"/>
+      <!-- Thermal molecules in table -->
+      <g id="mols" fill="#b91c1c">
+        <circle class="jiggle" cx="85" cy="133" r="3"/><circle class="jiggle" cx="125" cy="133" r="3"/>
+        <circle class="jiggle" cx="165" cy="133" r="3"/><circle class="jiggle" cx="205" cy="133" r="3"/>
+        <circle class="jiggle" cx="245" cy="133" r="3"/><circle class="jiggle" cx="275" cy="133" r="3"/>
+      </g>
+      <text x="180" y="160" text-anchor="middle" font-size="10.5" fill="#475569" id="tbl-lbl">Warm table (random thermal motion)</text>
+      <!-- Book group -->
+      <g id="book-g" style="transition:transform .7s cubic-bezier(.2,.8,.2,1)">
+        <rect x="135" y="96" width="90" height="25" rx="3" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+        <rect x="140" y="100" width="80" height="4" fill="#93c5fd"/>
+        <text x="180" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PHYSICS</text>
+      </g>
+      <!-- Energy arrow (hidden in A) -->
+      <g id="jump-fx" opacity="0">
+        <path d="M180 118 L180 78" stroke="#d97706" stroke-width="3" marker-end="url(#arr-w)"/>
+        <rect x="236" y="20" width="112" height="32" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="292" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">FORBIDDEN</text>
+        <text x="292" y="46" text-anchor="middle" font-size="8.5" fill="#9f1239">2nd law violated</text>
+      </g>
+      <!-- Energy bars -->
+      <text x="14" y="22" font-size="9.5" font-weight="700" fill="#dc2626">Table U</text>
+      <rect x="14" y="26" width="76" height="8" rx="4" fill="#fee2e2"/>
+      <rect id="bar-u" x="14" y="26" width="70" height="8" rx="4" fill="#dc2626" style="transition:width .6s"/>
+      <text x="14" y="49" font-size="9.5" font-weight="700" fill="#2563eb">Book PE</text>
+      <rect x="14" y="53" width="76" height="8" rx="4" fill="#dbeafe"/>
+      <rect id="bar-pe" x="14" y="53" width="4" height="8" rx="4" fill="#2563eb" style="transition:width .6s"/>
+      <defs>
+        <marker id="arr-w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+        <marker id="arr-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+      </defs>
+    </svg>
+    <div id="book-status" class="status ok"><strong>Allowed:</strong> A resting book remains at rest. Conservation of energy and the second law both allow this ordinary outcome.</div>
+  </div>
+
+  <div class="box" style="background:var(--acc-bg);border-color:#99f6e4">
+    <strong>Why:</strong> Even if energy balances ($\Delta U_{\text{table}} = -\Delta\text{PE}_{\text{book}}$), the sole effect would be extracting random thermal energy from one body and turning it completely into organised mechanical energy without any other change. The <strong>second law</strong> rules that out.
+  </div>
+</section>
+
+<!-- 02 FIRST LAW VS SECOND LAW -->
+<section class="sec" id="s2">
+  <div class="eyebrow">02 · Connect to §§11.4, 11.5 and 11.8</div>
+  <h2>First law counts energy. Second law gives direction.</h2>
+
+  <div class="lab">
+    <div class="lab-head">
+      <span>Visual · One-way street of energy</span>
+      <span>Tap to compare directions</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn active" id="dir-wh">Work → Heat (Brakes)</button>
+      <button class="btn" id="dir-hw">Heat → Work (1 reservoir, cyclic)</button>
+    </div>
+    <svg viewBox="0 0 360 92" aria-label="Direction of energy conversion">
+      <rect x="0" y="0" width="360" height="92" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="16" y="24" width="102" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="67" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Work (600 J)</text>
+      <text x="67" y="58" text-anchor="middle" font-size="9.5" fill="#92400e">Organised motion</text>
+
+      <rect x="242" y="24" width="102" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="293" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Heat (600 J)</text>
+      <text x="293" y="58" text-anchor="middle" font-size="9.5" fill="#991b1b">Random thermal</text>
+
+      <g id="dir-arrow-ok">
+        <line x1="124" y1="46" x2="232" y2="46" stroke="#059669" stroke-width="3.5" class="dash"/>
+        <polygon points="236,46 226,40 226,52" fill="#059669"/>
+        <text x="180" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">100% ALLOWED</text>
+      </g>
+      <g id="dir-arrow-no" opacity="0">
+        <line x1="236" y1="46" x2="128" y2="46" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="5 5"/>
+        <polygon points="124,46 134,40 134,52" fill="#e11d48"/>
+        <text x="180" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">FORBIDDEN (sole effect)</text>
+      </g>
+    </svg>
+    <div id="dir-status" class="status ok"><strong>Allowed:</strong> Complete conversion of work into heat happens every time brakes stop a bicycle.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>First law: energy balance</h3>
+      \[\Delta U = Q - W\]
+      <p style="margin:0">Heat entering a system becomes internal-energy change and/or work done. It cannot tell a possible process from an impossible one.</p>
+    </div>
+    <div class="box">
+      <h3>Second law: possible processes</h3>
+      <p style="margin:0">Even an energy-balanced proposal may fail. It sets limits on converting reservoir heat into cyclic work and on moving heat from cold to hot without another effect.</p>
+    </div>
+  </div>
+  <p>From §11.8: a cyclic engine returns to its initial state, so $\Delta U_{\mathrm{cycle}}=0$ and the first law gives $Q_{\mathrm{net}}=W_{\mathrm{net}}$. It does <em>not</em> say all heat from one reservoir can become cyclic work.</p>
+
+  <div class="predict" onclick="this.classList.toggle('open')">
+    <div class="predict-q">Predict: If 600 J of work is converted entirely into heat by friction, does the second law forbid it? <span class="badge b-ok">Tap for answer</span></div>
+    <div class="predict-a"><strong>No.</strong> Complete conversion of work into heat is possible (think of brakes). The restricted direction is complete conversion of heat extracted from one reservoir into work as the sole result of a cyclic device.</div>
+  </div>
+</section>
+
+<!-- 03 ENGINE LAB -->
+<section class="sec" id="s3">
+  <div class="eyebrow">03 · Move the slider and see the limit</div>
+  <h2>A heat engine is not a magic heat-to-work box.</h2>
+  <p>A cyclic engine takes heat $Q_{\mathrm{H}}$ from a hot reservoir, delivers work $W_{\mathrm{out}}$, and must reject some heat $Q_{\mathrm{C}}$ to a colder reservoir. Try demanding 100% efficiency.</p>
+
+  <div class="lab">
+    <div class="lab-head">
+      <span>One cycle · fixed heat supplied $Q_{\mathrm{H}}=1000\,\mathrm{J}$</span>
+      <span>Idealised energy-flow model</span>
+    </div>
+
+    <svg viewBox="0 0 360 168" aria-label="Heat engine energy flow simulator">
+      <rect x="0" y="0" width="360" height="168" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <!-- Hot reservoir -->
+      <rect x="14" y="14" width="120" height="32" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="74" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Hot reservoir</text>
+      <!-- Engine -->
+      <circle cx="74" cy="88" r="24" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <text x="74" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Engine</text>
+      <!-- Cold reservoir -->
+      <rect x="14" y="128" width="120" height="28" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="74" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Cold reservoir</text>
+      <!-- Flows -->
+      <line x1="74" y1="46" x2="74" y2="62" stroke="#dc2626" stroke-width="8" class="dash"/>
+      <line id="eng-qc-line" x1="74" y1="112" x2="74" y2="128" stroke="#2563eb" stroke-width="5.2" class="dash-slow"/>
+      <line id="eng-w-line" x1="98" y1="88" x2="210" y2="88" stroke="#d97706" stroke-width="3.5" class="dash"/>
+      <polygon points="216,88 205,82 205,94" fill="#d97706"/>
+      <!-- Labels -->
+      <text x="148" y="58" font-size="10.5" font-weight="700" fill="#dc2626">Q&#x2095; = 1000 J</text>
+      <text x="224" y="84" font-size="11" font-weight="800" fill="#b45309" id="svg-w-txt">W = 350 J</text>
+      <text x="224" y="99" font-size="9.5" fill="#92400e">Useful work out</text>
+      <text x="148" y="125" font-size="10.5" font-weight="700" fill="#2563eb" id="svg-qc-txt">Q_C = 650 J</text>
+      <!-- Forbidden stamp -->
+      <g id="eng-forbid" opacity="0">
+        <rect x="218" y="18" width="128" height="36" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="282" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">FORBIDDEN (η = 100%)</text>
+        <text x="282" y="47" text-anchor="middle" font-size="8.8" fill="#9f1239">Violates Kelvin–Planck</text>
+      </g>
+    </svg>
+
+    <div style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;font-size:.84rem;font-weight:700">
+        <span>Requested efficiency η</span>
+        <span id="eta-val" style="color:var(--acc)">35%</span>
+      </div>
+      <input type="range" id="eta-sl" min="5" max="100" step="5" value="35" aria-label="Requested efficiency">
+      <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)"><span>5%</span><span>100%</span></div>
+    </div>
+
+    <div class="metrics">
+      <div class="m"><div class="k">Heat supplied Q<sub>H</sub></div><div class="v" style="color:var(--hot)">1000 J</div></div>
+      <div class="m"><div class="k">Work out W<sub>out</sub></div><div class="v" style="color:var(--work)" id="m-w">350 J</div></div>
+      <div class="m"><div class="k">Heat rejected Q<sub>C</sub></div><div class="v" style="color:var(--cold)" id="m-qc">650 J</div></div>
+    </div>
+    <div id="eng-status" class="status ok">35% is consistent with energy conservation. Whether a real engine reaches it depends on the reservoir temperatures and losses; §11.11 gives the stronger limit.</div>
+  </div>
+
+  <div class="board">
+    <div class="board-t">Boardwork · first law for one cycle</div>
+    \[\begin{aligned}
+    \Delta U_{\mathrm{cycle}} &= 0 \\[4pt]
+    Q_{\mathrm{H}} - Q_{\mathrm{C}} &= W_{\mathrm{out}} \\[4pt]
+    W_{\mathrm{out}} &= Q_{\mathrm{H}} - Q_{\mathrm{C}} \\[6pt]
+    \eta &= \frac{W_{\mathrm{out}}}{Q_{\mathrm{H}}} \\[4pt]
+    &= 1 - \frac{Q_{\mathrm{C}}}{Q_{\mathrm{H}}}
+    \end{aligned}\]
+  </div>
+  <p>With one hot and one cold reservoir at different positive absolute temperatures, a cyclic engine cannot achieve $\eta=1$. The first law alone would accept $Q_{\mathrm{C}}=0$; the second law does not.</p>
+
+  <div class="predict" onclick="this.classList.toggle('open')">
+    <div class="predict-q">Predict: If an engine receives 1000 J and rejects 300 J, how much work is produced? <span class="badge b-ok">Tap for answer</span></div>
+    <div class="predict-a">
+      \[\begin{aligned}
+      W_{\mathrm{out}} &= Q_{\mathrm{H}} - Q_{\mathrm{C}} \\[4pt]
+      &= 1000 - 300 \\[4pt]
+      &= \boxed{700\,\mathrm{J}}
+      \end{aligned}\]
+      The efficiency is $70\%$ by energy accounting alone. To decide if that is thermally feasible, we also need the reservoir temperatures.
+    </div>
+  </div>
+</section>
+
+<!-- 04 KELVIN-PLANCK -->
+<section class="sec" id="s4">
+  <div class="eyebrow">04 · Kelvin–Planck statement</div>
+  <h2>One heat reservoir cannot power a perfect cyclic engine.</h2>
+
+  <div class="grid2">
+    <div class="box no-b">
+      <div style="font-weight:800;color:var(--no);font-size:.86rem;margin-bottom:6px">Forbidden sole outcome</div>
+      <svg viewBox="0 0 170 96" aria-label="Forbidden single reservoir engine">
+        <rect x="25" y="4" width="120" height="24" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="85" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Single Reservoir</text>
+        <line x1="85" y1="28" x2="85" y2="48" stroke="#dc2626" stroke-width="3" class="dash"/>
+        <circle cx="85" cy="64" r="16" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+        <text x="85" y="68" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">✕</text>
+        <line x1="101" y1="64" x2="152" y2="64" stroke="#d97706" stroke-width="3" class="dash"/>
+        <text x="132" y="56" font-size="9.5" font-weight="700" fill="#b45309">W = Q</text>
+      </svg>
+      <p style="font-size:.86rem;margin:6px 0">An engine takes heat from just one reservoir, completes a cycle, and delivers all of it as work with no other change:</p>
+      \[\begin{aligned} Q_{\mathrm{C}} &= 0 \\[3pt] W_{\mathrm{out}} &= Q_{\mathrm{H}} \end{aligned}\]
+    </div>
+
+    <div class="box ok-b">
+      <div style="font-weight:800;color:var(--ok);font-size:.86rem;margin-bottom:6px">What is allowed</div>
+      <svg viewBox="0 0 170 96" aria-label="Allowed two reservoir engine">
+        <rect x="25" y="2" width="120" height="20" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="85" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Hot Reservoir</text>
+        <line x1="85" y1="22" x2="85" y2="34" stroke="#dc2626" stroke-width="3" class="dash"/>
+        <circle cx="85" cy="48" r="14" fill="#fff" stroke="#059669" stroke-width="2"/>
+        <text x="85" y="52" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">✓</text>
+        <line x1="99" y1="48" x2="152" y2="48" stroke="#d97706" stroke-width="2.5" class="dash"/>
+        <text x="132" y="42" font-size="9" font-weight="700" fill="#b45309">W</text>
+        <line x1="85" y1="62" x2="85" y2="74" stroke="#2563eb" stroke-width="2.5" class="dash-slow"/>
+        <rect x="25" y="74" width="120" height="20" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="85" y="87" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Cold Sink</text>
+      </svg>
+      <p style="font-size:.86rem;margin:6px 0">Part of the heat becomes work and the rest is rejected to a cooler sink:</p>
+      \[\begin{aligned} 0 &< \eta < 1 \\[3pt] Q_{\mathrm{C}} &> 0 \end{aligned}\]
+    </div>
+  </div>
+
+  <p><strong>Read “sole result” carefully:</strong> In a one-off isothermal expansion of an ideal gas, $Q = W > 0$ is allowed—because the gas ends at a larger volume. It is not a complete cycle, so it does not violate Kelvin–Planck.</p>
+
+  <div class="predict" onclick="this.classList.toggle('open')">
+    <div class="predict-q">Predict: Does a 100%-efficient electric heater violate Kelvin–Planck? <span class="badge b-ok">Tap for answer</span></div>
+    <div class="predict-a"><strong>No.</strong> It converts electricity (work) into heat, not heat extracted from one reservoir into pure cyclic work.</div>
+  </div>
+</section>
+
+<!-- 05 CLAUSIUS -->
+<section class="sec" id="s5">
+  <div class="eyebrow">05 · Clausius statement</div>
+  <h2>Heat can travel uphill in temperature—but it needs help.</h2>
+
+  <div class="lab">
+    <div class="lab-head">
+      <span>Visual · Natural flow vs Refrigerator</span>
+      <span>Tap to switch</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn active" id="cl-nat">Natural flow</button>
+      <button class="btn" id="cl-ref">Refrigerator (+ work)</button>
+      <button class="btn" id="cl-no">Cold → Hot alone</button>
+    </div>
+    <svg viewBox="0 0 360 120" aria-label="Clausius statement diagram">
+      <rect x="0" y="0" width="360" height="120" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="18" y="34" width="88" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="62" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Hot (Room)</text>
+      <text x="62" y="73" text-anchor="middle" font-size="9.5" fill="#991b1b">Higher T</text>
+
+      <rect x="254" y="34" width="88" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="298" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Cold (Inside)</text>
+      <text x="298" y="73" text-anchor="middle" font-size="9.5" fill="#1e40af">Lower T</text>
+
+      <!-- Natural -->
+      <g id="cl-g-nat">
+        <line x1="112" y1="60" x2="244" y2="60" stroke="#dc2626" stroke-width="3.5" class="dash"/>
+        <polygon points="248,60 238,54 238,66" fill="#dc2626"/>
+        <text x="180" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Spontaneous · Allowed</text>
+      </g>
+      <!-- Fridge -->
+      <g id="cl-g-ref" opacity="0">
+        <circle cx="180" cy="60" r="20" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="180" y="64" text-anchor="middle" font-size="10" font-weight="800">Fridge</text>
+        <line x1="250" y1="60" x2="204" y2="60" stroke="#2563eb" stroke-width="3" class="dash"/>
+        <line x1="156" y1="60" x2="112" y2="60" stroke="#dc2626" stroke-width="4" class="dash"/>
+        <polygon points="108,60 118,54 118,66" fill="#dc2626"/>
+        <line x1="180" y1="12" x2="180" y2="38" stroke="#d97706" stroke-width="3" class="dash"/>
+        <text x="218" y="24" font-size="9.5" font-weight="700" fill="#b45309">Work in (W)</text>
+        <text x="180" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Allowed because compressor adds work</text>
+      </g>
+      <!-- Forbidden -->
+      <g id="cl-g-no" opacity="0">
+        <line x1="248" y1="60" x2="116" y2="60" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="5 5"/>
+        <polygon points="112,60 122,54 122,66" fill="#e11d48"/>
+        <text x="180" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">FORBIDDEN (Clausius)</text>
+        <text x="180" y="84" text-anchor="middle" font-size="9.5" fill="#9f1239">No work input, no other change</text>
+      </g>
+    </svg>
+    <div id="cl-status" class="status ok"><strong>Natural flow:</strong> Heat travels from a higher temperature body to a lower temperature body until thermal equilibrium (§11.2).</div>
+  </div>
+
+  <div class="board">
+    <div class="board-t">Boardwork · refrigerator energy balance</div>
+    \[\begin{aligned}
+    \Delta U_{\mathrm{cycle}} &= 0 \\[4pt]
+    Q_{\mathrm{H}} &= Q_{\mathrm{C}} + W_{\mathrm{in}} \\[6pt]
+    \beta &= \frac{Q_{\mathrm{C}}}{W_{\mathrm{in}}} \\[4pt]
+    &= \frac{Q_{\mathrm{C}}}{Q_{\mathrm{H}} - Q_{\mathrm{C}}}
+    \end{aligned}\]
+  </div>
+  <p>$\beta$ is the <strong>coefficient of performance (COP)</strong>, not a percentage efficiency. It can exceed $1$ because the machine moves heat rather than creating it. Its finite ideal bound is given in §11.11.</p>
+
+  <div class="predict" onclick="this.classList.toggle('open')">
+    <div class="predict-q">Predict: With the refrigerator door open in a closed room, is the room cooled? <span class="badge b-ok">Tap for answer</span></div>
+    <div class="predict-a"><strong>No—on balance, it becomes warmer.</strong> The same room supplies the evaporator's absorbed heat and receives the condenser's rejected heat plus the motor's work, which ends up as heat in the room.</div>
+  </div>
+</section>
+
+<!-- 06 EQUIVALENCE -->
+<section class="sec" id="s6">
+  <div class="eyebrow">06 · Why are the two statements equivalent?</div>
+  <h2>Two ways of catching the same impossible machine.</h2>
+
+  <div class="lab">
+    <div class="btn-row">
+      <button class="btn active" id="eq-1">KP violation → Clausius violation</button>
+      <button class="btn" id="eq-2">Clausius violation → KP violation</button>
+    </div>
+    <svg viewBox="0 0 360 130" aria-label="Equivalence of Kelvin-Planck and Clausius">
+      <rect x="0" y="0" width="360" height="130" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="20" y="8" width="320" height="22" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+      <text x="180" y="23" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Hot Reservoir</text>
+      <rect x="20" y="100" width="320" height="22" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="180" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Cold Reservoir</text>
+
+      <!-- Case 1: Fake Engine + Normal Fridge -->
+      <g id="eq-g1">
+        <rect x="65" y="45" width="84" height="38" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="107" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">Fake Engine</text>
+        <text x="107" y="74" text-anchor="middle" font-size="8.5" fill="#9f1239">(no Q_C)</text>
+        <rect x="210" y="45" width="86" height="38" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="253" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">Real Fridge</text>
+        <text x="253" y="74" text-anchor="middle" font-size="8.5" fill="#065f46">(uses W)</text>
+        <line x1="107" y1="30" x2="107" y2="45" stroke="#dc2626" stroke-width="2.5" class="dash"/>
+        <line x1="149" y1="64" x2="210" y2="64" stroke="#d97706" stroke-width="3" class="dash"/>
+        <text x="180" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">W</text>
+        <line x1="253" y1="100" x2="253" y2="83" stroke="#2563eb" stroke-width="2.5" class="dash"/>
+        <line x1="253" y1="45" x2="253" y2="30" stroke="#dc2626" stroke-width="3" class="dash"/>
+      </g>
+
+      <!-- Case 2: Fake Fridge + Real Engine -->
+      <g id="eq-g2" opacity="0">
+        <rect x="65" y="45" width="84" height="38" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="107" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">Fake Fridge</text>
+        <text x="107" y="74" text-anchor="middle" font-size="8.5" fill="#9f1239">(W = 0)</text>
+        <rect x="210" y="45" width="86" height="38" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+        <text x="253" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">Real Engine</text>
+        <text x="253" y="74" text-anchor="middle" font-size="8.5" fill="#065f46">(gives W)</text>
+        <line x1="107" y1="100" x2="107" y2="83" stroke="#2563eb" stroke-width="2.5" class="dash"/>
+        <line x1="107" y1="45" x2="107" y2="30" stroke="#dc2626" stroke-width="2.5" class="dash"/>
+        <line x1="253" y1="30" x2="253" y2="45" stroke="#dc2626" stroke-width="3" class="dash"/>
+        <line x1="253" y1="83" x2="253" y2="100" stroke="#2563eb" stroke-width="2.5" class="dash"/>
+        <line x1="296" y1="64" x2="340" y2="64" stroke="#d97706" stroke-width="3" class="dash"/>
+        <text x="322" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">W out</text>
+      </g>
+    </svg>
+    <div id="eq-txt" class="status">
+      <strong>1.</strong> Imagine an impossible cyclic engine making work from one reservoir.<br>
+      <strong>2.</strong> Use that exact work to drive a normal refrigerator.<br>
+      <strong>3.</strong> Combined: no external work is needed, yet heat moves from cold to hot—contradicting <strong>Clausius</strong>.
+    </div>
+  </div>
+  <p style="margin:0"><strong>Key idea:</strong> Breaking either statement lets you build a machine that breaks the other. They express the same second law.</p>
+</section>
+
+<!-- 07 EXAM READY -->
+<section class="sec" id="s7">
+  <div class="eyebrow">07 · Exam-ready distinctions</div>
+  <h2>Spot what the examiner changed.</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Claim</th><th>Allowed?</th><th>Why?</th></tr></thead>
+      <tbody>
+        <tr><td>All work becomes heat by friction</td><td><span class="badge b-ok">Yes</span></td><td>Not a cyclic heat-from-reservoir to work machine.</td></tr>
+        <tr><td>Heat flows spontaneously from hot tea to a cooler room</td><td><span class="badge b-ok">Yes</span></td><td>Natural direction of heat flow.</td></tr>
+        <tr><td>Fridge pumps heat cold → hot and uses electricity</td><td><span class="badge b-ok">Yes</span></td><td>Work input is an additional effect.</td></tr>
+        <tr><td>Fridge pumps heat cold → hot without energy input or any other change</td><td><span class="badge b-no">No</span></td><td>Violates Clausius statement.</td></tr>
+        <tr><td>Engine turns heat from one reservoir wholly into work and returns to same state</td><td><span class="badge b-no">No</span></td><td>Violates Kelvin–Planck statement.</td></tr>
+        <tr><td>Gas absorbs heat and does equal work in a non-cyclic isothermal expansion</td><td><span class="badge b-ok">Yes</span></td><td>The system does not return to its initial state.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Next (§§11.10–11.11):</strong> Reversibility explains why actual engines have losses; the Carnot engine puts a numerical temperature-dependent ceiling on efficiency. The second law is why that ceiling exists.</p>
+</section>
+
+<!-- 08 EXEMPLAR -->
+<section class="sec" id="s8">
+  <div class="eyebrow">08 · Official NCERT Exemplar · Chapter 12</div>
+  <h2>Apply the second law, step by step.</h2>
+  <p>Problems from NCERT Exemplar Physics (Chapter 12 numbering corresponds to current textbook Chapter 11). Tap any problem to inspect the worked solution.</p>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.10 · MCQ II — One isotherm &amp; two adiabats?</span></summary>
+    <div class="ex-body">
+      <svg viewBox="0 0 260 110" style="max-width:260px;margin:0 auto 10px" aria-label="Impossible PV cycle with one isotherm and two adiabats">
+        <rect x="0" y="0" width="260" height="110" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <line x1="30" y1="95" x2="240" y2="95" stroke="#475569" stroke-width="1.5"/>
+        <line x1="30" y1="95" x2="30" y2="12" stroke="#475569" stroke-width="1.5"/>
+        <text x="18" y="20" font-size="10" font-weight="700">P</text>
+        <text x="234" y="106" font-size="10" font-weight="700">V</text>
+        <path d="M55 28 Q115 36 185 52" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <path d="M185 52 Q145 72 115 84" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M115 84 Q80 62 55 28" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="55" cy="28" r="3" fill="#0f172a"/><text x="44" y="24" font-size="9">1</text>
+        <circle cx="185" cy="52" r="3" fill="#0f172a"/><text x="192" y="52" font-size="9">2</text>
+        <circle cx="115" cy="84" r="3" fill="#0f172a"/><text x="115" y="93" font-size="9">3</text>
+        <text x="130" y="28" font-size="8.5" fill="#dc2626">Isotherm (1→2)</text>
+        <text x="152" y="80" font-size="8.5" fill="#2563eb">2 adiabats meet at 3 (impossible!)</text>
+      </svg>
+      <div class="ex-tag">Given</div>
+      <p>Cycle $1\to2$ is isothermal, $2\to3$ and $3\to1$ are adiabatic, with the illustrated engine orientation.</p>
+      <div class="ex-tag">To find</div>
+      <p>Why the proposed cycle cannot be realised; choose all correct reasons.</p>
+      <div class="ex-tag">Idea</div>
+      <p>A cyclic engine's net heat equals net work. Also, a given equilibrium state has just one ideal-gas adiabat $PV^\gamma=K$ for fixed amount and heat-capacity ratio.</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        \Delta U_{\mathrm{cycle}} &= 0 \\[4pt]
+        Q_{23} &= 0 \\[4pt]
+        Q_{31} &= 0 \\[4pt]
+        Q_{\mathrm{net}} &= Q_{12} \\[4pt]
+        W_{\mathrm{net}} &= Q_{\mathrm{net}}
+        \end{aligned}\]
+      </div>
+      <p>If the engine draws heat on the single isothermal leg and produces positive net work, there is no heat-rejection leg: Kelvin–Planck forbids that sole result. Independently, two distinct adiabatic curves of the same ideal gas cannot intersect at a state:</p>
+      <div class="board">
+        \[\begin{aligned}
+        PV^\gamma &= K \\[4pt]
+        K_{\mathrm{through\,state\,1}} &= P_1 V_1^\gamma
+        \end{aligned}\]
+      </div>
+      <div class="ex-tag">Answer</div>
+      <p><strong>Options (a) and (c).</strong> Not (b): complete conversion of mechanical work into heat is possible. Not (d): an isotherm and an adiabat can cross at a state.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.11 · MCQ II — Signed heats Q<sub>1</sub>, Q<sub>2</sub> &amp; work input</span></summary>
+    <div class="ex-body">
+      <div class="ex-tag">Given</div>
+      <p>$Q_1$ is heat delivered to the hot bath, $Q_2$ is heat extracted from the cold bath, and $W>0$ is work done on the cyclic machine. In the options, $Q_1$ and $Q_2$ are signed.</p>
+      <div class="ex-tag">To find</div>
+      <p>Possible orderings of $Q_1$ and $Q_2$.</p>
+      <div class="ex-tag">Idea</div>
+      <p>Use the complete-cycle balance, then test signs instead of assuming both heats must be positive.</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        Q_1 &= Q_2 + W \\[4pt]
+        W &= Q_1 - Q_2 \\[4pt]
+        W &> 0 \\[4pt]
+        Q_1 &> Q_2
+        \end{aligned}\]
+      </div>
+      <p>Both positive with $Q_1 > Q_2 > 0$ satisfies the algebra; both negative with $Q_2 < Q_1 < 0$ also satisfies $Q_1 - Q_2 > 0$.</p>
+      <div class="ex-tag">Answer</div>
+      <p><strong>Options (a) $Q_1 > Q_2 > 0$ and (c) $Q_2 < Q_1 < 0$.</strong> Both are compatible with the stated signed energy balance; this is not a claim that both represent an ordinary operating refrigerator.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.14 · VSA — Refrigerator with open door</span></summary>
+    <div class="ex-body">
+      <div class="ex-tag">Given</div>
+      <p>A refrigerator operates continuously with its door open in the same room.</p>
+      <div class="ex-tag">To find</div>
+      <p>Whether the room gets cooler or warmer overall.</p>
+      <div class="ex-tag">Idea</div>
+      <p>Both absorbed and rejected heat concern the same room, while the compressor adds electrical work.</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        Q_{\mathrm{released}} &= Q_{\mathrm{absorbed}} + W_{\mathrm{in}} \\[4pt]
+        Q_{\mathrm{room,net}} &= Q_{\mathrm{released}} - Q_{\mathrm{absorbed}} \\[4pt]
+        &= W_{\mathrm{in}} \\[4pt]
+        &> 0
+        \end{aligned}\]
+      </div>
+      <div class="ex-tag">Answer</div>
+      <p><strong>The room becomes warmer overall</strong>, not cooler (assuming it is effectively closed apart from the fridge's usual interaction with the room).</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.17 · Bridge to §11.11 — Carnot engine (500 K, 300 K)</span></summary>
+    <div class="ex-body">
+      <div class="ex-tag">Given</div>
+      <p>$T_{\mathrm{H}}=500\,\mathrm{K}$, $T_{\mathrm{C}}=300\,\mathrm{K}$, $W_{\mathrm{out}}=1.0\,\mathrm{kJ}$.</p>
+      <div class="ex-tag">To find</div>
+      <p>Heat taken from the hot source and rejected to the cold sink each cycle.</p>
+      <div class="ex-tag">Idea</div>
+      <p>A reversible Carnot engine has the maximum efficiency for the two temperatures (derived in §11.11).</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        \eta_{\mathrm{C}} &= 1 - \frac{T_{\mathrm{C}}}{T_{\mathrm{H}}} \\[4pt]
+        &= 1 - \frac{300}{500} \\[4pt]
+        &= 0.40 \\[6pt]
+        Q_{\mathrm{H}} &= \frac{W_{\mathrm{out}}}{\eta_{\mathrm{C}}} \\[4pt]
+        &= \frac{1.0}{0.40} \\[4pt]
+        &= 2.5\,\mathrm{kJ} \\[6pt]
+        Q_{\mathrm{C}} &= Q_{\mathrm{H}} - W_{\mathrm{out}} \\[4pt]
+        &= 2.5 - 1.0 \\[4pt]
+        &= 1.5\,\mathrm{kJ}
+        \end{aligned}\]
+      </div>
+      <div class="ex-tag">Answer</div>
+      <p>The hot reservoir supplies <strong>2.5 kJ</strong>; the cold reservoir receives <strong>1.5 kJ</strong> per cycle. The engine delivers 1.0 kJ work.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.20 · Critical reading — Fridge (−3 °C to 27 °C, 1 kW)</span></summary>
+    <div class="ex-body">
+      <div class="ex-tag">Given</div>
+      <p>$T_{\mathrm{C}}=270\,\mathrm{K}$, $T_{\mathrm{H}}=300\,\mathrm{K}$, $\dot W=1\,\mathrm{kW}$. The question describes performance as “50% of a perfect engine”—ambiguous for a refrigerator.</p>
+      <div class="ex-tag">To find</div>
+      <p>Physically consistent cooling rate assuming 50% of a reversible refrigerator's COP; identify the wording trap.</p>
+      <div class="ex-tag">Idea</div>
+      <p>Refrigerators are compared using COP, not heat-engine efficiency. A Carnot refrigerator's COP bounds every real refrigerator at the same temperatures.</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        \beta_{\mathrm{Carnot}} &= \frac{T_{\mathrm{C}}}{T_{\mathrm{H}} - T_{\mathrm{C}}} \\[4pt]
+        &= \frac{270}{300 - 270} \\[4pt]
+        &= 9 \\[6pt]
+        \beta_{\mathrm{actual}} &= 0.50\,\beta_{\mathrm{Carnot}} \\[4pt]
+        &= 4.5 \\[6pt]
+        \dot Q_{\mathrm{C}} &= \beta_{\mathrm{actual}}\,\dot W \\[4pt]
+        &= 4.5\,(1\,\mathrm{kW}) \\[4pt]
+        &= 4.5\,\mathrm{kJ\,s^{-1}}
+        \end{aligned}\]
+      </div>
+      <div class="ex-tag">Answer</div>
+      <p>Under the 50%-of-ideal-COP interpretation, cooling rate is <strong>4.5 kJ/s</strong>. Some published solutions obtain 19 kJ/s by halving heat-engine efficiency and converting it into COP ($\beta = 19 > 9$), which exceeds the Carnot limit and is unphysical. Always state the physical interpretation.</p>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span>Exemplar 12.21 · Bridge to §11.11 — Fridge COP 5, outside 27 °C</span></summary>
+    <div class="ex-body">
+      <div class="ex-tag">Given</div>
+      <p>$\beta=5$, $T_{\mathrm{H}}=300\,\mathrm{K}$.</p>
+      <div class="ex-tag">To find</div>
+      <p>The cold-side temperature for an ideal reversible refrigerator.</p>
+      <div class="ex-tag">Idea</div>
+      <p>Use the Carnot COP relation in kelvin. For a nonideal machine, COP alone does not uniquely fix the temperature.</p>
+      <div class="ex-tag">Steps</div>
+      <div class="board">
+        \[\begin{aligned}
+        \beta &= \frac{T_{\mathrm{C}}}{T_{\mathrm{H}} - T_{\mathrm{C}}} \\[4pt]
+        5 &= \frac{T_{\mathrm{C}}}{300 - T_{\mathrm{C}}} \\[4pt]
+        1500 - 5T_{\mathrm{C}} &= T_{\mathrm{C}} \\[4pt]
+        6T_{\mathrm{C}} &= 1500 \\[4pt]
+        T_{\mathrm{C}} &= 250\,\mathrm{K} \\[6pt]
+        t_{\mathrm{C}} &= 250 - 273 \\[4pt]
+        &\approx -23\,^\circ\mathrm{C}
+        \end{aligned}\]
+      </div>
+      <div class="ex-tag">Answer</div>
+      <p>Ideal reversible model: <strong>250 K (approximately −23 °C)</strong>. For a real refrigerator of COP 5 at 300 K, the second-law bound only requires $T_{\mathrm{C}} \ge 250\,\mathrm{K}$.</p>
+    </div>
+  </details>
+
+  <p class="note"><strong>Scope:</strong> Exemplar 12.7 and irreversibility are in §11.10; Carnot derivations are in §11.11. The refrigerator numericals above are bridges testing the second-law restriction.</p>
+</section>
+
+<!-- 09 RECALL -->
+<section class="sec" id="s9">
+  <div class="eyebrow">09 · Quick recall · tap to reveal</div>
+  <h2>Can you say it without looking?</h2>
+
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>1 · What does the first law tell us that the second law does not?</span><span>Reveal</span></div>
+    <div class="recall-a">The energy balance: $\Delta U = Q - W$. The second law supplies direction and possibility limits.</div>
+  </div>
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>2 · What exactly is forbidden by Kelvin–Planck?</span><span>Reveal</span></div>
+    <div class="recall-a">A cyclic device with no sole outcome other than extracting heat from one reservoir and converting all of it into work.</div>
+  </div>
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>3 · Is cold-to-hot heat transfer impossible?</span><span>Reveal</span></div>
+    <div class="recall-a">Not if another effect occurs. A refrigerator accomplishes it by consuming external work.</div>
+  </div>
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>4 · Can heat be completely converted into work in a single isothermal expansion?</span><span>Reveal</span></div>
+    <div class="recall-a">Yes for an ideal gas with $\Delta U = 0$. But the gas ends in a different state; the process is not an engine cycle.</div>
+  </div>
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>5 · Why is refrigerator COP allowed to exceed 1?</span><span>Reveal</span></div>
+    <div class="recall-a">Because the fridge transfers heat. $\beta = Q_{\mathrm{C}} / W_{\mathrm{in}}$ compares heat moved with work invested; the numerator is not energy created by that work.</div>
+  </div>
+  <div class="recall-card" onclick="this.classList.toggle('open')">
+    <div class="recall-q"><span>6 · An engine gets 800 J from hot and rejects 240 J cold. Work and efficiency?</span><span>Reveal</span></div>
+    <div class="recall-a">
+      \[\begin{aligned}
+      W_{\mathrm{out}} &= 800 - 240 \\[4pt]
+      &= 560\,\mathrm{J} \\[6pt]
+      \eta &= \frac{560}{800} \\[4pt]
+      &= 0.70 = 70\%
+      \end{aligned}\]
+    </div>
+  </div>
+
+  <div class="box" style="background:var(--acc-bg);border-color:#99f6e4;margin-top:12px">
+    <strong>One sentence:</strong> Conservation of energy says what adds up; the second law says which energy transfers can happen as the sole effect.
+  </div>
+  <p class="note"><strong>Sources:</strong> NCERT Class XI Physics, Ch. 11, §11.9 (p. 236; 2026–27 reprint) &amp; NCERT Exemplar Physics, Ch. 12. Interactive visuals are original. KaTeX is loaded from CDN.</p>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// 01 Hook: Predict + Watch
+$('hook-pred').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('hook-pred').querySelectorAll('button').forEach(x => x.classList.remove('active','ok','no'));
+  const fb = $('hook-pred-fb'); fb.style.display = 'block';
+  if (b.dataset.p === 'no') {
+    b.classList.add('ok'); fb.className = 'status ok';
+    fb.innerHTML = '<strong>Spot on!</strong> Energy balances, yet nature forbids turning single-body thermal energy purely into mechanical lift. Test option B below to see why.';
+  } else {
+    b.classList.add('no'); fb.className = 'status no';
+    fb.innerHTML = '<strong>First law says yes, nature says no!</strong> Energy conservation alone is not enough. Tap option B below to see what breaks.';
+  }
+});
+
+function setBook(jump) {
+  $('btn-book-a').classList.toggle('active', !jump);
+  $('btn-book-b').classList.toggle('active', jump);
+  $('book-g').style.transform = jump ? 'translateY(-44px)' : 'translateY(0)';
+  $('jump-fx').setAttribute('opacity', jump ? '1' : '0');
+  $('tbl-top').setAttribute('fill', jump ? '#bfdbfe' : '#fca5a5');
+  $('tbl-top').setAttribute('stroke', jump ? '#2563eb' : '#dc2626');
+  $('tbl-lbl').textContent = jump ? 'Table cools spontaneously (impossible!)' : 'Warm table (random thermal motion)';
+  $('bar-u').setAttribute('width', jump ? '35' : '70');
+  $('bar-pe').setAttribute('width', jump ? '39' : '4');
+  const st = $('book-status');
+  st.className = jump ? 'status no' : 'status ok';
+  st.innerHTML = jump
+    ? '<strong>Forbidden:</strong> Energy adds up, but turning random thermal energy from one body solely into organised lift violates the second law.'
+    : '<strong>Allowed:</strong> A resting book remains at rest. Conservation of energy and the second law both allow this ordinary outcome.';
+}
+$('btn-book-a').onclick = () => setBook(false);
+$('btn-book-b').onclick = () => setBook(true);
+
+// 02 Direction toggle
+function setDir(ok) {
+  $('dir-wh').classList.toggle('active', ok);
+  $('dir-hw').classList.toggle('active', !ok);
+  $('dir-arrow-ok').setAttribute('opacity', ok ? '1' : '0');
+  $('dir-arrow-no').setAttribute('opacity', ok ? '0' : '1');
+  const st = $('dir-status');
+  st.className = ok ? 'status ok' : 'status no';
+  st.innerHTML = ok
+    ? '<strong>Allowed:</strong> Complete conversion of work into heat happens every time brakes stop a bicycle.'
+    : '<strong>Forbidden:</strong> Complete conversion of heat from a single reservoir into cyclic work as the sole effect is ruled out by the second law.';
+}
+$('dir-wh').onclick = () => setDir(true);
+$('dir-hw').onclick = () => setDir(false);
+
+// 03 Engine slider
+function updateEngine() {
+  const eta = +$('eta-sl').value, qh = 1000, w = Math.round(qh * eta / 100), qc = qh - w;
+  $('eta-val').textContent = eta + '%';
+  $('m-w').textContent = w + ' J';
+  $('m-qc').textContent = qc + ' J';
+  $('svg-w-txt').textContent = 'W\u2092\u1d64\u209c = ' + w + ' J';
+  $('svg-qc-txt').innerHTML = 'Q<tspan dy="3" font-size="7.5">C</tspan><tspan dy="-3"> = ' + qc + ' J</tspan>';
+  $('eng-w-line').setAttribute('stroke-width', Math.max(1.5, w / 120));
+  $('eng-qc-line').setAttribute('stroke-width', qc === 0 ? 0 : Math.max(1.5, qc / 120));
+  const forb = eta === 100;
+  $('eng-forbid').setAttribute('opacity', forb ? '1' : '0');
+  const st = $('eng-status');
+  st.className = forb ? 'status no' : 'status ok';
+  st.innerHTML = forb
+    ? '<strong>Forbidden (η = 100%):</strong> Q<sub>C</sub> = 0 violates the Kelvin–Planck statement. A cyclic engine must reject some heat to a cold reservoir.'
+    : `${eta}% is consistent with energy conservation. Whether a real engine reaches it depends on the reservoir temperatures and losses; §11.11 gives the stronger limit.`;
+}
+$('eta-sl').addEventListener('input', updateEngine);
+updateEngine();
+
+// 05 Clausius toggle
+function setClausius(mode) {
+  ['nat','ref','no'].forEach(m => {
+    $('cl-' + m).classList.toggle('active', m === mode);
+    $('cl-g-' + m).setAttribute('opacity', m === mode ? '1' : '0');
+  });
+  const st = $('cl-status');
+  const map = {
+    nat: ['status ok', '<strong>Natural flow:</strong> Heat travels from a higher temperature body to a lower temperature body until thermal equilibrium (§11.2).'],
+    ref: ['status ok', '<strong>Refrigerator flow:</strong> Cold-to-hot heat transfer is allowed because the compressor consumes external work W<sub>in</sub>.'],
+    no:  ['status no', '<strong>Forbidden (Clausius):</strong> Heat cannot flow from a colder body to a hotter body as the sole result, without work input.']
+  };
+  st.className = map[mode][0]; st.innerHTML = map[mode][1];
+}
+$('cl-nat').onclick = () => setClausius('nat');
+$('cl-ref').onclick = () => setClausius('ref');
+$('cl-no').onclick  = () => setClausius('no');
+
+// 06 Equivalence toggle
+function setEq(n) {
+  $('eq-1').classList.toggle('active', n === 1);
+  $('eq-2').classList.toggle('active', n === 2);
+  $('eq-g1').setAttribute('opacity', n === 1 ? '1' : '0');
+  $('eq-g2').setAttribute('opacity', n === 2 ? '1' : '0');
+  $('eq-txt').innerHTML = n === 1
+    ? '<strong>1.</strong> Imagine an impossible cyclic engine making work from one reservoir.<br><strong>2.</strong> Use that exact work to drive a normal refrigerator.<br><strong>3.</strong> Combined: no external work is needed, yet heat moves from cold to hot—contradicting <strong>Clausius</strong>.'
+    : '<strong>1.</strong> Imagine a magical device carrying heat from cold to hot with no work input.<br><strong>2.</strong> Couple it to an ordinary engine, returning the exact heat Q<sub>C</sub> that the engine rejects.<br><strong>3.</strong> The cold bath has no net change; net heat from the hot reservoir becomes pure work—violating <strong>Kelvin–Planck</strong>.';
+}
+$('eq-1').onclick = () => setEq(1);
+$('eq-2').onclick = () => setEq(2);
+
+// KaTeX auto-render
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ]
+    });
+  }
+});
+</script>
+</body>
+</html>
