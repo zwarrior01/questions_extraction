@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>11.3 Zeroth Law of Thermodynamics | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --sysA: #d6345a;
+    --sysA-soft: #fdecef;
+    --sysB: #0b7fb8;
+    --sysB-soft: #e8f5fc;
+    --sysC: #7046d8;
+    --sysC-soft: #f2edfd;
+    --cond: #d97706;
+    --cond-soft: #fef3c7;
+    --insul: #475569;
+    --insul-soft: #eef2f6;
+    --green: #0f9467;
+    --green-soft: #e7f6ef;
+    --amber: #c76f07;
+    --amber-soft: #fdf0e1;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.52;
+    overflow-x: hidden;
+  }
+
+  /* Top sticky nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .nav-pill:active { transform: scale(.97); }
+  .nav-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  main {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px max(12px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Header */
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--sysB);
+  }
+  h1 {
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    margin-top: 3px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Section wrapper & panels */
+  .sec {
+    display: grid;
+    gap: 11px;
+    scroll-margin-top: 56px;
+  }
+  .sec-head {
+    margin-top: 8px;
+  }
+  .sec-num {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 10px;
+  }
+  .step-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .panel h3 {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.28;
+  }
+  .panel p {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .small {
+    font-size: 12.5px !important;
+    color: var(--muted) !important;
+  }
+
+  /* Step pills (Rolling Race style) */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .steps button {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 6px 2px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .42; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Stage wrapper */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f9f7f2 68%, #f0ece2 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .stage-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .stage-pill.right {
+    left: auto;
+    right: 8px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 10px;
+    padding: 7px 10px;
+    background: rgba(255,255,255,.88);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+  }
+  .swatch-cond {
+    display: inline-block;
+    width: 14px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+  }
+  .swatch-insul {
+    display: inline-block;
+    width: 14px;
+    height: 6px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(45deg, #475569, #475569 2px, #cbd5e1 2px, #cbd5e1 4px);
+  }
+
+  /* Prediction buttons */
+  .pred-list {
+    display: grid;
+    gap: 7px;
+  }
+  .pbtn {
+    font: inherit;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .pbtn .badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .pbtn.selected {
+    border-color: var(--text);
+    background: #fff;
+    box-shadow: 0 0 0 1.5px var(--text) inset;
+    color: var(--text);
+  }
+  .pbtn.selected .badge {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+  .pbtn.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #0d4f39;
+  }
+  .pbtn.wrong {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #6b3d05;
+  }
+
+  /* Action buttons */
+  .btn {
+    font: inherit;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.blue { background: var(--sysB); color: #fff; border-color: var(--sysB); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  /* Status & temperature bars */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 8px;
+    display: grid;
+    gap: 2px;
+  }
+  .stat-box .k { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+  .stat-box .v { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .stat-box .v.yes { color: var(--green); }
+  .stat-box .v.no { color: var(--sysA); }
+
+  .tbars { display: grid; gap: 7px; }
+  .trow {
+    display: grid;
+    grid-template-columns: 74px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .tbar {
+    height: 11px;
+    background: #ece8df;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .tbar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.08s linear;
+  }
+  .tval {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    text-align: right;
+    color: var(--text);
+  }
+
+  /* Verdict, explain, rules, notes */
+  .verdict {
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 13.8px;
+  }
+  .verdict.ok { background: var(--green-soft); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-soft); color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .explain {
+    display: grid;
+    gap: 8px;
+    background: #f7f5ef;
+    border-radius: 11px;
+    padding: 12px;
+  }
+  .explain p { font-size: 13.8px; color: var(--text); }
+  .rule {
+    background: #fff;
+    border: 1.5px solid var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .note {
+    background: #eaf4fb;
+    border-left: 4px solid var(--sysB);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .warn {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #5b3405;
+  }
+
+  /* What-if cards */
+  .wcard {
+    font: inherit;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    cursor: pointer;
+  }
+  .wcard b { font-size: 14px; display: block; color: var(--text); }
+  .wcard span { font-size: 12.5px; color: var(--muted); }
+  .wcard .go-arrow { font-size: 18px; font-weight: 800; color: var(--muted); }
+  .wcard.done .go-arrow { color: var(--green); }
+
+  /* Details / Collapsibles */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  details > summary {
+    cursor: pointer;
+    padding: 11px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; color: var(--muted); font-size: 12px; }
+  details[open] > summary::before { content: "▾"; }
+  details > .in {
+    padding: 0 12px 12px;
+    display: grid;
+    gap: 9px;
+  }
+
+  /* Sliders */
+  .sl { display: grid; gap: 2px; }
+  .sl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--soft);
+  }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; }
+  input[type=range] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--sysB);
+  }
+
+  /* NCERT Fig 11.2 two-up */
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 360px) {
+    .fig-grid { grid-template-columns: 1fr; }
+  }
+  .fig-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px;
+    display: grid;
+    gap: 6px;
+  }
+  .fig-card h4 { font-size: 12px; font-weight: 800; color: var(--text); }
+  .fig-card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .fig-card svg { width: 100%; height: auto; display: block; border-radius: 7px; background: #fff; border: 1px solid var(--border); }
+
+  /* Board-style math block */
+  .math-board {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sysC);
+    border-radius: 11px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .math-board .board-cap {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--sysC);
+    margin-bottom: 6px;
+  }
+  .math-board .katex-display {
+    margin: 0.25em 0 !important;
+    text-align: left !important;
+  }
+
+  /* Two-column compare cards */
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 420px) {
+    .cmp-grid { grid-template-columns: 1fr; }
+  }
+  .cmp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 11px;
+    display: grid;
+    gap: 4px;
+  }
+  .cmp-card.good { border-top: 3px solid var(--green); }
+  .cmp-card.caution { border-top: 3px solid var(--sysA); }
+  .cmp-card.back { border-top: 3px solid var(--sysB); }
+  .cmp-card.fwd { border-top: 3px solid var(--amber); }
+  .cmp-card h4 { font-size: 13px; font-weight: 800; }
+  .cmp-card p { font-size: 13px; color: var(--soft); }
+
+  /* Exemplar structured tags */
+  .meta-list {
+    display: grid;
+    gap: 7px;
+  }
+  .meta-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 8px;
+    font-size: 13.5px;
+    align-items: start;
+  }
+  .meta-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    text-align: center;
+    background: var(--insul-soft);
+    color: var(--insul);
+  }
+  .mcq-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mcq-opt {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 9px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mcq-opt.ans {
+    background: var(--green-soft);
+    border-color: var(--green);
+    font-weight: 700;
+  }
+
+  /* Recall cards */
+  .recall-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .recall-pill {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .rcard {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .rcard button {
+    font: inherit;
+    width: 100%;
+    text-align: left;
+    padding: 12px 13px;
+    background: transparent;
+    border: 0;
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .rcard .rnum {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .rcard.revealed .rnum {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .rcard .rchev {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--sysB);
+    white-space: nowrap;
+  }
+  .rcard .rans {
+    padding: 0 13px 13px 47px;
+    font-size: 13.8px;
+    color: var(--soft);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+    background: #fcfbf8;
+  }
+
+  footer {
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Lesson sections">
+  <div class="topbar-inner">
+    <a class="nav-pill active" href="#sec-exp">1 · Experiment</a>
+    <a class="nav-pill" href="#sec-law">2 · The Law</a>
+    <a class="nav-pill" href="#sec-therm">3 · Thermometers</a>
+    <a class="nav-pill" href="#sec-exemp">4 · Exemplar 12.6</a>
+    <a class="nav-pill" href="#sec-recall">5 · Recall</a>
+  </div>
+</nav>
+
+<main>
+  <header>
+    <div class="kicker">NCERT · Class XI Physics · Ch 11 Thermodynamics · §11.3</div>
+    <h1>Can two bodies have the same temperature without touching?</h1>
+    <p class="sub">Meet A, B and C. A and B start separated—but both meet C first. From this simple wall-swap experiment, we discover the Zeroth Law and why thermometers work.</p>
+    <div class="chip-row">
+      <span class="chip">Wall-swap lab</span>
+      <span class="chip">NCERT Fig. 11.2</span>
+      <span class="chip">Board-style proof</span>
+      <span class="chip">Exemplar 12.6</span>
+      <span class="chip">6 Recall checks</span>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: HOOK EXPERIMENT ==================== -->
+  <section class="sec" id="sec-exp">
+    <div class="sec-head">
+      <div class="sec-num">01 / Hook · Thermal Detective</div>
+      <h2>Three containers. Swap the walls. Predict what happens.</h2>
+    </div>
+
+    <nav class="steps" id="hook-steps" aria-label="Experiment steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+      <button data-s="4" disabled>4 What if</button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="stage-pill" id="hook-phase-pill">Phase: Ready</div>
+      <div class="stage-pill right" id="hook-flow-pill">A–B: Insulated</div>
+      <div style="height:268px;"><canvas id="hook-canvas"></canvas></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--sysA)"></i>System A</span>
+        <span><i class="dot" style="background:var(--sysB)"></i>System B</span>
+        <span><i class="dot" style="background:var(--sysC)"></i>System C</span>
+        <span><i class="swatch-cond"></i>Conducting (diathermic)</span>
+        <span><i class="swatch-insul"></i>Insulating (adiabatic)</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="step-tag" id="hook-step-tag">Step 1 · Predict</div>
+      <h3 id="hook-q-title">Equilibrate with C first, then swap the walls.</h3>
+      <p id="hook-q-text">A (<b style="color:var(--sysA)">70 °C</b>) and B (<b style="color:var(--sysB)">20 °C</b>) are separated by an insulating wall, but both touch C (<b style="color:var(--sysC)">40 °C</b>) through conducting walls. Once A and B have <b>settled into equilibrium with C</b>, we insulate C and make the A–B wall conducting. What happens next?</p>
+      <div class="pred-list" id="hook-pred-list"></div>
+      <button class="btn go" id="hook-btn-run" disabled>Pick your prediction first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="step-tag">Step 2 · Watch</div>
+      <p id="hook-watch-msg">Heat flows across the conducting C–A and C–B walls. Watch the molecules and temperatures settle…</p>
+      <div class="tbars">
+        <div class="trow">
+          <span><i class="dot" style="background:var(--sysA);margin-right:5px;"></i>System A</span>
+          <div class="tbar"><i id="hbar-A" style="background:var(--sysA);width:70%;"></i></div>
+          <span class="tval" id="hval-A">70.0 °C</span>
+        </div>
+        <div class="trow">
+          <span><i class="dot" style="background:var(--sysB);margin-right:5px;"></i>System B</span>
+          <div class="tbar"><i id="hbar-B" style="background:var(--sysB);width:20%;"></i></div>
+          <span class="tval" id="hval-B">20.0 °C</span>
+        </div>
+        <div class="trow">
+          <span><i class="dot" style="background:var(--sysC);margin-right:5px;"></i>System C</span>
+          <div class="tbar"><i id="hbar-C" style="background:var(--sysC);width:40%;"></i></div>
+          <span class="tval" id="hval-C">40.0 °C</span>
+        </div>
+      </div>
+      <div class="status-grid">
+        <div class="stat-box"><span class="k">T<sub>A</sub> = T<sub>C</sub>?</span><span class="v no" id="hst-ac">No</span></div>
+        <div class="stat-box"><span class="k">T<sub>B</sub> = T<sub>C</sub>?</span><span class="v no" id="hst-bc">No</span></div>
+        <div class="stat-box"><span class="k">A–B contact</span><span class="v" id="hst-ab">Insulated</span></div>
+      </div>
+      <button class="btn" id="hook-btn-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div class="panel" id="hp3" hidden>
+      <div class="step-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain" id="hook-explain"></div>
+      <div class="row">
+        <button class="btn" id="hook-btn-again">↺ Run again</button>
+        <button class="btn go" id="hook-btn-whatif">What if…? →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: What if -->
+    <div class="panel" id="hp4" hidden>
+      <div class="step-tag">Step 4 · What if…?</div>
+      <h3>Break the condition. Guess first, then watch.</h3>
+      <div class="pred-list" id="hook-whatifs"></div>
+    </div>
+
+    <!-- Lab Mode -->
+    <details>
+      <summary>Lab mode: choose your own starting temperatures</summary>
+      <div class="in">
+        <div class="sl">
+          <label>A starts at <b style="color:var(--sysA)" id="sl-vA">70 °C</b></label>
+          <input type="range" id="sl-A" min="0" max="100" step="5" value="70">
+        </div>
+        <div class="sl">
+          <label>B starts at <b style="color:var(--sysB)" id="sl-vB">20 °C</b></label>
+          <input type="range" id="sl-B" min="0" max="100" step="5" value="20">
+        </div>
+        <div class="sl">
+          <label>C starts at <b style="color:var(--sysC)" id="sl-vC">40 °C</b></label>
+          <input type="range" id="sl-C" min="0" max="100" step="5" value="40">
+        </div>
+        <p class="small">Model assumptions: identical, well-stirred bodies with equal constant heat capacities, fixed volumes, no work or heat exchange with the outside. A conducting wall permits energy transfer but does not make temperatures equal instantly; a momentary match during an evolving process is not equilibrium.</p>
+      </div>
+    </details>
+
+    <!-- NCERT Fig 11.2 side-by-side -->
+    <div class="panel">
+      <div class="step-tag">NCERT Figure 11.2 · Wall Arrangement</div>
+      <div class="fig-grid">
+        <div class="fig-card">
+          <h4>Fig. 11.2(a) · Before swap</h4>
+          <svg viewBox="0 0 210 132" aria-label="NCERT Fig 11.2a before wall swap">
+            <rect x="6" y="6" width="198" height="120" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="4" stroke-dasharray="6 3"/>
+            <rect x="14" y="14" width="182" height="44" rx="6" fill="#f2edfd" stroke="#7046d8" stroke-width="1.5"/>
+            <text x="105" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#7046d8">System C</text>
+            <text x="105" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#677085">Thermal bridge</text>
+            <!-- Conducting wall C-A & C-B -->
+            <rect x="14" y="60" width="182" height="8" rx="3" fill="#f59e0b"/>
+            <text x="105" y="66.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#fff">CONDUCTING (DIATHERMIC)</text>
+            <!-- System A & B -->
+            <rect x="14" y="70" width="85" height="48" rx="6" fill="#fdecef" stroke="#d6345a" stroke-width="1.5"/>
+            <text x="56" y="99" text-anchor="middle" font-size="14" font-weight="800" fill="#d6345a">A</text>
+            <rect x="111" y="70" width="85" height="48" rx="6" fill="#e8f5fc" stroke="#0b7fb8" stroke-width="1.5"/>
+            <text x="154" y="99" text-anchor="middle" font-size="14" font-weight="800" fill="#0b7fb8">B</text>
+            <!-- Insulating A-B -->
+            <rect x="101" y="70" width="8" height="48" rx="2" fill="#475569"/>
+          </svg>
+          <p>A and B each equilibrate with C through conducting walls, while insulated from each other.</p>
+        </div>
+        <div class="fig-card">
+          <h4>Fig. 11.2(b) · After swap</h4>
+          <svg viewBox="0 0 210 132" aria-label="NCERT Fig 11.2b after wall swap">
+            <rect x="6" y="6" width="198" height="120" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="4" stroke-dasharray="6 3"/>
+            <rect x="14" y="14" width="182" height="44" rx="6" fill="#f2edfd" stroke="#7046d8" stroke-width="1.5"/>
+            <text x="105" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#7046d8">System C</text>
+            <text x="105" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#677085">Now insulated</text>
+            <!-- Insulating wall C-A & C-B -->
+            <rect x="14" y="60" width="182" height="8" rx="2" fill="#475569"/>
+            <text x="105" y="66.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#fff">INSULATING (ADIABATIC)</text>
+            <!-- System A & B -->
+            <rect x="14" y="70" width="85" height="48" rx="6" fill="#fdecef" stroke="#d6345a" stroke-width="1.5"/>
+            <text x="56" y="99" text-anchor="middle" font-size="14" font-weight="800" fill="#d6345a">A</text>
+            <rect x="111" y="70" width="85" height="48" rx="6" fill="#e8f5fc" stroke="#0b7fb8" stroke-width="1.5"/>
+            <text x="154" y="99" text-anchor="middle" font-size="14" font-weight="800" fill="#0b7fb8">B</text>
+            <!-- Conducting A-B -->
+            <rect x="101" y="70" width="8" height="48" rx="3" fill="#f59e0b"/>
+          </svg>
+          <p>Insulate C and make A–B conducting. No further change occurs in A or B.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: THE ZEROTH LAW ==================== -->
+  <section class="sec" id="sec-law">
+    <div class="sec-head">
+      <div class="sec-num">02 / What the experiment proves</div>
+      <h2>Zeroth Law: equilibrium is transitive</h2>
+    </div>
+
+    <!-- Show first: Animated transitivity & microscopic exchange -->
+    <div class="stage-wrap">
+      <div class="stage-pill">Microscopic view · Zero net transfer</div>
+      <div style="height:190px;"><canvas id="law-canvas"></canvas></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--sysA)"></i>T<sub>A</sub> = T<sub>C</sub></span>
+        <span><i class="dot" style="background:var(--sysB)"></i>T<sub>B</sub> = T<sub>C</sub></span>
+        <span><i class="dot" style="background:var(--green)"></i>Equal opposite molecular flux → T<sub>A</sub> = T<sub>B</sub></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="rule">
+        NCERT Statement: If two systems are separately in thermal equilibrium with a third system, they are in thermal equilibrium with each other.
+      </div>
+      <p>Why is this powerful? It means there exists a single physical property whose value matches whenever two systems are in thermal equilibrium. We call that property <b>temperature</b>.</p>
+
+      <div class="math-board">
+        <div class="board-cap">On the board · One equality per line</div>
+        $$\begin{aligned}
+        T_A &= T_C && \text{(A in equilibrium with C)} \\
+        T_B &= T_C && \text{(B in equilibrium with C)} \\
+        T_A &= T_B && \text{(therefore A with B)}
+        \end{aligned}$$
+      </div>
+
+      <p class="small">Equal temperatures mean <b>zero net</b> thermal-energy transfer when contact is allowed—molecules still exchange energy microscopically in both directions at equal rates.</p>
+
+      <div class="cmp-grid">
+        <div class="cmp-card good">
+          <h4>What the law says</h4>
+          <p>Same temperature is a reliable test for mutual thermal equilibrium, even if the two bodies have never touched.</p>
+        </div>
+        <div class="cmp-card caution">
+          <h4>What it does not say</h4>
+          <p>Equal temperature does <b>not</b> mean equal mass, pressure, internal energy, or heat capacity—nor instantaneous equilibration.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>History:</b> R. H. Fowler formulated this law in 1931, after the First and Second Laws had already been named. It was numbered <b>zeroth</b> because this logical foundation of temperature comes before them.
+      </div>
+    </div>
+
+    <!-- Visual + Predict right here: Metal block vs large bowl of water -->
+    <div class="panel">
+      <div class="step-tag">Visual check · Temperature vs Internal Energy</div>
+      <div class="stage-wrap" style="box-shadow:none;">
+        <div class="stage-pill">Both at 30 °C</div>
+        <div style="height:175px;"><canvas id="energy-canvas"></canvas></div>
+      </div>
+      <h3>A small metal block and a large bowl of water are both at 30 °C. Must they contain equal internal energies?</h3>
+      <div class="pred-list" id="energy-pred">
+        <button class="pbtn" data-ans="yes"><span class="badge">A</span><span>Yes — same temperature means same internal energy.</span></button>
+        <button class="pbtn" data-ans="no"><span class="badge">B</span><span>No — they have the same temperature, not necessarily the same internal energy.</span></button>
+      </div>
+      <div id="energy-result" hidden></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: THERMOMETER AS SYSTEM C ==================== -->
+  <section class="sec" id="sec-therm">
+    <div class="sec-head">
+      <div class="sec-num">03 / Real-world application</div>
+      <h2>A thermometer is system C</h2>
+    </div>
+
+    <!-- Show first: Interactive Thermometer Dip Lab -->
+    <div class="stage-wrap">
+      <div class="stage-pill" id="th-pill">Thermometer C: Room (25.0 °C)</div>
+      <div style="height:245px;"><canvas id="therm-canvas"></canvas></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--sysA)"></i>Beaker A (60 °C)</span>
+        <span><i class="dot" style="background:var(--sysB)"></i>Beaker B (<span id="th-b-leg">60 °C</span>)</span>
+        <span><i class="dot" style="background:var(--sysC)"></i>Thermometer (System C)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="step-tag">Interactive · Use C to compare A and B</div>
+      <div class="row-3">
+        <button class="btn" id="th-dip-a">1 · Dip in A</button>
+        <button class="btn" id="th-dip-b">2 · Dip in B</button>
+        <button class="btn" id="th-toggle-b">Change B</button>
+      </div>
+      <p id="th-status">Tap <b>1 · Dip in A</b> and wait for the thermometer column to settle, then tap <b>2 · Dip in B</b> to compare without A and B ever touching.</p>
+
+      <div class="cmp-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cmp-card" style="border-top:3px solid var(--sysA);">
+          <h4>First: A ↔ C</h4>
+          <p class="small">Wait to settle: <b id="th-read-a">—</b></p>
+        </div>
+        <div class="cmp-card" style="border-top:3px solid var(--sysB);">
+          <h4>Next: B ↔ C</h4>
+          <p class="small">Wait to settle: <b id="th-read-b">—</b></p>
+        </div>
+        <div class="cmp-card" style="border-top:3px solid var(--green);">
+          <h4>Conclusion</h4>
+          <p class="small"><b id="th-concl">Compare both</b></p>
+        </div>
+      </div>
+
+      <div class="warn">
+        <b>Subtle but essential:</b> The law compares both bodies with C in the <b>same equilibrium state</b>. When using a thermometer sequentially, allow full equilibration each time and avoid significantly altering either body’s temperature. Two different states of C do not establish transitivity.
+      </div>
+    </div>
+
+    <!-- Visual + Predict right here: Transient 35 °C trap -->
+    <div class="panel">
+      <div class="step-tag">Visual check · The Transient Reading Trap</div>
+      <div class="stage-wrap" style="box-shadow:none;">
+        <div class="stage-pill" id="tr-pill">Tap a choice to watch the cooling curve</div>
+        <div style="height:170px;"><canvas id="trans-canvas"></canvas></div>
+      </div>
+      <h3>A thermometer briefly reads 35 °C in hot water, then 35 °C while cooling in room air. Does this prove the room and water are equally hot?</h3>
+      <div class="pred-list" id="trans-pred">
+        <button class="pbtn" data-ans="yes"><span class="badge">A</span><span>Yes — both readings showed 35 °C on the same thermometer.</span></button>
+        <button class="pbtn" data-ans="no"><span class="badge">B</span><span>No — a passing reading during cooling is not an equilibrium temperature.</span></button>
+      </div>
+      <div id="trans-result" hidden></div>
+    </div>
+
+    <!-- Connect backward & forward -->
+    <div class="cmp-grid">
+      <div class="cmp-card back">
+        <h4>Connect backward · §11.2</h4>
+        <p>A <b>diathermic</b> wall allows heat exchange; an <b>adiabatic</b> wall blocks it. Thermal equilibrium means no further macroscopic change and no net heat transfer.</p>
+      </div>
+      <div class="cmp-card fwd">
+        <h4>Connect forward · §11.4</h4>
+        <p>Temperature tells you the direction of spontaneous heat transfer in ordinary contact. Next come heat, internal energy and work—not the misconception that “heat” is stored like a substance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: NCERT EXEMPLAR 12.6 ==================== -->
+  <section class="sec" id="sec-exemp">
+    <div class="sec-head">
+      <div class="sec-num">04 / NCERT Exemplar · Relevant Application</div>
+      <h2>Exemplar 12.6 · Three copper blocks</h2>
+    </div>
+
+    <p class="small">Note: The NCERT Physics Exemplar PDF labels Thermodynamics as Chapter 12, while the textbook chapter is numbered 11. This problem bridges §11.2 thermal equilibrium, §11.3 common temperature, and Chapter 10 calorimetry.</p>
+
+    <!-- Show first: Interactive 3-Copper-Block Visualizer -->
+    <div class="stage-wrap">
+      <div class="stage-pill" id="cu-pill">Separated blocks · Tap to bring in contact</div>
+      <div style="height:230px;"><canvas id="copper-canvas"></canvas></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--sysA)"></i>Block 1 (M<sub>1</sub>, T<sub>1</sub>)</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Block 2 (M<sub>2</sub>, T<sub>2</sub>)</span>
+        <span><i class="dot" style="background:var(--sysB)"></i>Block 3 (M<sub>3</sub>, T<sub>3</sub>)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <button class="btn go" id="cu-run">▶ Bring into contact</button>
+        <button class="btn" id="cu-reset">↺ Reset blocks</button>
+      </div>
+      <details>
+        <summary>Adjust block masses &amp; temperatures (try equal vs unequal masses)</summary>
+        <div class="in">
+          <div class="sl"><label>M<sub>1</sub> (at T<sub>1</sub> = 80 °C) <b style="color:var(--sysA)" id="cu-v1">1 kg</b></label><input type="range" id="cu-m1" min="1" max="5" step="1" value="1"></div>
+          <div class="sl"><label>M<sub>2</sub> (at T<sub>2</sub> = 50 °C) <b style="color:var(--amber)" id="cu-v2">2 kg</b></label><input type="range" id="cu-m2" min="1" max="5" step="1" value="2"></div>
+          <div class="sl"><label>M<sub>3</sub> (at T<sub>3</sub> = 20 °C) <b style="color:var(--sysB)" id="cu-v3">3 kg</b></label><input type="range" id="cu-m3" min="1" max="5" step="1" value="3"></div>
+        </div>
+      </details>
+      <p class="small" id="cu-summary">Notice how the heavier cool block (3 kg at 20 °C) pulls the equilibrium temperature (<b>40.0 °C</b>) below the plain average (<b>50.0 °C</b>).</p>
+    </div>
+
+    <!-- Official Exemplar MCQ 12.6 -->
+    <div class="panel">
+      <div class="step-tag">Official NCERT Exemplar MCQ 12.6</div>
+      <h3>Find the common equilibrium temperature</h3>
+      <p>Three copper blocks of masses \(M_1\), \(M_2\) and \(M_3\) are initially at temperatures \(T_1 &gt; T_2 &gt; T_3\). They are brought into thermal contact until equilibrium is reached. No heat is lost to the surroundings; every block has specific heat \(s\). Find the final common temperature \(T\).</p>
+
+      <div class="mcq-opts">
+        <div class="mcq-opt"><b>(a)</b> \(\dfrac{T_1 + T_2 + T_3}{3}\)</div>
+        <div class="mcq-opt ans"><b>(b)</b> \(\dfrac{M_1 T_1 + M_2 T_2 + M_3 T_3}{M_1 + M_2 + M_3}\)</div>
+        <div class="mcq-opt"><b>(c)</b> \(\dfrac{M_1 T_1 + M_2 T_2 + M_3 T_3}{3(M_1 + M_2 + M_3)}\)</div>
+        <div class="mcq-opt"><b>(d)</b> \(\dfrac{M_1 T_1 s + M_2 T_2 s + M_3 T_3 s}{M_1 + M_2 + M_3}\)</div>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-item"><span class="meta-tag">Given</span><span>Masses \(M_1, M_2, M_3\); initial temperatures \(T_1, T_2, T_3\); same material with specific heat \(s\); no external heat loss.</span></div>
+        <div class="meta-item"><span class="meta-tag">To find</span><span>The single equilibrium temperature \(T\) all three reach so that no net heat flows between them.</span></div>
+        <div class="meta-item"><span class="meta-tag">Idea</span><span>Combine the Zeroth Law’s equal final temperature with conservation of energy. For each block, signed heat change is \(Q_i = M_i s (T - T_i)\). Sum the changes and set the total to zero.</span></div>
+      </div>
+
+      <div class="math-board">
+        <div class="board-cap">Board-style proof · Conservation of energy</div>
+        $$\begin{aligned}
+        Q_1 + Q_2 + Q_3 &= 0 \\
+        \sum_{i=1}^{3} M_i s (T - T_i) &= 0 \\
+        s \sum_{i=1}^{3} M_i (T - T_i) &= 0 \\
+        T \sum_{i=1}^{3} M_i &= \sum_{i=1}^{3} M_i T_i \\
+        T &= \frac{M_1 T_1 + M_2 T_2 + M_3 T_3}{M_1 + M_2 + M_3}
+        \end{aligned}$$
+      </div>
+
+      <div class="verdict ok">
+        <b>Answer: Option (b).</b> The equilibrium temperature is the <b>mass-weighted mean</b>. Specific heat \(s\) cancels because all three blocks are copper. A plain mean works only when the masses are equal.
+      </div>
+      <p class="small"><b>Why other options fail:</b> (a) ignores unequal masses; (c) introduces an extraneous factor of 3; (d) leaves an uncancelled specific-heat factor \(s\) in the numerator and is dimensionally inconsistent.</p>
+    </div>
+
+    <!-- Additional NEET-style numerical -->
+    <div class="panel">
+      <div class="step-tag">Test the formula · Additional NEET-style practice</div>
+      <h3>Three copper blocks: 1 kg, 2 kg and 3 kg</h3>
+      <p>Copper blocks with masses \(1\text{ kg}\), \(2\text{ kg}\) and \(3\text{ kg}\) begin at \(80\text{ }^\circ\text{C}\), \(50\text{ }^\circ\text{C}\) and \(20\text{ }^\circ\text{C}\). Find their final temperature in an insulated setup. <i>(Added practice, not a separate NCERT Exemplar question.)</i></p>
+
+      <div class="meta-list">
+        <div class="meta-item"><span class="meta-tag">Given</span><span>\(M_1 = 1\text{ kg},\; M_2 = 2\text{ kg},\; M_3 = 3\text{ kg}\) at \(T_1 = 80\text{ }^\circ\text{C},\; T_2 = 50\text{ }^\circ\text{C},\; T_3 = 20\text{ }^\circ\text{C}\); same material, negligible heat loss.</span></div>
+        <div class="meta-item"><span class="meta-tag">To find</span><span>Final equilibrium temperature \(T\).</span></div>
+        <div class="meta-item"><span class="meta-tag">Idea</span><span>Mass-weight each temperature rather than taking a simple average.</span></div>
+      </div>
+
+      <div class="math-board">
+        <div class="board-cap">Numerical substitution · Equals signs aligned</div>
+        $$\begin{aligned}
+        T &= \frac{1 \times 80 + 2 \times 50 + 3 \times 20}{1 + 2 + 3}\text{ }^\circ\text{C} \\
+        T &= \frac{80 + 100 + 60}{6}\text{ }^\circ\text{C} \\
+        T &= \frac{240}{6}\text{ }^\circ\text{C} \\
+        T &= 40\text{ }^\circ\text{C}
+        \end{aligned}$$
+      </div>
+
+      <div class="verdict ok">
+        <b>Answer: 40 °C.</b> The largest block starts coolest, so the final temperature sits below the simple mean of 50 °C.
+      </div>
+      <p class="small"><b>Exemplar boundary:</b> Question 12.7(b) also begins with heat exchange, but it asks about irreversibility—studied later in this chapter, not directly a Zeroth Law problem.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: QUICK RECALL ==================== -->
+  <section class="sec" id="sec-recall">
+    <div class="sec-head recall-head">
+      <div>
+        <div class="sec-num">05 / Quick Recall · Tap to Reveal</div>
+        <h2>Six checks before moving on</h2>
+      </div>
+      <span class="recall-pill" id="recall-count">0 / 6 checked</span>
+    </div>
+
+    <div class="pred-list" id="recall-list"></div>
+  </section>
+
+  <footer>
+    NCERT Physics Class XI · Chapter 11 Thermodynamics · §11.3 Zeroth Law of Thermodynamics &amp; NCERT Exemplar (12.6). The interactive equal-heat-capacity simulations illustrate Fig. 11.2 and calorimetry principles; they are conceptual models, not measured lab data.
+  </footer>
+</main>
+
+<script>
+// ================= UTILITY: CANVAS DPI & SUBSCRIPT HELPER =================
+function setupCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const w = Math.max(280, Math.round(rect.width));
+  const h = Math.max(140, Math.round(rect.height));
+  if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawSubText(ctx, base, sub, x, y, size, color, align = 'left') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `800 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  const bw = ctx.measureText(base).width;
+  ctx.font = `800 ${Math.round(size * 0.7)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  const sw = ctx.measureText(sub).width;
+  let sx = x;
+  if (align === 'center') sx = x - (bw + sw) / 2;
+  else if (align === 'right') sx = x - (bw + sw);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `800 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  ctx.fillText(base, sx, y);
+  ctx.font = `800 ${Math.round(size * 0.7)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  ctx.fillText(sub, sx + bw + 0.5, y + size * 0.25);
+  ctx.restore();
+}
+
+function tempToFill(t) {
+  // 0°C -> cool blue tint, 50°C -> neutral warm cream, 100°C -> warm rose tint
+  const u = Math.max(0, Math.min(1, t / 100));
+  const r = Math.round(224 + u * (253 - 224));
+  const g = Math.round(242 - Math.abs(u - 0.45) * 35);
+  const b = Math.round(252 - u * (252 - 226));
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawHatchWall(ctx, x, y, w, h) {
+  ctx.save();
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(x, y, w, h);
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(226,232,240,0.45)';
+  ctx.lineWidth = 2;
+  for (let i = -h; i < w + h; i += 8) {
+    ctx.beginPath();
+    ctx.moveTo(x + i, y);
+    ctx.lineTo(x + i - h, y + h);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawCondWall(ctx, x, y, w, h, glow = 0) {
+  ctx.save();
+  const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+  grad.addColorStop(0, '#f59e0b');
+  grad.addColorStop(0.5, glow > 0.1 ? '#fbbf24' : '#d97706');
+  grad.addColorStop(1, '#d97706');
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, y, w, h);
+  if (glow > 0.08) {
+    ctx.strokeStyle = `rgba(245, 158, 11, ${Math.min(0.65, glow)})`;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x - 1, y - 1, w + 2, h + 2);
+  }
+  ctx.restore();
+}
+
+function drawHeatArrow(ctx, x1, y1, x2, y2, alpha) {
+  if (alpha < 0.06) return;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, alpha);
+  ctx.strokeStyle = '#d97706';
+  ctx.fillStyle = '#d97706';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const hl = 8;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - hl * Math.cos(ang - 0.5), y2 - hl * Math.sin(ang - 0.5));
+  ctx.lineTo(x2 - hl * Math.cos(ang + 0.5), y2 - hl * Math.sin(ang + 0.5));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. HOOK EXPERIMENT (WALL-SWAP LAB) =================
+const $ = id => document.getElementById(id);
+
+const HOOK_SCEN = {
+  main: {
+    tag: 'Step 1 · Predict',
+    title: 'Equilibrate with C first, then swap the walls.',
+    text: 'A (<b style="color:var(--sysA)">70 °C</b>) and B (<b style="color:var(--sysB)">20 °C</b>) are separated by an insulating wall, but both touch C (<b style="color:var(--sysC)">40 °C</b>) through conducting walls. Once A and B have <b>settled into equilibrium with C</b>, we insulate C and make the A–B wall conducting. What happens next?',
+    opts: [
+      { id: 'none', text: 'Nothing changes macroscopically — no net heat flows between A and B.' },
+      { id: 'ab', text: 'Heat flows from A to B because A started hotter than B.' },
+      { id: 'ba', text: 'Heat flows from B to A once C is insulated.' }
+    ],
+    correct: 'none',
+    why: `
+      <p><b>1. Shared bridge through C.</b> While C–A and C–B are conducting, heat flows until all three reach the same equilibrium temperature (<span id="hk-eq-val">43.3 °C</span>).</p>
+      <p><b>2. Wall swap reveals nothing left to balance.</b> When we insulate C and open the A–B wall, A and B are already at C’s temperature—so they are already at the same temperature as each other.</p>
+      <p class="rule">Zero temperature difference across a conducting wall means zero net heat flow. A and B are in thermal equilibrium with each other without ever touching first.</p>`
+  },
+  early: {
+    tag: 'What if · Swap too early',
+    title: 'What if you swap the walls BEFORE A and B equilibrate with C?',
+    text: 'We let A, B and C touch through C for only a brief moment—not long enough to settle—then immediately insulate C and open the A–B wall. What happens between A and B?',
+    opts: [
+      { id: 'none', text: 'Still no heat flows between A and B.' },
+      { id: 'flow', text: 'A and B exchange heat and relax toward a new common temperature.' },
+      { id: 'freeze', text: 'Both temperatures immediately jump to C’s temperature.' }
+    ],
+    correct: 'flow',
+    why: `
+      <p><b>1. Premise not met.</b> Because we swapped the walls too early, A was still warmer than C and B was still cooler than C.</p>
+      <p><b>2. Direct A–B equilibration.</b> Once C is insulated and A–B becomes conducting, heat flows directly from A to B until A and B settle at their own new common temperature—different from C’s trapped temperature.</p>
+      <p class="rule">The Zeroth Law requires true thermal equilibrium with C first. A conducting wall does not equalize temperatures instantly.</p>`
+  }
+};
+
+const hook = {
+  scen: 'main',
+  step: 1,
+  maxStep: 1,
+  pred: null,
+  done: new Set(),
+  initT: { A: 70, B: 20, C: 40 },
+  T: { A: 70, B: 20, C: 40 },
+  swapped: false,
+  state: 'ready', // ready | phase1 | pauseMid | phase2 | finished
+  paused: false,
+  timer: 0,
+  particles: []
+};
+
+// Initialize particles for A, B, C
+function initHookParticles() {
+  hook.particles = [];
+  ['A', 'B', 'C'].forEach(sys => {
+    for (let i = 0; i < 16; i++) {
+      hook.particles.push({
+        sys,
+        rx: 0.1 + Math.random() * 0.8,
+        ry: 0.15 + Math.random() * 0.7,
+        ang: Math.random() * Math.PI * 2
+      });
+    }
+  });
+}
+initHookParticles();
+
+function setHookStep(n) {
+  hook.step = n;
+  hook.maxStep = Math.max(hook.maxStep, n);
+  [1, 2, 3, 4].forEach(i => $('hp' + i).hidden = i !== n);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = s > hook.maxStep || (s === 2 && hook.state === 'ready') || (s === 3 && hook.state !== 'finished');
+  });
+}
+$('hook-steps').querySelectorAll('button').forEach(b => {
+  b.onclick = () => setHookStep(+b.dataset.s);
+});
+
+function loadHookScenario(key) {
+  hook.scen = key;
+  hook.pred = null;
+  hook.state = 'ready';
+  hook.paused = false;
+  hook.swapped = false;
+  hook.timer = 0;
+  hook.T = { ...hook.initT };
+
+  const sc = HOOK_SCEN[key];
+  $('hook-step-tag').textContent = sc.tag;
+  $('hook-q-title').textContent = sc.title;
+  if (key === 'main') {
+    $('hook-q-text').innerHTML = `A (<b style="color:var(--sysA)">${hook.initT.A} °C</b>) and B (<b style="color:var(--sysB)">${hook.initT.B} °C</b>) are separated by an insulating wall, but both touch C (<b style="color:var(--sysC)">${hook.initT.C} °C</b>) through conducting walls. Once A and B have <b>settled into equilibrium with C</b>, we insulate C and make the A–B wall conducting. What happens next?`;
+  } else {
+    $('hook-q-text').innerHTML = sc.text;
+  }
+
+  const letters = ['A', 'B', 'C'];
+  $('hook-pred-list').innerHTML = sc.opts.map((o, i) => `
+    <button class="pbtn" data-p="${o.id}">
+      <span class="badge">${letters[i]}</span>
+      <span>${o.text}</span>
+    </button>
+  `).join('');
+
+  $('hook-pred-list').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      hook.pred = btn.dataset.p;
+      $('hook-pred-list').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+      $('hook-btn-run').disabled = false;
+      $('hook-btn-run').textContent = '▶ Run experiment';
+    };
+  });
+
+  $('hook-btn-run').disabled = true;
+  $('hook-btn-run').textContent = 'Pick your prediction first';
+  $('hook-phase-pill').textContent = 'Phase: Ready (Fig. 11.2a)';
+  $('hook-flow-pill').textContent = 'A–B: Insulated';
+  updateHookBars();
+  setHookStep(1);
+}
+
+function updateHookBars() {
+  ['A', 'B', 'C'].forEach(k => {
+    const val = hook.T[k];
+    $('hbar-' + k).style.width = Math.max(2, Math.min(100, val)) + '%';
+    $('hval-' + k).textContent = val.toFixed(1) + ' °C';
+  });
+  const acEq = Math.abs(hook.T.A - hook.T.C) < 0.25;
+  const bcEq = Math.abs(hook.T.B - hook.T.C) < 0.25;
+  $('hst-ac').textContent = acEq ? 'Yes' : 'No';
+  $('hst-ac').className = 'v ' + (acEq ? 'yes' : 'no');
+  $('hst-bc').textContent = bcEq ? 'Yes' : 'No';
+  $('hst-bc').className = 'v ' + (bcEq ? 'yes' : 'no');
+  $('hst-ab').textContent = hook.swapped ? 'Conducting' : 'Insulated';
+}
+
+function finishHook() {
+  hook.state = 'finished';
+  hook.done.add(hook.scen);
+  const sc = HOOK_SCEN[hook.scen];
+  const right = hook.pred === sc.correct;
+  const eq = ((hook.initT.A + hook.initT.B + hook.initT.C) / 3).toFixed(1);
+  $('hook-verdict').className = 'verdict ' + (right ? 'ok' : 'bad');
+  if (hook.scen === 'main') {
+    $('hook-verdict').innerHTML = (right ? '<b>Spot on!</b> ' : '<b>Not quite — watch what happened:</b> ') +
+      `All three settled at <b>${eq} °C</b>. After swapping the walls, A and B stayed at ${eq} °C with zero net heat flow.`;
+  } else {
+    $('hook-verdict').innerHTML = (right ? '<b>Spot on!</b> ' : '<b>Not quite — watch what happened:</b> ') +
+      `Swapping too early trapped C at <b>${hook.T.C.toFixed(1)} °C</b> while A and B exchanged heat directly to settle at <b>${hook.T.A.toFixed(1)} °C</b>.`;
+  }
+  $('hook-explain').innerHTML = sc.why;
+  const eqEl = $('hk-eq-val');
+  if (eqEl) eqEl.textContent = eq + ' °C';
+  setHookStep(3);
+}
+
+function renderHookWhatIfs() {
+  const items = [
+    { key: 'early', title: 'Swap the walls too early', hint: 'Do not wait for equilibrium with C — what happens to A and B?' },
+    { key: 'main', title: 'Replay full equilibrium swap', hint: 'Wait until A and B both settle with C, then swap.' }
+  ];
+  $('hook-whatifs').innerHTML = items.map(it => `
+    <button class="wcard${hook.done.has(it.key) ? ' done' : ''}" data-k="${it.key}">
+      <div><b>${it.title}</b><span>${it.hint}</span></div>
+      <span class="go-arrow">${hook.done.has(it.key) ? '✓' : '→'}</span>
+    </button>
+  `).join('');
+  $('hook-whatifs').querySelectorAll('.wcard').forEach(b => {
+    b.onclick = () => loadHookScenario(b.dataset.k);
+  });
+}
+
+$('hook-btn-run').onclick = () => {
+  if (!hook.pred) return;
+  hook.T = { ...hook.initT };
+  hook.swapped = false;
+  hook.state = 'phase1';
+  hook.paused = false;
+  hook.timer = 0;
+  $('hook-btn-pause').textContent = 'Pause';
+  $('hook-watch-msg').textContent = hook.scen === 'main'
+    ? 'Phase 1: A and B exchange heat through C across conducting walls while A–B is insulated…'
+    : 'Phase 1 (cut short!): Heat starts flowing through C, but we will swap the walls early…';
+  setHookStep(2);
+};
+
+$('hook-btn-pause').onclick = () => {
+  hook.paused = !hook.paused;
+  $('hook-btn-pause').textContent = hook.paused ? '▶ Resume' : 'Pause';
+};
+$('hook-btn-again').onclick = () => loadHookScenario(hook.scen);
+$('hook-btn-whatif').onclick = () => { renderHookWhatIfs(); setHookStep(4); };
+
+// Lab sliders
+[['sl-A', 'sl-vA', 'A'], ['sl-B', 'sl-vB', 'B'], ['sl-C', 'sl-vC', 'C']].forEach(([sid, vid, k]) => {
+  $(sid).oninput = e => {
+    hook.initT[k] = +e.target.value;
+    $(vid).textContent = hook.initT[k] + ' °C';
+    loadHookScenario(hook.scen);
+  };
+});
+
+function stepHookSim(dt) {
+  if (hook.state === 'ready' || hook.state === 'finished' || hook.paused) return;
+  hook.timer += dt;
+
+  if (hook
+.state === 'casting') {
+    hook.progress = Math.min(1, hook.timer / 0.6);
+    if (hook.progress >= 1) {
+      hook.state = 'waiting';
+      hook.timer = 0;
+      hook.biteDelay = 1.2 + Math.random() * 2.0;
+    }
+  } else if (hook.state === 'waiting') {
+    if (hook.timer >= hook.biteDelay) {
+      hook.state = 'biting';
+      hook.timer = 0;
+      hook.window = 1.1;
+    }
+  } else if (hook.state === 'biting') {
+    if (hook.timer >= hook.window) {
+      hook.state = 'finished';
+      hook.result = 'missed';
+      updateHookStatus('Missed the bite! Try again.');
+    }
+  } else if (hook.state === 'reeling') {
+    hook.tension = Math.max(0, Math.min(100, hook.tension + (hook.pulling ? 38 : -28) * dt));
+    hook.distance = Math.max(0, hook.distance - (hook.pulling ? 18 : 4) * dt);
+
+    if (hook.tension >= 100) {
+      hook.state = 'finished';
+      hook.result = 'snapped';
+      updateHookStatus('Line snapped! Ease off the tension.');
+    } else if (hook.distance <= 0) {
+      hook.state = 'finished';
+      hook.result = 'caught';
+      updateHookStatus('Catch landed!');
+    }
+  }
+}
+
+function updateHookStatus(msg) {
+  const el = document.getElementById('hook-status');
+  if (el) el.textContent = msg;
+}
+
+function renderHookSim() {
+  const canvas = document.getElementById('hook-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Water backdrop
+  ctx.fillStyle = '#0f2942';
+  ctx.fillRect(0, h * 0.35, w, h * 0.65);
+
+  // Surface line
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.35);
+  ctx.lineTo(w, h * 0.35);
+  ctx.stroke();
+
+  // Bobber / hook position
+  const bobberX = w * (0.2 + 0.6 * (hook.distance != null ? hook.distance / 100 : hook.progress || 0));
+  const bobberY = h * 0.35 + (hook.state === 'biting' ? Math.sin(hook.timer * 28) * 6 : 0);
+
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.1, h * 0.2);
+  ctx.lineTo(bobberX, bobberY);
+  ctx.stroke();
+
+  ctx.fillStyle = hook.state === 'biting' ? '#ef4444' : '#f97316';
+  ctx.beginPath();
+  ctx.arc(bobberX, bobberY, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Tension bar
+  if (hook.state === 'reeling') {
+    const barW = 180;
+    const barH = 12;
+    const bx = (w - barW) / 2;
+    const by = 18;
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(bx, by, barW, barH);
+    ctx.fillStyle = hook.tension > 80 ? '#ef4444' : '#22c55e';
+    ctx.fillRect(bx, by, (barW * hook.tension) / 100, barH);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeRect(bx, by, barW, barH);
+  }
+}
+
+let lastHookTime = performance.now();
+function hookLoop(now) {
+  const dt = Math.min(0.05, (now - lastHookTime) / 1000);
+  lastHookTime = now;
+  stepHookSim(dt);
+  renderHookSim();
+  requestAnimationFrame(hookLoop);
+}
+
+requestAnimationFrame(hookLoop);
+</script>
+</body>
+</html>
