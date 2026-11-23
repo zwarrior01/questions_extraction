@@ -1329,6 +1329,8 @@ function loadHookScenario(key) {
   hook.paused = false;
   hook.swapped = false;
   hook.timer = 0;
+  hook.earlySwapA = hook.initT.A;
+  hook.earlySwapB = hook.initT.B;
   hook.T = { ...hook.initT };
 
   const sc = HOOK_SCEN[key];
@@ -1392,7 +1394,7 @@ function finishHook() {
       `All three settled at <b>${eq} °C</b>. After swapping the walls, A and B stayed at ${eq} °C with zero net heat flow.`;
   } else {
     $('hook-verdict').innerHTML = (right ? '<b>Spot on!</b> ' : '<b>Not quite — watch what happened:</b> ') +
-      `Swapping early trapped C at <b>${hook.T.C.toFixed(1)} °C</b>; A and B ${Math.abs(hook.T.A-hook.initT.A)<0.02?'could already be equal, or':'could exchange energy and'} reached <b>${hook.T.A.toFixed(1)} °C</b>.`;
+      `Swapping early trapped C at <b>${hook.T.C.toFixed(1)} °C</b>. A and B ${Math.abs(hook.earlySwapA-hook.earlySwapB)<0.02?'already matched and stayed':'exchanged energy and settled'} at <b>${hook.T.A.toFixed(1)} °C</b>.`;
   }
   $('hook-explain').innerHTML = sc.why;
   const eqEl = $('hk-eq-val');
@@ -1468,6 +1470,8 @@ function stepHookSim(dt) {
     if (hook.scen === 'early' && hook.timer >= 0.85) {
       hook.state = 'phase2';
       hook.swapped = true;
+      hook.earlySwapA = hook.T.A;
+      hook.earlySwapB = hook.T.B;
       hook.timer = 0;
       $('hook-phase-pill').textContent = 'Phase 2: Early wall swap';
       $('hook-flow-pill').textContent = 'C: Insulated · A–B: Conducting';
@@ -1705,7 +1709,7 @@ $('cu-reset').onclick=()=>{
 function updateCopper(dt){
   if(!copper.running)return;
   copper.progress=Math.min(1,copper.progress+dt/4);
-  const eq=copperEq(), fraction=1-Math.exp(-7*copper.progress);
+  const eq=copperEq(), fraction=Math.exp(-7*copper.progress);
   copper.temps=copper.start.map(t=>eq+(t-eq)*fraction);
   if(copper.progress>=1){
     copper.temps=[eq,eq,eq]; copper.running=false;
