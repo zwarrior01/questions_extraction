@@ -1234,7 +1234,7 @@ let phase=1;
 function drawFree(){
  if(!f)return;
  f.clearRect(0,0,680,230);f.fillStyle="#fff";f.fillRect(0,0,680,230);
- label(f,"Rigid insulated chamber",35,29,"#0f172a",16);
+ label(f,phase===3?"Piston setup with thermal contact":"Rigid insulated chamber",35,29,"#0f172a",16);
  f.fillStyle="#e0f2fe";f.fillRect(45,54,420,136);
  if(phase!==2){f.fillStyle="#fff";f.fillRect(255,55,210,134);}
  f.strokeStyle="#64748b";f.lineWidth=3;f.strokeRect(45,54,420,136);
@@ -1252,7 +1252,7 @@ function drawFree(){
 window.setFeStage=n=>{
  phase=n;[1,2,3].forEach(k=>$("feBtn"+k).classList.toggle("active",k===n));
  $("fe-stage-label").textContent=["","Stage 1 · Initially","Stage 2 · Free expansion","Stage 3 · Controlled recompression"][n];
- $("fe-sys-meter").textContent=n===2?"Volume 2Vi; temperature unchanged":"Volume Vi; temperature unchanged";
+ $("fe-sys-meter").innerHTML=n===2?"Volume V<sub>f</sub> = 2V<sub>i</sub>; temperature unchanged":"Volume V<sub>i</sub>; temperature unchanged";
  $("fe-sur-meter").textContent=n===3?"Outside work supplied; heat expelled":"No heat or work exchange";
  $("fe-sur-meter").style.color=n===3?"var(--irrev)":"var(--rev)";
  const descriptions=[
@@ -1268,8 +1268,13 @@ window.setDefMode=mode=>{
  $("defSysEndTxt").textContent="System restored to i";
  $("defSurEndTxt").textContent=rev?"No trace anywhere ✓":"Surroundings changed ✕";
  $("defFooterTxt").textContent=rev?"System and surroundings restored without trace.":"System restored; surroundings retain a change.";
- ["defSysEnd","defSurEnd"].forEach(id=>{$(id).setAttribute("fill",bg);$(id).setAttribute("stroke",color)});
- ["defSysEndTxt","defSurEndTxt","defFooterTxt"].forEach(id=>$(id).setAttribute("fill",color));
+ $("defSysEnd").setAttribute("fill","#f0fdfa");
+ $("defSysEnd").setAttribute("stroke","#0f766e");
+ $("defSysEndTxt").setAttribute("fill","#0f766e");
+ $("defSurEnd").setAttribute("fill",bg);
+ $("defSurEnd").setAttribute("stroke",color);
+ $("defSurEndTxt").setAttribute("fill",color);
+ $("defFooterTxt").setAttribute("fill",color);
 };
 const caus=$("causeCanvas"),cc=caus.getContext("2d");
 window.setCauseMode=mode=>{
@@ -1309,6 +1314,7 @@ function drawPiston(p,t,fr){
  label(pc,t?"Finite temperature gap":"Infinitesimal thermal gap",420,106,t?"#be123c":"#0f766e",13);
  pc.fillStyle=t?"#fda4af":"#99f6e4";pc.fillRect(95,163,174,9);
  label(pc,"Heat contact",117,193,"#475569",12);
+ if(fr){for(let k=0;k<4;k++)segment(pc,247+k*11,150,259+k*11,162,"#be123c",2);}
  label(pc,fr?"Friction present":"No friction",420,148,fr?"#be123c":"#0f766e",13);
  label(pc,"Schematic indicators, not physical piston motion",325,190,"#64748b",11);
 }
