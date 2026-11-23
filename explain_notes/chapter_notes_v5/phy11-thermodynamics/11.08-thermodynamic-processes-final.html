@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>11.8 Thermodynamic Processes · NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --soft: #64748b;
+
+    --iso-t: #2563eb;
+    --iso-t-bg: #eff6ff;
+    --adia: #ea580c;
+    --adia-bg: #fff7ed;
+    --iso-p: #059669;
+    --iso-p-bg: #ecfdf5;
+    --iso-v: #7c3aed;
+    --iso-v-bg: #f5f3ff;
+    --accent: #0f766e;
+    --accent-bg: #f0fdfa;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+  }
+  .topnav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+  }
+  .nav-pill:hover, .nav-pill:focus {
+    color: var(--iso-t);
+    border-color: var(--iso-t);
+    background: var(--iso-t-bg);
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 14px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--iso-t);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.65rem, 5vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* Section */
+  section {
+    margin-top: 28px;
+    scroll-margin-top: 58px;
+  }
+  .sec-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--soft);
+    margin-bottom: 4px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  p { margin: 0 0 12px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  /* Visual stage */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stage-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stage-sub {
+    font-size: 0.75rem;
+    color: var(--soft);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #fcfdff;
+    border: 1px solid var(--border);
+    touch-action: manipulation;
+  }
+
+  /* Controls */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  button.btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 38px;
+  }
+  button.btn:hover { background: var(--surface-2); }
+  button.btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  button.btn.t-iso-t.active { background: var(--iso-t); border-color: var(--iso-t); color: #fff; }
+  button.btn.t-adia.active  { background: var(--adia);  border-color: var(--adia);  color: #fff; }
+  button.btn.t-iso-p.active { background: var(--iso-p); border-color: var(--iso-p); color: #fff; }
+  button.btn.t-iso-v.active { background: var(--iso-v); border-color: var(--iso-v); color: #fff; }
+
+  /* Predict -> Watch -> Why */
+  .pw-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .pw-step {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pw-step:last-child { border-bottom: none; }
+  .pw-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .pw-badge.predict { background: #fef3c7; color: #92400e; }
+  .pw-badge.watch   { background: #dbeafe; color: #1e40af; }
+  .pw-badge.why     { background: #d1fae5; color: #065f46; }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (min-width: 560px) {
+    .choice-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .choice-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice-btn:hover { border-color: var(--iso-t); background: var(--iso-t-bg); }
+  .choice-btn.correct { border-color: var(--iso-p); background: var(--iso-p-bg); color: #065f46; }
+  .choice-btn.wrong   { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+
+  .why-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    font-size: 0.92rem;
+  }
+  .why-panel.show { display: block; }
+
+  /* Inline Predict Card */
+  .predict-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .predict-q {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #78350f;
+    margin-bottom: 8px;
+  }
+  .predict-reveal-btn {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #78350f;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .predict-ans {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #fcd34d;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .predict-ans.show { display: block; }
+
+  /* Board Math */
+  .board {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--iso-t);
+    border-radius: var(--radius-sm);
+    padding: 14px 14px 10px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .board-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--iso-t);
+    margin-bottom: 6px;
+  }
+  .board.adia-board { border-left-color: var(--adia); }
+  .board.adia-board .board-title { color: var(--adia); }
+
+  /* Grid layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Lab Readouts */
+  .slider-wrap {
+    margin: 12px 0;
+    background: var(--surface-2);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--iso-t);
+    height: 6px;
+  }
+  .readout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (min-width: 560px) {
+    .readout-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .metric {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--soft);
+  }
+  .metric-val {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* Process cards */
+  .proc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .proc-card.iso-t { border-top-color: var(--iso-t); }
+  .proc-card.adia  { border-top-color: var(--adia); }
+  .proc-card.iso-v { border-top-color: var(--iso-v); }
+  .proc-card.iso-p { border-top-color: var(--iso-p); }
+  .proc-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--soft);
+    margin-bottom: 4px;
+  }
+
+  .trap-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 560px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-2);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  tr:last-child td { border-bottom: none; }
+  .badge-proc {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  /* Exemplar Accordion */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .ex-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .ex-item.hidden { display: none; }
+  .ex-summary {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: none;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .ex-summary:hover { background: var(--surface-2); }
+  .ex-code {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--iso-t);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ex-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .ex-chevron {
+    font-size: 1rem;
+    color: var(--soft);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .ex-item.open .ex-chevron { transform: rotate(180deg); }
+  .ex-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .ex-item.open .ex-body { display: block; }
+  .ex-row {
+    margin-top: 10px;
+  }
+  .ex-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--soft);
+    margin-bottom: 3px;
+  }
+  .ex-ans {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    font-weight: 600;
+    color: #065f46;
+  }
+
+  /* Recall cards */
+  .recall-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+  }
+  .recall-card:hover { border-color: var(--iso-t); }
+  .recall-q {
+    font-weight: 700;
+    font-size: 0.93rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .recall-hint {
+    font-size: 0.74rem;
+    color: var(--iso-t);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .recall-a {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .recall-card.revealed .recall-a { display: block; }
+
+  .takeaway {
+    background: var(--text);
+    color: #f8fafc;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 18px;
+    font-size: 0.95rem;
+  }
+  .footnote {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: var(--soft);
+    line-height: 1.5;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+    margin: 0.5em 0 !important;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a class="nav-pill" href="#watch">01 · Watch</a>
+    <a class="nav-pill" href="#big-idea">02 · Big idea</a>
+    <a class="nav-pill" href="#pv-lab">03 · P–V lab</a>
+    <a class="nav-pill" href="#four-processes">04 · Four processes</a>
+    <a class="nav-pill" href="#cycles">05 · Cycles</a>
+    <a class="nav-pill" href="#revision">06 · Table</a>
+    <a class="nav-pill" href="#exemplar">07 · Exemplar</a>
+    <a class="nav-pill" href="#recall">08 · Recall</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Class 11 Physics · Thermodynamics · NCERT §11.8</div>
+    <h1>Thermodynamic Processes</h1>
+    <p>Two gases can start from the same state and expand by the same amount — yet absorb different amounts of heat, perform different work, and finish at different temperatures. The path is the missing piece.</p>
+    <div class="chip-row">
+      <span class="chip">Moving-piston experiment</span>
+      <span class="chip">Interactive P–V curves</span>
+      <span class="chip">Board derivations</span>
+      <span class="chip">NCERT Exemplar Ch 12</span>
+    </div>
+  </header>
+
+  <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+  <section id="watch">
+    <div class="sec-tag">01 · Observe first · Hook experiment</div>
+    <h2>Lift a weight. What does the gas do?</h2>
+    <p>Picture a cylinder initially in mechanical and thermal equilibrium with its surroundings. The two ways of changing the external pressure look similar at the endpoints — but not in between.</p>
+
+    <div class="pw-box">
+      <div class="pw-step">
+        <span class="pw-badge predict">1 · Predict</span>
+        <div style="font-weight:700; font-size:0.96rem;">If the weight on the piston is removed abruptly, can we draw one accurate gas pressure \(P\) at every intermediate moment?</div>
+        <div class="choice-grid" id="hookChoices">
+          <button class="choice-btn" data-choice="yes">Yes — the gas always has one uniform pressure \(P\) at every instant.</button>
+          <button class="choice-btn" data-choice="no">No — rapid motion creates pressure gradients, so no single equilibrium \(P\) exists.</button>
+        </div>
+      </div>
+
+      <div class="pw-step">
+        <span class="pw-badge watch">2 · Watch</span>
+        <div class="stage-head" style="margin-bottom:8px;">
+          <span class="stage-title">A movable piston · concept animation</span>
+          <span class="stage-sub" id="pistonStatus">Initially balanced · uniform equilibrium</span>
+        </div>
+        <canvas id="pistonCanvas" width="760" height="280"></canvas>
+        <div class="btn-row">
+          <button class="btn active" id="modeBalanced">Initially balanced</button>
+          <button class="btn" id="modeSudden">Sudden weight removal</button>
+          <button class="btn" id="modeSlow">Tiny changes, slowly</button>
+        </div>
+      </div>
+
+      <div class="pw-step">
+        <span class="pw-badge why">3 · Why</span>
+        <div id="hookPromptHint" style="font-size:0.88rem; color:var(--soft);">Pick a prediction above or test the piston modes to reveal the explanation.</div>
+        <div class="why-panel" id="hookWhy">
+          <strong>No.</strong> When the weight is removed abruptly, the gas develops pressure gradients and a rapidly moving piston. Initial and final equilibrium states are meaningful, but a single intermediate equilibrium \(P\) need not exist.<br /><br />
+          <strong>Initially:</strong> no net pressure force on the piston, and no temperature difference across the thermal boundary — the gas has a well-defined equilibrium state.<br />
+          <strong>Tiny changes, slowly:</strong> removing tiny grains of sand one by one lets the gas re-equilibrate at every step, tracing a smooth, well-defined curve.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · BIG IDEA -->
+  <section id="big-idea">
+    <div class="sec-tag">02 · Connect to §11.7</div>
+    <h2>State is an address. Process is a journey.</h2>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-title">Same endpoints \(A \to B\), different areas under \(P(V)\)</span>
+        <span class="stage-sub">Tap a path to compare \(W\) and \(\Delta U\)</span>
+      </div>
+      <canvas id="pathCanvas" width="760" height="270"></canvas>
+      <div class="btn-row">
+        <button class="btn active" id="pathBoth">Compare both paths</button>
+        <button class="btn t-iso-p" id="pathHigh">Path 1 (higher \(P\))</button>
+        <button class="btn t-iso-t" id="pathLow">Path 2 (lower \(P\))</button>
+      </div>
+      <div id="pathCaption" style="margin-top:8px; font-size:0.86rem; color:var(--muted);"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>State variables</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">The starting and ending equilibrium states are specified by \(P, V, T\) (for a fixed ideal-gas amount). The equation of state tells you where you are.</p>
+        \[PV = nRT\]
+      </div>
+      <div class="card">
+        <h3>Path and energy transfer</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">A process tells you how you get there. Heat \(Q\) and work \(W\) depend on the path, while \(\Delta U\) depends only on the endpoints. Here \(W\) means work done by the gas.</p>
+        \[\Delta U = Q - W\]
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="margin-bottom:0;"><strong>Quasi-static</strong> means a succession of nearly equilibrium states. Make pressure and temperature differences infinitesimally small, allowing the system to adjust after each tiny change. A quasi-static path can be plotted as a well-defined curve on a \(P\)–\(V\) graph. <strong>Slow alone does not guarantee reversibility</strong> if friction or another dissipative effect is present.</p>
+    </div>
+
+    <div class="predict-card">
+      <div class="predict-q">Predict: Two paths have the same initial and final states. Must their heat and work be equal?</div>
+      <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
+      <div class="predict-ans">
+        <strong>No.</strong> Only \(\Delta U\) must match. Different under-curve areas give different \(W\), and then \(Q = \Delta U + W\) differs.
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Board derivation · Where work comes from</div>
+      \[\begin{aligned}
+      dW &= F\,dx \\[5pt]
+         &= PA\,dx \\[5pt]
+         &= P\,dV \\[8pt]
+      W  &= \int_{V_1}^{V_2} P\,dV
+      \end{aligned}\]
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:6px; margin-bottom:0;">This integral uses the gas's equilibrium pressure along a quasi-static path. For a fast non-equilibrium piston motion, use the relevant external pressure at the moving boundary instead; do not assume the same \(P(V)\) curve exists.</p>
+    </div>
+  </section>
+
+  <!-- 03 · INTERACTIVE P-V LAB -->
+  <section id="pv-lab">
+    <div class="sec-tag">03 · The interactive lab</div>
+    <h2>One starting point. Four different paths.</h2>
+    <p>Idealised one-mole monatomic ideal gas (\(n = 1\,\mathrm{mol}\), \(C_V = \tfrac{3}{2}R\), \(\gamma = \tfrac{5}{3}\)). Starting state: \(T_1 = 300\,\mathrm{K}\), \(V_1 = 20\,\mathrm{L}\). Select a process and slide the end-state factor.</p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-title">Compare on the same \(P\)–\(V\) axes</span>
+        <span class="stage-sub">Calculated from ideal-gas laws · fixed axes</span>
+      </div>
+      <canvas id="pvCanvas" width="760" height="340"></canvas>
+
+      <div class="legend-row">
+        <span><span class="dot" style="background:var(--iso-t)"></span>Isothermal</span>
+        <span><span class="dot" style="background:var(--adia)"></span>Adiabatic</span>
+        <span><span class="dot" style="background:var(--iso-p)"></span>Isobaric</span>
+        <span><span class="dot" style="background:var(--iso-v)"></span>Isochoric (vertical)</span>
+      </div>
+
+      <div class="btn-row" id="procBtns">
+        <button class="btn t-iso-t active" data-proc="isothermal">Isothermal</button>
+        <button class="btn t-adia" data-proc="adiabatic">Adiabatic</button>
+        <button class="btn t-iso-p" data-proc="isobaric">Isobaric</button>
+        <button class="btn t-iso-v" data-proc="isochoric">Isochoric</button>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-head">
+          <span id="sliderLabel">End-state factor (volume ratio <em>V</em><sub>2</sub>/<em>V</em><sub>1</sub>)</span>
+          <span id="factorVal">1.50×</span>
+        </div>
+        <input type="range" id="factorSlider" min="0.60" max="1.80" step="0.05" value="1.50" />
+        <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--soft); margin-top:4px;">
+          <span>0.60× (compress / cool)</span>
+          <span>1.00× (start)</span>
+          <span>1.80× (expand / heat)</span>
+        </div>
+      </div>
+
+      <div id="labMind" style="padding:10px 12px; border-radius:10px; background:var(--iso-t-bg); border:1px solid #bfdbfe; font-size:0.88rem; margin-bottom:10px;"></div>
+
+      <div class="readout-grid">
+        <div class="metric">
+          <div class="metric-label">End pressure <em>P</em><sub>2</sub></div>
+          <div class="metric-val" id="outP2">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">End temperature <em>T</em><sub>2</sub></div>
+          <div class="metric-val" id="outT2">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">End volume <em>V</em><sub>2</sub></div>
+          <div class="metric-val" id="outV2">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Work by gas <em>W</em></div>
+          <div class="metric-val" id="outW">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Internal energy &Delta;<em>U</em></div>
+          <div class="metric-val" id="outDU">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Heat into gas <em>Q</em></div>
+          <div class="metric-val" id="outQ">—</div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--soft); margin-top:10px; margin-bottom:0;">Model: \(n=1\,\mathrm{mol}\), \(C_V=\tfrac{3}{2}R\), \(\gamma=\tfrac{5}{3}\), reversible/quasi-static paths. The end-state factor means \(V_2/V_1\) except at fixed volume, where it means \(T_2/T_1\). Positive heat enters the gas; positive work is done by the gas.</p>
+    </div>
+
+    <div class="predict-card">
+      <div class="predict-q">Predict: Expand both gases from \(20\,\mathrm{L}\) to \(30\,\mathrm{L}\). Which curve falls faster in pressure?</div>
+      <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
+      <div class="predict-ans">
+        <strong>Adiabatic.</strong> The gas supplies work from its own internal energy, cools down, and its pressure falls faster. The isothermal curve receives compensating heat and is less steep.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · THE FOUR STANDARD PROCESSES -->
+  <section id="four-processes">
+    <div class="sec-tag">04 · The four standard idealised processes</div>
+    <h2>What stays fixed changes everything</h2>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-title">Visual signature of the four cylinders</span>
+        <span class="stage-sub">Watch heat flow, piston motion, and temperature together</span>
+      </div>
+      <canvas id="fourCanvas" width="760" height="220"></canvas>
+    </div>
+
+    <div class="grid-2">
+      <div class="proc-card iso-t">
+        <div class="proc-tag" style="color:var(--iso-t);">01 · Heat exchange permitted</div>
+        <h3>Isothermal · \(T = \text{constant}\)</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">Very slow expansion with a thermal reservoir keeping the gas at the same temperature. Boyle's law applies to a fixed amount of ideal gas.</p>
+        \[\begin{aligned}
+        P_1 V_1 &= P_2 V_2 \\[6pt]
+        \Delta U &= n C_V \Delta T \\[4pt]
+                 &= 0 \\[6pt]
+        Q &= W
+        \end{aligned}\]
+        <p style="font-size:0.84rem; margin-bottom:0;">For expansion: \(W > 0\), \(Q > 0\).</p>
+      </div>
+
+      <div class="proc-card adia">
+        <div class="proc-tag" style="color:var(--adia);">02 · Heat-insulated boundary</div>
+        <h3>Adiabatic · \(Q = 0\)</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">No heat enters or leaves. Expansion costs internal energy; the gas cools. For a reversible ideal-gas adiabatic path:</p>
+        \[\begin{aligned}
+        P V^\gamma &= \text{constant} \\[4pt]
+        \gamma &= \frac{C_P}{C_V} > 1 \\[6pt]
+        \Delta U &= -W \\[4pt]
+        T_2 &= T_1 \left(\frac{V_1}{V_2}\right)^{\gamma-1}
+        \end{aligned}\]
+        <p style="font-size:0.84rem; margin-bottom:0;">For expansion: \(W > 0\), \(\Delta U < 0\), \(T_2 < T_1\).</p>
+      </div>
+
+      <div class="proc-card iso-v">
+        <div class="proc-tag" style="color:var(--iso-v);">03 · Rigid container</div>
+        <h3>Isochoric · \(V = \text{constant}\)</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">Volume cannot change: no boundary displacement and therefore no \(P\,dV\) work. Heat raises or lowers temperature at fixed volume. The \(P\)–\(V\) line is vertical.</p>
+        \[\begin{aligned}
+        W &= \int P\,dV \\[4pt]
+          &= 0 \\[6pt]
+        Q &= \Delta U \\[4pt]
+          &= n C_V (T_2 - T_1)
+        \end{aligned}\]
+      </div>
+
+      <div class="proc-card iso-p">
+        <div class="proc-tag" style="color:var(--iso-p);">04 · Freely moving loaded piston</div>
+        <h3>Isobaric · \(P = \text{constant}\)</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">As the gas heats, the piston moves so pressure stays fixed. Heat both raises internal energy and moves the piston. The \(P\)–\(V\) line is horizontal, and \(C_P > C_V\).</p>
+        \[\begin{aligned}
+        W &= P(V_2 - V_1) \\[4pt]
+          &= nR(T_2 - T_1) \\[6pt]
+        Q &= n C_P (T_2 - T_1)
+        \end{aligned}\]
+      </div>
+    </div>
+
+    <div class="predict-card">
+      <div class="predict-q">Predict: You pump a bicycle tyre quickly. The air feels warmer. Is this because heat flowed in?</div>
+      <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
+      <div class="predict-ans">
+        <strong>Not necessarily.</strong> Rapid compression can approximate an adiabatic process: work is done on the gas, raising \(U\) and \(T\) even with negligible heat transfer. A real pump is not perfectly adiabatic or quasi-static.
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Board derivation · Isothermal work (NCERT Eq. 11.12)</div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:4px;">Use the ideal-gas equation at every intermediate equilibrium state.</p>
+      \[\begin{aligned}
+      W &= \int_{V_1}^{V_2} P\,dV \\[6pt]
+        &= \int_{V_1}^{V_2} \frac{nRT}{V}\,dV \\[6pt]
+        &= nRT \int_{V_1}^{V_2} \frac{dV}{V} \\[6pt]
+        &= \boxed{nRT \ln\!\left(\frac{V_2}{V_1}\right)}
+      \end{aligned}\]
+    </div>
+
+    <div class="board adia-board">
+      <div class="board-title">Board derivation · Adiabatic work (NCERT Eqs. 11.13–11.16)</div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:4px;">NCERT states \(P V^\gamma = K\) without deriving it. Integrate that relation for a reversible ideal-gas adiabat.</p>
+      \[\begin{aligned}
+      W &= \int_{V_1}^{V_2} P\,dV \\[6pt]
+        &= K \int_{V_1}^{V_2} V^{-\gamma}\,dV \\[6pt]
+        &= \frac{K}{1-\gamma}\left[V^{1-\gamma}\right]_{V_1}^{V_2} \\[6pt]
+        &= \frac{P_1 V_1 - P_2 V_2}{\gamma - 1} \\[6pt]
+        &= \boxed{\frac{nR(T_1 - T_2)}{\gamma - 1}} \\[6pt]
+        &= n C_V (T_1 - T_2)
+      \end{aligned}\]
+    </div>
+
+    <div class="trap-box">
+      <strong>NEET/JEE trap:</strong> Adiabatic does not mean temperature constant; isothermal does not mean no heat flow. And \(P V^\gamma = \text{constant}\) is not a general rule for every adiabatic change — use it for the ideal-gas reversible/quasi-static case.
+    </div>
+  </section>
+
+  <!-- 05 · CYCLES -->
+  <section id="cycles">
+    <div class="sec-tag">05 · Closed paths and energy</div>
+    <h2>In a full cycle, the gas returns home</h2>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-title">Direction sets the sign of net work</span>
+        <span class="stage-sub" id="cycleSub">Clockwise · positive net work by gas</span>
+      </div>
+      <canvas id="cycleCanvas" width="760" height="260"></canvas>
+      <div class="btn-row">
+        <button class="btn t-iso-p active" id="btnCW">Clockwise loop (<em>W</em><sub>net</sub> &gt; 0)</button>
+        <button class="btn t-adia" id="btnCCW">Anticlockwise loop (<em>W</em><sub>net</sub> &lt; 0)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>Internal energy is a state function. Once the final state is the initial state, the net change is zero, although the gas can exchange heat and do net work on the way.</p>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div style="background:var(--iso-p-bg); border:1px solid #a7f3d0; border-radius:10px; padding:10px 12px;">
+          <strong style="color:#065f46;">Clockwise loop</strong><br />
+          <span style="font-size:0.86rem;">Net \(W\) by the gas is positive: expansion at higher pressure, compression at lower pressure.</span>
+        </div>
+        <div style="background:var(--adia-bg); border:1px solid #fed7aa; border-radius:10px; padding:10px 12px;">
+          <strong style="color:#9a3412;">Anticlockwise loop</strong><br />
+          <span style="font-size:0.86rem;">Net \(W\) by the gas is negative: net work is done on the gas.</span>
+        </div>
+      </div>
+      \[\begin{aligned}
+      \Delta U_{\text{cycle}} &= 0 \\[5pt]
+      Q_{\text{net}} &= W_{\text{net}} \\[5pt]
+      W_{\text{net}} &= \oint P\,dV
+      \end{aligned}\]
+    </div>
+
+    <div class="predict-card">
+      <div class="predict-q">Predict: Can a gas return to its initial temperature after one complete cycle but still do net work?</div>
+      <button class="predict-reveal-btn" onclick="toggleReveal(this)">Check answer</button>
+      <div class="predict-ans">
+        <strong>Yes.</strong> \(\Delta U_{\text{cycle}} = 0\), while \(Q_{\text{net}} = W_{\text{net}}\) can be positive or negative. A cycle can have nonzero enclosed \(P\)–\(V\) area.
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--surface-2);">
+      <strong>What comes next?</strong> The first law balances energy. Sections 11.9–11.11 ask which cycles are possible, which changes are reversible, and why a heat engine cannot convert all the heat taken from one reservoir into work in a complete cycle.
+    </div>
+  </section>
+
+  <!-- 06 · REVISION TABLE -->
+  <section id="revision">
+    <div class="sec-tag">06 · Revision table</div>
+    <h2>Compare in 20 seconds</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Process</th>
+            <th>Held fixed</th>
+            <th>Ideal-gas path relation</th>
+            <th>Work by gas</th>
+            <th>Heat relation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-proc" style="background:var(--iso-t-bg); color:var(--iso-t);">Isothermal</span></td>
+            <td>\(T\)</td>
+            <td>\(PV = nRT\)</td>
+            <td>\(nRT \ln(V_2/V_1)\)</td>
+            <td>\(Q = W\)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-proc" style="background:var(--adia-bg); color:var(--adia);">Adiabatic (rev.)</span></td>
+            <td>\(Q = 0\)</td>
+            <td>\(P V^\gamma = K\)</td>
+            <td>\(\dfrac{nR(T_1 - T_2)}{\gamma - 1}\)</td>
+            <td>\(\Delta U = -W\)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-proc" style="background:var(--iso-v-bg); color:var(--iso-v);">Isochoric</span></td>
+            <td>\(V\)</td>
+            <td>\(P/T = K\)</td>
+            <td>\(0\)</td>
+            <td>\(Q = n C_V \Delta T\)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-proc" style="background:var(--iso-p-bg); color:var(--iso-p);">Isobaric</span></td>
+            <td>\(P\)</td>
+            <td>\(V/T = K\)</td>
+            <td>\(P(V_2 - V_1)\)</td>
+            <td>\(Q = n C_P \Delta T\)</td>
+          </tr>
+          <tr>
+            <td><span class="badge-proc" style="background:var(--surface-2); color:var(--text);">Complete cycle</span></td>
+            <td>Same final state</td>
+            <td>Closed path</td>
+            <td>\(\oint P\,dV\)</td>
+            <td>\(Q_{\text{net}} = W_{\text{net}}\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.8rem; color:var(--soft); margin-top:8px;">Constants \(K\) refer to a particular path for a fixed quantity of ideal gas. All \(T\) values in gas laws are absolute temperatures in kelvin; \(W > 0\) denotes work done by the gas.</p>
+  </section>
+
+  <!-- 07 · OFFICIAL NCERT EXEMPLAR -->
+  <section id="exemplar">
+    <div class="sec-tag">07 · Official NCERT Exemplar · Ch 12</div>
+    <h2>Apply it, then reveal the full solution</h2>
+    <p style="font-size:0.9rem; color:var(--muted);">In NCERT's Exemplar PDF, Thermodynamics questions are numbered 12.x although this textbook section is 11.8. Each solution follows <strong>Given → To find → Idea → Steps → Answer</strong>.</p>
+
+    <div class="filter-row" id="exFilters">
+      <button class="btn active" data-filter="all">All (17)</button>
+      <button class="btn" data-filter="mcq">Concept MCQs</button>
+      <button class="btn" data-filter="path">Path / work</button>
+      <button class="btn" data-filter="cycle">Advanced cycles</button>
+      <button class="btn" data-filter="app">Applications</button>
+    </div>
+
+    <div id="exList">
+
+      <div class="ex-item" data-cat="mcq">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.1 · MCQ</div>
+            <div class="ex-title">Which numbered \(P\)–\(V\) curve is adiabatic?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Four paths start at the same state: curve 1 vertical, curve 4 horizontal, curves 2 and 3 downward.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>The adiabatic path.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>At a common state, the reversible adiabatic has the steeper (more negative) slope.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            \left.\frac{dP}{dV}\right|_T &= -\frac{P}{V} \\[5pt]
+            \left.\frac{dP}{dV}\right|_Q &= -\gamma \frac{P}{V}
+            \end{aligned}\]
+            <div>Because \(\gamma > 1\), curve 2 falls more sharply than curve 3. Curve 1 is isochoric and curve 4 is isobaric.</div>
+          </div>
+          <div class="ex-ans">Answer: Option (c): curve 2.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="mcq">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.3 · MCQ</div>
+            <div class="ex-title">Convert the shown isotherm into a \(T\)–\(P\) plot.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Gas follows \(PV = \text{constant}\) from state 1 at higher pressure to state 2 at lower pressure.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Correct temperature–pressure graph.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>For fixed \(n\), Boyle's law means \(T\) stays fixed.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            PV &= nRT \\[5pt]
+            T &= \frac{PV}{nR} \\[5pt]
+              &= \text{constant}
+            \end{aligned}\]
+            <div>Draw a horizontal \(T\)–\(P\) segment: state 2 lies to the left of state 1 because its pressure is smaller.</div>
+          </div>
+          <div class="ex-ans">Answer: Option (c): diagram (iii).</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="mcq cycle">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.4 · MCQ</div>
+            <div class="ex-title">Work in rectangular cycle \(ABCDA\).</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Anticlockwise rectangular cycle, volume from \(V_0\) to \(3V_0\), pressure from \(P_0\) to \(2P_0\).</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Net work by the gas.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Area of the \(P\)–\(V\) loop, negative for an anticlockwise traversal.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            |W_{\text{net}}| &= (3V_0 - V_0)(2P_0 - P_0) \\[5pt]
+                             &= (2V_0)(P_0) \\[5pt]
+                             &= 2 P_0 V_0 \\[7pt]
+            W_{\text{net}}   &= -2 P_0 V_0
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Option (b): \(\boxed{-2 P_0 V_0}\).</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="mcq">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.5 · MCQ</div>
+            <div class="ex-title">Isothermal versus adiabatic compression to half-volume.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Identical gases begin at \(P_0, V_0, T_0\). Both end at \(V_0/2\). A is compressed isothermally; B is compressed reversibly and adiabatically.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Ratio of final pressures \(P_B / P_A\).</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Use Boyle's law for A and Poisson's law for B.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            P_A &= P_0 \frac{V_0}{V_0 / 2} \\[5pt]
+                &= 2 P_0 \\[7pt]
+            P_B &= P_0 \left(\frac{V_0}{V_0 / 2}\right)^\gamma \\[5pt]
+                &= 2^\gamma P_0 \\[7pt]
+            \frac{P_B}{P_A} &= \frac{2^\gamma P_0}{2 P_0} \\[5pt]
+                            &= \boxed{2^{\gamma - 1}}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Option (a): \(2^{\gamma - 1} > 1\). The adiabatically compressed sample is hotter and has higher final pressure.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="mcq">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.8 · Multiple correct</div>
+            <div class="ex-title">What is true for an isothermal ideal gas?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>An ideal gas undergoes an isothermal change; options concern \(dU, dQ, dW\).</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>All universally correct relations for the process.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Ideal-gas internal energy is a function only of \(T\); use the first law.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            dT &= 0 \\[5pt]
+            dU &= n C_V\,dT \\[5pt]
+               &= 0 \\[7pt]
+            dQ &= dU + dW \\[5pt]
+               &= dW
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Options (a) and (d): \(dU = 0\) and \(dQ = dW\). Heat is generally not zero.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="mcq path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.9 · Multiple correct</div>
+            <div class="ex-title">Four paths from the same A to the same B.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Four paths labelled I–IV connect identical equilibrium endpoints. Path I lies above the other expansion paths on the graph.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>The correct claims about \(\Delta U\) and work.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Internal energy is a state variable. Path work is the area under \(P(V)\).</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            \Delta U_{\text{I}} &= U_B - U_A \\[5pt]
+            \Delta U_{\text{II}} &= U_B - U_A \\[5pt]
+            \Delta U_{\text{III}} &= U_B - U_A \\[5pt]
+            \Delta U_{\text{IV}} &= U_B - U_A \\[7pt]
+            W_{\text{I}} &= \int_{V_A}^{V_B} P_{\text{I}}(V)\,dV
+            \end{aligned}\]
+            <div>For the shown expansion, path I has the highest pressure at the same intermediate volume and therefore the greatest area and work.</div>
+          </div>
+          <div class="ex-ans">Answer: Options (b) and (c). Every path has the same \(\Delta U\); work is greatest along I.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="app">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.12 · Very short</div>
+            <div class="ex-title">Can heat enter while temperature stays fixed?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>A system is heated with no temperature rise.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Whether this is possible, with an example.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>During slow isothermal ideal-gas expansion, heat supplies work.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            \Delta T &= 0 \\[5pt]
+            \Delta U &= 0 \\[5pt]
+            Q &= W
+            \end{aligned}\]
+            <div>Another familiar example is a phase change at fixed pressure, where heat goes into latent energy rather than sensible temperature increase.</div>
+          </div>
+          <div class="ex-ans">Answer: Yes. Heat can enter during isothermal expansion without raising \(T\).</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.13 · Very short</div>
+            <div class="ex-title">Two paths: find the heat for path 2.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Both paths connect the same P and Q; \(Q_1 = 1000\,\mathrm{J}\) and \(W_1 - W_2 = 100\,\mathrm{J}\).</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>\(Q_2\).</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>The internal-energy change between identical endpoints is path-independent.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            Q_1 - W_1 &= Q_2 - W_2 \\[5pt]
+            Q_2 &= Q_1 - W_1 + W_2 \\[5pt]
+                &= 1000\,\mathrm{J} - 100\,\mathrm{J} \\[5pt]
+                &= \boxed{900\,\mathrm{J}}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: The system absorbs \(900\,\mathrm{J}\) along path 2.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="app">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.15 · Very short</div>
+            <div class="ex-title">Heat-free temperature increase?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>An ideal gas receives no heat while it is compressed adiabatically.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Whether temperature can rise.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Compression work is done on the gas, so work by the gas is negative.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            Q &= 0 \\[5pt]
+            \Delta U &= Q - W \\[5pt]
+                     &= -W \\[5pt]
+                     &> 0 \\[7pt]
+            n C_V \Delta T &= \Delta U > 0
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Yes. Adiabatic compression raises \(T\) without heat input.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="app">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.16 · Very short</div>
+            <div class="ex-title">Why does tyre pressure rise after driving?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Tyre warms while driving; its air volume changes little relative to the temperature change.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Reason for pressure increase.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>At approximately fixed \(n, V\), ideal-gas pressure is proportional to absolute temperature.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            PV &= nRT \\[5pt]
+            P &= \frac{nR}{V} T \\[5pt]
+            \frac{P_2}{P_1} &\approx \frac{T_2}{T_1}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Warmer enclosed air exerts higher pressure. Use kelvin temperatures; this is approximately isochoric heating, not adiabatic heating of the tyre.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="app path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.19 · Advanced</div>
+            <div class="ex-title">Work in an idealised adiabatic tyre-pump model.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>The tyre volume \(V\) is fixed; successive very small adiabatic pump strokes raise pressure from \(P_1\) to \(P_2\). Use the Exemplar's small-stroke compression model with \(\gamma\) constant.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Total pump work in that model.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>For a tiny stroke, adiabatic compression \(P V^\gamma = \text{constant}\) links the incoming equivalent volume \(dV_{\text{in}}\) to the pressure rise in the tyre.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            P(V + dV_{\text{in}})^\gamma &= (P + dP) V^\gamma \\[5pt]
+            \gamma \frac{dV_{\text{in}}}{V} &= \frac{dP}{P} \\[7pt]
+            dW_{\text{on}} &= P\,dV_{\text{in}} \\[5pt]
+                           &= \frac{V}{\gamma}\,dP \\[5pt]
+            W_{\text{on}}  &= \frac{V}{\gamma} \int_{P_1}^{P_2} dP \\[5pt]
+                           &= \boxed{\frac{V(P_2 - P_1)}{\gamma}}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Exemplar's idealised result: \(V(P_2 - P_1)/\gamma\), positive work supplied by the pump. Real tyre filling is an open-system flow process with additional energy details.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.22 · Short answer</div>
+            <div class="ex-title">Which expansion does more work?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>Same initial \((P_i, V_i, T_i)\), same final \(V_f > V_i\); path A is isothermal, path B is isobaric.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Which path gives greater work by the gas.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>At every intermediate expanded volume, the constant-pressure path lies above the isotherm.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            W_{\text{isobaric}} &= P_i(V_f - V_i) \\[5pt]
+            W_{\text{isothermal}} &= P_i V_i \ln\!\left(\frac{V_f}{V_i}\right) \\[7pt]
+            x &= \frac{V_f}{V_i} > 1 \\[5pt]
+            x - 1 &> \ln x
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Isobaric expansion does more work. Sketch a horizontal \(P_i\) line above the descending \(P_i V_i / V\) isotherm.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.23 · Long answer</div>
+            <div class="ex-title">Path \(P V^{1/2} = K\): work, temperature ratio, heat.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>One mole of ideal gas; \(P\sqrt{V} = K\), \(V_2 = 2V_1\), and \(U = \tfrac{3}{2}RT\).</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>(a) \(W\), (b) \(T_1 / T_2\), (c) \(Q\).</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Integrate \(P(V)\), then use \(PV = RT\) and the first law.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            P &= \frac{K}{\sqrt{V}} \\[5pt]
+            W &= K \int_{V_1}^{V_2} V^{-1/2}\,dV \\[5pt]
+              &= 2K(\sqrt{V_2} - \sqrt{V_1}) \\[5pt]
+              &= 2 P_1 V_1 (\sqrt{2} - 1)
+            \end{aligned}\]
+            \[\begin{aligned}
+            RT &= PV \\[5pt]
+               &= K \sqrt{V} \\[6pt]
+            \frac{T_1}{T_2} &= \sqrt{\frac{V_1}{V_2}} \\[5pt]
+                            &= \frac{1}{\sqrt{2}}
+            \end{aligned}\]
+            \[\begin{aligned}
+            \Delta U &= \frac{3}{2} R (T_2 - T_1) \\[5pt]
+                     &= \frac{3}{2} P_1 V_1 (\sqrt{2} - 1) \\[7pt]
+            Q &= \Delta U + W \\[5pt]
+              &= \boxed{\frac{7}{2} P_1 V_1 (\sqrt{2} - 1)}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: \(W = 2 P_1 V_1 (\sqrt{2} - 1)\), \(T_1 / T_2 = 1/\sqrt{2}\), \(Q = \tfrac{7}{2} P_1 V_1 (\sqrt{2} - 1)\). Temperature and internal energy rise, so heat exceeds work.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="cycle">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.24 · Advanced cycle</div>
+            <div class="ex-title">Two isochores and two adiabats.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>One mole; A→B fixed volume (heating), B→C adiabatic expansion, C→D fixed volume (cooling), D→A adiabatic compression; \(V_C = V_D = 2V_A = 2V_B\), \(\gamma = 5/3\), \(C_V = 3R/2\).</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Where heat enters/leaves; net work and efficiency.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Heat moves only on the constant-volume legs. Use the two adiabatic relations for C and D.</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            P_C &= P_B \left(\frac{V_A}{2V_A}\right)^\gamma \\[5pt]
+                &= 2^{-\gamma} P_B \\[6pt]
+            P_D &= 2^{-\gamma} P_A \\[7pt]
+            Q_{\text{in}} &= \frac{3}{2}(P_B - P_A) V_A \\[5pt]
+            |Q_{\text{out}}| &= \frac{3}{2}(P_C - P_D)(2V_A) \\[5pt]
+                             &= \frac{3}{2}(P_B - P_A) V_A \, 2^{1 - \gamma}
+            \end{aligned}\]
+            \[\begin{aligned}
+            W_{\text{net}} &= Q_{\text{in}} - |Q_{\text{out}}| \\[5pt]
+                           &= \frac{3}{2}(P_B - P_A) V_A \left(1 - 2^{-2/3}\right) \\[8pt]
+            \eta &= \frac{W_{\text{net}}}{Q_{\text{in}}} \\[5pt]
+                 &= \boxed{1 - 2^{-2/3}}
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Heat in on A→B; heat out on C→D; adiabatic legs exchange no heat. \(W_{\text{net}} = \tfrac{3}{2}(P_B - P_A) V_A (1 - 2^{-2/3})\); \(\eta \approx 37.0\%\).</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="cycle">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.25 · Advanced cycle</div>
+            <div class="ex-title">Heat on each leg of a four-step loop.</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>One mole; AB constant \(V\), BC constant \(P\), CD adiabatic, DA constant \(P\); \(C_V = \tfrac{3}{2}R\). State letters match the Exemplar diagram.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Heat exchanged in each of four stages.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Isochoric \(Q = \Delta U\), isobaric \(Q = n C_P \Delta T\), adiabatic \(Q = 0\). Since \(C_P = C_V + R = 5R/2\), express temperature changes using \(PV = RT\).</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            Q_{AB} &= \frac{3}{2} R (T_B - T_A) \\[5pt]
+                   &= \frac{3}{2}(P_B V_B - P_A V_A) \\[8pt]
+            Q_{BC} &= \frac{5}{2} R (T_C - T_B) \\[5pt]
+                   &= \frac{5}{2} P_B (V_C - V_B) \\[8pt]
+            Q_{CD} &= 0 \\[8pt]
+            Q_{DA} &= \frac{5}{2} R (T_A - T_D) \\[5pt]
+                   &= \frac{5}{2} P_A (V_A - V_D)
+            \end{aligned}\]
+          </div>
+          <div class="ex-ans">Answer: Use the four expressions above, with signs set by each temperature change. For the shown loop, BC adds heat and DA rejects heat; AB follows the pressure change at fixed volume, while CD exchanges none.</div>
+        </div>
+      </div>
+
+      <div class="ex-item" data-cat="path">
+        <button class="ex-summary" onclick="toggleEx(this)">
+          <div>
+            <div class="ex-code">Exemplar 12.26 · Advanced slope test</div>
+            <div class="ex-title">When does an expanding gas absorb heat?</div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </button>
+        <div class="ex-body">
+          <div class="ex-row"><span class="ex-label">Given</span><div>An \(n\)-mole ideal gas expands along \(P = f(V)\) through \((V_0, P_0)\). Compare its slope with the adiabat at the same point.</div></div>
+          <div class="ex-row"><span class="ex-label">To find</span><div>Condition for \(dQ > 0\) during expansion.</div></div>
+          <div class="ex-row"><span class="ex-label">Idea</span><div>Differentiate \(PV = nRT\); combine with the first law and \(R = (\gamma - 1) C_V\).</div></div>
+          <div class="ex-row"><span class="ex-label">Steps</span>
+            \[\begin{aligned}
+            nR \frac{dT}{dV} &= P + V \frac{dP}{dV} \\[6pt]
+            \frac{dQ}{dV} &= n C_V \frac{dT}{dV} + P \\[5pt]
+                          &= \frac{C_V}{R}\left(P + V \frac{dP}{dV}\right) + P \\[5pt]
+                          &=
+ \frac{C_P}{R} P + \frac{C_V}{R} V \frac{dP}{dV} \\[5pt]
+                          &= \frac{1}{\gamma - 1}\left(\gamma P + V \frac{dP}{dV}\right)
+\end{aligned}
+$$
+      </div>
+    </div>
+  </div>
+</body>
+</html>
