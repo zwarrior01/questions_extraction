@@ -524,6 +524,10 @@
     color: var(--muted);
     padding: 12px 8px;
   }
+  .diagram-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:10px}
+  .diagram-scroll>canvas,.diagram-scroll>svg{display:block;width:680px;max-width:none}
+  .diagram-scroll>canvas{height:auto}
+  .math-board .katex-display{overflow-x:auto;overflow-y:hidden}
 </style>
 </head>
 <body>
@@ -577,7 +581,7 @@
           <span class="visual-title">Free expansion thought experiment</span>
           <span class="visual-sub" id="fe-stage-label">Stage 1 · Initially</span>
         </div>
-        <canvas id="feCanvas" width="680" height="230"></canvas>
+        <div class="diagram-scroll"><canvas id="feCanvas" width="680" height="230" role="img" aria-label="Interactive physics illustration">Canvas diagram</canvas></div>
         <div class="btn-row">
           <button class="btn active" id="feBtn1" onclick="setFeStage(1)">1 · Initially</button>
           <button class="btn" id="feBtn2" onclick="setFeStage(2)">2 · Release</button>
@@ -601,7 +605,16 @@
 
     <div class="pww-step" id="hook-why-box">
       <span class="pww-label why">3 · Why</span>
-      <p><strong>No.</strong> In an insulated ideal-gas free expansion, \(Q = 0\), \(W = 0\) and \(\Delta U = 0\). Yet the sudden spreading is a nonequilibrium process.</p>
+      <p><strong>No.</strong> The insulated ideal-gas free expansion obeys:</p>
+<div class="math-board irrev">\[
+\begin{aligned}
+Q &= 0 \\[5pt]
+W &= 0 \\[5pt]
+\Delta U &= Q-W \\[5pt]
+&= 0
+\end{aligned}
+\]</div>
+<p>Yet the spreading passes through nonequilibrium states. Zero heat, work and internal-energy change do not imply reversibility.</p>
       <p><strong>Spot the trap:</strong> In stage 3 you can return the gas to its initial volume and temperature by suitable compression and heat exchange. But the surroundings have supplied work and exchanged heat. Returning the system alone is not an exact reversal.</p>
     </div>
   </section>
@@ -620,7 +633,7 @@
         <button class="btn rev-active" id="defRevBtn" onclick="setDefMode('rev')">Reversible · ideal limit</button>
         <button class="btn" id="defIrrevBtn" onclick="setDefMode('irrev')">Irreversible · natural rule</button>
       </div>
-      <svg id="defSvg" viewBox="0 0 680 185" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+      <div class="diagram-scroll"><svg id="defSvg" viewBox="0 0 680 185" width="680" style="max-width:none; background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
         <!-- System row -->
         <text x="16" y="34" font-size="12" font-weight="700" fill="#1d4ed8">SYSTEM</text>
         <rect x="110" y="14" width="120" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
@@ -654,7 +667,7 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
           </marker>
         </defs>
-      </svg>
+      </svg></div>
     </div>
 
     <div class="grid-2">
@@ -693,7 +706,7 @@
         <span class="visual-title">Watch the two causes of irreversibility</span>
         <span class="visual-sub" id="causeSub">Cause A · Departure from equilibrium</span>
       </div>
-      <canvas id="causeCanvas" width="680" height="190"></canvas>
+      <div class="diagram-scroll"><canvas id="causeCanvas" width="680" height="190" role="img" aria-label="Interactive physics illustration">Canvas diagram</canvas></div>
       <div class="btn-row">
         <button class="btn irrev-active" id="causeBtnA" onclick="setCauseMode('A')">Cause A · Departure from equilibrium</button>
         <button class="btn" id="causeBtnB" onclick="setCauseMode('B')">Cause B · Dissipative effects</button>
@@ -738,7 +751,7 @@
         <span class="visual-title">Ideal-gas piston lab</span>
         <span class="visual-sub">Idealized teaching model</span>
       </div>
-      <canvas id="pistonCanvas" width="680" height="200"></canvas>
+      <div class="diagram-scroll"><canvas id="pistonCanvas" width="680" height="200" role="img" aria-label="Interactive physics illustration">Canvas diagram</canvas></div>
 
       <div class="btn-row">
         <button class="btn" onclick="applyPreset('ideal')">Ideal limit</button>
@@ -802,9 +815,9 @@
         <span class="visual-title">P–V Diagram: Comparing the two paths</span>
         <span class="visual-sub">Same start (V<sub>i</sub>, T) and end (V<sub>f</sub>, T)</span>
       </div>
-      <svg viewBox="0 0 680 230" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+      <div class="diagram-scroll"><svg viewBox="0 0 680 230" width="680" style="max-width:none; background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
         <!-- Left graph: Reversible -->
-        <text x="170" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Reversible Isothermal (W<sub>rev</sub> &gt; 0)</text>
+        <text x="170" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Reversible isothermal (positive work)</text>
         <line x1="50" y1="190" x2="295" y2="190" stroke="#334155" stroke-width="2"/>
         <line x1="50" y1="190" x2="50" y2="40" stroke="#334155" stroke-width="2"/>
         <text x="36" y="48" font-size="12" font-weight="700" fill="#334155">P</text>
@@ -814,8 +827,8 @@
         <path d="M 95 75 Q 155 135 245 150" fill="none" stroke="#0f766e" stroke-width="3"/>
         <circle cx="95" cy="75" r="5" fill="#1d4ed8"/>
         <circle cx="245" cy="150" r="5" fill="#1d4ed8"/>
-        <text x="95" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1D62;</text>
-        <text x="245" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1DA0;</text>
+        <text x="95" y="208" text-anchor="middle" font-size="12" fill="#475569">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+        <text x="245" y="208" text-anchor="middle" font-size="12" fill="#475569">V<tspan baseline-shift="sub" font-size="9">f</tspan></text>
         <text x="170" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Area = W</text>
 
         <!-- Divider -->
@@ -828,14 +841,14 @@
         <text x="376" y="48" font-size="12" font-weight="700" fill="#334155">P</text>
         <text x="630" y="210" font-size="12" font-weight="700" fill="#334155">V</text>
         <!-- No well-defined curve -->
-        <path d="M 435 75 Q 495 135 585 150" fill="none" stroke="#be123c" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <!-- Nonequilibrium free expansion has no intermediate equilibrium P–V curve. -->
         <circle cx="435" cy="75" r="5" fill="#1d4ed8"/>
         <circle cx="585" cy="150" r="5" fill="#1d4ed8"/>
-        <text x="435" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1D62;</text>
-        <text x="585" y="208" text-anchor="middle" font-size="12" fill="#475569">V&#x1DA0;</text>
-        <text x="510" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">No equilibrium path</text>
-        <text x="510" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">P = 0 outside ⇒ W = 0</text>
-      </svg>
+        <text x="435" y="208" text-anchor="middle" font-size="12" fill="#475569">V<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+        <text x="585" y="208" text-anchor="middle" font-size="12" fill="#475569">V<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+        <text x="510" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">No equilibrium P–V path</text>
+        <text x="510" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">Vacuum outside ⇒ W = 0</text>
+      </svg></div>
     </div>
 
     <div class="grid-2">
@@ -937,7 +950,7 @@
   <section id="sec-exemplar">
     <div class="sec-tag">07 · Official NCERT Exemplar · Chapter 12 Numbering</div>
     <h2>Worked questions linked to reversibility</h2>
-    <p style="font-size:13.5px; color:var(--muted);">NCERT textbook Thermodynamics is Chapter 11; the Physics Exemplar labels Thermodynamics Chapter 12. Solutions below are worked independently.</p>
+    <p style="font-size:13.5px; color:var(--muted);">NCERT textbook Thermodynamics is Chapter 11; the Physics Exemplar labels Thermodynamics Chapter 12. <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">Exemplar PDF</a>. Solutions below are worked independently.</p>
 
     <!-- Q 12.7 -->
     <div class="ex-card">
@@ -976,7 +989,7 @@
           <span class="visual-title">Why this P–V cycle is impossible</span>
           <span class="visual-sub">Two adiabats meeting at state 3</span>
         </div>
-        <svg viewBox="0 0 680 210" width="100%" style="background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
+        <div class="diagram-scroll"><svg viewBox="0 0 680 210" width="680" style="max-width:none; background:#fff; border:1px solid var(--border); border-radius:10px; display:block;">
           <line x1="70" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="2"/>
           <line x1="70" y1="180" x2="70" y2="25" stroke="#334155" stroke-width="2"/>
           <text x="54" y="34" font-size="13" font-weight="700" fill="#334155">P</text>
@@ -1002,7 +1015,7 @@
           <text x="455" y="108" font-size="12" fill="#334155">⇒ 100% heat to work</text>
           <text x="455" y="138" font-size="12" fill="#334155">2. Two adiabats cross</text>
           <text x="455" y="156" font-size="12" fill="#334155">at point 3 ⇒ V&#x2081; = V&#x2082;</text>
-        </svg>
+        </svg></div>
       </div>
 
       <p><strong>To find:</strong> All valid objections.<br>
@@ -1030,7 +1043,9 @@
         P_1 V_1^\gamma &= P_3 V_3^\gamma \\[5pt]
         P_2 V_2^\gamma &= P_3 V_3^\gamma \\[5pt]
         P_1 V_1^\gamma &= P_2 V_2^\gamma \\[5pt]
-        P_1 V_1 &= P_2 V_2 = nRT \\[5pt]
+        P_1 V_1 &= nRT \\[5pt]
+        P_2 V_2 &= nRT \\[5pt]
+        P_1 V_1 &= P_2 V_2 \\[5pt]
         nRT\,V_1^{\gamma - 1} &= nRT\,V_2^{\gamma - 1} \\[5pt]
         V_1^{\gamma - 1} &= V_2^{\gamma - 1} \\[5pt]
         V_1 &= V_2
@@ -1066,10 +1081,10 @@
       <div style="margin:8px 0;">
         <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--rev); margin-bottom:4px;">
           <span>Reversible benchmark (Carnot limit)</span>
-          <span>Maximum possible η</span>
+          <span>Ideal ceiling (schematic)</span>
         </div>
         <div style="height:16px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-          <div style="width:78%; height:100%; background:var(--rev); border-radius:999px;"></div>
+          <div style="width:100%; height:100%; background:var(--rev); border-radius:999px;"></div>
         </div>
       </div>
       <div style="margin:12px 0 4px;">
@@ -1078,9 +1093,10 @@
           <span>Always lower</span>
         </div>
         <div style="height:16px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-          <div style="width:46%; height:100%; background:var(--irrev); border-radius:999px;"></div>
+          <div style="width:60%; height:100%; background:var(--irrev); border-radius:999px;"></div>
         </div>
       </div>
+      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Schematic comparison, not measured efficiency percentages.</p>
     </div>
 
     <div class="grid-2">
@@ -1139,7 +1155,7 @@
         <span>4. Does zero work imply reversible?</span>
         <span class="recall-icon">+</span>
       </button>
-      <div class="recall-a">No. Insulated free expansion into vacuum has \(Q = W = \Delta U = 0\) for an ideal gas, but it is irreversible.</div>
+      <div class="recall-a">No. Insulated free expansion of an ideal gas into vacuum is irreversible despite zero heat transfer, zero work and no change in internal energy.</div>
     </div>
 
     <div class="recall-item">
@@ -1160,74 +1176,161 @@
   </section>
 
   <footer>
-    Source alignment: NCERT Physics XI, §11.10 · NCERT Exemplar Thermodynamics (12.7, 12.10).<br>
+    Source alignment: <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics XI, §11.10</a> · <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Thermodynamics (12.7, 12.10)</a>.<br>
     All diagrams are teaching models, not measured simulation output. KaTeX loads from a CDN to render LaTeX.
   </footer>
 </main>
 
 <script>
-  /* --- KaTeX Auto-Render --- */
-  document.addEventListener("DOMContentLoaded", function() {
-    if (window.renderMathInElement) {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false }
-        ]
-      });
-    }
-  });
-
-  /* --- Predict & Recall Toggles --- */
-  function togglePredict(btn) {
-    const ans = btn.nextElementSibling;
-    const isOpen = ans.classList.toggle("open");
-    btn.textContent = isOpen ? "Hide answer" : "Reveal answer";
-  }
-
-  function toggleRecall(btn) {
-    const item = btn.parentElement;
-    const open = item.classList.toggle("open");
-    btn.querySelector(".recall-icon").textContent = open ? "−" : "+";
-  }
-
-  function pickHookPredict(choice, btn) {
-    const btns = document.querySelectorAll("#hook-predict-btns .btn");
-    btns.forEach(b => b.classList.remove("active", "rev-active", "irrev-active"));
-    const status = document.getElementById("hook-predict-status");
-    if (choice === "no") {
-      btn.classList.add("rev-active");
-      status.innerHTML = "<strong style='color:var(--rev)'>Good instinct!</strong> Now tap stages 1 → 2 → 3 below to see the exact trace left on the surroundings.";
-    } else {
-      btn.classList.add("irrev-active");
-      status.innerHTML = "<strong style='color:var(--irrev)'>Common trap!</strong> Tap stages 1 → 2 → 3 below and watch the Surroundings Ledger.";
-    }
-  }
-
-  /* --- 01. Free Expansion Canvas Simulation --- */
-  const feCanvas = document.getElementById("feCanvas");
-  const feCtx = feCanvas.getContext("2d");
-  let feStage = 1;
-  let fePistonX = 620;
-  const feParticles = [];
-  for (let i = 0; i < 42; i++) {
-    feParticles.push({
-      x: 50 + Math.random() * 260,
-      y: 45 + Math.random() * 140,
-      vx: (Math.random() - 0.5) * 3.2,
-      vy: (Math.random() - 0.5) * 3.2
-    });
-  }
-
-  function setFeStage(s) {
-    feStage = s;
-    [1, 2, 3].forEach(n => {
-      document.getElementById("feBtn" + n).classList.toggle("active", n === s);
-    });
-    const label = document.getElementById("fe-stage-label");
-    const sysM = document.getElementById("fe-sys-meter");
-    const surM = document.getElementById("fe-sur-meter");
-    const cap = document.getElementById("
-I don't have the earlier part of the file in this conversation, so I can't see the surrounding HTML, element IDs, or JavaScript context needed to continue it accurately.
-
-Paste the code you have so far (or at least the relevant HTML structure and the script leading up to const cap = document.getElementById("), and I'll continue directly from that exact character through </html>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let done=false;
+function render(){
+ if(done||!window.renderMathInElement)return;
+ window.renderMathInElement(document.body,{
+ delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+ throwOnError:false,ignoredTags:["script","style","noscript","textarea","pre","code","option"]
+ });done=true;
+}
+render();document.addEventListener("DOMContentLoaded",render);window.addEventListener("load",render);
+window.togglePredict=btn=>{
+ const a=btn.nextElementSibling,open=a.classList.toggle("open");
+ btn.textContent=open?"Hide answer":"Reveal answer";btn.setAttribute("aria-expanded",String(open));
+};
+window.toggleRecall=btn=>{
+ const open=btn.parentElement.classList.toggle("open");
+ btn.querySelector(".recall-icon").textContent=open?"−":"+";
+ btn.setAttribute("aria-expanded",String(open));
+};
+window.pickHookPredict=(x,b)=>{
+ document.querySelectorAll("#hook-predict-btns .btn").forEach(q=>q.classList.remove("rev-active","irrev-active"));
+ b.classList.add(x==="no"?"rev-active":"irrev-active");
+ $("hook-predict-status").textContent=x==="no"?
+ "Correct. Watch how restoring the gas affects the surroundings.":
+ "Zero work and heat do not prove reversibility. Follow the three stages.";
+};
+function label(c,s,x,y,color="#334155",size=14){
+ c.fillStyle=color;c.font="600 "+size+"px system-ui,Arial";c.fillText(s,x,y);
+}
+function segment(c,x,y,X,Y,color="#64748b",width=3){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
+}
+function arrow(c,x,y,X,Y,color){
+ segment(c,x,y,X,Y,color,4);let a=Math.atan2(Y-y,X-x);
+ c.fillStyle=color;c.beginPath();c.moveTo(X,Y);
+ c.lineTo(X-12*Math.cos(a-.5),Y-12*Math.sin(a-.5));
+ c.lineTo(X-12*Math.cos(a+.5),Y-12*Math.sin(a+.5));c.fill();
+}
+function dots(c,x,y,w,h,count){
+ c.fillStyle="#0284c7";
+ for(let i=0;i<count;i++){
+  let xx=x+14+((i*41)%(w-26)),yy=y+14+((i*29)%(h-24));
+  c.beginPath();c.arc(xx,yy,4,0,Math.PI*2);c.fill();
+ }
+}
+const fe=$("feCanvas"),f=fe.getContext("2d");
+let phase=1;
+function drawFree(){
+ if(!f)return;
+ f.clearRect(0,0,680,230);f.fillStyle="#fff";f.fillRect(0,0,680,230);
+ label(f,"Rigid insulated chamber",35,29,"#0f172a",16);
+ f.fillStyle="#e0f2fe";f.fillRect(45,54,420,136);
+ if(phase!==2){f.fillStyle="#fff";f.fillRect(255,55,210,134);}
+ f.strokeStyle="#64748b";f.lineWidth=3;f.strokeRect(45,54,420,136);
+ if(phase===1){f.fillStyle="#b45309";f.fillRect(250,54,8,136);label(f,"VACUUM",334,127,"#64748b");}
+ if(phase===3){
+  f.fillStyle="#b45309";f.fillRect(250,55,10,133);f.fillRect(260,112,155,9);
+  arrow(f,431,102,315,102,"#b45309");label(f,"Work input",324,88,"#b45309",12);
+  arrow(f,180,189,180,221,"#be123c");label(f,"Heat rejected",220,214,"#be123c",12);
+ }
+ dots(f,50,58,phase===2?405:192,128,36);
+ label(f,phase===1?"Gas confined":phase===2?"Gas expanded":"Gas restored",494,80,"#1d4ed8",15);
+ label(f,phase===3?"Outside changed":"Outside unchanged",494,112,phase===3?"#be123c":"#0f766e",12);
+ label(f,phase===3?"Separate compression":phase===2?"No equilibrium path":"Gas + vacuum",494,148,"#475569",12);
+}
+window.setFeStage=n=>{
+ phase=n;[1,2,3].forEach(k=>$("feBtn"+k).classList.toggle("active",k===n));
+ $("fe-stage-label").textContent=["","Stage 1 · Initially","Stage 2 · Free expansion","Stage 3 · Controlled recompression"][n];
+ $("fe-sys-meter").textContent=n===2?"Volume 2Vi; temperature unchanged":"Volume Vi; temperature unchanged";
+ $("fe-sur-meter").textContent=n===3?"Outside work supplied; heat expelled":"No heat or work exchange";
+ $("fe-sur-meter").style.color=n===3?"var(--irrev)":"var(--rev)";
+ const descriptions=[
+ "","Initial gas in half a rigid insulated vessel, with vacuum on the other side.",
+ "Partition removed: ideal gas spreads to fill the vessel. No heat or work crosses the boundary and no equilibrium path is followed.",
+ "A separate, controlled isothermal compression restores volume and temperature, but consumes outside work and rejects heat. Surroundings are not restored."
+ ];
+ $("fe-caption").textContent=descriptions[n];fe.setAttribute("aria-label",descriptions[n]);drawFree();
+};
+window.setDefMode=mode=>{
+ const rev=mode==="rev",color=rev?"#0f766e":"#be123c",bg=rev?"#f0fdfa":"#fff1f2";
+ $("defRevBtn").classList.toggle("rev-active",rev);$("defIrrevBtn").classList.toggle("irrev-active",!rev);
+ $("defSysEndTxt").textContent="System restored to i";
+ $("defSurEndTxt").textContent=rev?"No trace anywhere ✓":"Surroundings changed ✕";
+ $("defFooterTxt").textContent=rev?"System and surroundings restored without trace.":"System restored; surroundings retain a change.";
+ ["defSysEnd","defSurEnd"].forEach(id=>{$(id).setAttribute("fill",bg);$(id).setAttribute("stroke",color)});
+ ["defSysEndTxt","defSurEndTxt","defFooterTxt"].forEach(id=>$(id).setAttribute("fill",color));
+};
+const caus=$("causeCanvas"),cc=caus.getContext("2d");
+window.setCauseMode=mode=>{
+ $("causeBtnA").classList.toggle("irrev-active",mode==="A");
+ $("causeBtnB").classList.toggle("irrev-active",mode==="B");
+ $("causeSub").textContent=mode==="A"?"Cause A · Departure from equilibrium":"Cause B · Dissipative effects";
+ $("causeCaption").innerHTML=mode==="A"?
+ "<strong>Departure from equilibrium:</strong> Rapid expansion and diffusion do not trace intermediate equilibrium states.":
+ "<strong>Dissipative effects:</strong> Friction and viscosity turn mechanical energy into thermal energy and prevent exact undo.";
+ caus.setAttribute("aria-label",$("causeCaption").textContent);
+ if(!cc)return;cc.clearRect(0,0,680,190);cc.fillStyle="#fff";cc.fillRect(0,0,680,190);
+ if(mode==="A"){
+  label(cc,"Confined gas",38,25,"#1d4ed8",15);label(cc,"Gas spreads",377,25,"#be123c",15);
+  for(const x of [36,375]){cc.fillStyle="#eff6ff";cc.fillRect(x,49,240,94);cc.strokeStyle="#64748b";cc.strokeRect(x,49,240,94);}
+  cc.fillStyle="#b45309";cc.fillRect(151,49,6,94);
+  dots(cc,38,50,108,90,12);dots(cc,376,50,234,90,12);
+  arrow(cc,285,92,362,92,"#be123c");
+  label(cc,"A nonequilibrium change",35,169,"#881337",13);
+ }else{
+  label(cc,"Friction converts organized motion to internal energy",35,25,"#881337",15);
+  cc.fillStyle="#cbd5e1";cc.fillRect(45,124,580,14);
+  cc.fillStyle="#64748b";cc.fillRect(70,70,120,52);
+  arrow(cc,213,93,397,93,"#1d4ed8");
+  for(let i=0;i<5;i++){const x=128+i*63;segment(cc,x,146,x+11,173,"#be123c",2);}
+  label(cc,"Heating at the rough surface",35,185,"#be123c",13);
+ }
+};
+const piston=$("pistonCanvas"),pc=piston.getContext("2d");
+function drawPiston(p,t,fr){
+ if(!pc)return;pc.clearRect(0,0,680,200);pc.fillStyle="#fff";pc.fillRect(0,0,680,200);
+ pc.fillStyle="#e0f2fe";pc.fillRect(38,49,305,100);
+ pc.strokeStyle="#64748b";pc.lineWidth=3;pc.strokeRect(38,49,305,100);
+ pc.fillStyle="#b45309";pc.fillRect(265,51,12,96);pc.fillRect(277,96,123,9);
+ dots(pc,40,51,213,96,14);arrow(pc,295,82,p?406:344,82,p?"#be123c":"#0f766e");
+ label(pc,"Gas",53,34,"#1d4ed8");
+ label(pc,p?"Finite pressure gap":"Infinitesimal pressure gap",420,65,p?"#be123c":"#0f766e",13);
+ label(pc,t?"Finite temperature gap":"Infinitesimal thermal gap",420,106,t?"#be123c":"#0f766e",13);
+ pc.fillStyle=t?"#fda4af":"#99f6e4";pc.fillRect(95,163,174,9);
+ label(pc,"Heat contact",117,193,"#475569",12);
+ label(pc,fr?"Friction present":"No friction",420,148,fr?"#be123c":"#0f766e",13);
+ label(pc,"Schematic indicators, not physical piston motion",325,190,"#64748b",11);
+}
+window.updatePiston=()=>{
+ const p=+$("dpSlider").value,t=+$("dtSlider").value,fr=$("fricToggle").checked;
+ $("dpVal").textContent=p?p+"% of reference pressure":"Infinitesimal limit (|ΔP| → 0⁺)";
+ $("dtVal").textContent=t?t+" K":"Infinitesimal limit (|ΔT| → 0⁺)";
+ const errors=[];if(p)errors.push("finite pressure gap");if(t)errors.push("finite heat-transfer gap");if(fr)errors.push("friction");
+ const verdict=$("pistonVerdict");
+ verdict.classList.toggle("rev",!errors.length);verdict.classList.toggle("irrev",!!errors.length);
+ verdict.textContent=errors.length?"Irreversible: "+errors.join(", ")+". No exact reset of system and surroundings.":
+ "Reversible idealization: infinitesimal driving differences and no dissipation.";
+ piston.setAttribute("aria-label",verdict.textContent);drawPiston(p,t,fr);
+};
+window.applyPreset=mode=>{
+ $("dpSlider").value=mode==="sudden"?70:0;
+ $("dtSlider").value=mode==="heat"?40:0;
+ $("fricToggle").checked=mode==="rough";window.updatePiston();
+};
+document.querySelectorAll(".recall-q,.predict-box > button").forEach(b=>b.setAttribute("aria-expanded","false"));
+window.setFeStage(1);window.setDefMode("rev");window.setCauseMode("A");window.applyPreset("ideal");
+})();
+</script>
+</body>
+</html>
