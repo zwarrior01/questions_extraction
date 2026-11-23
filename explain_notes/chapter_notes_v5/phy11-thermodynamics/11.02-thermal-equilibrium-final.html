@@ -328,6 +328,8 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 6px;
@@ -894,8 +896,9 @@
             <button class="seg-btn diathermic" id="btn-fig-b" type="button">Fig. 11.1(b) &middot; Diathermic</button>
           </div>
           <div class="visual-box" style="margin-top: 12px;">
-            <canvas id="fig11-canvas" width="760" height="240" aria-label="Animated NCERT Figure 11.1 showing gases A and B separated by an adiabatic or diathermic wall"></canvas>
+            <canvas id="fig11-canvas" width="760" height="240" role="img" aria-label="Animated NCERT Figure 11.1 showing gases A and B separated by an adiabatic or diathermic wall"></canvas>
           </div>
+          <p class="note-muted">Schematic, not a timed molecular simulation: the two fixed-volume gas chambers have equal effective heat capacities. Particles do not cross the partition; a conducting wall transfers energy until the temperatures match. Faster motion represents higher absolute temperature (kelvin).</p>
           <div class="btn-row" style="margin-top: 0;">
             <button class="action-btn" id="btn-fig-reset" type="button">Reset gas temperatures</button>
           </div>
@@ -1017,7 +1020,13 @@
         <div class="inline-predict-q">Predict here: Equal masses of the same material begin at 80 &deg;C and 20 &deg;C. Is the final temperature always 50 &deg;C?</div>
         <button class="reveal-btn" type="button" onclick="toggleReveal(this)">Check answer</button>
         <div class="inline-predict-a">
-          <strong>Yes</strong>, in the ideal insulated, no-phase-change model. Their heat capacities are equal, so the weighted mean becomes the arithmetic mean: (80 + 20) / 2 = 50 &deg;C. This does not hold automatically if the masses or specific heat capacities differ.
+          <strong>Yes</strong>, in the ideal insulated, no-phase-change model. Equal heat capacities make the weighted mean the arithmetic mean. This does not hold automatically if the masses or specific heat capacities differ.
+          <div class="math-board">
+            $$\begin{aligned}
+            T_{\text{eq}} &= \frac{80 + 20}{2}\,{}^\circ\mathrm{C} \\
+            &= 50\,{}^\circ\mathrm{C}
+            \end{aligned}$$
+          </div>
         </div>
       </div>
     </section>
@@ -1044,8 +1053,9 @@
           </div>
           <div class="btn-row" style="margin-top: 0;">
             <button class="action-btn primary" id="btn-blocks-contact" type="button">Bring into thermal contact</button>
-            <button class="action-btn" id="btn-blocks-reset" type="button">Separate blocks</button>
+            <button class="action-btn" id="btn-blocks-reset" type="button">Reset illustration</button>
           </div>
+          <p class="note-muted">Temperatures change only after the blocks touch. The gradual colour changes illustrate energy redistribution, not measured transfer rates.</p>
         </div>
       </div>
 
@@ -1113,9 +1123,9 @@
         <div class="math-board">
           <div class="math-board-title">Steps &middot; numerical substitution</div>
           $$\begin{aligned}
-          T &= \frac{1 \times 80 + 2 \times 50 + 3 \times 20}{1 + 2 + 3}\;^\circ\text{C} \\
-          T &= \frac{240}{6}\;^\circ\text{C} \\
-          T &= 40\;^\circ\text{C}
+          T &= \frac{1 \times 80 + 2 \times 50 + 3 \times 20}{1 + 2 + 3}\,{}^\circ\mathrm{C} \\
+          T &= \frac{240}{6}\,{}^\circ\mathrm{C} \\
+          T &= 40\,{}^\circ\mathrm{C}
           \end{aligned}$$
         </div>
 
@@ -1228,7 +1238,7 @@
     </section>
 
     <footer>
-      NCERT Class XI Physics &middot; Thermodynamics &sect;11.2. The interactive two-water-vessel model is an explanatory extension of NCERT Fig. 11.1&rsquo;s two-gas thought experiment; it is not an NCERT measured dataset.
+      NCERT Class XI Physics &middot; Thermodynamics &sect;11.2 &middot; <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener noreferrer">Chapter PDF</a> &middot; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener noreferrer">Exemplar PDF</a>. The interactive two-water-vessel model is an explanatory extension of NCERT Fig. 11.1&rsquo;s two-gas thought experiment; it is not an NCERT measured dataset.
     </footer>
   </main>
 
@@ -1549,7 +1559,7 @@
       document.getElementById("val-tb0").innerHTML = slTb0.value + " &deg;C";
       document.getElementById("val-ma").textContent = parseFloat(slMa.value).toFixed(1) + " kg";
       document.getElementById("val-mb").textContent = parseFloat(slMb.value).toFixed(1) + " kg";
-      document.getElementById("val-time").textContent = t.toFixed(0) + " min";
+      document.getElementById("val-time").textContent = (Number.isInteger(t) ? t.toFixed(0) : t.toFixed(1)) + " min";
 
       const st = getSimState(t);
       document.getElementById("ro-gap").innerHTML = st.gap.toFixed(1) + " &deg;C";
@@ -1600,7 +1610,7 @@
       btnPlay.innerHTML = "&#10074;&#10074; Pause";
       function step() {
         if (!simPlaying) return;
-        let t = parseFloat(slTime.value) + 0.35;
+        let t = parseFloat(slTime.value) + 0.5;
         if (t >= 60) {
           t = 60;
           simPlaying = false;
@@ -1754,6 +1764,27 @@ Time.value = t;
       return { x: 420 + Math.random() * 260, y: 50 + Math.random() * 140, vx: (Math.random() - 0.5) * 1.5, vy: (Math.random() - 0.5) * 1.5 };
     });
 
+    // Canvas labels use smaller, lowered letters for actual A/B subscripts.
+    function drawGasStateLabel(ctx, suffix, x, y) {
+      let pen = x;
+      ctx.fillStyle = "#5a5f6b";
+      ctx.textAlign = "left";
+      ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText("(P", pen, y);
+      pen += ctx.measureText("(P").width;
+      ctx.font = "600 9px -apple-system, sans-serif";
+      ctx.fillText(suffix, pen, y + 4);
+      pen += ctx.measureText(suffix).width;
+      ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText(", V", pen, y);
+      pen += ctx.measureText(", V").width;
+      ctx.font = "600 9px -apple-system, sans-serif";
+      ctx.fillText(suffix, pen, y + 4);
+      pen += ctx.measureText(suffix).width;
+      ctx.font = "600 12px -apple-system, sans-serif";
+      ctx.fillText(") rigid", pen, y);
+    }
+
     function animateFig11() {
       const w = figCanvas.width, h = figCanvas.height;
       fCtx.clearRect(0, 0, w, h);
@@ -1779,8 +1810,9 @@ Time.value = t;
       fCtx.fillRect(395, 38, 300, 164);
 
       // Speed scaling from temperature
-      const speedA = 0.6 + (gasTA / 80) * 2.2;
-      const speedB = 0.6 + (gasTB / 80) * 2.2;
+      // RMS speed for a fixed molecular mass scales with sqrt(T in kelvin).
+      const speedA = 2.2 * Math.sqrt((gasTA + 273.15) / 323.15);
+      const speedB = 2.2 * Math.sqrt((gasTB + 273.15) / 323.15);
 
       function updateParticles(list, minX, maxX, speed, color) {
         fCtx.fillStyle = color;
@@ -1826,14 +1858,14 @@ Time.value = t;
       fCtx.fillText("Gas A: " + gasTA.toFixed(0) + " \u00B0C", 82, 65);
       fCtx.fillStyle = "#5a5f6b";
       fCtx.font = "600 12px -apple-system, sans-serif";
-      fCtx.fillText("(P\u2090, V\u2090) rigid", 82, 84);
+      drawGasStateLabel(fCtx, "A", 82, 84);
 
       fCtx.fillStyle = "#1c1d21";
       fCtx.font = "700 14px -apple-system, sans-serif";
       fCtx.fillText("Gas B: " + gasTB.toFixed(0) + " \u00B0C", 562, 65);
       fCtx.fillStyle = "#5a5f6b";
       fCtx.font = "600 12px -apple-system, sans-serif";
-      fCtx.fillText("(P\u2091, V\u2091) rigid", 562, 84);
+      drawGasStateLabel(fCtx, "B", 562, 84);
 
       requestAnimationFrame(animateFig11);
     }
@@ -1930,17 +1962,25 @@ Time.value = t;
     ============================================================ */
     const blkCanvas = document.getElementById("blocks-canvas");
     const blkCtx = blkCanvas.getContext("2d");
-    let blkProgress = 0; // 0 = separate, 1 = equilibrated
+    let blkProgress = 0; // position: 0 = apart, 1 = touching
+    let blkThermalProgress = 0; // temperature equilibration only after contact
     let blkTarget = 0;
 
     function drawBlocks() {
-      blkProgress += (blkTarget - blkProgress) * 0.08;
+      if (blkTarget === 1) {
+        blkProgress += (1 - blkProgress) * 0.10;
+        if (blkProgress > 0.995) blkProgress = 1;
+        if (blkProgress === 1) {
+          blkThermalProgress += (1 - blkThermalProgress) * 0.07;
+          if (blkThermalProgress > 0.995) blkThermalProgress = 1;
+        }
+      }
       const w = blkCanvas.width, h = blkCanvas.height;
       blkCtx.clearRect(0, 0, w, h);
 
-      const t1 = 80 + (40 - 80) * blkProgress;
-      const t2 = 50 + (40 - 50) * blkProgress;
-      const t3 = 20 + (40 - 20) * blkProgress;
+      const t1 = 80 + (40 - 80) * blkThermalProgress;
+      const t2 = 50 + (40 - 50) * blkThermalProgress;
+      const t3 = 20 + (40 - 20) * blkThermalProgress;
 
       const gap = 54 * (1 - blkProgress);
       const w1 = 90, w2 = 130, w3 = 175;
@@ -1972,7 +2012,7 @@ Time.value = t;
       blkCtx.font = "600 13px -apple-system, sans-serif";
       blkCtx.textAlign = "center";
       blkCtx.fillText(
-        blkProgress > 0.9 ? "Thermal equilibrium reached: all three blocks settle at 40.0 \u00B0C" : "Isolated copper blocks at 80 \u00B0C, 50 \u00B0C and 20 \u00B0C",
+        blkThermalProgress === 1 ? "Thermal equilibrium reached: all three blocks at 40.0 \u00B0C" : (blkProgress === 1 ? "In contact: heat redistributes between blocks" : "Separate blocks at 80 \u00B0C, 50 \u00B0C and 20 \u00B0C"),
         w / 2,
         h - 14
       );
@@ -1981,7 +2021,12 @@ Time.value = t;
     }
 
     document.getElementById("btn-blocks-contact").addEventListener("click", function () { blkTarget = 1; });
-    document.getElementById("btn-blocks-reset").addEventListener("click", function () { blkTarget = 0; });
+    document.getElementById("btn-blocks-reset").addEventListener("click", function () {
+      // This is a replay reset, not a physical reversal of heat flow.
+      blkTarget = 0;
+      blkProgress = 0;
+      blkThermalProgress = 0;
+    });
     requestAnimationFrame(drawBlocks);
   </script>
 </body>
