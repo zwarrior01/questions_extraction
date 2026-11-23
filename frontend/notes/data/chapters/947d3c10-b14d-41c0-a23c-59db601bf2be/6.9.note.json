@@ -545,10 +545,27 @@
      "level": "core",
      "problem": "Find the moment of inertia of two equal masses at the ends of a light rod of length $l$, total mass $M$, about the perpendicular axis through the centre of mass (Fig. 6.28). Then use the story values.",
      "steps": [
-      "**Which rule?** Sum $m_i r_i^2$ about the midpoint axis. Each mass is $M/2$ at distance $l/2$.",
-      "$I=(M/2)(l/2)^2+(M/2)(l/2)^2=Ml^2/8+Ml^2/8=Ml^2/4$.",
-      "For the story, $I=2(0.5)(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$.",
-      "Check: both terms are positive and have units $\\mathrm{kg\\,m^2}$."
+      {
+       "say": "**Which rule?** Sum $m_i r_i^2$ about the midpoint axis; each mass is $M/2$ at distance $l/2$."
+      },
+      {
+       "say": "Add the two equal contributions:",
+       "math": [
+        "I &= (M/2)(l/2)^2+(M/2)(l/2)^2",
+        "&= Ml^2/8+Ml^2/8",
+        "&= Ml^2/4"
+       ]
+      },
+      {
+       "say": "Substitute the story values:",
+       "math": [
+        "I &= 2(0.5)(0.5)^2",
+        "&= 0.25\\ \\mathrm{kg\\,m^2}"
+       ]
+      },
+      {
+       "say": "Check: both terms are positive and have units $\\mathrm{kg\\,m^2}$."
+      }
      ],
      "see": [
       {
@@ -619,10 +636,51 @@
      "level": "core",
      "problem": "A thin ring of total mass $M$ and radius $R$ rotates in its own plane about the axis through its centre. Find its moment of inertia, then calculate $I$, $v$ and $K$ for $M=1\\,\\mathrm{kg}$, $R=0.5\\,\\mathrm m$ and $\\omega=2\\,\\mathrm{rad\\,s^{-1}}$.",
      "steps": [
-      "**Which rule?** Every mass element is at distance $R$, so $I=\\sum_i m_iR^2=MR^2$.",
-      "Every element moves at $v=R\\omega$, so $K=\\tfrac12Mv^2=\\tfrac12MR^2\\omega^2$. Comparing with $K=\\tfrac12I\\omega^2$ gives $I=MR^2$.",
-      "With the story values, $v=R\\omega=0.5\\times2=1\\ \\mathrm{m\\,s^{-1}}$, $I=1(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$, and $K=\\tfrac12(1)(1)^2=0.5\\ \\mathrm J$.",
-      "Check directly: $\\sum_i m_iR^2=R^2\\sum_i m_i=MR^2$, in $\\mathrm{kg\\,m^2}$. The ring is a new body with the same story values."
+      {
+       "say": "**Which rule?** Every mass element is at distance $R$, so sum its contribution to get the moment of inertia.",
+       "math": [
+        "I &= \\sum_i m_iR^2",
+        "&= MR^2"
+       ]
+      },
+      {
+       "say": "Every element moves at $v=R\\omega$, so write the kinetic energy and compare it with rotational kinetic energy:",
+       "math": [
+        "K &= \\tfrac12Mv^2",
+        "&= \\tfrac12MR^2\\omega^2",
+        "K &= \\tfrac12I\\omega^2",
+        "I &= MR^2"
+       ]
+      },
+      {
+       "say": "Substitute the story values for speed:",
+       "math": [
+        "v &= R\\omega",
+        "&= 0.5\\times2",
+        "&= 1\\ \\mathrm{m\\,s^{-1}}"
+       ]
+      },
+      {
+       "say": "Substitute for the moment of inertia:",
+       "math": [
+        "I &= 1(0.5)^2",
+        "&= 0.25\\ \\mathrm{kg\\,m^2}"
+       ]
+      },
+      {
+       "say": "Substitute for the kinetic energy:",
+       "math": [
+        "K &= \\tfrac12(1)(1)^2",
+        "&= 0.5\\ \\mathrm J"
+       ]
+      },
+      {
+       "say": "Check directly: factor out $R^2$; the sum of the masses is $M$. The units are $\\mathrm{kg\\,m^2}$. The ring is a new body with the same story values.",
+       "math": [
+        "\\sum_i m_iR^2 &= R^2\\sum_i m_i",
+        "&= MR^2"
+       ]
+      }
      ],
      "concepts": [
       "moments-of-inertia-of-regular-bodies-values"

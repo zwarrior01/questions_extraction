@@ -287,8 +287,8 @@
                 // play: one maths spec (or null) per step: the steps play with the scroll, with moving pictures (worked_steps)
                 const play = Array.isArray(b.play) && b.play.length === b.steps.length && QF && QF.families && QF.families.worked_steps;
                 // the question goes inside the played example: it stays on screen and numbers are copied from it
-                const sol = play ? (QF.renderLive || QF.renderSafe)('worked_steps', { problem: b.problem, steps: b.steps.map((s, i) => (b.play[i] ? { say: s, maths: b.play[i] } : { say: s })), at: 0 }, { id: `ex-${b.id}`, label: plainLabel(b.problem) })
-                    : `<p class="prob">${inline(b.problem)}</p><ol>${b.steps.map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
+                const sol = play ? (QF.renderLive || QF.renderSafe)('worked_steps', { problem: b.problem, steps: b.steps.map((s, i) => (b.play[i] ? { say: typeof s === 'string' ? s : s.say, maths: b.play[i] } : { say: s })), at: 0 }, { id: `ex-${b.id}`, label: plainLabel(b.problem) })
+                    : `<p class="prob">${inline(b.problem)}</p><ol>${b.steps.map(s => `<li>${exStep(s)}</li>`).join('')}</ol>`;
                 main = `<div class="example${play ? ' ex-play' : ''}">${label('fa-pen', 'Worked example')}${sol}</div>`;
                 break;
             }
@@ -348,6 +348,16 @@
     }
 
     /* derivation: one line of maths per step with the reason beside it, ending in the boxed result */
+    /* a worked-example step: a plain string (older notes), or {say, math: [lines]}: the words first, then the maths like
+       on a board, one line per row with the = signs lined up (each line "lhs &= rhs" or "&= next") */
+    function exStep(s) {
+        if (typeof s === 'string') return inline(s);
+        const say = s.say ? `<div class="st-say">${inline(s.say)}</div>` : '';
+        const lines = (s.math || []).filter(Boolean).map(l => (/^\s*\[/.test(l) ? '{}' + l : l));   // a line opening with [ is not a row gap
+        const math = lines.length ? `<div class="st-math">${esc('$$\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}$$')}</div>` : '';
+        return say + math;
+    }
+
     function renderDerivation(b) {
         const steps = (b.steps || []).map(s => `<li><div class="d-row"><div class="d-math">${s.latex ? `$$${esc(s.latex)}$$` : ''}</div>
             <div class="d-why">${inline(s.why || '')}</div></div></li>`).join('');

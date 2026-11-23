@@ -606,9 +606,27 @@
      "level": "core",
      "problem": "(Example 6.7) Show that the moment of a couple does not depend on the point about which moments are taken.",
      "steps": [
-      "**Which rule?** Add the two moments about the same origin.",
-      "Let $\\mathbf r_1=\\overrightarrow{OA}$ and $\\mathbf r_2=\\overrightarrow{OB}$, with $\\mathbf F$ at B and $-\\mathbf F$ at A.",
-      "Check: $\\overrightarrow{AB}$ and $\\mathbf F$ do not change when O moves, so neither does the couple moment. About C: $10(1)+10(1)=20\\ \\mathrm{N\\,m}$; about A: $0+10(2)=20\\ \\mathrm{N\\,m}$."
+      {
+       "say": "**Which rule?** Add the two moments about the same origin."
+      },
+      {
+       "say": "Name the position vectors and forces:",
+       "math": [
+        "\\mathbf r_1 &= \\overrightarrow{OA}",
+        "\\mathbf r_2 &= \\overrightarrow{OB}",
+        "\\text{Force at B} &= \\mathbf F",
+        "\\text{Force at A} &= -\\mathbf F"
+       ]
+      },
+      {
+       "say": "**Check:** These quantities do not change when $O$ moves, so neither does the couple moment. Compare moments about $C$ and $A$:",
+       "math": [
+        "\\text{About C} &= 10(1)+10(1)",
+        "&= 20\\ \\mathrm{N\\,m}",
+        "\\text{About A} &= 0+10(2)",
+        "&= 20\\ \\mathrm{N\\,m}"
+       ]
+      }
      ],
      "concepts": [
       "eq-origin",
@@ -887,10 +905,30 @@
      "level": "core",
      "problem": "A 20 N load is 1 m from the fulcrum and the effort is 2 m away. Find the effort and reaction.",
      "steps": [
-      "**Which rule?** Balance moments about the fulcrum, then balance forces.",
-      "Take moments about O: $20(1)-E(2)=0$, so $E=10\\ \\mathrm N$.",
-      "Vertical force balance gives $R-20-10=0$, so $R=30\\ \\mathrm N$ upward.",
-      "Check: $20(1)-10(2)=0\\ \\mathrm{N\\,m}$ and $30-20-10=0\\ \\mathrm N$. Both sums vanish."
+      {
+       "say": "**Which rule?** Balance moments about the fulcrum, then balance forces."
+      },
+      {
+       "say": "Take moments about $O$ and solve for the effort:",
+       "math": [
+        "20(1)-E(2) &= 0",
+        "E &= 10\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Balance vertical forces to find the reaction:",
+       "math": [
+        "R-20-10 &= 0",
+        "R &= 30\\ \\mathrm N\\text{ upward}"
+       ]
+      },
+      {
+       "say": "**Check:** Both the moment sum and force sum vanish:",
+       "math": [
+        "20(1)-10(2) &= 0\\ \\mathrm{N\\,m}",
+        "30-20-10 &= 0\\ \\mathrm N"
+       ]
+      }
      ],
      "concepts": [
       "lv-principle"
@@ -1339,13 +1377,57 @@
      "level": "core",
      "problem": "(Example 6.8) A 70 cm uniform bar of mass 4.00 kg rests on knife edges 10 cm from each end. A 6.00 kg load hangs 30 cm from one end. Find the reactions; use $g=9.8\\ \\mathrm{m\\,s^{-2}}$.",
      "steps": [
-      "**Which rule?** Set the vertical force sum to zero and take moments about G.",
-      "The bar rests on the two supports; the load and bar weights act down, and support reactions act up.",
-      "The bar has a uniform cross-section and is homogeneous (made of the same material throughout), so G is at its midpoint. Each knife edge is a narrow support. Thus $AG=35$ cm, $AP=30$ cm, so $PG=5$ cm; $K_1G=K_2G=25$ cm. Convert: $W=4.00(9.8)=39.2\\ \\mathrm N$, $W_1=6.00(9.8)=58.8\\ \\mathrm N$.",
-      "Vertical balance: $R_1+R_2-39.2-58.8=0$, so $R_1+R_2=98.00\\ \\mathrm N$.",
-      "About G, anticlockwise positive: $-0.25R_1+0.05(58.8)+0.25R_2=0$. Thus $R_1-R_2=11.76\\ \\mathrm N$.",
-      "Add and subtract: $R_1=(98.00+11.76)/2=54.88\\ \\mathrm N$; $R_2=(98.00-11.76)/2=43.12\\ \\mathrm N$ (about 55 N and 43 N upward).",
-      "Check: $54.88+43.12=98.00\\ \\mathrm N$; torque $-13.72+2.94+10.78=0\\ \\mathrm{N\\,m}$. The load is closer to $K_1$, so the larger reaction at $K_1$ makes sense."
+      {
+       "say": "**Which rule?** Set the vertical force sum to zero and take moments about $G$."
+      },
+      {
+       "say": "The load and bar weights act down; support reactions act up."
+      },
+      {
+       "say": "The homogeneous uniform bar has its centre of gravity at the midpoint. Use the given support and load positions, then convert weights:",
+       "math": [
+        "AG &= 35\\text{ cm}",
+        "AP &= 30\\text{ cm}",
+        "PG &= 5\\text{ cm}",
+        "K_1G &= K_2G = 25\\text{ cm}",
+        "W &= 4.00(9.8)",
+        "&= 39.2\\ \\mathrm N",
+        "W_1 &= 6.00(9.8)",
+        "&= 58.8\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Balance vertical forces:",
+       "math": [
+        "R_1+R_2-39.2-58.8 &= 0",
+        "R_1+R_2 &= 98.00\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Take moments about $G$, anticlockwise positive:",
+       "math": [
+        "-0.25R_1+0.05(58.8)&",
+        "\\quad +0.25R_2 &= 0",
+        "R_1-R_2 &= 11.76\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Add and subtract the equations to find each reaction:",
+       "math": [
+        "R_1 &= (98.00+11.76)/2",
+        "&= 54.88\\ \\mathrm N",
+        "R_2 &= (98.00-11.76)/2",
+        "&= 43.12\\ \\mathrm N",
+        "&\\approx 55\\text{ N and }43\\text{ N upward}"
+       ]
+      },
+      {
+       "say": "**Check:** The forces and moments balance. The load is closer to $K_1$, consistent with its larger reaction:",
+       "math": [
+        "54.88+43.12 &= 98.00\\ \\mathrm N",
+        "-13.72+2.94+10.78 &= 0\\ \\mathrm{N\\,m}"
+       ]
+      }
      ],
      "concepts": [
       "cg-reactions"
@@ -1483,13 +1565,64 @@
      "level": "core",
      "problem": "(Example 6.9) A uniform 3 m ladder of mass 20 kg leans on a frictionless wall. Its foot is 1 m from the wall. Find the wall and floor reactions.",
      "steps": [
-      "**Which rule?** Resolve forces horizontally and vertically, then take moments about the foot A.",
-      "The wall reaction is horizontal, weight acts at midpoint D, and the floor reaction has normal and friction components.",
-      "Geometry: $BC=\\sqrt{3^2-1^2}=\\sqrt8=2\\sqrt2\\ \\mathrm m$. The weight is $W=20(9.8)=196.0\\ \\mathrm N$. Since the wall is frictionless, it exerts no vertical force; floor friction prevents the foot sliding away.",
-      "Vertical force balance: $N-W=0$, so $N=196.0\\ \\mathrm N$. Horizontal balance: $F-F_1=0$, so $F=F_1$.",
-      "Take anticlockwise positive about A: $2\\sqrt2F_1-0.5W=0$, so $F_1=196/(4\\sqrt2)=34.6482\\ldots\\simeq34.6\\ \\mathrm N$. Therefore $F=34.6\\ \\mathrm N$.",
-      "The floor reaction is $F_2=\\sqrt{N^2+F^2}=\\sqrt{196^2+(196/(4\\sqrt2))^2}=196\\sqrt{33/32}=199.038\\ldots\\simeq199.0\\ \\mathrm N$. Its angle is $\\alpha=\\tan^{-1}(N/F)=\\tan^{-1}(4\\sqrt2)=79.975\\ldots^\\circ\\simeq80^\\circ$ above horizontal.",
-      "Check with the unrounded force: $2\\sqrt2[196/(4\\sqrt2)]-0.5(196)=98-98=0\\ \\mathrm{N\\,m}$. Horizontally $F=F_1$ and vertically $N=W$, so both force sums vanish."
+      {
+       "say": "**Which rule?** Resolve forces horizontally and vertically, then take moments about the foot $A$."
+      },
+      {
+       "say": "The wall reaction is horizontal, weight acts at midpoint $D$, and the floor reaction has normal and friction components."
+      },
+      {
+       "say": "Find the ladder geometry and weight. The frictionless wall has no vertical force; floor friction prevents the foot sliding away:",
+       "math": [
+        "BC &= \\sqrt{3^2-1^2}",
+        "&= \\sqrt8",
+        "&= 2\\sqrt2\\ \\mathrm m",
+        "W &= 20(9.8)",
+        "&= 196.0\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Balance vertical forces, then horizontal forces:",
+       "math": [
+        "N-W &= 0",
+        "N &= 196.0\\ \\mathrm N",
+        "F-F_1 &= 0",
+        "F &= F_1"
+       ]
+      },
+      {
+       "say": "Take moments about $A$, anticlockwise positive, to find the wall reaction and floor friction:",
+       "math": [
+        "2\\sqrt2F_1-0.5W &= 0",
+        "F_1 &= 196/(4\\sqrt2)",
+        "&= 34.6482\\ldots",
+        "&\\simeq34.6\\ \\mathrm N",
+        "F &= 34.6\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Combine the floor's normal and friction components, then find the angle above horizontal:",
+       "math": [
+        "F_2 &= \\sqrt{N^2+F^2}",
+        "&= \\sqrt{196^2+(196/(4\\sqrt2))^2}",
+        "&= 196\\sqrt{33/32}",
+        "&= 199.038\\ldots",
+        "&\\simeq199.0\\ \\mathrm N",
+        "\\alpha &= \\tan^{-1}(N/F)",
+        "&= \\tan^{-1}(4\\sqrt2)",
+        "&= 79.975\\ldots^\\circ",
+        "&\\simeq80^\\circ"
+       ]
+      },
+      {
+       "say": "**Check:** The unrounded moment sum and both force sums vanish:",
+       "math": [
+        "2\\sqrt2\\cdot\\frac{196}{4\\sqrt2}-0.5(196) &= 98-98",
+        "&= 0\\ \\mathrm{N\\,m}",
+        "F &= F_1",
+        "N &= W"
+       ]
+      }
      ],
      "concepts": [
       "cg-reactions"

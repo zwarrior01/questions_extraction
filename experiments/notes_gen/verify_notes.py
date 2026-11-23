@@ -56,7 +56,8 @@ def flatten(b: dict) -> str:
     elif t == "formula":
         parts = [b.get("name", ""), b.get("latex", ""), b.get("note", "")] + [f"{s}: {m}" for s, m in b.get("where") or []]
     elif t == "example":
-        parts = [b.get("problem", "")] + list(b.get("steps") or []) + [b.get("answer", "")]
+        parts = [b.get("problem", "")] + [st if isinstance(st, str) else " ".join([st.get("say") or ""] + list(st.get("math") or []))
+                                          for st in b.get("steps") or []] + [b.get("answer", "")]
     elif t == "topper":
         parts = [b.get("prompt", ""), b.get("topper", ""), b.get("why", "")]
     elif t == "figure":

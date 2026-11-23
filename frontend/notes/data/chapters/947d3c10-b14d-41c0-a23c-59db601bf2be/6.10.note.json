@@ -718,12 +718,56 @@
      "level": "core",
      "problem": "(Example 6.11) rpm means revolutions per minute; one revolution is one complete turn, or $2\\pi$ rad. A motor wheel increases its angular speed uniformly from $1200\\,\\mathrm{rpm}$ to $3120\\,\\mathrm{rpm}$ in $16\\,\\mathrm{s}$. Find its angular acceleration and the revolutions made.",
      "steps": [
-      "**Which rule?** Uniform angular acceleration: first use $\\omega=\\omega_0+\\alpha t$, then $\\Delta\\theta=\\omega_0t+\\frac12\\alpha t^2$.",
-      "Convert the initial speed: $1200/60=20\\,\\mathrm{rev/s}$, so $\\omega_0=20(2\\pi)=40\\pi\\,\\mathrm{rad/s}$.",
-      "Convert the final speed: $3120/60=52\\,\\mathrm{rev/s}$, so $\\omega=52(2\\pi)=104\\pi\\,\\mathrm{rad/s}$.",
-      "$\\alpha=(104\\pi-40\\pi)/16=64\\pi/16=4\\pi\\,\\mathrm{rad/s^2}$. The positive value agrees with the wheel speeding up.",
-      "$\\Delta\\theta=(40\\pi)(16)+\\frac12(4\\pi)(16)^2=640\\pi+512\\pi=1152\\pi\\,\\mathrm{rad}$.",
-      "Revolutions $=1152\\pi/(2\\pi)=576$. Check independently: mean speed $=(20+52)/2=36\\,\\mathrm{rev/s}$; $36(16)=576$ revolutions."
+      {
+       "say": "**Which rule?** Uniform angular acceleration: first use $\\omega=\\omega_0+\\alpha t$, then $\\Delta\\theta=\\omega_0t+\\frac12\\alpha t^2$."
+      },
+      {
+       "say": "Convert the initial speed to radians per second:",
+       "math": [
+        "1200/60 &= 20\\,\\mathrm{rev/s}",
+        "\\omega_0 &= 20(2\\pi)",
+        "&= 40\\pi\\,\\mathrm{rad/s}"
+       ]
+      },
+      {
+       "say": "Convert the final speed to radians per second:",
+       "math": [
+        "3120/60 &= 52\\,\\mathrm{rev/s}",
+        "\\omega &= 52(2\\pi)",
+        "&= 104\\pi\\,\\mathrm{rad/s}"
+       ]
+      },
+      {
+       "say": "Use the angular speed relation to find the acceleration:",
+       "math": [
+        "\\alpha &= (104\\pi-40\\pi)/16",
+        "&= 64\\pi/16",
+        "&= 4\\pi\\,\\mathrm{rad/s^2}"
+       ]
+      },
+      {
+       "say": "The positive value agrees with the wheel speeding up. Use the angular displacement relation:",
+       "math": [
+        "\\Delta\\theta &= (40\\pi)(16)+\\frac12(4\\pi)(16)^2",
+        "&= 640\\pi+512\\pi",
+        "&= 1152\\pi\\,\\mathrm{rad}"
+       ]
+      },
+      {
+       "say": "Convert the angular displacement to revolutions:",
+       "math": [
+        "\\text{Revolutions} &= 1152\\pi/(2\\pi)",
+        "&= 576"
+       ]
+      },
+      {
+       "say": "**Check:** Use the mean speed independently:",
+       "math": [
+        "\\text{Mean speed} &= (20+52)/2",
+        "&= 36\\,\\mathrm{rev/s}",
+        "36(16) &= 576\\text{ revolutions}"
+       ]
+      }
      ],
      "concepts": [
       "kinematic-equations-for-constant-angular-example"

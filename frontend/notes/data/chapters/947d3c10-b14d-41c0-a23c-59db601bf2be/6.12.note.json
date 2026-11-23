@@ -538,11 +538,47 @@
      "level": "core",
      "problem": "The rider and chair start from rest with arms out. A constant $2\\ \\mathrm{N\\,m}$ external axial torque acts for $2\\ \\mathrm s$. Find $\\alpha$, final $\\omega$, and $L_z$.",
      "steps": [
-      "**Which rule?** $\\tau_z=I\\alpha$ because the arms stay out and $I=2\\ \\mathrm{kg\\,m^2}$ is fixed.",
-      "$\\alpha=\\tau_z/I=2/2=1\\ \\mathrm{rad\\,s^{-2}}$.",
-      "Starting from rest, $\\omega=0+\\alpha t=1(2)=2\\ \\mathrm{rad\\,s^{-1}}$.",
-      "$L_z=I\\omega=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
-      "Check independently: $\\Delta L_z=\\tau_z\\Delta t=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$, matching the final value from rest."
+      {
+       "say": "**Which rule?** The arms stay out, so $I$ is fixed and the torque relation gives angular acceleration.",
+       "math": [
+        "\\tau_z &= I\\alpha",
+        "I &= 2\\ \\mathrm{kg\\,m^2}",
+        "\\tau_z &= 2\\ \\mathrm{N\\,m}"
+       ]
+      },
+      {
+       "say": "Solve for $\\alpha$ using the given torque and moment of inertia:",
+       "math": [
+        "\\alpha &= \\tau_z/I",
+        "&= 2/2",
+        "&= 1\\ \\mathrm{rad\\,s^{-2}}"
+       ]
+      },
+      {
+       "say": "Starting from rest, use constant angular acceleration over the given time:",
+       "math": [
+        "\\omega &= 0+\\alpha t",
+        "&= 1(2)",
+        "&= 2\\ \\mathrm{rad\\,s^{-1}}",
+        "t &= 2\\ \\mathrm s"
+       ]
+      },
+      {
+       "say": "Use $L_z=I\\omega$ for the final angular momentum:",
+       "math": [
+        "L_z &= I\\omega",
+        "&= 2(2)",
+        "&= 4\\ \\mathrm{kg\\,m^2\\,s^{-1}}"
+       ]
+      },
+      {
+       "say": "Check independently: the torque impulse gives the change in angular momentum, matching the final value from rest.",
+       "math": [
+        "\\Delta L_z &= \\tau_z\\Delta t",
+        "&= 2(2)",
+        "&= 4\\ \\mathrm{kg\\,m^2\\,s^{-1}}"
+       ]
+      }
      ],
      "concepts": [
       "ac212-law",
@@ -826,10 +862,33 @@
      "level": "core",
      "problem": "The chair spins at $2\\ \\mathrm{rad\\,s^{-1}}$ with $I=2\\ \\mathrm{kg\\,m^2}$. With zero external axial torque the rider brings the weights to the axis, leaving $I=1.5\\ \\mathrm{kg\\,m^2}$. Find the final speed.",
      "steps": [
-      "**Which rule?** $I_i\\omega_i=I_f\\omega_f$ because axial angular momentum is conserved.",
-      "Initially $L_z=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
-      "$\\omega_f=L_z/I_f=4/1.5=8/3\\approx2.67\\ \\mathrm{rad\\,s^{-1}}$.",
-      "Check: $1.5(8/3)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$, and the smaller $I$ gives a higher speed."
+      {
+       "say": "**Which rule?** With zero external axial torque, axial angular momentum is conserved.",
+       "math": [
+        "I_i\\omega_i &= I_f\\omega_f"
+       ]
+      },
+      {
+       "say": "Find the initial angular momentum from the given initial values:",
+       "math": [
+        "L_z &= 2(2)",
+        "&= 4\\ \\mathrm{kg\\,m^2\\,s^{-1}}"
+       ]
+      },
+      {
+       "say": "Use conserved $L_z$ and the final moment of inertia to find the final speed:",
+       "math": [
+        "\\omega_f &= L_z/I_f",
+        "&= 4/1.5",
+        "&= 8/3\\approx2.67\\ \\mathrm{rad\\,s^{-1}}"
+       ]
+      },
+      {
+       "say": "Check the angular momentum; the smaller $I$ gives a higher speed.",
+       "math": [
+        "1.5(8/3) &= 4\\ \\mathrm{kg\\,m^2\\,s^{-1}}"
+       ]
+      }
      ],
      "concepts": [
       "908-law",

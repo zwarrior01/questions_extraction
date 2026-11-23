@@ -518,11 +518,35 @@
      "level": "core",
      "problem": "A spanner 0.25 m long is pushed at its end with a force of 40 N. Find the torque about the nut when the push is (a) at right angles to the spanner, (b) at $30^\\circ$ to the spanner.",
      "steps": [
-      "**Which rule?** Torque about the nut, $\\tau=rF\\sin\\theta$; $\\theta$ is the angle between the spanner (along $\\mathbf r$) and the push.",
-      "Origin: the centre of the nut. $r=0.25\\ \\mathrm m$ (nut to the point of push), $F=40\\ \\mathrm N$.",
-      "(a) $\\theta=90^\\circ$: $\\tau=rF\\sin90^\\circ=0.25\\times40\\times1=10\\ \\mathrm{N\\,m}$.",
-      "(b) $\\theta=30^\\circ$: $\\tau=0.25\\times40\\times\\sin30^\\circ=0.25\\times40\\times0.5=5\\ \\mathrm{N\\,m}$.",
-      "Same force, half the torque: a slanting push wastes the part of the force that lies along the spanner."
+      {
+       "say": "**Which rule?** Torque about the nut: $\\tau=rF\\sin\\theta$, where $\\theta$ is the angle between the spanner (along $\\mathbf r$) and the push."
+      },
+      {
+       "say": "Origin at the centre of the nut. Write what is given:",
+       "math": [
+        "r &= 0.25\\ \\mathrm m",
+        "F &= 40\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "(a) The push is at right angles, so $\\theta=90^\\circ$:",
+       "math": [
+        "\\tau &= rF\\sin 90^\\circ",
+        "&= 0.25\\times 40\\times 1",
+        "&= 10\\ \\mathrm{N\\,m}"
+       ]
+      },
+      {
+       "say": "(b) The push is at $30^\\circ$ to the spanner:",
+       "math": [
+        "\\tau &= rF\\sin 30^\\circ",
+        "&= 0.25\\times 40\\times 0.5",
+        "&= 5\\ \\mathrm{N\\,m}"
+       ]
+      },
+      {
+       "say": "Same force, half the torque: a slanting push wastes the part of the force that lies along the spanner."
+      }
      ],
      "concepts": [
       "torque-size"
@@ -591,14 +615,59 @@
      "level": "core",
      "problem": "(Example 6.5) Find the torque of a force $7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ about the origin. The force acts on a particle whose position vector is $\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$.",
      "steps": [
-      "**Which rule?** Both vectors are given in components, so use $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$ by the determinant.",
-      "Write the two vectors: $\\mathbf r=\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$ and $\\mathbf F=7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
-      "Use the determinant rule for $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$: row 1 $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$; row 2 the components of $\\mathbf r$ $(1,-1,1)$; row 3 the components of $\\mathbf F$ $(7,3,-5)$. $\\mathbf r$ goes **before** $\\mathbf F$.",
-      "$\\hat{\\mathbf i}$: $(-1)(-5)-(1)(3)=5-3=2$.",
-      "$\\hat{\\mathbf j}$ (remember the minus sign): $-[(1)(-5)-(1)(7)]=-(-5-7)=12$.",
-      "$\\hat{\\mathbf k}$: $(1)(3)-(-1)(7)=3+7=10$.",
-      "So $\\boldsymbol\\tau=2\\hat{\\mathbf i}+12\\hat{\\mathbf j}+10\\hat{\\mathbf k}$ (in N m when $\\mathbf r$ is in m and $\\mathbf F$ in N).",
-      "Check: $\\boldsymbol\\tau$ must be perpendicular to both. $\\boldsymbol\\tau\\cdot\\mathbf r=2-12+10=0$ and $\\boldsymbol\\tau\\cdot\\mathbf F=14+36-50=0$. Both zero, so the answer is right."
+      {
+       "say": "**Which rule?** Both vectors are given in components, so use $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$ by the determinant ($\\mathbf r$ goes **before** $\\mathbf F$)."
+      },
+      {
+       "say": "Write the two vectors:",
+       "math": [
+        "\\mathbf r &= \\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}",
+        "\\mathbf F &= 7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}"
+       ]
+      },
+      {
+       "say": "Set up the determinant: unit vectors, then the components of $\\mathbf r$, then those of $\\mathbf F$:",
+       "math": [
+        "\\boldsymbol\\tau &= \\begin{vmatrix}\\hat{\\mathbf i} & \\hat{\\mathbf j} & \\hat{\\mathbf k}\\\\ 1 & -1 & 1\\\\ 7 & 3 & -5\\end{vmatrix}"
+       ]
+      },
+      {
+       "say": "The $\\hat{\\mathbf i}$ part (cover the first column):",
+       "math": [
+        "\\tau_x &= (-1)(-5)-(1)(3)",
+        "&= 5-3",
+        "&= 2"
+       ]
+      },
+      {
+       "say": "The $\\hat{\\mathbf j}$ part (cover the middle column, and remember the minus sign):",
+       "math": [
+        "\\tau_y &= -\\big[(1)(-5)-(1)(7)\\big]",
+        "&= -(-5-7)",
+        "&= 12"
+       ]
+      },
+      {
+       "say": "The $\\hat{\\mathbf k}$ part (cover the last column):",
+       "math": [
+        "\\tau_z &= (1)(3)-(-1)(7)",
+        "&= 3+7",
+        "&= 10"
+       ]
+      },
+      {
+       "say": "Put the parts together (N m when $\\mathbf r$ is in m and $\\mathbf F$ in N):",
+       "math": [
+        "\\boldsymbol\\tau &= 2\\hat{\\mathbf i}+12\\hat{\\mathbf j}+10\\hat{\\mathbf k}"
+       ]
+      },
+      {
+       "say": "**Check:** $\\boldsymbol\\tau$ must be perpendicular to both $\\mathbf r$ and $\\mathbf F$. Both dot products are zero, so the answer is right.",
+       "math": [
+        "\\boldsymbol\\tau\\cdot\\mathbf r &= 2-12+10 = 0",
+        "\\boldsymbol\\tau\\cdot\\mathbf F &= 14+36-50 = 0"
+       ]
+      }
      ],
      "concepts": [
       "torque-def",
@@ -875,11 +944,38 @@
      "level": "core",
      "problem": "(Example 6.6) Show that the angular momentum about any point of a single particle moving with constant velocity remains constant throughout the motion.",
      "steps": [
-      "**Which rule?** $l=r_\\perp p$: angular momentum depends only on the momentum and the perpendicular distance of its line from O.",
-      "Take the particle at P, with velocity $\\mathbf v$, and any point O. Then $\\boldsymbol{l}=\\mathbf r\\times m\\mathbf v$ and $l=mvr\\sin\\theta$.",
-      "$m$ and $v$ are constant. $r\\sin\\theta$ is OM, the perpendicular distance from O to the line of motion, and the line does not change. So $l=mv\\cdot\\mathrm{OM}$ is constant in size.",
-      "$\\boldsymbol{l}$ is perpendicular to the plane of $\\mathbf r$ and $\\mathbf v$ (into the page in Fig. 6.19), and that plane does not change. So the direction is constant too.",
-      "Same size and same direction: $\\boldsymbol{l}$ is conserved. The book asks: is there any external torque? No. The velocity is constant, so the force is zero and $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F=0$. No torque, no change in $\\boldsymbol{l}$; the next part shows why that is a law."
+      {
+       "say": "**Which rule?** Angular momentum depends only on the momentum and the perpendicular distance of its line from O.",
+       "math": [
+        "l &= r_\\perp p"
+       ]
+      },
+      {
+       "say": "Take the particle at P, with velocity $\\mathbf v$, and any point O:",
+       "math": [
+        "\\boldsymbol{l} &= \\mathbf r\\times m\\mathbf v",
+        "l &= mvr\\sin\\theta"
+       ]
+      },
+      {
+       "say": "$m$ and $v$ are constant. $r\\sin\\theta$ is OM, the perpendicular distance from O to the line of motion, and the line does not change. So the size is constant:",
+       "math": [
+        "l &= mv\\cdot\\mathrm{OM}"
+       ]
+      },
+      {
+       "say": "$\\boldsymbol{l}$ is perpendicular to the plane of $\\mathbf r$ and $\\mathbf v$ (into the page in Fig. 6.19), and that plane does not change. So the direction is constant too."
+      },
+      {
+       "say": "Same size and same direction: $\\boldsymbol{l}$ is conserved. Is there any external torque? No. The velocity is constant, so the force is zero:",
+       "math": [
+        "\\boldsymbol\\tau &= \\mathbf r\\times\\mathbf F",
+        "&= 0"
+       ]
+      },
+      {
+       "say": "No torque, no change in $\\boldsymbol{l}$; the next part shows why that is a law."
+      }
      ],
      "concepts": [
       "am-line"

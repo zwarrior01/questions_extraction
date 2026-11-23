@@ -1052,12 +1052,86 @@
      "level": "core",
      "problem": "(Example 6.12) A cord of negligible mass is wound around the rim of a $20\\ \\mathrm{kg}$ flywheel of radius $20\\ \\mathrm{cm}$. A steady $25\\ \\mathrm N$ pull is applied. Its horizontal axle has frictionless bearings, and it starts from rest. Find (a) angular acceleration, (b) work done as $2.0\\ \\mathrm m$ of cord unwinds, (c) kinetic energy at this point, and (d) compare the answers.",
      "steps": [
-      "**Which rule?** Use $\\tau_z=I\\alpha$, $W=Fs$, $\\omega^2=\\omega_0^2+2\\alpha\\theta$, $K=\\frac12I\\omega^2$, and the uniform-disc formula $I=MR^2/2$. Take clockwise as positive.",
-      "Convert $R=20\\ \\mathrm{cm}=0.20\\ \\mathrm m$. The pull gives $\\tau_z=FR=25\\times0.20=5.0\\ \\mathrm{N\\,m}$. The disc inertia is $I=20(0.20)^2/2=0.40\\ \\mathrm{kg\\,m^2}$, so $\\alpha=5.0/0.40=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
-      "The work is $W=Fs=25\\times2.0=50\\ \\mathrm J$. Since the cord does not slip, $\\theta=s/R=2.0/0.20=10\\ \\mathrm{rad}$; also $W=\\tau_z\\theta=5.0\\times10=50\\ \\mathrm J$.",
-      "From rest, $\\omega_0=0$ and $\\omega^2=0^2+2(12.5)(10)=250\\ \\mathrm{rad^2\\,s^{-2}}$. Thus $\\omega=\\sqrt{250}\\approx15.81\\ \\mathrm{rad\\,s^{-1}}$ and $K=\\frac12(0.40)(250)=50\\ \\mathrm J$.",
-      "At this final instant, $P=\\tau_z\\omega=5.0\\sqrt{250}\\approx79.06\\ \\mathrm W$.",
-      "**Check:** the work and kinetic-energy gain are both $50\\ \\mathrm J$, as expected with a frictionless axle. Also $\\tau_z/I$ has units $\\mathrm{s^{-2}}$, or $\\mathrm{rad\\,s^{-2}}$ when expressed as angular acceleration."
+      {
+       "say": "**Which rule?** Use $\\tau_z=I\\alpha$, $W=Fs$, $\\omega^2=\\omega_0^2+2\\alpha\\theta$, $K=\\frac12I\\omega^2$, and $I=MR^2/2$ for a uniform disc. Take clockwise as positive."
+      },
+      {
+       "say": "Convert the radius, then find the torque from the pull:",
+       "math": [
+        "R &= 20\\ \\mathrm{cm}",
+        "&= 0.20\\ \\mathrm m",
+        "\\tau_z &= FR",
+        "&= 25\\times0.20",
+        "&= 5.0\\ \\mathrm{N\\,m}"
+       ]
+      },
+      {
+       "say": "Find the disc's inertia, then use torque to get angular acceleration:",
+       "math": [
+        "I &= 20(0.20)^2/2",
+        "&= 0.40\\ \\mathrm{kg\\,m^2}",
+        "\\alpha &= 5.0/0.40",
+        "&= 12.5\\ \\mathrm{rad\\,s^{-2}}"
+       ]
+      },
+      {
+       "say": "Find the work done by the pull over the unwound length:",
+       "math": [
+        "W &= Fs",
+        "&= 25\\times2.0",
+        "&= 50\\ \\mathrm J"
+       ]
+      },
+      {
+       "say": "With no slipping, the unwound length gives the angular displacement:",
+       "math": [
+        "\\theta &= s/R",
+        "&= 2.0/0.20",
+        "&= 10\\ \\mathrm{rad}"
+       ]
+      },
+      {
+       "say": "Check the work using torque and angular displacement:",
+       "math": [
+        "W &= \\tau_z\\theta",
+        "&= 5.0\\times10",
+        "&= 50\\ \\mathrm J"
+       ]
+      },
+      {
+       "say": "Starting from rest, use the angular kinematics relation:",
+       "math": [
+        "\\omega_0 &= 0",
+        "\\omega^2 &= 0^2+2(12.5)(10)",
+        "&= 250\\ \\mathrm{rad^2\\,s^{-2}}"
+       ]
+      },
+      {
+       "say": "Take the square root to find angular speed, then calculate kinetic energy:",
+       "math": [
+        "\\omega &= \\sqrt{250}",
+        "&\\approx15.81\\ \\mathrm{rad\\,s^{-1}}",
+        "K &= \\frac12(0.40)(250)",
+        "&= 50\\ \\mathrm J"
+       ]
+      },
+      {
+       "say": "At this final instant, use torque and angular speed to find power:",
+       "math": [
+        "P &= \\tau_z\\omega",
+        "&= 5.0\\sqrt{250}",
+        "&\\approx79.06\\ \\mathrm W"
+       ]
+      },
+      {
+       "say": "**Check:** The work and kinetic-energy gain are both $50\\ \\mathrm J$, as expected with a frictionless axle. The units of $\\tau_z/I$ are $\\mathrm{s^{-2}}$, or $\\mathrm{rad\\,s^{-2}}$ for angular acceleration.",
+       "math": [
+        "W &= 50\\ \\mathrm J",
+        "K &= 50\\ \\mathrm J",
+        "[\\tau_z/I] &= \\mathrm{s^{-2}}",
+        "&= \\mathrm{rad\\,s^{-2}}"
+       ]
+      }
      ],
      "concepts": [
       "torque-and-angular-acceleration-tau-i-al-law",

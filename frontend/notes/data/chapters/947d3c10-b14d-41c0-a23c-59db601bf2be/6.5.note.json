@@ -579,17 +579,92 @@
      "level": "core",
      "problem": "(Example 6.4) Find the scalar and vector products of $\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$ and $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}+3\\hat{\\mathbf k}$.",
      "steps": [
-      "**Which rule?** Use the sum of products of matching components for the scalar product and the determinant for the vector product.",
-      "Scalar product: $\\mathbf a\\cdot\\mathbf b=3(-2)+(-4)(1)+5(3)=-6-4+15=5$.",
-      "For $\\mathbf a\\times\\mathbf b$, put rows $(\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k})$, $(3,-4,5)$, and $(-2,1,3)$ in the determinant.",
-      "$\\hat{\\mathbf i}$ coefficient: $(-4)(3)-5(1)=-12-5=-17$.",
-      "$\\hat{\\mathbf j}$ coefficient: $-[3(3)-5(-2)]=-[9+10]=-19$.",
-      "$\\hat{\\mathbf k}$ coefficient: $3(1)-(-4)(-2)=3-8=-5$.",
-      "Thus $\\mathbf a\\times\\mathbf b=-17\\hat{\\mathbf i}-19\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ and $\\mathbf b\\times\\mathbf a=17\\hat{\\mathbf i}+19\\hat{\\mathbf j}+5\\hat{\\mathbf k}$.",
-      "Check: $\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b)=3(-17)+(-4)(-19)+5(-5)=-51+76-25=0$. Also $\\mathbf b\\cdot(\\mathbf a\\times\\mathbf b)=(-2)(-17)+1(-19)+3(-5)=34-19-15=0$. The result is perpendicular to both inputs.",
-      "If the last component is $-3$ instead, let $\\mathbf b'=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}-3\\hat{\\mathbf k}$. Then $\\mathbf a\\cdot\\mathbf b'=3(-2)+(-4)(1)+5(-3)=-6-4-15=-25$.",
-      "For this changed input, $\\mathbf a\\times\\mathbf b'=[(-4)(-3)-5(1)]\\hat{\\mathbf i}-[3(-3)-5(-2)]\\hat{\\mathbf j}+[3(1)-(-4)(-2)]\\hat{\\mathbf k}=7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}$, and $\\mathbf b'\\times\\mathbf a=-7\\hat{\\mathbf i}+\\hat{\\mathbf j}+5\\hat{\\mathbf k}$.",
-      "Check the changed input: $\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b')=21+4-25=0$ and $\\mathbf b'\\cdot(\\mathbf a\\times\\mathbf b')=-14-1+15=0$."
+      {
+       "say": "**Which rule?** Use matching component products for the scalar product, and the determinant for the vector product."
+      },
+      {
+       "say": "Find the scalar product by multiplying matching components and simplifying:",
+       "math": [
+        "\\mathbf a\\cdot\\mathbf b &= 3(-2)+(-4)(1)+5(3)",
+        "&= -6-4+15",
+        "&= 5"
+       ]
+      },
+      {
+       "say": "Set up the determinant for $\\mathbf a\\times\\mathbf b$ with the unit vectors first:",
+       "math": [
+        "\\mathbf a\\times\\mathbf b &= \\begin{vmatrix}\\hat{\\mathbf i} & \\hat{\\mathbf j} & \\hat{\\mathbf k}\\\\ 3 & -4 & 5\\\\ -2 & 1 & 3\\end{vmatrix}"
+       ]
+      },
+      {
+       "say": "Find the $\\hat{\\mathbf i}$ coefficient:",
+       "math": [
+        "(-4)(3)-5(1) &= -12-5",
+        "&= -17"
+       ]
+      },
+      {
+       "say": "Find the $\\hat{\\mathbf j}$ coefficient, including the minus sign:",
+       "math": [
+        "-[3(3)-5(-2)] &= -[9+10]",
+        "&= -19"
+       ]
+      },
+      {
+       "say": "Find the $\\hat{\\mathbf k}$ coefficient:",
+       "math": [
+        "3(1)-(-4)(-2) &= 3-8",
+        "&= -5"
+       ]
+      },
+      {
+       "say": "Combine the coefficients; reversing the order reverses the vector product:",
+       "math": [
+        "\\mathbf a\\times\\mathbf b &= -17\\hat{\\mathbf i}-19\\hat{\\mathbf j}-5\\hat{\\mathbf k}",
+        "\\mathbf b\\times\\mathbf a &= 17\\hat{\\mathbf i}+19\\hat{\\mathbf j}+5\\hat{\\mathbf k}"
+       ]
+      },
+      {
+       "say": "Check perpendicularity to both inputs by taking dot products:",
+       "math": [
+        "\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b) &= 3(-17)+(-4)(-19)",
+        "&\\quad +5(-5)",
+        "&= -51+76-25",
+        "&= 0",
+        "\\mathbf b\\cdot(\\mathbf a\\times\\mathbf b) &= (-2)(-17)+1(-19)",
+        "&\\quad +3(-5)",
+        "&= 34-19-15",
+        "&= 0"
+       ]
+      },
+      {
+       "say": "Now change the last component to $-3$ and find the scalar product for the changed vector:",
+       "math": [
+        "\\mathbf b' &= -2\\hat{\\mathbf i}+\\hat{\\mathbf j}-3\\hat{\\mathbf k}",
+        "\\mathbf a\\cdot\\mathbf b' &= 3(-2)+(-4)(1)+5(-3)",
+        "&= -6-4-15",
+        "&= -25"
+       ]
+      },
+      {
+       "say": "Use the determinant coefficients for $\\mathbf a\\times\\mathbf b'$, then reverse the order for $\\mathbf b'\\times\\mathbf a$:",
+       "math": [
+        "\\hat{\\mathbf i}\\text{ part} &= (-4)(-3)-5(1) = 7",
+        "\\hat{\\mathbf j}\\text{ part} &= -[3(-3)-5(-2)] = -1",
+        "\\hat{\\mathbf k}\\text{ part} &= 3(1)-(-4)(-2) = -5",
+        "\\mathbf a\\times\\mathbf b' &= 7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}",
+        "\\mathbf b'\\times\\mathbf a &= -7\\hat{\\mathbf i}+\\hat{\\mathbf j}+5\\hat{\\mathbf k}"
+       ]
+      },
+      {
+       "say": "Check the changed result is perpendicular to both inputs:",
+       "math": [
+        "\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b') &= 21+4-25",
+        "&= 0",
+        "\\mathbf b'\\cdot(\\mathbf a\\times\\mathbf b') &= -14-1+15",
+        "&= 0"
+       ]
+      }
      ],
      "concepts": [
       "cross-example",

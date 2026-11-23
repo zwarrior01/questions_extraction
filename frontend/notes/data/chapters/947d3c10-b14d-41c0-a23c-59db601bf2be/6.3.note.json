@@ -400,11 +400,35 @@
      "level": "core",
      "problem": "At the burst, find the centre-of-mass velocity of the two fragments.",
      "steps": [
-      "**Which rule?** Use $\\mathbf V=\\sum_i m_i\\mathbf v_i/M$ for the signed velocity components.",
-      "Total mass: $M=2.5+2.5=5\\ \\mathrm{kg}$.",
-      "Horizontal: $V_x=[2.5(17.4715)+2.5(5.4715)]/5=11.4715\\ \\mathrm{m/s}$.",
-      "Vertical: $V_y=[2.5(-1.63830)+2.5(-1.63830)]/5=-1.63830\\ \\mathrm{m/s}$.",
-      "**Check:** $V_x$ is halfway between the two equal-mass horizontal velocities, and both vertical components agree."
+      {
+       "say": "**Which rule?** Use $\\mathbf V=\\sum_i m_i\\mathbf v_i/M$ for the signed velocity components."
+      },
+      {
+       "say": "Add the fragment masses to get the total mass:",
+       "math": [
+        "M &= 2.5+2.5",
+        "&= 5\\ \\mathrm{kg}"
+       ]
+      },
+      {
+       "say": "Substitute the horizontal components into the centre-of-mass velocity formula:",
+       "math": [
+        "V_x &= \\tfrac{1}{5}\\big[2.5(17.4715)",
+        "&\\qquad +2.5(5.4715)\\big]",
+        "&= 11.4715\\ \\mathrm{m/s}"
+       ]
+      },
+      {
+       "say": "Use the signed vertical components in the same formula:",
+       "math": [
+        "V_y &= \\tfrac{1}{5}\\big[2.5(-1.63830)",
+        "&\\qquad +2.5(-1.63830)\\big]",
+        "&= -1.63830\\ \\mathrm{m/s}"
+       ]
+      },
+      {
+       "say": "**Check:** $V_x$ is halfway between the two equal-mass horizontal velocities, and both vertical components agree."
+      }
      ],
      "concepts": [
       "velocity-and-acceleration-of-centre-of-m-weighted-motion"
@@ -725,12 +749,40 @@
      "level": "core",
      "problem": "Find the centre-of-mass acceleration immediately after the shell explodes.",
      "steps": [
-      "**Which rule?** Use $\\mathbf A=\\mathbf F_{\\mathrm{ext}}/M$ for the whole two-fragment system.",
-      "The fragment masses are $m_1=m_2=2.5\\ \\mathrm{kg}$, so $M=5\\ \\mathrm{kg}$.",
-      "Each weight is $(0,-2.5\\times9.8)=(0,-24.5)\\ \\mathrm N$.",
-      "Add external forces: $\\mathbf F_{\\mathrm{ext}}=(0,-24.5)+(0,-24.5)=(0,-49)\\ \\mathrm N$.",
-      "Then $\\mathbf A=(0,-49)/5=(0,-9.8)\\ \\mathrm{m/s^2}$.",
-      "**Check:** acceleration points down and has magnitude $g$; it matches the intact shell just before the burst."
+      {
+       "say": "**Which rule?** Use $\\mathbf A=\\mathbf F_{\\mathrm{ext}}/M$ for the whole two-fragment system."
+      },
+      {
+       "say": "Add the fragment masses to get the total mass:",
+       "math": [
+        "m_1 &= 2.5\\ \\mathrm{kg}",
+        "m_2 &= 2.5\\ \\mathrm{kg}",
+        "M &= 5\\ \\mathrm{kg}"
+       ]
+      },
+      {
+       "say": "Calculate the weight of each fragment:",
+       "math": [
+        "(0,-2.5\\times9.8) &= (0,-24.5)\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Add the two external weights:",
+       "math": [
+        "\\mathbf F_{\\mathrm{ext}} &= (0,-24.5)+(0,-24.5)",
+        "&= (0,-49)\\ \\mathrm N"
+       ]
+      },
+      {
+       "say": "Divide the net external force by the total mass:",
+       "math": [
+        "\\mathbf A &= (0,-49)/5",
+        "&= (0,-9.8)\\ \\mathrm{m/s^2}"
+       ]
+      },
+      {
+       "say": "**Check:** acceleration points down and has magnitude $g$; it matches the intact shell just before the burst."
+      }
      ],
      "concepts": [
       "newton-s-second-law-for-system-of-partic-force-law"

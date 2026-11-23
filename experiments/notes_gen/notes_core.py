@@ -287,6 +287,12 @@ def structural_problems(note: dict, cfg: dict) -> list:
     return problems
 
 
+def chained_maths(text: str) -> bool:
+    """True when a sentence carries a chain of working: one $...$ expression with two or more = signs (a = b = c).
+    Naming several formulas ($v=u+at$, then $s=ut$) is fine; the working itself goes on the board, one line per row."""
+    return any(m.count("=") >= 2 for m in re.findall(r"\$[^$]+\$", str(text)))
+
+
 def shape_problems(b: dict) -> list:
     """Fields the renderer needs for list, table and derivation blocks."""
     t, i = b.get("type"), b.get("id")
@@ -305,6 +311,17 @@ def shape_problems(b: dict) -> list:
         bad = [n for n, r in enumerate(rows, 1) if not isinstance(r, list) or len(r) != len(cols)]
         if bad:
             return [f"{i}: table rows {bad} must have exactly {len(cols)} cells (one per column)"]
+    elif t == "example":
+        for n, st in enumerate(b.get("steps") or [], 1):
+            if isinstance(st, dict):
+                if not st.get("say") and not st.get("math"):
+                    return [f"{i}: example step {n} needs say and/or math"]
+                if any("$" in str(m) for m in st.get("math") or []):
+                    return [f"{i}: example step {n}: math lines are plain LaTeX, without $...$"]
+                if chained_maths(st.get("say") or ""):
+                    return [f"{i}: example step {n}: the words chain maths; move each line of working into math (one line per row)"]
+            elif chained_maths(st):
+                return [f"{i}: example step {n} chains maths inside a sentence; write it as {{\"say\": words, \"math\": [one line per row, = aligned with &=]}}"]
     elif t == "derivation":
         steps = b.get("steps") or []
         if len(steps) < 2 or not b.get("result"):
@@ -358,10 +375,11 @@ def text_fields(x, path=()):
     if isinstance(x, dict):
         for k, v in x.items():
             if k in _SKIP_KEYS or (k == "steps" and isinstance(v, list) and v and isinstance(v[0], dict)):
-                if k == "steps":   # derivation steps: only the reason is text
+                if k == "steps":   # derivation steps: only the reason is text; board example steps: only the words
                     for i, s in enumerate(v):
-                        if isinstance(s.get("why"), str):
-                            yield path + (k, i, "why"), s["why"]
+                        for f in ("why", "say"):
+                            if isinstance(s.get(f), str):
+                                yield path + (k, i, f), s[f]
                 continue
             yield from text_fields(v, path + (k,))
     elif isinstance(x, list):
