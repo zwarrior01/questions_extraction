@@ -1,0 +1,392 @@
+{
+  "items": [
+    {
+      "variant": "B2.1",
+      "question": "IRV = 2600 mL, ERV = 1000 mL and TV = 400 mL. What is the vital capacity?",
+      "options": [
+        "3000 mL",
+        "3600 mL",
+        "1400 mL",
+        "4000 mL"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Vital capacity includes inspiratory reserve, tidal volume and expiratory reserve.",
+        "VC = IRV + ERV + TV",
+        "vital capacity: 4000 mL."
+      ],
+      "distractors": {
+        "1": "This calculates inspiratory capacity and omits expiratory reserve.",
+        "2": "This omits tidal volume from vital capacity.",
+        "3": "This calculates expiratory capacity and omits inspiratory reserve."
+      },
+      "chunk_ids": [
+        "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.1",
+        "subject": "biology",
+        "question": "IRV = 2600 mL, ERV = 1000 mL and TV = 400 mL. What is the vital capacity?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "IRV",
+            "symbol": "IRV",
+            "unit": "mL",
+            "role": "given",
+            "value": "2600",
+            "quote": "2600 mL"
+          },
+          {
+            "id": "ERV",
+            "symbol": "ERV",
+            "unit": "mL",
+            "role": "given",
+            "value": "1000",
+            "quote": "1000 mL"
+          },
+          {
+            "id": "TV",
+            "symbol": "TV",
+            "unit": "mL",
+            "role": "given",
+            "value": "400",
+            "quote": "400 mL"
+          },
+          {
+            "id": "VC",
+            "symbol": "VC",
+            "unit": "mL",
+            "role": "find",
+            "quote": "vital capacity"
+          }
+        ],
+        "steps": [
+          {
+            "find": "VC",
+            "equation": "VC = IRV + ERV + TV"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3000",
+            "unit": "mL"
+          },
+          {
+            "label": "b",
+            "value": "3600",
+            "unit": "mL"
+          },
+          {
+            "label": "c",
+            "value": "1400",
+            "unit": "mL"
+          },
+          {
+            "label": "d",
+            "value": "4000",
+            "unit": "mL"
+          }
+        ],
+        "answer_for_options": "VC"
+      },
+      "solution": {
+        "title": "Vital capacity",
+        "ask": "Calculate vital capacity.",
+        "plan": "Vital capacity includes inspiratory reserve, tidal volume and expiratory reserve.",
+        "steps": [
+          {
+            "title": "Choose the relationship",
+            "lines": [
+              "Vital capacity includes inspiratory reserve, tidal volume and expiratory reserve."
+            ]
+          },
+          {
+            "title": "Substitute and solve",
+            "lines": [
+              "VC = IRV + ERV + TV"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "vital capacity: 4000 mL."
+            ]
+          }
+        ],
+        "mistake": "This calculates inspiratory capacity and omits expiratory reserve.",
+        "remember": "Vital capacity includes inspiratory reserve, tidal volume and expiratory reserve."
+      }
+    },
+    {
+      "variant": "B2.2",
+      "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
+      "options": [
+        "3700 mL",
+        "1700 mL",
+        "2700 mL",
+        "2200 mL"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
+        "IC = IRV + TV",
+        "EC = ERV + TV",
+        "delta = IC - EC",
+        "difference between IC and EC: 1700 mL."
+      ],
+      "distractors": {
+        "1": "This adds the reserves instead of subtracting the capacities.",
+        "3": "This treats inspiratory reserve alone as the difference.",
+        "4": "This retains tidal volume although it occurs in both capacities and cancels."
+      },
+      "chunk_ids": [
+        "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.2",
+        "subject": "biology",
+        "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "IRV",
+            "symbol": "IRV",
+            "unit": "mL",
+            "role": "given",
+            "value": "2700",
+            "quote": "2700 mL"
+          },
+          {
+            "id": "ERV",
+            "symbol": "ERV",
+            "unit": "mL",
+            "role": "given",
+            "value": "1000",
+            "quote": "1000 mL"
+          },
+          {
+            "id": "TV",
+            "symbol": "TV",
+            "unit": "mL",
+            "role": "given",
+            "value": "500",
+            "quote": "500 mL"
+          },
+          {
+            "id": "IC",
+            "symbol": "IC",
+            "unit": "mL",
+            "role": "intermediate"
+          },
+          {
+            "id": "EC",
+            "symbol": "EC",
+            "unit": "mL",
+            "role": "intermediate"
+          },
+          {
+            "id": "delta",
+            "symbol": "delta",
+            "unit": "mL",
+            "role": "find",
+            "quote": "By how much does IC exceed EC"
+          }
+        ],
+        "steps": [
+          {
+            "find": "IC",
+            "equation": "IC = IRV + TV"
+          },
+          {
+            "find": "EC",
+            "equation": "EC = ERV + TV"
+          },
+          {
+            "find": "delta",
+            "equation": "delta = IC - EC"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3700",
+            "unit": "mL"
+          },
+          {
+            "label": "b",
+            "value": "1700",
+            "unit": "mL"
+          },
+          {
+            "label": "c",
+            "value": "2700",
+            "unit": "mL"
+          },
+          {
+            "label": "d",
+            "value": "2200",
+            "unit": "mL"
+          }
+        ],
+        "answer_for_options": "delta"
+      },
+      "solution": {
+        "title": "Inspiratory versus expiratory capacity",
+        "ask": "Calculate difference between IC and EC.",
+        "plan": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
+        "steps": [
+          {
+            "title": "Choose the relationship",
+            "lines": [
+              "IC = IRV + TV and EC = ERV + TV; subtract the two capacities."
+            ]
+          },
+          {
+            "title": "Substitute and solve",
+            "lines": [
+              "IC = IRV + TV",
+              "EC = ERV + TV",
+              "delta = IC - EC"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "difference between IC and EC: 1700 mL."
+            ]
+          }
+        ],
+        "mistake": "This adds the reserves instead of subtracting the capacities.",
+        "remember": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities."
+      }
+    },
+    {
+      "variant": "B2.3",
+      "question": "A person has TLC = 5600 mL and VC = 4400 mL. What is the residual volume?",
+      "options": [
+        "4400 mL",
+        "5600 mL",
+        "10000 mL",
+        "1200 mL"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Total lung capacity is the sum of vital capacity and residual volume.",
+        "TLC = VC + RV",
+        "residual volume: 1200 mL."
+      ],
+      "distractors": {
+        "1": "Vital capacity is exchanged air, not the volume retained after maximal expiration.",
+        "2": "Total lung capacity also contains the entire vital capacity.",
+        "3": "Residual volume must be subtracted from total capacity, not added to it."
+      },
+      "chunk_ids": [
+        "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.3",
+        "subject": "biology",
+        "question": "A person has TLC = 5600 mL and VC = 4400 mL. What is the residual volume?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "TLC",
+            "symbol": "TLC",
+            "unit": "mL",
+            "role": "given",
+            "value": "5600",
+            "quote": "5600 mL"
+          },
+          {
+            "id": "VC",
+            "symbol": "VC",
+            "unit": "mL",
+            "role": "given",
+            "value": "4400",
+            "quote": "4400 mL"
+          },
+          {
+            "id": "RV",
+            "symbol": "RV",
+            "unit": "mL",
+            "role": "find",
+            "quote": "residual volume"
+          }
+        ],
+        "steps": [
+          {
+            "find": "RV",
+            "equation": "TLC = VC + RV"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "4400",
+            "unit": "mL"
+          },
+          {
+            "label": "b",
+            "value": "5600",
+            "unit": "mL"
+          },
+          {
+            "label": "c",
+            "value": "10000",
+            "unit": "mL"
+          },
+          {
+            "label": "d",
+            "value": "1200",
+            "unit": "mL"
+          }
+        ],
+        "answer_for_options": "RV"
+      },
+      "solution": {
+        "title": "Total capacity and residual volume",
+        "ask": "Calculate residual volume.",
+        "plan": "Total lung capacity is the sum of vital capacity and residual volume.",
+        "steps": [
+          {
+            "title": "Choose the relationship",
+            "lines": [
+              "Total lung capacity is the sum of vital capacity and residual volume."
+            ]
+          },
+          {
+            "title": "Substitute and solve",
+            "lines": [
+              "TLC = VC + RV"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "residual volume: 1200 mL."
+            ]
+          }
+        ],
+        "mistake": "Vital capacity is exchanged air, not the volume retained after maximal expiration.",
+        "remember": "Total lung capacity is the sum of vital capacity and residual volume."
+      }
+    }
+  ]
+}

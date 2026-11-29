@@ -71,6 +71,51 @@
         }
     });
 
+    /* ======================================================================
+       respiratory_identification: Respiratory identification diagrams with phone-readable markers
+       brief: experiments/figkit/briefs/respiratory_identification.json
+       ====================================================================== */
+    D.register('respiratory_identification', {
+        title: "Respiratory identification diagrams with phone-readable markers",
+        use_when: 'Biology, Breathing and Exchange of Gases 14.1.1 and 14.3 (Figs 14.1 and 14.3): numbered organ or lung–heart–tissue identification, without names or partial pressures. Reuses the established anatomy and circulation geometry with readable phone markers.',
+        subjects: ['Biology'],
+        params: {
+            view: {"type": "string", "required": true, "enum": ["organs", "circuit"], "desc": "qualitative diagram view: organs or circulation circuit"}
+        },
+        parts: 'diagram, epiglottis, larynx, trachea, bronchus, bronchiole, alveoli, lung, pleural_membranes, pleural_fluid, heart, diaphragm, ribs, air, alveolus, pulmonary_artery, pulmonary_vein, systemic_arteries, systemic_veins, tissues, caption',
+        example: {"view": "organs"},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const organs = p.view === 'organs', W = 420, H = organs ? 550 : 430;
+            const baseId = id + '-base';
+            const svg = organs
+                ? F.render('anatomy', { base: 'human_respiratory_system', labels: ['alveoli'], label_mode: 'numbers' }, { id: baseId })
+                : F.render('gas_exchange_circuit', { show_values: false, show_chambers: false, label_mode: 'numbers' }, { id: baseId });
+            // Retain geometry and its numbered leaders. Remove the unneeded gas names,
+            // not physical shapes or flow arrows; numerical marker identities are unchanged.
+            let inner = svg.replace(/^<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+            inner = inner.replace(/<text\b[^>]*>([\s\S]*?)<\/text>/g, (tag, content) => {
+                const text = content.replace(/<[^>]*>/g, '').trim();
+                return /^[1-6]$/.test(text) ? tag.replace(/font-size="[^"]*"/, 'font-size="27"') : '';
+            });
+            inner = inner.replace(/r="11\.5"/g, 'r="17"');
+            inner = inner.split('data-figpart="' + baseId + ':').join('data-figpart="' + id + ':');
+            if (!organs) {
+                // Keep the systemic-artery marker clear of its horizontal vessel.
+                const marker = '<g data-figpart="' + id + ':systemic_arteries"><circle';
+                inner = inner.replace(marker, ln(560, 336, 560, 351, 'pencil', 1.1)
+                    + '<g data-figpart="' + id + ':systemic_arteries" transform="translate(0 22)"><circle');
+            }
+            // Organ framing removes the old empty label column. Circuit scaling is
+            // uniform, preserving all relative lengths and the direction of each arrow.
+            let body = part(id, 'diagram', organs
+                ? '<g transform="translate(-150 14)">' + inner + '</g>'
+                : '<g transform="translate(0 12)">' + scaled(0, 0, W / 680, inner) + '</g>');
+            body += part(id, 'caption', tx(W / 2, H - 20, organs ? 'Respiratory system' : 'Lung–heart–tissue circuit', { size: 20, anchor: 'middle' }));
+            return figure(id, W, H, body, label, key([]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

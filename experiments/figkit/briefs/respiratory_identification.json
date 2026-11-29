@@ -1,0 +1,29 @@
+{
+  "tool": "respiratory_identification",
+  "title": "Respiratory identification diagrams with phone-readable markers",
+  "pack": "bio",
+  "situations": [
+    "Breathing and Exchange of Gases A3.3: identify the numbered alveolar clusters in the human respiratory system.",
+    "Breathing and Exchange of Gases C3.1: identify the normal blood gas pressure pair for numbered pulmonary vein 3."
+  ],
+  "must_show": [
+    "Reuse the established anatomical geometry, with marker 1 pointing to the alveolar clusters in the organs view.",
+    "Reuse the established lung-heart-tissue geometry and flow arrows, with pulmonary vein marker 3 in the circuit view.",
+    "Markers remain readable at phone width; use a compact frame and remove unneeded small text."
+  ],
+  "must_not_show": [
+    "The identities of the numbered structures, oxygenation labels, partial pressures or worked-out answers."
+  ],
+  "params": {
+    "view": {"type": "string", "required": true, "enum": ["organs", "circuit"], "desc": "qualitative diagram view: organs or circulation circuit"}
+  },
+  "examples": [
+    {"name": "A3.3 organ identification", "params": {"view": "organs"}},
+    {"name": "C3.1 circulation identification", "params": {"view": "circuit"}}
+  ],
+  "similar_tools": ["gas_exchange_circuit", "kit_demo"],
+  "notes": [
+    "This is a mobile presentation adapter over anatomy and gas_exchange_circuit, not an independent anatomical model.",
+    "There are no quantitative parameters or computed outcomes; numbers are structure markers only."
+  ]
+}
