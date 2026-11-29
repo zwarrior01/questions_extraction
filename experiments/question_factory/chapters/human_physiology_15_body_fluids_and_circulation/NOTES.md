@@ -1,5 +1,9 @@
 # Chapter work — 29 November 2026
 
+## Blind-solve correction
+
+- Clarified D4.2 as the simplified NCERT limb-electrode arrangement to distinguish it from technical ECG lead terminology; the left-ankle key remains correct. D4 check passed (3/3), and finalization passed (60 items, 0 fail). No blind pack, render or export was run.
+
 Completed factory steps 1–6 for `human_physiology_15_body_fluids_and_circulation`.
 
 - Read CODEX_FACTORY.md, FIGKIT.md and REVIEW.md; started the chapter and read the supplied profile, taxonomy, PYQ/Aakash extracts, syllabus and textbook passages.
