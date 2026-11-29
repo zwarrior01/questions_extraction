@@ -1,0 +1,123 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Curve axes and sigmoid form",
+  "chip": "Biology · 14: Breathing and Exchange of Gases · Transport of Oxygen",
+  "subject": "Biology",
+  "chapter": "14: Breathing and Exchange of Gases",
+  "subtopic": "Transport of Oxygen"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For equal small falls in pO₂, where does the plotted curve predict a greater fall in haemoglobin saturation?"
+  ],
+  "options": [
+   {
+    "text": "Near P"
+   },
+   {
+    "text": "Near Q",
+    "why_wrong": "Q lies on the plateau, where a small pressure fall causes relatively little saturation change."
+   },
+   {
+    "text": "Equally near P and Q",
+    "why_wrong": "Equal horizontal changes do not produce equal vertical changes on a sigmoid curve."
+   },
+   {
+    "text": "At neither P nor Q",
+    "why_wrong": "Both regions have nonzero slope; the steeper region shows the greater change."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "pO₂",
+     "min": 0,
+     "max": 100,
+     "ticks": 20
+    },
+    "y": {
+     "label": "Hb saturation (%)",
+     "min": 0,
+     "max": 100,
+     "ticks": 20
+    },
+    "items": [
+     {
+      "id": "saturation",
+      "type": "curve",
+      "fn": "100*x^3/(x^3+27^3)",
+      "color": "ink"
+     },
+     {
+      "id": "p",
+      "type": "point",
+      "at": [
+       27,
+       50
+      ],
+      "label": "P"
+     },
+     {
+      "id": "q",
+      "type": "point",
+      "at": [
+       81,
+       96.43
+      ],
+      "label": "Q"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "For equal small falls in pO₂, where does the plotted curve predict a greater fall in haemoglobin saturation?",
+ "steps": [
+  {
+   "title": "Recall the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "On a saturation-versus-pO₂ curve, a steeper slope means a greater saturation change for the same pressure change."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply it",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "P lies on the steep region whereas Q lies near the plateau, so the greater fall occurs near P."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Interpret a qualitative oxygen dissociation curve and identify the change in saturation across its steep and plateau regions.",
+ "mistake": "Both regions have nonzero slope; the steeper region shows the greater change.",
+ "remember": "On a saturation-versus-pO₂ curve, a steeper slope means a greater saturation change for the same pressure change.",
+ "source": {
+  "factory_id": "human_physiology_14_breathing_and_exchange_of_gases-D2.1",
+  "variant": "D2.1",
+  "role": "anchor"
+ }
+}
