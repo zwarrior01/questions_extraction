@@ -54,3 +54,7 @@ Corrected B3.3-s2 to calculate the change in lung volume from maximal expiration
 ## Reviewer fixes — 2026-11-30
 
 Corrected A1.3-s2's gas-exchange explanation and capillary distractor rationale, clarified the anatomical comparison in A2.4-s2, and replaced the duplicate inspiratory muscle choice in A5.1-s2 with a distinct distractor and rationale. A1, A2 and A5 set 2 checks passed; finalization passed with 120 items and 0 failures after shuffling. No blind pack, render, export or git command was run. No outstanding fixes from this request.
+
+## Reviewer follow-up fixes — 2026-11-30
+
+Updated A1.3-s2 so “Option 1 is incorrect because...” explains why a thick impermeable covering impedes diffusion; also corrected the worked solution to recognise capillaries in both alveoli and earthworm skin. In the current A5.1-s2 draft, the duplicate inspiratory pair occupied choices 1 and 3; replaced choice 3 with “Internal intercostals and diaphragm” and updated its distractor feedback. Both answer keys remain unchanged. A1 and A5 set 2 checks passed (3/3 and 4/4); finalization passed with 120 items and 0 failures after shuffling. No outstanding fixes or new factory issues. No git, blind pack, render or export commands were run.
