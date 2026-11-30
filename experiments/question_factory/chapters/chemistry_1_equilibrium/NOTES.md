@@ -49,3 +49,8 @@ The runner owns subsequent blind packing, independent solving, rendering, export
 
 - Reviewed blind disagreements A1.2 and A2.4. Both existing keys are correct from the stated equilibrium conditions, so the questions remain unchanged; explanations are recorded in `auto/disputes.json`.
 - Ran the requested A1 and A2 level checks and finalized the chapter. No blind pack, render, export or git operation was run.
+
+## Reviewer fix, 2026-11-30
+
+- Changed C3.2's “monobasic base” to “monoprotic base” to avoid the acid basicity/base acidity terminology error; retained the correct equilibrium relation and key.
+- Ran the C3 level check and finalized the chapter. No blind pack, render, export or git operation was run.
