@@ -66,7 +66,7 @@
    "tag": "B5.2-s2",
    "item": {
     "variant": "B5.2",
-    "question": "The ionisation of a weak base absorbs i per mole. If strong acid–strong base neutralisation releases h per mole and h>i, what is the enthalpy of neutralisation for the weak base?",
+    "question": "The ionisation of a weak base absorbs i per mole. If strong acid–strong base neutralisation releases h per mole and h>i, what is the enthalpy of neutralisation for the weak base by a strong acid?",
     "options": [
      "h − i",
      "−h",
@@ -78,12 +78,12 @@
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "HA(aq) → H⁺(aq) + A⁻(aq) requires enthalpy i.",
-     "H⁺(aq) + OH⁻(aq) → H₂O(l) contributes −h, giving i − h."
+     "B(aq) + H₂O(l) → BH⁺(aq) + OH⁻(aq) requires enthalpy +i.",
+     "H⁺(aq) + OH⁻(aq) → H₂O(l) contributes −h; adding the steps gives ΔH = i − h."
     ],
     "distractors": {
      "1": "This reverses the sign of the overall neutralisation reaction.",
-     "2": "This neglects the energy consumed in ionising the weak acid.",
+     "2": "This neglects the energy consumed in ionising the weak base.",
      "4": "Endothermic ionisation consumes energy; it does not add to the released heat."
     },
     "chunk_ids": [
@@ -91,24 +91,24 @@
     ],
     "solution": {
      "title": "Weak electrolyte cycle",
-     "ask": "Find the weak-acid neutralisation enthalpy.",
-     "plan": "Add weak-acid ionisation to the common hydrogen-ion neutralisation step.",
+     "ask": "Find the weak-base neutralisation enthalpy.",
+     "plan": "Add weak-base ionisation to the common hydrogen-ion neutralisation step.",
      "steps": [
       {
-       "title": "Resolve the route",
+       "title": "Reason about the process",
        "lines": [
-        "HA(aq) → H⁺(aq) + A⁻(aq) requires enthalpy i."
+        "B(aq) + H₂O(l) → BH⁺(aq) + OH⁻(aq) requires enthalpy +i."
        ]
       },
       {
-       "title": "Add neutralisation",
+       "title": "Apply the relation",
        "lines": [
-        "H⁺(aq) + OH⁻(aq) → H₂O(l) contributes −h, giving i − h."
+        "H⁺(aq) + OH⁻(aq) → H₂O(l) contributes −h; adding the steps gives ΔH = i − h."
        ]
       }
      ],
-     "mistake": "Weak-acid ionisation is an additional step.",
-     "remember": "Endothermic ionisation makes weak-acid neutralisation less exothermic."
+     "mistake": "Weak-base ionisation is an additional step.",
+     "remember": "Endothermic ionisation makes weak-base neutralisation less exothermic."
     },
     "plan": null
    },
@@ -122,25 +122,26 @@
    "tag": "B5.3-s2",
    "item": {
     "variant": "B5.3",
-    "question": "At 300 K, NH₄NO₃ solution enthalpies at two dilutions are −48.0 and −53.0 kJ mol⁻¹. Heating them separately to 325 K requires 120 and 118 kJ mol⁻¹. Find the dilution enthalpy at 325 K.",
+    "question": "At T₀, molar solution enthalpies at water:solute ratios n₁:1 and n₂:1 (n₂>n₁) are h₁ and h₂. Dilution has constant reaction heat-capacity change c, including added water among reactants. Its enthalpy at T>T₀ is",
     "options": [
-     "−14 kJ mol⁻¹",
-     "7 kJ mol⁻¹",
-     "−7 kJ mol⁻¹",
-     "−3.5 kJ mol⁻¹"
+     "h₂ − h₁ + c(T − T₀)",
+     "h₁ − h₂ + c(T − T₀)",
+     "h₂ − h₁",
+     "h₂ − h₁ − c(T − T₀)"
     ],
-    "answer": 3,
-    "nature": "numerical",
+    "answer": 1,
+    "nature": "concept",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "Use Hess’s law to compare the two dissolution routes at the final temperature.",
-     "The dilution enthalpy is −7 kJ mol⁻¹."
+     "At T₀, subtracting the two dissolution routes gives solution(n₁) + (n₂ − n₁)H₂O(l) → solution(n₂), with ΔdilH(T₀) = h₂ − h₁.",
+     "The reaction heat-capacity change c is Cₚ[solution(n₂)] − Cₚ[solution(n₁)] − (n₂ − n₁)Cₚ,ₘ[H₂O(l)].",
+     "Kirchhoff’s law gives ΔdilH(T) = ΔdilH(T₀) + c(T − T₀) = h₂ − h₁ + c(T − T₀)."
     ],
     "distractors": {
-     "1": "This reverses the difference between the two heating enthalpies.",
-     "2": "This is the dilution enthalpy at 298 K and omits the heating enthalpy difference.",
-     "4": "This reverses the sign of the dilution enthalpy at 318 K."
+     "2": "Reverses the difference of the solution enthalpies, giving the reverse dilution at T₀.",
+     "3": "Omits the temperature correction from the reaction heat-capacity change.",
+     "4": "Reverses the sign of the Kirchhoff correction for T > T₀."
     },
     "chunk_ids": [
      "56fddacd-2521-55b2-85ac-d6f951a0478c",
@@ -149,139 +150,36 @@
      "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
     ],
     "solution": {
-     "title": "Dilution by Hess’s law",
-     "ask": "Find the requested quantity.",
-     "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+     "title": "Dilution with a temperature correction",
+     "ask": "Express the dilution enthalpy at the higher temperature.",
+     "plan": "Subtract the dissolution enthalpies at T₀, then integrate the constant reaction heat-capacity change.",
      "steps": [
+      {
+       "title": "Reason about the process",
+       "lines": [
+        "At T₀, subtracting the two dissolution routes gives solution(n₁) + (n₂ − n₁)H₂O(l) → solution(n₂), with ΔdilH(T₀) = h₂ − h₁."
+       ]
+      },
       {
        "title": "Apply the relation",
        "lines": [
-        "Use Hess’s law to compare the two dissolution routes at the final temperature.",
-        "The dilution enthalpy is −7 kJ mol⁻¹."
+        "The reaction heat-capacity change c is Cₚ[solution(n₂)] − Cₚ[solution(n₁)] − (n₂ − n₁)Cₚ,ₘ[H₂O(l)]."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "Kirchhoff’s law gives ΔdilH(T) = ΔdilH(T₀) + c(T − T₀) = h₂ − h₁ + c(T − T₀)."
        ]
       }
      ],
-     "mistake": "Heating the added water belongs to the initial-state route.",
-     "remember": "A Hess cycle can compare dilution enthalpies at different temperatures using measured heating enthalpies."
+     "mistake": "Omitting the added water from the dilution reactants gives an incorrect heat-capacity correction.",
+     "remember": "For dilution, the reaction heat capacity includes both the initial solution and the added solvent."
     },
-    "plan": {
-     "schema": "wsp-1",
-     "id": "B5.3",
-     "subject": "chemistry",
-     "question": "At 300 K, NH₄NO₃ solution enthalpies at two dilutions are −48.0 and −53.0 kJ mol⁻¹. Heating them separately to 325 K requires 120 and 118 kJ mol⁻¹. Find the dilution enthalpy at 325 K.",
-     "unit_mode": "si",
-     "quantities": [
-      {
-       "id": "Hconc",
-       "symbol": "Hconc",
-       "unit": "kJ mol^-1",
-       "role": "given",
-       "value": "−48.0",
-       "quote": "−48.0"
-      },
-      {
-       "id": "Hdil",
-       "symbol": "Hdil",
-       "unit": "kJ mol^-1",
-       "role": "given",
-       "value": "−53.0",
-       "quote": "−53.0 kJ mol⁻¹"
-      },
-      {
-       "id": "Qinitial",
-       "symbol": "Qinitial",
-       "unit": "kJ mol^-1",
-       "role": "given",
-       "value": "120",
-       "quote": "120"
-      },
-      {
-       "id": "Qfinal",
-       "symbol": "Qfinal",
-       "unit": "kJ mol^-1",
-       "role": "given",
-       "value": "118",
-       "quote": "118 kJ mol⁻¹"
-      },
-      {
-       "id": "dH298",
-       "symbol": "dH298",
-       "unit": "kJ mol^-1",
-       "role": "intermediate",
-       "allow_negative": true
-      },
-      {
-       "id": "dH318",
-       "symbol": "dH318",
-       "unit": "kJ mol^-1",
-       "role": "find",
-       "quote": "dilution enthalpy at 325 K",
-       "allow_negative": true
-      }
-     ],
-     "steps": [
-      {
-       "find": "dH298",
-       "equation": "dH298 = Hdil - Hconc",
-       "law": "Hess’s law"
-      },
-      {
-       "find": "dH318",
-       "equation": "Qinitial + dH318 = dH298 + Qfinal",
-       "law": "Hess’s law"
-      }
-     ],
-     "figure": null,
-     "options": [
-      {
-       "label": "a",
-       "value": "-14",
-       "unit": "kJ mol^-1"
-      },
-      {
-       "label": "b",
-       "value": "7",
-       "unit": "kJ mol^-1"
-      },
-      {
-       "label": "c",
-       "value": "-7",
-       "unit": "kJ mol^-1"
-      },
-      {
-       "label": "d",
-       "value": "-3.5",
-       "unit": "kJ mol^-1"
-      }
-     ],
-     "answer_for_options": "dH318"
-    }
+    "plan": null
    },
    "problems": [],
-   "solved": {
-    "answers": {
-     "dH318": {
-      "value": -7.0,
-      "unit": "kJ mol^-1",
-      "tex": "-7",
-      "part": null,
-      "symbol": "dH318"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (dH298)",
-      "message": "'Hess’s law' (dH298 = Hdil - Hconc) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (dH318)",
-      "message": "'Hess’s law' (Qinitial + dH318 = dH298 + Qfinal) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   },
+   "solved": null,
    "round": "codex"
   }
  ],

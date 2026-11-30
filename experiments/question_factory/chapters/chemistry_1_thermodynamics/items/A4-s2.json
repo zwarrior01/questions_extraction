@@ -81,9 +81,9 @@
      "Divide this heat by the amount burnt to obtain −480 kJ mol⁻¹."
     ],
     "distractors": {
-     "1": "This is the heat for the sample, without division by its amount.",
-     "2": "An extra factor of two has been introduced when converting to molar energy.",
-     "4": "This is the calorimeter heat gain per mole, with the reaction sign reversed."
+     "1": "Introduces an extra factor of two, for example by doubling the temperature rise.",
+     "2": "Reports the positive heat absorbed by the calorimeter per mole rather than the negative heat released by combustion.",
+     "4": "Omits the temperature rise, using −6.0/0.025 instead of −(6.0 × 2.0)/0.025."
     },
     "chunk_ids": [
      "c20656a4-9f38-5050-b8eb-9c6cafb5742b",
@@ -223,7 +223,7 @@
    "tag": "A4.3-s2",
    "item": {
     "variant": "A4.3",
-    "question": "Two equal gas samples receive the same heat. One is heated in a rigid vessel and the other under constant pressure. Which has the larger temperature rise?",
+    "question": "Two identical samples of the same ideal gas receive the same heat. One is heated in a rigid vessel and the other under constant pressure. Which has the larger temperature rise?",
     "options": [
      "The rigid-vessel sample",
      "The constant-pressure sample",
@@ -235,13 +235,14 @@
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Apply the relevant thermodynamic definition to the stated process.",
-     "The correct result is The rigid-vessel sample."
+     "In the rigid vessel, ΔV = 0, so w = 0 and qᵥ = nCᵥΔTᵥ.",
+     "At constant pressure the gas does expansion work, and qₚ = nCₚΔTₚ with Cₚ = Cᵥ + R > Cᵥ.",
+     "For equal heat inputs and equal amounts, ΔTᵥ = q/(nCᵥ) > q/(nCₚ) = ΔTₚ: the rigid-vessel sample has the larger rise."
     ],
     "distractors": {
      "2": "At constant pressure, part of the supplied heat raises the gas internal energy after expansion work is done.",
      "3": "For the same initial state, Cp is greater than Cv, so the temperature rises are not equal.",
-     "4": "The heat capacity relation and amount of gas are specified, so the comparison is determined."
+     "4": "The samples are identical ideal gases, so their equal amounts and Cₚ > Cᵥ determine the comparison."
     },
     "chunk_ids": [
      "4547e457-364d-5cfa-8fdd-8dc0830511a3",
@@ -249,20 +250,25 @@
     ],
     "solution": {
      "title": "Heat capacities and heating",
-     "ask": "Identify which heating constraint gives the greater temperature rise.",
-     "plan": "Use the heat-capacity relation to compare q/(nCₘ).",
+     "ask": "Compare the temperature rises for equal heat inputs to identical ideal-gas samples.",
+     "plan": "Compare the constant-volume and constant-pressure heat capacities.",
      "steps": [
       {
-       "title": "Compare capacities",
+       "title": "Reason about the process",
        "lines": [
-        "With only volume work, q_v = ΔU and q_p = ΔH.",
-        "For equal amounts, Cₚ,ₘ = Cᵥ,ₘ + R > Cᵥ,ₘ."
+        "In the rigid vessel, ΔV = 0, so w = 0 and qᵥ = nCᵥΔTᵥ."
        ]
       },
       {
-       "title": "Use equal heat input",
+       "title": "Apply the relation",
        "lines": [
-        "ΔT = q/(nCₘ), so the constant-volume sample has the larger temperature rise."
+        "At constant pressure the gas does expansion work, and qₚ = nCₚΔTₚ with Cₚ = Cᵥ + R > Cᵥ."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "For equal heat inputs and equal amounts, ΔTᵥ = q/(nCᵥ) > q/(nCₚ) = ΔTₚ: the rigid-vessel sample has the larger rise."
        ]
       }
      ],
@@ -340,10 +346,10 @@
     "variant": "A4.5",
     "question": "A gaseous mixture contains 1.0 mol He and 2.0 mol Ne, both monatomic ideal gases. The ratio Cₚ/Cᵥ for the mixture is",
     "options": [
-     "3.33",
-     "−1.67",
+     "0.600",
+     "1.40",
      "1.67",
-     "0.833"
+     "3.33"
     ],
     "answer": 3,
     "nature": "numerical",
@@ -433,12 +439,12 @@
      "options": [
       {
        "label": "a",
-       "value": "3.33",
+       "value": "0.600",
        "unit": ""
       },
       {
        "label": "b",
-       "value": "-1.67",
+       "value": "1.40",
        "unit": ""
       },
       {
@@ -448,7 +454,7 @@
       },
       {
        "label": "d",
-       "value": "0.833",
+       "value": "3.33",
        "unit": ""
       }
      ],

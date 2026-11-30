@@ -77,3 +77,10 @@
 - D2.2-s2: corrected the sign analysis and key. K<1 gives ΔrG°>0; Q<K gives ΔrG<0.
 - E3.1-s2: specified a Carnot engine and absolute temperatures; common positive shifts lower its efficiency.
 - Checks: B5, D2 and E3 set 2 pass. Finalization reports 126 items and 0 failures. No blind pack, render, export or git command was run.
+
+## Reviewer fixes (2026-11-30, set 2)
+
+- Corrected all 30 flagged variants across 15 draft files: clarified stems and symbols, aligned distractor explanations with actual option positions, repaired numerical options and their solver plans, and replaced copied or placeholder scientific explanations in both explanation and solution fields.
+- B2.1 now has downward arrowheads on all three transitions and a question mark on the unknown step. Replaced B5.3 with a new symbolic dilution/Kirchhoff question that explicitly includes added water among the reactants. B4.2 specifies formation from gaseous Br₂ rather than assigning a standard formation enthalpy to that nonstandard reference state.
+- E1.1 consistently uses 300 K in the stem, options and solution: changing everything to 298 K duplicated set 1's numbers and failed the required similarity check. The final 300 K version passes and resolves the temperature mismatch.
+- All 15 changed set 2 levels pass; finalization reports 126 items and 0 failures after shuffling. No outstanding issues or disputes. No git, blind pack, render or export commands were run.
