@@ -1,6 +1,6 @@
 # Blind solve: human_physiology_14_breathing_and_exchange_of_gases
 
-You are a careful teacher solving 60 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 3 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/human_physiology_14_breathing_and_exchange_of_gases/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
