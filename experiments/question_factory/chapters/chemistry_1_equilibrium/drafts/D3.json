@@ -1,0 +1,248 @@
+{
+  "items": [
+    {
+      "variant": "D3.1",
+      "question": "Which salt gives an acidic aqueous solution at 25°C because its cation hydrolyses? Methylamine is a weak base.",
+      "options": [
+        "CH₃NH₃Cl",
+        "KNO₃",
+        "HCOONa",
+        "KBr"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "CH₃NH₃⁺ is the conjugate acid of weak base CH₃NH₂.",
+        "CH₃NH₃⁺ + H₂O ⇌ CH₃NH₂ + H₃O⁺ produces an acidic solution; the salt is CH₃NH₃Cl."
+      ],
+      "distractors": {
+        "2": "Its ions derive from a strong base and strong acid and do not appreciably hydrolyse.",
+        "3": "Formate is the conjugate base of a weak acid and produces an alkaline solution by anion hydrolysis.",
+        "4": "Neither K⁺ nor Br⁻ appreciably hydrolyses in water."
+      },
+      "chunk_ids": [
+        "3a84ebe1-1446-52a3-9261-5818f979bfc1",
+        "a67b7e5b-80db-5eea-87fa-883064b8530a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Salt classification",
+        "ask": "Select the correct conclusion for the stated system.",
+        "plan": "Identify the conjugate acid of the stated weak base.",
+        "steps": [
+          {
+            "title": "Identify the hydrolysing cation",
+            "lines": [
+              "CH₃NH₃⁺ is the conjugate acid of weak base CH₃NH₂."
+            ]
+          },
+          {
+            "title": "Write the water reaction",
+            "lines": [
+              "CH₃NH₃⁺ + H₂O ⇌ CH₃NH₂ + H₃O⁺ produces an acidic solution; the salt is CH₃NH₃Cl."
+            ]
+          }
+        ],
+        "mistake": "Assuming complete salt dissociation implies a neutral solution.",
+        "remember": "The conjugate acid of a weak base can hydrolyse even when its salt dissociates completely."
+      }
+    },
+    {
+      "variant": "D3.2",
+      "question": "At 25°C, a 0.040 M solution of BHCl is prepared. For the weak base B, Kb = 4.0 × 10⁻⁶ mol L⁻¹. The approximate solution pH is",
+      "options": [
+        "9",
+        "3.4",
+        "7",
+        "5"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Ka(BH⁺) = Kw/Kb = 10⁻¹⁴/(4.0 × 10⁻⁶) = 2.5 × 10⁻⁹ mol L⁻¹.",
+        "[H⁺] ≈ √(KaC) = √(2.5 × 10⁻⁹ × 0.040) = 1.0 × 10⁻⁵ M.",
+        "pH ≈ 5.00. The hydrolysed fraction is small."
+      ],
+      "distractors": {
+        "1": "This treats the conjugate-acid salt as basic.",
+        "2": "This incorrectly uses Kb as the ionization constant of BH⁺.",
+        "3": "This ignores hydrolysis of the conjugate acid BH⁺."
+      },
+      "chunk_ids": [
+        "3a84ebe1-1446-52a3-9261-5818f979bfc1",
+        "a67b7e5b-80db-5eea-87fa-883064b8530a"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D3.2",
+        "subject": "chemistry",
+        "question": "At 25°C, a 0.040 M solution of BHCl is prepared. For the weak base B, Kb = 4.0 × 10⁻⁶ mol L⁻¹. The approximate solution pH is",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "c",
+            "symbol": "c",
+            "unit": "mol/L",
+            "role": "given",
+            "value": ".040",
+            "quote": "0.040 M"
+          },
+          {
+            "id": "kb",
+            "symbol": "kb",
+            "unit": "mol/L",
+            "role": "given",
+            "value": "4e-6",
+            "quote": "Kb = 4.0 × 10⁻⁶ mol L⁻¹"
+          },
+          {
+            "id": "kw",
+            "symbol": "kw",
+            "unit": "mol^2/L^2",
+            "role": "constant",
+            "value": "1e-14"
+          },
+          {
+            "id": "ka",
+            "symbol": "ka",
+            "unit": "mol/L",
+            "role": "intermediate"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "mol/L",
+            "role": "intermediate"
+          },
+          {
+            "id": "cs",
+            "symbol": "cs",
+            "unit": "mol/L",
+            "role": "constant",
+            "value": "1"
+          },
+          {
+            "id": "ph",
+            "symbol": "ph",
+            "unit": "",
+            "role": "find",
+            "quote": "pH"
+          }
+        ],
+        "steps": [
+          {
+            "find": "ka",
+            "equation": "ka*kb = kw"
+          },
+          {
+            "find": "h",
+            "equation": "h^2 = ka*c"
+          },
+          {
+            "find": "ph",
+            "equation": "ph = -log(h/cs)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "9",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "3.4",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "7",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "5",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "ph"
+      },
+      "solution": {
+        "title": "Weak-base salt pH",
+        "ask": "Find the approximate pH of the salt solution.",
+        "plan": "Find the cation acid constant from Kw/Kb, then apply the weak-acid approximation.",
+        "steps": [
+          {
+            "title": "Find the reacting ion constant",
+            "lines": [
+              "Ka(BH⁺) = Kw/Kb = 10⁻¹⁴/(4.0 × 10⁻⁶) = 2.5 × 10⁻⁹ mol L⁻¹."
+            ]
+          },
+          {
+            "title": "Calculate the acidity",
+            "lines": [
+              "[H⁺] ≈ √(KaC) = √(2.5 × 10⁻⁹ × 0.040) = 1.0 × 10⁻⁵ M.",
+              "pH ≈ 5.00. The hydrolysed fraction is small."
+            ]
+          }
+        ],
+        "mistake": "Using the parent base Kb directly for its protonated cation.",
+        "remember": "A weak-base salt behaves as a weak acid with Ka = Kw/Kb."
+      }
+    },
+    {
+      "variant": "D3.3",
+      "question": "For a sodium salt NaA of a weak acid with pKa, let c be its concentration in mol L⁻¹. In the weak-hydrolysis approximation at 25°C, its pH is",
+      "options": [
+        "(14 − pKa − log c)/2",
+        "(pKa − log c)/2",
+        "(14 + pKa + log c)/2",
+        "(14 + pKa − log c)/2"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "[OH⁻] ≈ √(Kw c/Ka), with concentrations expressed in mol L⁻¹.",
+        "pOH = (14 − pKa − log c)/2, so pH = (14 + pKa + log c)/2."
+      ],
+      "distractors": {
+        "1": "This is pOH for the basic salt; subtracting it from 14 gives the required pH.",
+        "2": "This is the approximate pH of the parent weak acid, not its sodium salt.",
+        "4": "This gives the wrong concentration dependence for an anion that produces hydroxide."
+      },
+      "chunk_ids": [
+        "3a84ebe1-1446-52a3-9261-5818f979bfc1",
+        "a67b7e5b-80db-5eea-87fa-883064b8530a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Weak-acid salt expression",
+        "ask": "Select the correct conclusion for the stated system.",
+        "plan": "Treat A⁻ as a weak base with Kb = Kw/Ka.",
+        "steps": [
+          {
+            "title": "Find hydroxide concentration",
+            "lines": [
+              "[OH⁻] ≈ √(Kw c/Ka), with concentrations expressed in mol L⁻¹."
+            ]
+          },
+          {
+            "title": "Take logarithms",
+            "lines": [
+              "pOH = (14 − pKa − log c)/2, so pH = (14 + pKa + log c)/2."
+            ]
+          }
+        ],
+        "mistake": "Using the parent acid pH expression for its basic salt.",
+        "remember": "Hydrolysis of a weak-acid anion raises pH, and higher salt concentration raises it further."
+      }
+    }
+  ]
+}

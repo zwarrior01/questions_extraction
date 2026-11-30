@@ -1,0 +1,280 @@
+{
+ "level": "C3",
+ "set": 1,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C3.1",
+   "set": 1,
+   "tag": "C3.1",
+   "item": {
+    "variant": "C3.1",
+    "question": "A 0.040 M solution of weak monoprotic acid HA has Ka = 9.0 × 10⁻⁶ mol L⁻¹. Its approximate equilibrium hydrogen-ion concentration is",
+    "options": [
+     "6 × 10⁻⁴ mol L⁻¹",
+     "3.6 × 10⁻⁷ mol L⁻¹",
+     "9 × 10⁻⁶ mol L⁻¹",
+     "0.04 mol L⁻¹"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Ka = h²/(C − h). If h ≪ C, h² ≈ KaC.",
+     "h ≈ √(9.0 × 10⁻⁶ × 0.040) = 6.0 × 10⁻⁴ mol L⁻¹.",
+     "The ionized fraction is about 0.015, so the small-ionization approximation is consistent."
+    ],
+    "distractors": {
+     "2": "This uses KaC rather than taking the square root.",
+     "3": "Ka is a ratio of equilibrium concentrations, not directly the hydrogen-ion concentration.",
+     "4": "This assumes complete ionization of the weak acid."
+    },
+    "chunk_ids": [
+     "ad890d57-f8aa-52b1-aba8-cd4222e9c22a",
+     "e78d6904-d9d4-5ab1-8804-6d4569b9af6e",
+     "d8c9d543-b5e8-5e6a-8a14-1f9b46c2a42c",
+     "d0b83308-0d78-5493-8f58-70dc20a21441",
+     "c066262a-c8e7-582a-b0ec-0fc2ed119596",
+     "f74643ec-b243-5ba5-93ec-20532cfd3c26",
+     "3add09b5-db25-5f58-8aa3-a201eb731488",
+     "f9cba19b-9605-53a5-988b-7fa270e7bf1e",
+     "3cd8b05a-fcfd-5de6-b534-62e0401b97f7"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C3.1",
+     "subject": "chemistry",
+     "question": "A 0.040 M solution of weak monoprotic acid HA has Ka = 9.0 × 10⁻⁶ mol L⁻¹. Its approximate equilibrium hydrogen-ion concentration is",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "c",
+       "symbol": "c",
+       "unit": "mol/L",
+       "role": "given",
+       "value": ".040",
+       "quote": "0.040 M"
+      },
+      {
+       "id": "ka",
+       "symbol": "ka",
+       "unit": "mol/L",
+       "role": "given",
+       "value": "9e-6",
+       "quote": "Ka = 9.0 × 10⁻⁶ mol L⁻¹"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "mol/L",
+       "role": "find",
+       "quote": "hydrogen-ion concentration"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "h^2 = ka*c"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.0006",
+       "unit": "mol/L"
+      },
+      {
+       "label": "b",
+       "value": "3.6e-07",
+       "unit": "mol/L"
+      },
+      {
+       "label": "c",
+       "value": "9e-06",
+       "unit": "mol/L"
+      },
+      {
+       "label": "d",
+       "value": "0.04",
+       "unit": "mol/L"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Weak acid ionization",
+     "ask": "Find the approximate equilibrium hydrogen-ion concentration.",
+     "plan": "Use the small-ionization approximation and check its fraction afterwards.",
+     "steps": [
+      {
+       "title": "Write the acid equilibrium",
+       "lines": [
+        "Ka = h²/(C − h). If h ≪ C, h² ≈ KaC."
+       ]
+      },
+      {
+       "title": "Evaluate and check",
+       "lines": [
+        "h ≈ √(9.0 × 10⁻⁶ × 0.040) = 6.0 × 10⁻⁴ mol L⁻¹.",
+        "The ionized fraction is about 0.015, so the small-ionization approximation is consistent."
+       ]
+      }
+     ],
+     "mistake": "Using Ka itself as [H⁺], or assuming full dissociation.",
+     "remember": "For a weak monoprotic acid with small ionization, [H⁺] ≈ √(KaC)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.0006,
+      "unit": "mol/L",
+      "tex": "6\\times10^{-4}",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C3.2",
+   "set": 1,
+   "tag": "C3.2",
+   "item": {
+    "variant": "C3.2",
+    "question": "A weak monobasic base B has analytical concentration c and ionization fraction α in water. Neglect water autoionization. Which relation correctly includes the un-ionized base?",
+    "options": [
+     "Kb = cα/(1 − α)",
+     "Kb = c²α²/(1 − α)",
+     "Kb = cα²/(1 + α)",
+     "Kb = cα²/(1 − α)"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "[BH⁺] = [OH⁻] = cα, and [B] = c(1 − α).",
+     "Kb = [BH⁺][OH⁻]/[B] = cα²/(1 − α)."
+    ],
+    "distractors": {
+     "1": "The product has two ion concentrations, each proportional to α.",
+     "2": "The un-ionized concentration in the denominator also contains c.",
+     "3": "Ionization consumes the un-ionized base, leaving c(1 − α)."
+    },
+    "chunk_ids": [
+     "91540f54-8b11-55d1-b9de-a94a3f6dc016",
+     "ed582e71-a6be-54e3-a7c5-1feab7d6ad1c",
+     "fe3f61cb-c7d6-5480-bf0d-290c8099a22f",
+     "71650da4-84e1-5708-a32d-ca2578fab8eb",
+     "fd956dc9-1f7d-5794-b49f-bfec8e7a8e7e",
+     "4a1577c8-5918-5fbb-94c3-ad0bec92282f",
+     "35f2a9d3-182f-5b50-aaf5-cdfde13a944b"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Weak base concentration dependence",
+     "ask": "Select the correct conclusion for the stated system.",
+     "plan": "Write the concentrations from B + H₂O ⇌ BH⁺ + OH⁻.",
+     "steps": [
+      {
+       "title": "List the equilibrium concentrations",
+       "lines": [
+        "[BH⁺] = [OH⁻] = cα, and [B] = c(1 − α)."
+       ]
+      },
+      {
+       "title": "Substitute in Kb",
+       "lines": [
+        "Kb = [BH⁺][OH⁻]/[B] = cα²/(1 − α)."
+       ]
+      }
+     ],
+     "mistake": "Replacing the remaining molecular concentration by c without first identifying the exact expression.",
+     "remember": "Ostwald dilution law contains the remaining un-ionized fraction in its denominator."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C3.3",
+   "set": 1,
+   "tag": "C3.3",
+   "item": {
+    "variant": "C3.3",
+    "question": "A weak monoprotic acid is diluted to nine times its original volume at constant temperature. In the small-ionization limit, how do its ionization fraction α and [H⁺] change?",
+    "options": [
+     "α becomes 3α; [H⁺] becomes 3[H⁺]",
+     "α becomes 9α; [H⁺] is unchanged",
+     "α becomes 3α; [H⁺] becomes [H⁺]/3",
+     "α becomes α/3; [H⁺] becomes [H⁺]/3"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "α ≈ √(Ka/C). Replacing C by C/9 multiplies α by three.",
+     "[H⁺] ≈ √(KaC), so it falls by three: α becomes 3α and [H⁺] becomes [H⁺]/3."
+    ],
+    "distractors": {
+     "1": "The increase in ionization fraction does not outweigh the ninefold decrease in analytical concentration.",
+     "2": "Fractional ionization scales as the square root of the dilution factor, not the factor itself.",
+     "4": "Ion concentration falls, but fractional ionization rises on dilution."
+    },
+    "chunk_ids": [
+     "ad890d57-f8aa-52b1-aba8-cd4222e9c22a",
+     "e78d6904-d9d4-5ab1-8804-6d4569b9af6e",
+     "d8c9d543-b5e8-5e6a-8a14-1f9b46c2a42c",
+     "d0b83308-0d78-5493-8f58-70dc20a21441",
+     "c066262a-c8e7-582a-b0ec-0fc2ed119596",
+     "f74643ec-b243-5ba5-93ec-20532cfd3c26",
+     "3add09b5-db25-5f58-8aa3-a201eb731488",
+     "f9cba19b-9605-53a5-988b-7fa270e7bf1e",
+     "3cd8b05a-fcfd-5de6-b534-62e0401b97f7",
+     "91540f54-8b11-55d1-b9de-a94a3f6dc016",
+     "ed582e71-a6be-54e3-a7c5-1feab7d6ad1c",
+     "fe3f61cb-c7d6-5480-bf0d-290c8099a22f",
+     "71650da4-84e1-5708-a32d-ca2578fab8eb",
+     "fd956dc9-1f7d-5794-b49f-bfec8e7a8e7e",
+     "4a1577c8-5918-5fbb-94c3-ad0bec92282f",
+     "35f2a9d3-182f-5b50-aaf5-cdfde13a944b"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Dilution scaling",
+     "ask": "Select the correct conclusion for the stated system.",
+     "plan": "Use the separate concentration dependences of ionization fraction and hydrogen-ion concentration.",
+     "steps": [
+      {
+       "title": "Apply dilution to α",
+       "lines": [
+        "α ≈ √(Ka/C). Replacing C by C/9 multiplies α by three."
+       ]
+      },
+      {
+       "title": "Apply dilution to [H⁺]",
+       "lines": [
+        "[H⁺] ≈ √(KaC), so it falls by three: α becomes 3α and [H⁺] becomes [H⁺]/3."
+       ]
+      }
+     ],
+     "mistake": "Confusing a fraction ionized with the number of ions per unit volume.",
+     "remember": "Dilution raises fractional ionization while lowering ion concentration in the weak-ionization regime."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

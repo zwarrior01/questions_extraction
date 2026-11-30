@@ -1,0 +1,307 @@
+{
+  "items": [
+    {
+      "variant": "D2.1",
+      "question": "Which mixture forms an acidic buffer after reaction? HNO₂ is a weak acid.",
+      "options": [
+        "HNO₂ (40 mL, 0.30 M) + KOH (20 mL, 0.20 M)",
+        "HNO₂ (40 mL, 0.30 M) + KOH (60 mL, 0.20 M)",
+        "HNO₃ (40 mL, 0.30 M) + KOH (20 mL, 0.20 M)",
+        "KNO₂ (40 mL, 0.30 M) + KOH (20 mL, 0.20 M)"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The specified HNO₂ mixture contains 12 mmol acid and 4 mmol hydroxide, leaving 8 mmol HNO₂ and producing 4 mmol NO₂⁻.",
+        "Appreciable HNO₂ and its conjugate base coexist, giving an acidic buffer."
+      ],
+      "distractors": {
+        "2": "The acid and hydroxide amounts are equal, leaving its salt rather than an acid-conjugate-base buffer.",
+        "3": "This leaves excess strong acid, not a weak acid with its conjugate base.",
+        "4": "This contains the weak-acid anion and strong base, without its conjugate acid."
+      },
+      "chunk_ids": [
+        "368798be-107c-57be-bbd9-5f1c02db6b71",
+        "cf7256d7-9886-5f9e-82e4-390e05f00ccc",
+        "3e70c9d5-4067-5794-acc9-f56a3ed7fb41",
+        "7828350d-e2a6-58e0-801c-58e5304dec0f"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Buffer preparation",
+        "ask": "Select the correct conclusion for the stated system.",
+        "plan": "Compare acid and hydroxide mole amounts and identify what remains.",
+        "steps": [
+          {
+            "title": "Neutralize the weak acid",
+            "lines": [
+              "The specified HNO₂ mixture contains 12 mmol acid and 4 mmol hydroxide, leaving 8 mmol HNO₂ and producing 4 mmol NO₂⁻."
+            ]
+          },
+          {
+            "title": "Identify the pair",
+            "lines": [
+              "Appreciable HNO₂ and its conjugate base coexist, giving an acidic buffer."
+            ]
+          }
+        ],
+        "mistake": "Assuming any acid-base mixture is a buffer, even at complete neutralization.",
+        "remember": "Partial neutralization of a weak acid can prepare its acid-conjugate-base buffer."
+      }
+    },
+    {
+      "variant": "D2.2",
+      "question": "A buffer contains 0.060 mol HA and 0.020 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70; log 0.6 = −0.22; volume change negligible)",
+      "options": [
+        "4.22",
+        "4.92",
+        "9.52",
+        "4.48"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "HA + OH⁻ → A⁻ + H₂O.",
+        "The final amounts are 0.050 mol HA and 0.030 mol A⁻.",
+        "pH ≈ pKa + log(nA⁻/nHA) = 4.70 + log(0.6) = 4.48."
+      ],
+      "distractors": {
+        "1": "This uses the original salt-to-acid ratio and ignores the added hydroxide.",
+        "2": "This inverts the final salt-to-acid ratio.",
+        "3": "This reports the complementary pOH instead of pH."
+      },
+      "chunk_ids": [
+        "368798be-107c-57be-bbd9-5f1c02db6b71",
+        "cf7256d7-9886-5f9e-82e4-390e05f00ccc",
+        "3e70c9d5-4067-5794-acc9-f56a3ed7fb41",
+        "7828350d-e2a6-58e0-801c-58e5304dec0f"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D2.2",
+        "subject": "chemistry",
+        "question": "A buffer contains 0.060 mol HA and 0.020 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70; log 0.6 = −0.22; volume change negligible)",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "na",
+            "symbol": "na",
+            "unit": "mol",
+            "role": "given",
+            "value": ".060",
+            "quote": "0.060 mol HA"
+          },
+          {
+            "id": "ns",
+            "symbol": "ns",
+            "unit": "mol",
+            "role": "given",
+            "value": ".020",
+            "quote": "0.020 mol NaA"
+          },
+          {
+            "id": "nb",
+            "symbol": "nb",
+            "unit": "mol",
+            "role": "given",
+            "value": ".010",
+            "quote": "0.010 mol NaOH"
+          },
+          {
+            "id": "pka",
+            "symbol": "pka",
+            "unit": "",
+            "role": "given",
+            "value": "4.70",
+            "quote": "pKa = 4.70"
+          },
+          {
+            "id": "naf",
+            "symbol": "naf",
+            "unit": "mol",
+            "role": "intermediate"
+          },
+          {
+            "id": "nsf",
+            "symbol": "nsf",
+            "unit": "mol",
+            "role": "intermediate"
+          },
+          {
+            "id": "ph",
+            "symbol": "ph",
+            "unit": "",
+            "role": "find",
+            "quote": "pH"
+          }
+        ],
+        "steps": [
+          {
+            "find": "naf",
+            "equation": "naf = na-nb"
+          },
+          {
+            "find": "nsf",
+            "equation": "nsf = ns+nb"
+          },
+          {
+            "find": "ph",
+            "equation": "ph = pka+log(nsf/naf)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "4.22",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "4.92",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "9.52",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "4.48",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "ph"
+      },
+      "solution": {
+        "title": "Acid buffer after a strong-base dose",
+        "ask": "Find the approximate buffer pH after adding NaOH.",
+        "plan": "Consume HA with hydroxide before applying the Henderson equation to the new mole ratio.",
+        "steps": [
+          {
+            "title": "Neutralize first",
+            "lines": [
+              "HA + OH⁻ → A⁻ + H₂O.",
+              "The final amounts are 0.050 mol HA and 0.030 mol A⁻."
+            ]
+          },
+          {
+            "title": "Calculate the new pH",
+            "lines": [
+              "pH ≈ pKa + log(nA⁻/nHA) = 4.70 + log(0.6) = 4.48."
+            ]
+          }
+        ],
+        "mistake": "Putting the original buffer amounts into the Henderson equation after a strong-base addition.",
+        "remember": "For a buffer dose problem, do stoichiometry first and equilibrium second."
+      }
+    },
+    {
+      "variant": "D2.3",
+      "question": "A buffer contains weak base B and its salt BHCl. At 25°C, write r = [B]/[BH⁺]. Its approximate pH is",
+      "options": [
+        "14 − pKb − log r",
+        "pKb + log r",
+        "14 − pKb + log r",
+        "pKb − log r"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "[OH⁻] = Kb[B]/[BH⁺] = Kb r, giving pOH = pKb − log r.",
+        "At 25°C, pH = 14 − pOH = 14 − pKb + log r."
+      ],
+      "distractors": {
+        "1": "This reverses the base-to-conjugate-acid ratio.",
+        "2": "This uses both the wrong ratio sign and the wrong pH versus pOH relation.",
+        "4": "This gives pOH, not pH."
+      },
+      "chunk_ids": [
+        "368798be-107c-57be-bbd9-5f1c02db6b71",
+        "cf7256d7-9886-5f9e-82e4-390e05f00ccc",
+        "3e70c9d5-4067-5794-acc9-f56a3ed7fb41",
+        "7828350d-e2a6-58e0-801c-58e5304dec0f"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Basic buffer relation",
+        "ask": "Select the correct conclusion for the stated system.",
+        "plan": "Start with Kb = [BH⁺][OH⁻]/[B], then convert pOH to pH.",
+        "steps": [
+          {
+            "title": "Write the hydroxide concentration",
+            "lines": [
+              "[OH⁻] = Kb[B]/[BH⁺] = Kb r, giving pOH = pKb − log r."
+            ]
+          },
+          {
+            "title": "Convert the logarithmic scale",
+            "lines": [
+              "At 25°C, pH = 14 − pOH = 14 − pKb + log r."
+            ]
+          }
+        ],
+        "mistake": "Copying an inverted basic-buffer ratio without checking the mass-action expression.",
+        "remember": "More free base relative to its conjugate acid increases a basic buffer pH."
+      }
+    },
+    {
+      "variant": "D2.4",
+      "question": "Buffers made from the same weak acid have equal volumes and equal total concentration [HA] + [A⁻]. Which composition gives the greatest buffer capacity near its own pH?",
+      "options": [
+        "[HA] : [A⁻] = 1 : 99",
+        "[HA] : [A⁻] = 1 : 1",
+        "[HA] : [A⁻] = 1 : 9",
+        "[HA] : [A⁻] = 9 : 1"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "A⁻ consumes added H⁺, while HA consumes added OH⁻.",
+        "For the same total concentration, the buffer contribution to capacity is proportional to [HA][A⁻]/([HA]+[A⁻]). It is greatest at [HA] : [A⁻] = 1 : 1."
+      ],
+      "distractors": {
+        "1": "Extreme imbalance reduces capacity despite the large amount of one component.",
+        "3": "This has less acid available to consume added base than the balanced mixture.",
+        "4": "This has less conjugate base available to consume added acid than the balanced mixture."
+      },
+      "chunk_ids": [
+        "368798be-107c-57be-bbd9-5f1c02db6b71",
+        "cf7256d7-9886-5f9e-82e4-390e05f00ccc",
+        "3e70c9d5-4067-5794-acc9-f56a3ed7fb41",
+        "7828350d-e2a6-58e0-801c-58e5304dec0f"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Buffer action and capacity",
+        "ask": "Select the correct conclusion for the stated system.",
+        "plan": "At fixed total concentration, compare the availability of both conjugate components.",
+        "steps": [
+          {
+            "title": "Identify the two buffers against disturbance",
+            "lines": [
+              "A⁻ consumes added H⁺, while HA consumes added OH⁻."
+            ]
+          },
+          {
+            "title": "Balance the components",
+            "lines": [
+              "For the same total concentration, the buffer contribution to capacity is proportional to [HA][A⁻]/([HA]+[A⁻]). It is greatest at [HA] : [A⁻] = 1 : 1."
+            ]
+          }
+        ],
+        "mistake": "Equating a high concentration of only one component with high capacity against either disturbance.",
+        "remember": "For a fixed conjugate-pair total, capacity is greatest near pH = pKa."
+      }
+    }
+  ]
+}

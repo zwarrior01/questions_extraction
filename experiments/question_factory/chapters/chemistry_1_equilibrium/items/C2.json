@@ -1,0 +1,331 @@
+{
+ "level": "C2",
+ "set": 1,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "set": 1,
+   "tag": "C2.1",
+   "item": {
+    "variant": "C2.1",
+    "question": "At 25°C, 25 mL of 0.12 M HNO₃ is mixed with 25 mL of 0.080 M Ba(OH)₂. The final pH is approximately (log 2 = 0.30)",
+    "options": [
+     "11.3",
+     "1.7",
+     "12.6",
+     "12.3"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Acid supplies 3.00 mmol H⁺; base supplies 4.00 mmol OH⁻.",
+     "The excess is 1.00 mmol OH⁻ in 50.0 mL, giving [OH⁻] = 0.0200 M.",
+     "pOH = −log(0.0200) = 1.70, so pH = 14.0 − 1.70 = 12.3."
+    ],
+    "distractors": {
+     "1": "This loses a factor ten in the excess hydroxide concentration.",
+     "2": "This reports pOH instead of pH.",
+     "3": "This divides the excess hydroxide by only one initial solution volume, instead of the combined volume."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.1",
+     "subject": "chemistry",
+     "question": "At 25°C, 25 mL of 0.12 M HNO₃ is mixed with 25 mL of 0.080 M Ba(OH)₂. The final pH is approximately (log 2 = 0.30)",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "va",
+       "symbol": "va",
+       "unit": "mL",
+       "role": "given",
+       "value": "25",
+       "quote": "25 mL of 0.12 M HNO₃"
+      },
+      {
+       "id": "ca",
+       "symbol": "ca",
+       "unit": "mol/L",
+       "role": "given",
+       "value": ".12",
+       "quote": "0.12 M HNO₃"
+      },
+      {
+       "id": "vb",
+       "symbol": "vb",
+       "unit": "mL",
+       "role": "given",
+       "value": "25",
+       "quote": "25 mL of 0.080 M Ba(OH)₂"
+      },
+      {
+       "id": "cb",
+       "symbol": "cb",
+       "unit": "mol/L",
+       "role": "given",
+       "value": ".080",
+       "quote": "0.080 M Ba(OH)₂"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "mL",
+       "role": "intermediate"
+      },
+      {
+       "id": "oh",
+       "symbol": "oh",
+       "unit": "mol/L",
+       "role": "intermediate"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "unit": "mol/L",
+       "role": "constant",
+       "value": "1"
+      },
+      {
+       "id": "pkw",
+       "symbol": "pkw",
+       "unit": "",
+       "role": "constant",
+       "value": "14"
+      },
+      {
+       "id": "ph",
+       "symbol": "ph",
+       "unit": "",
+       "role": "find",
+       "quote": "final pH"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "v = va+vb"
+      },
+      {
+       "find": "oh",
+       "equation": "oh*v = 2*cb*vb-ca*va"
+      },
+      {
+       "find": "ph",
+       "equation": "ph = pkw+log(oh/cs)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "11.3",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.7",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "12.6",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "12.3",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ph"
+    },
+    "solution": {
+     "title": "Strong acid-base mixing",
+     "ask": "Find the pH of the final mixture.",
+     "plan": "Count two hydroxides per barium hydroxide, neutralize, and divide the excess by the combined volume.",
+     "steps": [
+      {
+       "title": "Count reacting amounts",
+       "lines": [
+        "Acid supplies 3.00 mmol H⁺; base supplies 4.00 mmol OH⁻.",
+        "The excess is 1.00 mmol OH⁻ in 50.0 mL, giving [OH⁻] = 0.0200 M."
+       ]
+      },
+      {
+       "title": "Convert to pH",
+       "lines": [
+        "pOH = −log(0.0200) = 1.70, so pH = 14.0 − 1.70 = 12.3."
+       ]
+      }
+     ],
+     "mistake": "Counting one hydroxide per Ba(OH)₂ instead of two.",
+     "remember": "Neutralize in moles before calculating the concentration in the total volume."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 12.301029995663981,
+      "unit": "",
+      "tex": "12.3",
+      "part": null,
+      "symbol": "ph"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.2",
+   "set": 1,
+   "tag": "C2.2",
+   "item": {
+    "variant": "C2.2",
+    "question": "At temperature T, Kw = 1.0 × 10⁻¹². An aqueous solution has pH 6.4. Relative to pure water at T, this solution is",
+    "options": [
+     "Neutral, because Kw fixes the pH of every solution",
+     "Basic, with a higher hydronium concentration",
+     "Basic, with a lower hydronium concentration",
+     "Acidic, because its pH is below 7"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "For pure water, [H₃O⁺] = [OH⁻] = √Kw = 10⁻⁶ M, so neutral pH is 6.0.",
+     "Its pH 6.4 exceeds neutral pH, so it is basic, with a lower hydronium concentration."
+    ],
+    "distractors": {
+     "1": "Kw fixes the product [H₃O⁺][OH⁻], not each factor in an arbitrary solution.",
+     "2": "Its larger pH than neutral water means lower, not higher, hydronium concentration.",
+     "4": "At this temperature neutral pH is 6.0, not 7.0."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Neutrality at another temperature",
+     "ask": "Select the correct conclusion for the stated system.",
+     "plan": "Find the neutral reference at the given temperature before classifying the solution.",
+     "steps": [
+      {
+       "title": "Locate neutrality",
+       "lines": [
+        "For pure water, [H₃O⁺] = [OH⁻] = √Kw = 10⁻⁶ M, so neutral pH is 6.0."
+       ]
+      },
+      {
+       "title": "Compare the given solution",
+       "lines": [
+        "Its pH 6.4 exceeds neutral pH, so it is basic, with a lower hydronium concentration."
+       ]
+      }
+     ],
+     "mistake": "Using pH 7 as the neutral reference at every temperature.",
+     "remember": "Neutrality means [H₃O⁺] = [OH⁻]; neutral pH is pKw/2."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.3",
+   "set": 1,
+   "tag": "C2.3",
+   "item": {
+    "variant": "C2.3",
+    "question": "A 2.0 × 10⁻⁹ M HNO₃ solution is prepared in pure water at 25°C. Including water ionization, its pH is",
+    "options": [
+     "Slightly above 7",
+     "Slightly below 7",
+     "About 8.7",
+     "Exactly 7"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Let h = [H₃O⁺] and c be the acid concentration. Then h = c + [OH⁻] and h[OH⁻] = Kw.",
+     "h = (c + √(c²+4Kw))/2 is slightly above 10⁻⁷ M. The pH is slightly below 7."
+    ],
+    "distractors": {
+     "1": "An acid increases hydronium and lowers pH relative to pure water.",
+     "3": "This takes −log of the analytical acid concentration and ignores water, incorrectly predicting a basic acid solution.",
+     "4": "The added strong acid makes hydronium slightly greater than hydroxide."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Very dilute strong acid",
+     "ask": "Select the correct conclusion for the stated system.",
+     "plan": "Combine electroneutrality with the ionic product of water.",
+     "steps": [
+      {
+       "title": "Keep the water contribution",
+       "lines": [
+        "Let h = [H₃O⁺] and c be the acid concentration. Then h = c + [OH⁻] and h[OH⁻] = Kw."
+       ]
+      },
+      {
+       "title": "Choose the physical result",
+       "lines": [
+        "h = (c + √(c²+4Kw))/2 is slightly above 10⁻⁷ M. The pH is slightly below 7."
+       ]
+      }
+     ],
+     "mistake": "Ignoring water ionization when the added acid is much less concentrated than 10⁻⁷ M.",
+     "remember": "An extremely dilute strong acid approaches neutrality from the acidic side."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
