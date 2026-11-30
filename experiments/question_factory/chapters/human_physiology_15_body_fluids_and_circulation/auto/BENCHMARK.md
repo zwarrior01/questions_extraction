@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-92 generated questions judged side by side with real ones of the same kind (Gemini).
+184 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.66; 3: 53, 4: 17, 5: 22
-- difficulty against the real ones: similar 49, harder 25, easier 18
-- exam fit: NEET 90, school only 2
+- realism (1-5): average 3.52; 1: 2, 2: 14, 3: 92, 4: 39, 5: 37
+- difficulty against the real ones: similar 89, easier 52, harder 43
+- exam fit: NEET 166, school only 15, none 3
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,8 +14,9 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (2)
-- options not in exam style (2)
+- options not in exam style (7)
+- states many assumptions real papers leave implicit (4)
+- odd numbers (3)
 - states assumptions real papers leave implicit ('ignoring rh') (1)
 - clinical specification ('donate red cells' rather than 'donate blood') (1)
 - states explicit scope qualification ('within abo red-cell compatibility') where real exams speak generally of blood transfusion (1)
@@ -28,22 +29,21 @@
 - aggregates three separate numerical parameters into composite options instead of testing them individually or via match-the-column (1)
 - redundant structural constraint ('one granulocyte and one agranulocyte') since only one listed option contains phagocytic cells anyway (1)
 - didactic phrasing that guides the student more than authentic neet questions (1)
-- riddle-like two-sentence phrasing ending with 'which cell is it?' (1)
 
 ## Lowest realism
 
-- B2.1 (3, similar, NEET): The question tests standard universal donor recall but introduces textbook qualifications ('Ignoring Rh', 'red cells') that real NEET questions leave implicit.
-- B2.2 (3, similar, NEET): An accurate Assertion-Reason item on universal recipients that is slightly weighed down by cautious textbook scoping ('Within ABO red-cell compatibility').
-- B2.3 (3, harder, NEET): A sound conceptual question testing the immunology of agglutination, but framed as an analytical mechanism drill unlike typical NEET recall questions.
-- B3.1 (3, harder, NEET): Tests the NCERT concept that anti-Rh antibodies are induced rather than innate, but uses an abrupt stem structure and artificial ABO distractors.
-- A2.3 (3, harder, NEET): While all the numerical values are accurate NCERT facts, compiling them into a composite 'profile' question feels like a coaching summary worksheet rather than an authentic NEET exam question.
-- A3.2 (3, similar, NEET): Framing the question as a two-sentence riddle ending with 'Which cell is it?' and calling basophils 'rare' reflects informal study worksheet phrasing rather than NEET paper style.
-- A4.1 (3, harder, NEET): The question turns a straightforward NCERT recall point into a two-step deduction by masking platelets as 'megakaryocyte-derived fragments', which is characteristic of coaching prep rather than actual NEET papers.
-- C1.2 (3, similar, NEET): The question relies on arrow-flow notation and an over-explanatory clause typical of textbook study guides rather than the standard terminology of NEET.
-- C1.3 (3, harder, NEET): Real NEET questions test these vertebrate heart facts directly without explicitly citing NCERT in the stem.
-- A4.2 (3, similar, NEET): Tests NCERT lymphatic drainage into major veins, but the arrow-format options inconsistently mix tissue spaces and lymphatic vessels as starting points.
-- B1.2 (3, similar, NEET): Tests standard NCERT antigen-antibody table knowledge for blood group O, but relies on clinical textbook phrasing like 'ABO profile' instead of Indian exam conventions.
-- B3.3 (3, easier, NEET): The question tests the correct immunological purpose of Rhogam from NCERT, but the distractors are implausible and characteristic of a textbook worksheet rather than NEET.
+- B1.3-s2 (1, easier, none): A severely flawed question with category errors in the distractors and a stem that leaks the correct answer.
+- D5.2-s2 (1, easier, none): The stem explicitly defines relaxation as the remainder of the cycle and reduces to trivial subtraction with arbitrary numbers, testing no biological understanding.
+- A2.5-s2 (2, easier, school only): The stem fatally gives away that the cells swell and burst, making all distractors logically incompatible with the question itself and reducing it to a trivial school exercise.
+- A4.2-s2 (2, easier, NEET): The stem leaks the answer by specifying 'venous blood' while distractors end in arteries, and the pathway notation lacks consistent starting points.
+- A1.3-s2 (2, easier, school only): States the 55% figure explicitly in the stem and uses an atypical blood volume, turning a biological fact into an elementary arithmetic exercise.
+- A3.4-s2 (2, easier, school only): Avoids standard NCERT terminology (diapedesis) and exhibits category confusion regarding formed elements, making it suitable only for school-level assessments.
+- B4.3-s2 (2, easier, school only): The correct option vaguely describes the process instead of naming thromboplastin or thrombokinase, making the answer obvious without requiring factual recall.
+- C1.1-s2 (2, easier, school only): A trivial definition-level question where the stem gives away the answer and all three distractors are merely rewordings of an open circulatory system.
+- C2.2-s2 (2, easier, school only): The question uses superficial clinical phrasing but is trivial because the stem literally defines 'interventricular' as the wall between the ventricles.
+- C3.6-s2 (2, easier, school only): The stem is grammatically clumsy and asking for the cusp count of the tricuspid valve makes two of the options trivially discardable.
+- D1.2-s2 (2, easier, NEET): The inclusion of an anatomically impossible distractor—semilunar valves opening into the atria—would never pass review for a real NEET exam.
+- D1.4-s2 (2, easier, NEET): Specifying the starting phase in the stem instantly eliminates two options that begin with different phases, which real exam setters would never do.
 
 ## Why generated questions were spotted (blind test)
 
