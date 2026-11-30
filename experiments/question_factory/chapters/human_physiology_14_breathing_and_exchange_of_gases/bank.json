@@ -1917,28 +1917,28 @@
   ],
   "item": {
    "variant": "B2.2",
-   "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
+   "question": "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity.",
    "options": [
-    "3700 mL",
-    "2200 mL",
-    "2700 mL",
-    "1700 mL"
+    "3400 mL",
+    "2900 mL",
+    "2100 mL",
+    "4000 mL"
    ],
-   "answer": 4,
+   "answer": 1,
    "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
-    "IC = IRV + TV",
-    "EC = ERV + TV",
-    "Delta = IC - EC",
-    "Difference between IC and EC: 1700 mL."
+    "Expiratory capacity (EC) includes tidal volume (TV) and expiratory reserve volume (ERV).",
+    "Vital capacity (VC) includes these volumes plus inspiratory reserve volume (IRV).",
+    "IRV = VC − EC = 4500 − 1600 = 2900 mL.",
+    "IC = IRV + TV = 2900 + 500 = 3400 mL.",
+    "Inspiratory capacity is 3400 mL."
    ],
    "distractors": {
-    "1": "This adds the reserves instead of subtracting the capacities.",
-    "2": "This retains tidal volume although it occurs in both capacities and cancels.",
-    "3": "This treats inspiratory reserve alone as the difference."
+    "2": "This gives inspiratory reserve volume and omits the tidal volume included in inspiratory capacity.",
+    "3": "Adding tidal volume to expiratory capacity counts tidal volume twice and omits inspiratory reserve.",
+    "4": "Subtracting tidal volume from vital capacity leaves the two reserve volumes, not inspiratory capacity."
    },
    "chunk_ids": [
     "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
@@ -1947,24 +1947,24 @@
     "schema": "wsp-1",
     "id": "human_physiology_14_breathing_and_exchange_of_gases-B2.2",
     "subject": "biology",
-    "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
+    "question": "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity.",
     "unit_mode": "as_given",
     "quantities": [
      {
-      "id": "IRV",
-      "symbol": "IRV",
+      "id": "VC",
+      "symbol": "VC",
       "unit": "mL",
       "role": "given",
-      "value": "2700",
-      "quote": "2700 mL"
+      "value": "4500",
+      "quote": "4500 mL"
      },
      {
-      "id": "ERV",
-      "symbol": "ERV",
+      "id": "EC",
+      "symbol": "EC",
       "unit": "mL",
       "role": "given",
-      "value": "1000",
-      "quote": "1000 mL"
+      "value": "1600",
+      "quote": "1600 mL"
      },
      {
       "id": "TV",
@@ -1975,208 +1975,97 @@
       "quote": "500 mL"
      },
      {
-      "id": "IC",
-      "symbol": "IC",
-      "unit": "mL",
-      "role": "intermediate"
-     },
-     {
-      "id": "EC",
-      "symbol": "EC",
-      "unit": "mL",
-      "role": "intermediate"
-     },
-     {
-      "id": "delta",
-      "symbol": "delta",
-      "unit": "mL",
-      "role": "find",
-      "quote": "By how much does IC exceed EC"
-     }
-    ],
-    "steps": [
-     {
-      "find": "IC",
-      "equation": "IC = IRV + TV"
-     },
-     {
-      "find": "EC",
-      "equation": "EC = ERV + TV"
-     },
-     {
-      "find": "delta",
-      "equation": "delta = IC - EC"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "3700",
-      "unit": "mL"
-     },
-     {
-      "label": "b",
-      "value": "2200",
-      "unit": "mL"
-     },
-     {
-      "label": "c",
-      "value": "2700",
-      "unit": "mL"
-     },
-     {
-      "label": "d",
-      "value": "1700",
-      "unit": "mL"
-     }
-    ],
-    "answer_for_options": "delta"
-   },
-   "solution": {
-    "title": "Inspiratory versus expiratory capacity",
-    "ask": "Calculate difference between IC and EC.",
-    "plan": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
-    "steps": [
-     {
-      "title": "Choose the relationship",
-      "lines": [
-       "IC = IRV + TV and EC = ERV + TV; subtract the two capacities."
-      ]
-     },
-     {
-      "title": "Substitute and solve",
-      "lines": [
-       "IC = IRV + TV",
-       "EC = ERV + TV",
-       "delta = IC - EC"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "difference between IC and EC: 1700 mL."
-      ]
-     }
-    ],
-    "mistake": "This adds the reserves instead of subtracting the capacities.",
-    "remember": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_14_breathing_and_exchange_of_gases-B2.2",
-    "subject": "physics",
-    "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
       "id": "IRV",
       "symbol": "IRV",
       "unit": "mL",
-      "role": "given",
-      "value": "2700",
-      "quote": "IRV = 2700 mL"
-     },
-     {
-      "id": "ERV",
-      "symbol": "ERV",
-      "unit": "mL",
-      "role": "given",
-      "value": "1000",
-      "quote": "ERV = 1000 mL"
-     },
-     {
-      "id": "TV",
-      "symbol": "TV",
-      "unit": "mL",
-      "role": "given",
-      "value": "500",
-      "quote": "TV = 500 mL"
+      "role": "intermediate"
      },
      {
       "id": "IC",
       "symbol": "IC",
       "unit": "mL",
-      "role": "intermediate"
-     },
-     {
-      "id": "EC",
-      "symbol": "EC",
-      "unit": "mL",
-      "role": "intermediate"
-     },
-     {
-      "id": "delta",
-      "symbol": "\\Delta",
-      "unit": "mL",
       "role": "find",
-      "quote": "By how much does IC exceed EC"
+      "quote": "Find inspiratory capacity"
      }
     ],
     "steps": [
      {
+      "find": "IRV",
+      "equation": "VC = IRV + EC"
+     },
+     {
       "find": "IC",
-      "equation": "IC = IRV + TV",
-      "law": "inspiratory capacity"
-     },
-     {
-      "find": "EC",
-      "equation": "EC = ERV + TV",
-      "law": "expiratory capacity"
-     },
-     {
-      "find": "delta",
-      "equation": "delta = IC - EC"
+      "equation": "IC = IRV + TV"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "3700",
+      "value": "3400",
       "unit": "mL"
      },
      {
       "label": "b",
-      "value": "2200",
+      "value": "2900",
       "unit": "mL"
      },
      {
       "label": "c",
-      "value": "2700",
+      "value": "2100",
       "unit": "mL"
      },
      {
       "label": "d",
-      "value": "1700",
+      "value": "4000",
       "unit": "mL"
      }
     ],
-    "answer_for_options": "delta"
+    "answer_for_options": "IC"
    },
-   "values": {
-    "delta": "1700 mL"
+   "solution": {
+    "title": "Inspiratory and expiratory capacities",
+    "ask": "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity.",
+    "plan": "Use expiratory capacity to separate inspiratory reserve from vital capacity, then include tidal volume.",
+    "steps": [
+     {
+      "title": "Identify the volumes",
+      "lines": [
+       "Expiratory capacity (EC) includes tidal volume (TV) and expiratory reserve volume (ERV).",
+       "Vital capacity (VC) includes these volumes plus inspiratory reserve volume (IRV)."
+      ]
+     },
+     {
+      "title": "Find inspiratory reserve",
+      "lines": [
+       "IRV = VC − EC = 4500 − 1600 = 2900 mL."
+      ]
+     },
+     {
+      "title": "Find inspiratory capacity",
+      "lines": [
+       "IC = IRV + TV = 2900 + 500 = 3400 mL.",
+       "Inspiratory capacity is 3400 mL."
+      ]
+     }
+    ],
+    "mistake": "Vital capacity minus expiratory capacity gives inspiratory reserve, not inspiratory capacity.",
+    "remember": "IC = TV + IRV; EC = TV + ERV; VC = IRV + TV + ERV."
    }
   },
   "checks": {
    "problems": [],
    "solved": {
     "answers": {
-     "delta": {
-      "value": 1700.0,
+     "IC": {
+      "value": 3400.0,
       "unit": "mL",
-      "tex": "1700",
+      "tex": "3400",
       "part": null,
-      "symbol": "delta"
+      "symbol": "IC"
      }
     },
-    "chosen": "d",
+    "chosen": "a",
     "warnings": []
    }
   }
@@ -2785,25 +2674,26 @@
   ],
   "item": {
    "variant": "C1.1",
-   "question": "Which direction of gas diffusion occurs at both pulmonary and systemic exchange sites?",
+   "question": "Which pathways correctly represent the net diffusion of O₂ and CO₂, respectively, during normal gas exchange?",
    "options": [
-    "Down the partial-pressure gradient of each gas",
-    "Carbon dioxide always moves towards the blood",
-    "Each gas moves against its own partial-pressure gradient",
-    "Oxygen always moves from blood into surrounding air"
+    "Tissues → blood → alveoli; tissues → blood → alveoli",
+    "Tissues → blood → alveoli; alveoli → blood → tissues",
+    "Alveoli → blood → tissues; tissues → blood → alveoli",
+    "Alveoli → blood → tissues; alveoli → blood → tissues"
    ],
-   "answer": 1,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "O₂ and CO₂ exchange by simple diffusion according to their individual partial-pressure gradients.",
-    "The direction common to both exchange sites is down the partial-pressure gradient of each gas."
+    "O₂ diffuses from alveoli into pulmonary blood, then from systemic blood into tissues.",
+    "CO₂ diffuses from tissues into blood, then from pulmonary blood into alveoli.",
+    "The pathways are O₂: alveoli → blood → tissues; CO₂: tissues → blood → alveoli."
    ],
    "distractors": {
-    "2": "CO₂ enters blood at tissues but leaves blood at the lung.",
-    "3": "Respiratory gas exchange is passive diffusion down, not against, the gradient.",
-    "4": "At the lung, oxygen moves from alveolar air into blood; at tissues it moves out of blood."
+    "1": "This correctly traces carbon dioxide but reverses the oxygen pathway.",
+    "2": "This reverses the normal diffusion directions of both gases.",
+    "4": "This correctly traces oxygen but reverses the carbon dioxide pathway."
    },
    "chunk_ids": [
     "785d3100-dc5e-5a1c-ad23-9881deb044e9",
@@ -2811,34 +2701,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Direction at lungs and tissues",
-    "ask": "Which direction of gas diffusion occurs at both pulmonary and systemic exchange sites?",
-    "plan": "Infer opposing oxygen and carbon dioxide diffusion directions at the two exchange sites.",
+    "title": "Directions of respiratory gas diffusion",
+    "ask": "Which pathways correctly represent the net diffusion of O₂ and CO₂, respectively, during normal gas exchange?",
+    "plan": "Follow the partial-pressure gradient of each gas at the lungs and tissues.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Trace oxygen",
       "lines": [
-       "O₂ and CO₂ exchange by simple diffusion according to their individual partial-pressure gradients."
+       "O₂ diffuses from alveoli into pulmonary blood, then from systemic blood into tissues."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Trace carbon dioxide",
       "lines": [
-       "The direction common to both exchange sites is down the partial-pressure gradient of each gas."
+       "CO₂ diffuses from tissues into blood, then from pulmonary blood into alveoli.",
+       "The pathways are O₂: alveoli → blood → tissues; CO₂: tissues → blood → alveoli."
       ]
      }
     ],
-    "mistake": "Respiratory gas exchange is passive diffusion down, not against, the gradient.",
-    "remember": "O₂ and CO₂ exchange by simple diffusion according to their individual partial-pressure gradients."
+    "mistake": "O₂ and CO₂ have separate partial-pressure gradients and diffuse in opposite directions.",
+    "remember": "O₂ passes from alveoli towards tissues; CO₂ passes from tissues towards alveoli."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Each gas diffuses down its own partial-pressure gradient.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -2861,203 +2744,58 @@
   ],
   "item": {
    "variant": "C1.2",
-   "question": "Alveolar pO₂ is 100 mm Hg; arriving pulmonary blood pO₂ is 40 mm Hg. What is the initial oxygen pressure difference?",
+   "question": "Which normal pO₂ pair establishes the initial diffusion gradient between alveoli and blood entering pulmonary capillaries?",
    "options": [
-    "60 mm Hg",
-    "100 mm Hg",
-    "40 mm Hg",
-    "140 mm Hg"
+    "Alveoli: 95 mm Hg; blood: 40 mm Hg",
+    "Alveoli: 104 mm Hg; blood: 95 mm Hg",
+    "Alveoli: 104 mm Hg; blood: 40 mm Hg",
+    "Alveoli: 40 mm Hg; blood: 104 mm Hg"
    ],
-   "answer": 1,
-   "nature": "numerical",
+   "answer": 3,
+   "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The initial oxygen driving pressure is alveolar pO₂ minus arriving-blood pO₂.",
-    "Pa = pb + dp",
-    "Initial oxygen pressure difference: 60 mm Hg."
+    "Alveolar air has pO₂ of about 104 mm Hg; blood entering pulmonary capillaries is deoxygenated.",
+    "Arriving blood has pO₂ of about 40 mm Hg, so oxygen diffuses from alveoli into blood.",
+    "The pair is alveoli: 104 mm Hg; blood: 40 mm Hg."
    ],
    "distractors": {
-    "2": "The alveolar partial pressure alone ignores the oxygen already present in arriving blood.",
-    "3": "The blood pressure value alone is not the alveolus-to-blood difference.",
-    "4": "A driving difference requires subtraction, not addition, of the partial pressures."
+    "1": "The value 95 mm Hg belongs to oxygenated blood; alveolar pO₂ is about 104 mm Hg.",
+    "2": "The value 95 mm Hg describes oxygenated blood, not deoxygenated blood entering pulmonary capillaries.",
+    "4": "This interchanges the normal alveolar and arriving-blood oxygen partial pressures."
    },
    "chunk_ids": [
     "785d3100-dc5e-5a1c-ad23-9881deb044e9",
     "d3deaeb6-03a8-5aba-b895-3b1ab66e5d30"
    ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_14_breathing_and_exchange_of_gases-C1.2",
-    "subject": "biology",
-    "question": "Alveolar pO₂ is 100 mm Hg; arriving pulmonary blood pO₂ is 40 mm Hg. What is the initial oxygen pressure difference?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
-      "id": "pa",
-      "symbol": "pa",
-      "unit": "mmHg",
-      "role": "given",
-      "value": "100",
-      "quote": "100 mm Hg"
-     },
-     {
-      "id": "pb",
-      "symbol": "pb",
-      "unit": "mmHg",
-      "role": "given",
-      "value": "40",
-      "quote": "40 mm Hg"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "unit": "mmHg",
-      "role": "find",
-      "quote": "initial oxygen pressure difference"
-     }
-    ],
-    "steps": [
-     {
-      "find": "dp",
-      "equation": "pa = pb + dp"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "60",
-      "unit": "mmHg"
-     },
-     {
-      "label": "b",
-      "value": "100",
-      "unit": "mmHg"
-     },
-     {
-      "label": "c",
-      "value": "40",
-      "unit": "mmHg"
-     },
-     {
-      "label": "d",
-      "value": "140",
-      "unit": "mmHg"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
+   "plan": null,
    "solution": {
     "title": "Pulmonary oxygen gradient",
-    "ask": "Calculate initial oxygen pressure difference.",
-    "plan": "The initial oxygen driving pressure is alveolar pO₂ minus arriving-blood pO₂.",
+    "ask": "Which normal pO₂ pair establishes the initial diffusion gradient between alveoli and blood entering pulmonary capillaries?",
+    "plan": "Identify the normal pO₂ of alveolar air and of deoxygenated blood arriving at the lungs.",
     "steps": [
      {
-      "title": "Choose the relationship",
+      "title": "Identify the compartments",
       "lines": [
-       "The initial oxygen driving pressure is alveolar pO₂ minus arriving-blood pO₂."
+       "Alveolar air has pO₂ of about 104 mm Hg; blood entering pulmonary capillaries is deoxygenated."
       ]
      },
      {
-      "title": "Substitute and solve",
+      "title": "Establish the gradient",
       "lines": [
-       "pa = pb + dp"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "initial oxygen pressure difference: 60 mm Hg."
+       "Arriving blood has pO₂ of about 40 mm Hg, so oxygen diffuses from alveoli into blood.",
+       "The pair is alveoli: 104 mm Hg; blood: 40 mm Hg."
       ]
      }
     ],
-    "mistake": "A driving difference requires subtraction, not addition, of the partial pressures.",
-    "remember": "The initial oxygen driving pressure is alveolar pO₂ minus arriving-blood pO₂."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_14_breathing_and_exchange_of_gases-C1.2",
-    "subject": "physics",
-    "question": "Alveolar pO₂ is 100 mm Hg; arriving pulmonary blood pO₂ is 40 mm Hg. What is the initial oxygen pressure difference?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
-      "id": "pa",
-      "symbol": "p_{A O_2}",
-      "unit": "",
-      "role": "given",
-      "value": "100",
-      "quote": "100 mm Hg"
-     },
-     {
-      "id": "pb",
-      "symbol": "p_{blood O_2}",
-      "unit": "",
-      "role": "given",
-      "value": "40",
-      "quote": "40 mm Hg"
-     },
-     {
-      "id": "dp",
-      "symbol": "\\Delta pO_2",
-      "unit": "",
-      "role": "find",
-      "quote": "initial oxygen pressure difference"
-     }
-    ],
-    "steps": [
-     {
-      "find": "dp",
-      "equation": "dp = pa - pb"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "60"
-     },
-     {
-      "label": "b",
-      "value": "100"
-     },
-     {
-      "label": "c",
-      "value": "40"
-     },
-     {
-      "label": "d",
-      "value": "140"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
-   "values": {
-    "dp": "60 "
+    "mistake": "Distinguish blood arriving at the lungs from oxygenated blood leaving them.",
+    "remember": "At the start of pulmonary exchange, alveolar pO₂ exceeds arriving-blood pO₂."
    }
   },
   "checks": {
    "problems": [],
-   "solved": {
-    "answers": {
-     "dp": {
-      "value": 60.0,
-      "unit": "mmHg",
-      "tex": "60",
-      "part": null,
-      "symbol": "dp"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
+   "solved": null
   }
  },
  {
@@ -3458,202 +3196,57 @@
   ],
   "item": {
    "variant": "C3.2",
-   "question": "Systemic arterial pO₂ is 90 mm Hg and tissue pO₂ is 35 mm Hg. What is the blood-to-tissue oxygen pressure difference?",
+   "question": "Which normal partial-pressure relationship favours O₂ diffusion from systemic arterial blood into resting tissues?",
    "options": [
-    "35 mm Hg",
-    "125 mm Hg",
-    "90 mm Hg",
-    "55 mm Hg"
+    "Blood pO₂: 40 mm Hg; tissue pO₂: 95 mm Hg",
+    "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg",
+    "Blood pCO₂: 40 mm Hg; tissue pCO₂: 45 mm Hg",
+    "Blood pCO₂: 45 mm Hg; tissue pCO₂: 40 mm Hg"
    ],
-   "answer": 4,
-   "nature": "numerical",
+   "answer": 2,
+   "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂.",
-    "Pb = pt + dp",
-    "Blood-to-tissue oxygen pressure difference: 55 mm Hg."
+    "O₂ diffusion depends on its own partial-pressure gradient, not the pCO₂ gradient.",
+    "Systemic arterial pO₂ is about 95 mm Hg, whereas resting tissue pO₂ is about 40 mm Hg.",
+    "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg favours O₂ diffusion into tissues."
    ],
    "distractors": {
-    "1": "This is tissue pO₂ rather than the difference across the exchange site.",
-    "2": "Adding the partial pressures does not give the diffusion-driving difference.",
-    "3": "This ignores the nonzero tissue pO₂."
+    "1": "This reverses the normal blood–tissue oxygen gradient and would favour O₂ movement into blood.",
+    "3": "This normal CO₂ gradient drives CO₂ from tissues into blood; it does not drive O₂ diffusion.",
+    "4": "These are CO₂ values, with the normal systemic blood–tissue relationship reversed."
    },
    "chunk_ids": [
     "d3deaeb6-03a8-5aba-b895-3b1ab66e5d30"
    ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_14_breathing_and_exchange_of_gases-C3.2",
-    "subject": "biology",
-    "question": "Systemic arterial pO₂ is 90 mm Hg and tissue pO₂ is 35 mm Hg. What is the blood-to-tissue oxygen pressure difference?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
-      "id": "pb",
-      "symbol": "pb",
-      "unit": "mmHg",
-      "role": "given",
-      "value": "90",
-      "quote": "90 mm Hg"
-     },
-     {
-      "id": "pt",
-      "symbol": "pt",
-      "unit": "mmHg",
-      "role": "given",
-      "value": "35",
-      "quote": "35 mm Hg"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "unit": "mmHg",
-      "role": "find",
-      "quote": "blood-to-tissue oxygen pressure difference"
-     }
-    ],
-    "steps": [
-     {
-      "find": "dp",
-      "equation": "pb = pt + dp"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "35",
-      "unit": "mmHg"
-     },
-     {
-      "label": "b",
-      "value": "125",
-      "unit": "mmHg"
-     },
-     {
-      "label": "c",
-      "value": "90",
-      "unit": "mmHg"
-     },
-     {
-      "label": "d",
-      "value": "55",
-      "unit": "mmHg"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
+   "plan": null,
    "solution": {
-    "title": "Systemic gas gradient",
-    "ask": "Calculate blood-to-tissue oxygen pressure difference.",
-    "plan": "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂.",
+    "title": "Systemic oxygen gradient",
+    "ask": "Which normal partial-pressure relationship favours O₂ diffusion from systemic arterial blood into resting tissues?",
+    "plan": "Select the oxygen partial pressures and compare their direction across the blood–tissue interface.",
     "steps": [
      {
-      "title": "Choose the relationship",
+      "title": "Select the relevant gas",
       "lines": [
-       "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂."
+       "O₂ diffusion depends on its own partial-pressure gradient, not the pCO₂ gradient."
       ]
      },
      {
-      "title": "Substitute and solve",
+      "title": "Compare blood and tissues",
       "lines": [
-       "pb = pt + dp"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "blood-to-tissue oxygen pressure difference: 55 mm Hg."
+       "Systemic arterial pO₂ is about 95 mm Hg, whereas resting tissue pO₂ is about 40 mm Hg.",
+       "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg favours O₂ diffusion into tissues."
       ]
      }
     ],
-    "mistake": "This ignores the nonzero tissue pO₂.",
-    "remember": "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_14_breathing_and_exchange_of_gases-C3.2",
-    "subject": "physics",
-    "question": "Systemic arterial pO₂ is 90 mm Hg and tissue pO₂ is 35 mm Hg. What is the blood-to-tissue oxygen pressure difference?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
-      "id": "pb",
-      "symbol": "p_{blood O_2}",
-      "unit": "",
-      "role": "given",
-      "value": "90",
-      "quote": "90 mm Hg"
-     },
-     {
-      "id": "pt",
-      "symbol": "p_{tissue O_2}",
-      "unit": "",
-      "role": "given",
-      "value": "35",
-      "quote": "35 mm Hg"
-     },
-     {
-      "id": "dp",
-      "symbol": "\\Delta pO_2",
-      "unit": "",
-      "role": "find",
-      "quote": "blood-to-tissue oxygen pressure difference"
-     }
-    ],
-    "steps": [
-     {
-      "find": "dp",
-      "equation": "dp = pb - pt"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "35"
-     },
-     {
-      "label": "b",
-      "value": "125"
-     },
-     {
-      "label": "c",
-      "value": "90"
-     },
-     {
-      "label": "d",
-      "value": "55"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
-   "values": {
-    "dp": "55 "
+    "mistake": "Each respiratory gas diffuses down its own partial-pressure gradient.",
+    "remember": "Systemic arterial pO₂ exceeds tissue pO₂, enabling oxygen delivery."
    }
   },
   "checks": {
    "problems": [],
-   "solved": {
-    "answers": {
-     "dp": {
-      "value": 55.0,
-      "unit": "mmHg",
-      "tex": "55",
-      "part": null,
-      "symbol": "dp"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
+   "solved": null
   }
  },
  {
@@ -4038,25 +3631,26 @@
   ],
   "item": {
    "variant": "D1.4",
-   "question": "Mature mammalian erythrocytes avoid mitochondrial consumption of the oxygen they transport because they lack",
+   "question": "The absence of which organelle prevents aerobic respiration in mature mammalian erythrocytes?",
    "options": [
-    "A plasma membrane",
+    "Golgi apparatus",
     "Mitochondria",
-    "Haemoglobin",
-    "Glycolytic enzymes"
+    "Nucleus",
+    "Ribosomes"
    ],
    "answer": 2,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Mature mammalian erythrocytes lack mitochondria and rely on glycolysis rather than mitochondrial respiration.",
-    "The organelles whose absence prevents mitochondrial oxygen consumption are mitochondria."
+    "Mitochondria contain the machinery for oxygen-dependent ATP production.",
+    "Mature mammalian erythrocytes obtain ATP through glycolysis and lack the organelles needed for aerobic respiration.",
+    "The relevant absent organelles are mitochondria."
    ],
    "distractors": {
-    "1": "Erythrocytes retain a plasma membrane; its absence would destroy the cell.",
-    "3": "Mature erythrocytes are rich in haemoglobin, which carries oxygen.",
-    "4": "Mature RBCs retain glycolytic enzymes and obtain ATP through glycolysis."
+    "1": "The Golgi apparatus modifies and packages proteins; it does not carry out aerobic respiration.",
+    "3": "The nucleus controls gene expression; its absence is not the direct reason oxygen-dependent ATP production cannot occur.",
+    "4": "Ribosomes synthesise proteins; they are not the site of aerobic respiration."
    },
    "chunk_ids": [
     "a02c4406-5957-53c8-832a-ce8a55abc920",
@@ -4064,34 +3658,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Mature RBC metabolism",
-    "ask": "Mature mammalian erythrocytes avoid mitochondrial consumption of the oxygen they transport because they lack",
-    "plan": "Explain why mature mammalian RBCs do not consume their carried oxygen in mitochondrial respiration; owner extension.",
+    "title": "Mature erythrocyte metabolism",
+    "ask": "The absence of which organelle prevents aerobic respiration in mature mammalian erythrocytes?",
+    "plan": "Identify the organelle needed for oxygen-dependent ATP production.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Locate aerobic respiration",
       "lines": [
-       "Mature mammalian erythrocytes lack mitochondria and rely on glycolysis rather than mitochondrial respiration."
+       "Mitochondria contain the machinery for oxygen-dependent ATP production."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Apply to erythrocytes",
       "lines": [
-       "The organelles whose absence prevents mitochondrial oxygen consumption are mitochondria."
+       "Mature mammalian erythrocytes obtain ATP through glycolysis and lack the organelles needed for aerobic respiration.",
+       "The relevant absent organelles are mitochondria."
       ]
      }
     ],
-    "mistake": "Mature erythrocytes are rich in haemoglobin, which carries oxygen.",
-    "remember": "Mature mammalian erythrocytes lack mitochondria and rely on glycolysis rather than mitochondrial respiration."
+    "mistake": "Several organelles are absent from mature erythrocytes; link the missing organelle to the process asked about.",
+    "remember": "Mature mammalian erythrocytes lack mitochondria and obtain ATP through glycolysis."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Mature mammalian erythrocytes lack mitochondria and therefore do not consume transported oxygen aerobically.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -4533,59 +4120,53 @@
   ],
   "item": {
    "variant": "D3.3",
-   "question": "At the alveolar site, falling pCO₂ favours which change in the carbon dioxide transport reaction?",
+   "question": "Which reaction in pulmonary capillary blood is favoured by the low pCO₂ of alveolar air?",
    "options": [
-    "HCO₃⁻ and H⁺ combine, ultimately yielding CO₂ and H₂O",
-    "Carbonic anhydrase permanently fixes CO₂ in RBCs",
-    "CO₂ and H₂O form progressively more HCO₃⁻ and H⁺",
-    "HCO₃⁻ is converted directly into molecular oxygen"
+    "H₂CO₃ → HCO₃⁻ + H⁺",
+    "HCO₃⁻ + H⁺ → CO₂ + H₂O",
+    "CO₂ + H₂O → HCO₃⁻ + H⁺",
+    "Hb + CO₂ → HbCO₂"
    ],
-   "answer": 1,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ runs towards CO₂ formation at the low-pCO₂ alveolar site.",
-    "Thus HCO₃⁻ and H⁺ combine, ultimately yielding CO₂ and H₂O."
+    "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺.",
+    "Low alveolar pCO₂ favours CO₂ release from blood; bicarbonate combines with H⁺ to form carbonic acid, which yields CO₂ and water.",
+    "The favoured net reaction is HCO₃⁻ + H⁺ → CO₂ + H₂O."
    ],
    "distractors": {
-    "2": "The enzyme catalyses a reversible reaction and permits alveolar CO₂ release.",
-    "3": "This is the net tissue-side direction favoured by high pCO₂.",
-    "4": "Bicarbonate does not release O₂ in the CO₂ transport reaction."
+    "1": "At the alveolar site, bicarbonate and H⁺ are consumed to regenerate carbonic acid rather than formed by its net dissociation.",
+    "3": "Net bicarbonate formation is favoured at the tissues, where pCO₂ is high.",
+    "4": "Carbaminohaemoglobin formation is favoured in tissues; alveolar conditions favour its dissociation."
    },
    "chunk_ids": [
     "6b4d891f-0b67-59c4-90ac-c2c5a796ae62"
    ],
    "plan": null,
    "solution": {
-    "title": "Tissue-to-alveolar reaction reversal",
-    "ask": "At the alveolar site, falling pCO₂ favours which change in the carbon dioxide transport reaction?",
-    "plan": "Predict reversal of bicarbonate formation at low alveolar pCO₂; distinguish bicarbonate transport from carbonic-acid accumulation and buffering.",
+    "title": "Reversal of bicarbonate formation",
+    "ask": "Which reaction in pulmonary capillary blood is favoured by the low pCO₂ of alveolar air?",
+    "plan": "Apply the reversible carbon dioxide transport reaction to the alveolar partial-pressure conditions.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Recall the equilibrium",
       "lines": [
-       "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ runs towards CO₂ formation at the low-pCO₂ alveolar site."
+       "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Apply the alveolar conditions",
       "lines": [
-       "Thus HCO₃⁻ and H⁺ combine, ultimately yielding CO₂ and H₂O."
+       "Low alveolar pCO₂ favours CO₂ release from blood; bicarbonate combines with H⁺ to form carbonic acid, which yields CO₂ and water.",
+       "The favoured net reaction is HCO₃⁻ + H⁺ → CO₂ + H₂O."
       ]
      }
     ],
-    "mistake": "Bicarbonate does not release O₂ in the CO₂ transport reaction.",
-    "remember": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ runs towards CO₂ formation at the low-pCO₂ alveolar site."
+    "mistake": "Do not carry the tissue-side direction of CO₂ transport reactions over to the lungs.",
+    "remember": "Bicarbonate formation at tissues is reversed at the alveolar site."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "As alveolar carbon dioxide falls, bicarbonate and hydrogen ions recombine and ultimately form carbon dioxide and water.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -5882,59 +5463,53 @@
   ],
   "item": {
    "variant": "E3.3",
-   "question": "Prolonged exposure to stone-grinding dust causes lung inflammation followed by proliferation of fibrous tissue. This change is",
+   "question": "Which lung change commonly follows prolonged exposure to dust in stone-grinding industries?",
    "options": [
-    "Fibrosis",
-    "Asthma",
-    "Polycythaemia",
-    "Emphysema"
+    "Spasm of bronchiolar smooth muscle",
+    "Proliferation of fibrous connective tissue",
+    "Accumulation of fluid in alveoli",
+    "Destruction of alveolar walls"
    ],
-   "answer": 1,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Long occupational exposure to dust can cause inflammation leading to fibrosis, the proliferation of fibrous tissue.",
-    "The described lung change is fibrosis."
+    "Prolonged inhalation of industrial dust can overwhelm respiratory defences and cause chronic inflammation.",
+    "This inflammation can lead to lung fibrosis.",
+    "The characteristic change is proliferation of fibrous connective tissue."
    ],
    "distractors": {
-    "2": "Asthma primarily involves inflammation of bronchi and bronchioles with wheezing.",
-    "3": "Polycythaemia concerns increased red-cell concentration, not fibrous lung tissue.",
-    "4": "Emphysema is characterised by alveolar wall destruction rather than proliferation of fibrous tissue."
+    "1": "Bronchiolar spasm is associated with asthma rather than the characteristic fibrosis of chronic industrial dust exposure.",
+    "3": "Alveolar fluid accumulation is associated with conditions such as pneumonia, rather than the characteristic fibrosis described here.",
+    "4": "Alveolar wall destruction characterises emphysema, commonly associated with cigarette smoking."
    },
    "chunk_ids": [
     "c06981a7-e412-542a-b740-1e706a63a70a"
    ],
    "plan": null,
    "solution": {
-    "title": "Occupational fibrosis",
-    "ask": "Prolonged exposure to stone-grinding dust causes lung inflammation followed by proliferation of fibrous tissue. This change is",
-    "plan": "Identify prolonged dust exposure, inflammation and proliferation of fibrous tissue in stone workers.",
+    "title": "Occupational lung damage",
+    "ask": "Which lung change commonly follows prolonged exposure to dust in stone-grinding industries?",
+    "plan": "Relate prolonged occupational dust exposure to the characteristic tissue change in the lungs.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Identify the occupational effect",
       "lines": [
-       "Long occupational exposure to dust can cause inflammation leading to fibrosis, the proliferation of fibrous tissue."
+       "Prolonged inhalation of industrial dust can overwhelm respiratory defences and cause chronic inflammation."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Identify the structural change",
       "lines": [
-       "The described lung change is fibrosis."
+       "This inflammation can lead to lung fibrosis.",
+       "The characteristic change is proliferation of fibrous connective tissue."
       ]
      }
     ],
-    "mistake": "Emphysema is characterised by alveolar wall destruction rather than proliferation of fibrous tissue.",
-    "remember": "Long occupational exposure to dust can cause inflammation leading to fibrosis, the proliferation of fibrous tissue."
+    "mistake": "Distinguish occupational fibrosis from alveolar destruction, airway narrowing and alveolar fluid accumulation.",
+    "remember": "Long exposure to stone-grinding dust can cause inflammation followed by pulmonary fibrosis."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Proliferation of fibrous tissue in the lung is fibrosis.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -6032,25 +5607,26 @@
   ],
   "item": {
    "variant": "E4.2",
-   "question": "The human protein produced using transgenic animals and associated in NCERT with emphysema treatment is",
+   "question": "Which human protein produced in transgenic animals is used in the treatment of emphysema?",
    "options": [
-    "Interferon",
+    "Tissue plasminogen activator",
     "α₁-antitrypsin",
     "Insulin",
-    "Tissue plasminogen activator"
+    "Interferon"
    ],
    "answer": 2,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "NCERT biotechnology describes production of human α₁-antitrypsin for use in emphysema treatment.",
-    "The protein in this cross-chapter example is α₁-antitrypsin."
+    "Α₁-antitrypsin protects lung tissue against proteolytic damage.",
+    "Transgenic animals can produce the human protein used in treating emphysema.",
+    "The protein is α₁-antitrypsin."
    ],
    "distractors": {
-    "1": "Interferons are immune signalling proteins and are not the named NCERT emphysema example.",
-    "3": "Insulin is associated with diabetes management rather than the named emphysema example.",
-    "4": "This protein promotes clot breakdown, not the emphysema example."
+    "1": "Tissue plasminogen activator promotes the breakdown of blood clots.",
+    "3": "Insulin is used to manage diabetes mellitus.",
+    "4": "Interferons are immune signalling proteins used in antiviral and other therapies, not this emphysema treatment."
    },
    "chunk_ids": [
     "c06981a7-e412-542a-b740-1e706a63a70a"
@@ -6058,33 +5634,26 @@
    "plan": null,
    "solution": {
     "title": "Emphysema and biotechnology",
-    "ask": "The human protein produced using transgenic animals and associated in NCERT with emphysema treatment is",
-    "plan": "Identify the NCERT biotechnology protein associated with emphysema treatment; reference cross-chapter extension.",
+    "ask": "Which human protein produced in transgenic animals is used in the treatment of emphysema?",
+    "plan": "Match the therapeutic protein with its medical use.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Identify the therapeutic role",
       "lines": [
-       "NCERT biotechnology describes production of human α₁-antitrypsin for use in emphysema treatment."
+       "α₁-antitrypsin protects lung tissue against proteolytic damage."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Match the protein",
       "lines": [
-       "The protein in this cross-chapter example is α₁-antitrypsin."
+       "Transgenic animals can produce the human protein used in treating emphysema.",
+       "The protein is α₁-antitrypsin."
       ]
      }
     ],
-    "mistake": "Insulin is associated with diabetes management rather than the named emphysema example.",
-    "remember": "NCERT biotechnology describes production of human α₁-antitrypsin for use in emphysema treatment."
+    "mistake": "Match each therapeutic protein to its function rather than selecting any product of biotechnology.",
+    "remember": "Human α₁-antitrypsin is the transgenic-animal protein associated with emphysema treatment."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Alpha-1 antitrypsin is the protein associated with emphysema treatment in this context.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],

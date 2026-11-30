@@ -71,134 +71,56 @@
    "tag": "C3.2",
    "item": {
     "variant": "C3.2",
-    "question": "Systemic arterial pO₂ is 90 mm Hg and tissue pO₂ is 35 mm Hg. What is the blood-to-tissue oxygen pressure difference?",
+    "question": "Which normal partial-pressure relationship favours O₂ diffusion from systemic arterial blood into resting tissues?",
     "options": [
-     "90 mm Hg",
-     "55 mm Hg",
-     "125 mm Hg",
-     "35 mm Hg"
+     "Blood pO₂: 40 mm Hg; tissue pO₂: 95 mm Hg",
+     "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg",
+     "Blood pCO₂: 45 mm Hg; tissue pCO₂: 40 mm Hg",
+     "Blood pCO₂: 40 mm Hg; tissue pCO₂: 45 mm Hg"
     ],
     "answer": 2,
-    "nature": "numerical",
+    "nature": "concept",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂.",
-     "pb = pt + dp",
-     "blood-to-tissue oxygen pressure difference: 55 mm Hg."
+     "O₂ diffusion depends on its own partial-pressure gradient, not the pCO₂ gradient.",
+     "Systemic arterial pO₂ is about 95 mm Hg, whereas resting tissue pO₂ is about 40 mm Hg.",
+     "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg favours O₂ diffusion into tissues."
     ],
     "distractors": {
-     "1": "This ignores the nonzero tissue pO₂.",
-     "3": "Adding the partial pressures does not give the diffusion-driving difference.",
-     "4": "This is tissue pO₂ rather than the difference across the exchange site."
+     "1": "This reverses the normal blood–tissue oxygen gradient and would favour O₂ movement into blood.",
+     "3": "These are CO₂ values, with the normal systemic blood–tissue relationship reversed.",
+     "4": "This normal CO₂ gradient drives CO₂ from tissues into blood; it does not drive O₂ diffusion."
     },
     "chunk_ids": [
      "d3deaeb6-03a8-5aba-b895-3b1ab66e5d30"
     ],
-    "plan": {
-     "schema": "wsp-1",
-     "id": "C3.2",
-     "subject": "biology",
-     "question": "Systemic arterial pO₂ is 90 mm Hg and tissue pO₂ is 35 mm Hg. What is the blood-to-tissue oxygen pressure difference?",
-     "unit_mode": "as_given",
-     "quantities": [
-      {
-       "id": "pb",
-       "symbol": "pb",
-       "unit": "mmHg",
-       "role": "given",
-       "value": "90",
-       "quote": "90 mm Hg"
-      },
-      {
-       "id": "pt",
-       "symbol": "pt",
-       "unit": "mmHg",
-       "role": "given",
-       "value": "35",
-       "quote": "35 mm Hg"
-      },
-      {
-       "id": "dp",
-       "symbol": "dp",
-       "unit": "mmHg",
-       "role": "find",
-       "quote": "blood-to-tissue oxygen pressure difference"
-      }
-     ],
-     "steps": [
-      {
-       "find": "dp",
-       "equation": "pb = pt + dp"
-      }
-     ],
-     "figure": null,
-     "options": [
-      {
-       "label": "a",
-       "value": "90",
-       "unit": "mmHg"
-      },
-      {
-       "label": "b",
-       "value": "55",
-       "unit": "mmHg"
-      },
-      {
-       "label": "c",
-       "value": "125",
-       "unit": "mmHg"
-      },
-      {
-       "label": "d",
-       "value": "35",
-       "unit": "mmHg"
-      }
-     ],
-     "answer_for_options": "dp"
-    },
+    "plan": null,
     "solution": {
-     "title": "Systemic gas gradient",
-     "ask": "Calculate blood-to-tissue oxygen pressure difference.",
-     "plan": "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂.",
+     "title": "Systemic oxygen gradient",
+     "ask": "Which normal partial-pressure relationship favours O₂ diffusion from systemic arterial blood into resting tissues?",
+     "plan": "Select the oxygen partial pressures and compare their direction across the blood–tissue interface.",
      "steps": [
       {
-       "title": "Choose the relationship",
+       "title": "Select the relevant gas",
        "lines": [
-        "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂."
+        "O₂ diffusion depends on its own partial-pressure gradient, not the pCO₂ gradient."
        ]
       },
       {
-       "title": "Substitute and solve",
+       "title": "Compare blood and tissues",
        "lines": [
-        "pb = pt + dp"
-       ]
-      },
-      {
-       "title": "Result",
-       "lines": [
-        "blood-to-tissue oxygen pressure difference: 55 mm Hg."
+        "Systemic arterial pO₂ is about 95 mm Hg, whereas resting tissue pO₂ is about 40 mm Hg.",
+        "Blood pO₂: 95 mm Hg; tissue pO₂: 40 mm Hg favours O₂ diffusion into tissues."
        ]
       }
      ],
-     "mistake": "This ignores the nonzero tissue pO₂.",
-     "remember": "The oxygen driving pressure from systemic blood to tissue is blood pO₂ minus tissue pO₂."
+     "mistake": "Each respiratory gas diffuses down its own partial-pressure gradient.",
+     "remember": "Systemic arterial pO₂ exceeds tissue pO₂, enabling oxygen delivery."
     }
    },
    "problems": [],
-   "solved": {
-    "answers": {
-     "dp": {
-      "value": 55.0,
-      "unit": "mmHg",
-      "tex": "55",
-      "part": null,
-      "symbol": "dp"
-     }
-    },
-    "chosen": "b",
-    "warnings": []
-   },
+   "solved": null,
    "round": "codex"
   }
  ],

@@ -34,3 +34,9 @@ The new figure tool intentionally remains in the lab for reviewer promotion; the
 - Figkit's unconditional Caveat-font check can flag existing biology diagrams with only Inter number labels or no text, even though those views do not use Caveat. The final adapter uses a visible kit caption and passes the font check normally.
 - `qf.sh tool list` prints the catalogue but exits with status 1. This was informational and did not prevent authoring.
 - No outstanding chapter map, level, figure-request or finalization failures remain. The source authenticity and cross-chapter scope qualifications above are for the owner's content review.
+
+## Realism corrections — 2026-11-30
+
+Revised C1.1, C1.2, C3.2, B2.2, D1.4, D3.3, E3.3 and E4.2 against the supplied exam profile and references. Removed answer clues, implausible distractors and the source citation in E4.2; aligned option categories and updated all affected solutions and feedback. C1.2 and C3.2 now test the same pulmonary/systemic oxygen-gradient skills through normal partial-pressure relationships (104/40 and 95/40 mm Hg), replacing subtraction with conceptual choices. B2.2 now applies inspiratory/expiratory capacity definitions to recover inspiratory capacity from vital capacity, expiratory capacity and tidal volume; its new numerical plan and options were solved using SymPy and verified by the factory. Variant IDs, difficulty ratings and textbook links were preserved; other draft items were unchanged.
+
+All seven required level checks passed (C1, C3, B2, D1, D3, E3, E4). Finalization passed: 60 items, 0 fail after shuffling. No disputes, new factory issues or outstanding fixes from this request. No git, blind pack, render or export commands were run.
