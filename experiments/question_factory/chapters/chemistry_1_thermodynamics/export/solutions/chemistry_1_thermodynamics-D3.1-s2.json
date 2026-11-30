@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Coupled reaction feasibility",
+  "title": "Stoichiometry of ATP-coupled synthesis",
   "chip": "Chemistry · Thermodynamics · Gibbs Energy and Spontaneity",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,50 +12,52 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "At fixed temperature and pressure, X→Y has ΔG=+a and P→Q has ΔG=−b. If a>b>0, how many occurrences m of P→Q are needed to make the coupled change favourable?"
+   "A biosynthetic reaction (ΔrG₁ > 0) is coupled to ATP hydrolysis (ΔrG₂ < 0). At fixed temperature and pressure, n mol of ATP is hydrolysed per mole of product formed. Spontaneous synthesis requires:"
   ],
   "options": [
    {
-    "text": "m > b/a",
-    "why_wrong": "The reciprocal ratio can permit too few occurrences of the energy-supplying step."
+    "text": "n > |ΔrG₂|/ΔrG₁",
+    "why_wrong": "This inverts the required energy ratio and does not in general ensure a negative total Gibbs energy change."
    },
    {
-    "text": "m < a/b",
-    "why_wrong": "This does not provide enough negative Gibbs-energy change to offset the positive step."
+    "text": "n = ΔrG₁/|ΔrG₂|",
+    "why_wrong": "Equality gives zero net Gibbs energy change rather than a spontaneous forward change."
    },
    {
-    "text": "m = a/b",
-    "why_wrong": "Equality gives zero net driving force, not a favourable net change."
+    "text": "n > ΔrG₁/|ΔrG₂|"
    },
    {
-    "text": "m > a/b"
+    "text": "n < ΔrG₁/|ΔrG₂|",
+    "why_wrong": "This makes the Gibbs energy released by ATP hydrolysis insufficient to drive synthesis."
    }
   ],
-  "answer": 4
+  "answer": 3
  },
- "ask": "Find the coupling ratio required for a favourable overall change.",
+ "ask": "Find the ATP-to-product molar ratio required for spontaneous synthesis.",
  "steps": [
   {
-   "title": "Add the coupled changes",
+   "title": "Scale and add the Gibbs energy changes",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "For the specified coupling, ΔG_total = a − mb."
+       "For one mole of product and n moles of ATP, ΔG = ΔrG₁ + nΔrG₂.",
+       "Since ΔrG₂ < 0, ΔG = ΔrG₁ − n|ΔrG₂|."
       ]
      }
     }
    ]
   },
   {
-   "title": "Require a favourable total",
+   "title": "Apply the spontaneity condition",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "ΔG_total < 0 gives mb > a, hence m > a/b."
+       "ΔG < 0 requires n|ΔrG₂| > ΔrG₁.",
+       "Thus n > ΔrG₁/|ΔrG₂|."
       ]
      }
     }
@@ -63,15 +65,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 3
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Scale each Gibbs-energy contribution with its coupling coefficient.",
- "mistake": "Scale ΔG with stoichiometric coupling.",
- "remember": "Coupling works through the sum of Gibbs energies for the actual net reaction.",
+ "plan": "Multiply the hydrolysis Gibbs energy by n and require a negative sum for the coupled process.",
+ "mistake": "Use the ATP-to-product molar ratio to scale the hydrolysis Gibbs energy before adding the contributions.",
+ "remember": "A coupled reaction is spontaneous when its total Gibbs energy change is negative.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-D3.1-s2",
   "variant": "D3.1",

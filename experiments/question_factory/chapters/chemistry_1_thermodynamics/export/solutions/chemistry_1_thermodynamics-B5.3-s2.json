@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Dilution with a temperature correction",
+  "title": "Dilution and Kirchhoff’s equation",
   "chip": "Chemistry · Thermodynamics · Enthalpy of Dilution",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,63 +12,65 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "At T₀, molar solution enthalpies at water:solute ratios n₁:1 and n₂:1 (n₂>n₁) are h₁ and h₂. Dilution has constant reaction heat-capacity change c, including added water among reactants. Its enthalpy at T>T₀ is"
+   "At T₁, dissolving 1 mol of solute in 10 and 50 mol of water gives enthalpy changes ΔH₁ and ΔH₂, respectively. For dilution between these compositions with constant ΔCₚ, the molar enthalpy change at T₂ is:"
   ],
   "options": [
    {
-    "text": "h₂ − h₁",
-    "why_wrong": "Omits the temperature correction from the reaction heat-capacity change."
+    "text": "ΔH₂ − ΔH₁",
+    "why_wrong": "This is the dilution enthalpy at T₁ and omits the heat-capacity correction."
    },
    {
-    "text": "h₁ − h₂ + c(T − T₀)",
-    "why_wrong": "Reverses the difference of the solution enthalpies, giving the reverse dilution at T₀."
+    "text": "ΔH₁ − ΔH₂ + ΔCₚ(T₂ − T₁)",
+    "why_wrong": "This subtracts final solution enthalpy from initial solution enthalpy and therefore describes the reverse concentration change."
    },
    {
-    "text": "h₂ − h₁ + c(T − T₀)"
+    "text": "ΔH₂ − ΔH₁ − ΔCₚ(T₂ − T₁)",
+    "why_wrong": "Kirchhoff’s equation adds ΔCₚ(T₂ − T₁); this expression reverses its sign."
    },
    {
-    "text": "h₂ − h₁ − c(T − T₀)",
-    "why_wrong": "Reverses the sign of the Kirchhoff correction for T > T₀."
+    "text": "ΔH₂ − ΔH₁ + ΔCₚ(T₂ − T₁)"
    }
   ],
-  "answer": 3
+  "answer": 4
  },
- "ask": "Express the dilution enthalpy at the higher temperature.",
+ "ask": "Express the molar enthalpy of dilution at T₂.",
  "steps": [
   {
-   "title": "Reason about the process",
+   "title": "Subtract the dissolution paths",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "At T₀, subtracting the two dissolution routes gives solution(n₁) + (n₂ − n₁)H₂O(l) → solution(n₂), with ΔdilH(T₀) = h₂ − h₁."
+       "The first solution plus 40 mol of water gives the second solution.",
+       "By Hess’s law, ΔdilH(T₁) = ΔH₂ − ΔH₁."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relation",
+   "title": "Identify the reaction heat capacity",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The reaction heat-capacity change c is Cₚ[solution(n₂)] − Cₚ[solution(n₁)] − (n₂ − n₁)Cₚ,ₘ[H₂O(l)]."
+       "ΔCₚ is the heat capacity of the dilute solution minus that of the concentrated solution and the added water, per mole of solute."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conclude",
+   "title": "Apply Kirchhoff’s equation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Kirchhoff’s law gives ΔdilH(T) = ΔdilH(T₀) + c(T − T₀) = h₂ − h₁ + c(T − T₀)."
+       "For constant ΔCₚ, ΔdilH(T₂) = ΔdilH(T₁) + ΔCₚ(T₂ − T₁).",
+       "Thus ΔdilH(T₂) = ΔH₂ − ΔH₁ + ΔCₚ(T₂ − T₁)."
       ]
      }
     }
@@ -76,15 +78,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Subtract the dissolution enthalpies at T₀, then integrate the constant reaction heat-capacity change.",
- "mistake": "Omitting the added water from the dilution reactants gives an incorrect heat-capacity correction.",
- "remember": "For dilution, the reaction heat capacity includes both the initial solution and the added solvent.",
+ "plan": "Find the difference between solution enthalpies at T₁, then apply the temperature correction.",
+ "mistake": "Reversing the solution-enthalpy difference reverses the dilution process.",
+ "remember": "The concentration change supplies the Hess-law difference; ΔCₚ supplies the temperature correction.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-B5.3-s2",
   "variant": "B5.3",

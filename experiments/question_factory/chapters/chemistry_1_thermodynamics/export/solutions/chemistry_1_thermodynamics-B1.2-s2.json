@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Reaction scaling",
+  "title": "Reversing and scaling a thermochemical equation",
   "chip": "Chemistry · Thermodynamics · Thermochemical Equations",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,50 +12,50 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For 2NO₂(g)→N₂O₄(g), the reaction enthalpy is h. The enthalpy for ½N₂O₄(g)→NO₂(g) is"
+   "For the reaction 2NO₂(g) → N₂O₄(g), ΔH = x kJ. At the same temperature, ΔH for ½N₂O₄(g) → NO₂(g) is:"
   ],
   "options": [
    {
-    "text": "h",
-    "why_wrong": "Neither the direction reversal nor the factor of one-half has been included."
+    "text": "x kJ",
+    "why_wrong": "This ignores both reversal of the reaction and halving of its coefficients."
    },
    {
-    "text": "−2h",
-    "why_wrong": "The direction is reversed, but the equation is halved rather than doubled."
+    "text": "−x/2 kJ"
    },
    {
-    "text": "−h/2"
+    "text": "x/2 kJ",
+    "why_wrong": "Halving is included, but reversing the reaction also reverses the sign of ΔH."
    },
    {
-    "text": "h/2",
-    "why_wrong": "Halving the equation also requires reversing its direction and hence its sign."
+    "text": "−2x kJ",
+    "why_wrong": "The reversed equation is halved, so its enthalpy must be divided by two rather than multiplied by two."
    }
   ],
-  "answer": 3
+  "answer": 2
  },
- "ask": "Find the enthalpy after reversing and rescaling the reaction.",
+ "ask": "Find the enthalpy change for the reversed, halved reaction.",
  "steps": [
   {
-   "title": "Reason about the process",
+   "title": "Reverse the reaction",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Reversing 2NO₂(g) → N₂O₄(g) gives N₂O₄(g) → 2NO₂(g) with enthalpy −h."
+       "N₂O₄(g) → 2NO₂(g); ΔH = −x kJ."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relation",
+   "title": "Halve all coefficients",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Multiplying the equation by 1/2 gives ½N₂O₄(g) → NO₂(g) with enthalpy −h/2."
+       "½N₂O₄(g) → NO₂(g); ΔH = −x/2 kJ."
       ]
      }
     }
@@ -63,15 +63,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Reverse the equation, then scale it to one mole of product.",
- "mistake": "Scale enthalpy with the whole balanced equation.",
- "remember": "Thermochemical enthalpy scales with the reaction as written.",
+ "plan": "Reverse the sign of ΔH and then multiply it by the stoichiometric scale factor.",
+ "mistake": "Changing the direction and changing the coefficients are separate operations on ΔH.",
+ "remember": "Enthalpy changes scale with the thermochemical equation as written.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-B1.2-s2",
   "variant": "B1.2",
