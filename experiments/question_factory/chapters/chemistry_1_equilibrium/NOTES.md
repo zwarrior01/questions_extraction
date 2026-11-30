@@ -44,3 +44,8 @@ The runner owns subsequent blind packing, independent solving, rendering, export
 - Corrected the old notes' counts of 56 questions, 20 levels and 10 numerical questions. Current final counts are 60, 21 and 11 respectively.
 - Factory issues: no unresolved checker failure. The supplied profile and reference-quality limitations are input issues, not changes made to the factory. All edits remain within the permitted chapter directory.
 - Nothing remains for factory steps 1–6. Independent blind solving and subsequent production steps remain with the runner, as requested. No blind pack, render, export or git operation was run.
+
+## Blind disagreement review, 2026-11-30
+
+- Reviewed blind disagreements A1.2 and A2.4. Both existing keys are correct from the stated equilibrium conditions, so the questions remain unchanged; explanations are recorded in `auto/disputes.json`.
+- Ran the requested A1 and A2 level checks and finalized the chapter. No blind pack, render, export or git operation was run.
