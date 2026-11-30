@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Vaporisation entropy scaling",
+  "title": "Vaporisation enthalpy scaling",
   "chip": "Chemistry · Thermodynamics · Enthalpy Changes During Phase Transitions",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,50 +12,64 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Two non-associated liquids obey Trouton’s rule at their normal boiling points. If their molar enthalpies of vaporisation are a and b, their boiling-temperature ratio T₁/T₂ is approximately"
+   "Benzene and toluene boil at approximately 80 °C and 110 °C, respectively. Assuming equal molar entropies of vaporisation, the ratio of their molar enthalpies of vaporisation, ΔvapH(benzene) : ΔvapH(toluene), is closest to"
   ],
   "options": [
    {
-    "text": "a/b"
+    "text": "353 : 383"
    },
    {
-    "text": "(a + b)/a",
-    "why_wrong": "This adds the two vaporisation enthalpies rather than comparing the separate phase equilibria."
+    "text": "383 : 353",
+    "why_wrong": "This inverts the requested benzene-to-toluene ratio."
    },
    {
-    "text": "√(a/b)",
-    "why_wrong": "The phase-change entropy relation is linear in enthalpy and temperature, not quadratic."
+    "text": "8 : 11",
+    "why_wrong": "This uses Celsius temperatures instead of absolute temperatures."
    },
    {
-    "text": "b/a",
-    "why_wrong": "The ratio is inverted: equal vaporisation entropies make boiling temperature proportional to vaporisation enthalpy."
+    "text": "11 : 8",
+    "why_wrong": "This both inverts the ratio and uses Celsius temperatures."
    }
   ],
   "answer": 1
  },
- "ask": "Compare the normal boiling temperatures using Trouton’s rule.",
+ "ask": "Find the ratio of molar enthalpies of vaporisation of benzene and toluene.",
  "steps": [
   {
-   "title": "Use the approximate common entropy",
+   "title": "Use phase equilibrium",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Trouton’s rule gives approximately equal molar vaporisation entropies for the stated liquids."
+       "At the boiling point, ΔvapH = T_bΔvapS.",
+       "Equal molar entropies of vaporisation make the enthalpy ratio equal to the absolute boiling-temperature ratio."
       ]
      }
     }
    ]
   },
   {
-   "title": "Compare phase equilibria",
+   "title": "Convert to kelvins",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "a/T₁ ≈ b/T₂, so T₁/T₂ ≈ a/b."
+       "The boiling temperatures are approximately 353 K and 383 K."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Take the requested ratio",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔvapH(benzene) : ΔvapH(toluene) ≈ 353 : 383."
       ]
      }
     }
@@ -69,9 +83,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use the approximate equality of vaporisation entropies and ΔvapS = ΔvapH/Tb.",
- "mistake": "Trouton’s rule is approximate and excludes strongly associated liquids.",
- "remember": "Trouton’s rule is approximate; strongly associated liquids can depart substantially from it.",
+ "plan": "Use ΔvapS = ΔvapH/T at each boiling point and compare absolute temperatures.",
+ "mistake": "Thermodynamic temperature ratios require kelvins.",
+ "remember": "Given equal vaporisation entropies, vaporisation enthalpy is proportional to the absolute boiling temperature.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-C2.4",
   "variant": "C2.4",

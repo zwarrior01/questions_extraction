@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Non-ideal endpoint enthalpy",
+  "title": "Enthalpy from endpoint data",
   "chip": "Chemistry · Thermodynamics · Enthalpy, H",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,50 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A non-ideal gas changes from (p₁,V₁) to (p₂,V₂), with internal-energy change u. Its enthalpy change is"
+   "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is"
   ],
   "options": [
    {
-    "text": "u",
-    "why_wrong": "A nonzero change in pV must be included in enthalpy."
+    "text": "1.20 kJ",
+    "why_wrong": "This uses (P₂ − P₁)(V₂ − V₁) instead of P₂V₂ − P₁V₁."
    },
    {
-    "text": "u + p₁(V₂ − V₁)",
-    "why_wrong": "This incorrectly assumes the pressure remains at p₁."
+    "text": "1.90 kJ"
    },
    {
-    "text": "u + (p₂ − p₁)(V₂ − V₁)",
-    "why_wrong": "The change in a product is not the product of the changes."
+    "text": "0.600 kJ",
+    "why_wrong": "This omits the change in PV from the enthalpy change."
    },
    {
-    "text": "u + p₂V₂ − p₁V₁"
+    "text": "1.00 kJ",
+    "why_wrong": "This uses P₁(V₂ − V₁), although the pressure changes."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Find the enthalpy change from the endpoint properties.",
+ "ask": "Find the enthalpy change of the gas.",
  "steps": [
   {
-   "title": "Use the definition at each endpoint",
+   "title": "Apply the enthalpy definition",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system."
+       "H = U + PV, so ΔH = ΔU + P₂V₂ − P₁V₁."
       ]
      }
     }
    ]
   },
   {
-   "title": "Subtract endpoint values",
+   "title": "Evaluate the endpoint products",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+       "1 kPa L = 1 J; Δ(PV) = (500 × 3.00 − 200 × 1.00) J."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the internal energy change",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔH = 0.600 kJ + Δ(PV) = 1.90 kJ."
       ]
      }
     }
@@ -63,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply H = U + pV separately at the two endpoints.",
- "mistake": "For a general gas use the endpoint pV products, not ΔnRT.",
- "remember": "The enthalpy definition does not require an ideal gas.",
+ "plan": "Subtract the initial PV from the final PV and add ΔU.",
+ "mistake": "The change in a product is not the product of the changes.",
+ "remember": "H = U + PV applies to non-ideal gases too.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-A2.4",
   "variant": "A2.4",

@@ -1,0 +1,92 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_thermodynamics-B5.3",
+ "subject": "chemistry",
+ "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "Hconc",
+   "symbol": "Hconc",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "-52.0",
+   "quote": "−52.0"
+  },
+  {
+   "id": "Hdil",
+   "symbol": "Hdil",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "-56.0",
+   "quote": "−56.0 kJ mol⁻¹"
+  },
+  {
+   "id": "Qinitial",
+   "symbol": "Qinitial",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "151",
+   "quote": "151"
+  },
+  {
+   "id": "Qfinal",
+   "symbol": "Qfinal",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "150",
+   "quote": "150 kJ mol⁻¹"
+  },
+  {
+   "id": "dH298",
+   "symbol": "dH298",
+   "unit": "kJ mol^-1",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "dH318",
+   "symbol": "dH318",
+   "unit": "kJ mol^-1",
+   "role": "find",
+   "quote": "ΔdilH₃₁₈(1:20→1:100)",
+   "allow_negative": true
+  }
+ ],
+ "steps": [
+  {
+   "find": "dH298",
+   "equation": "dH298 = Hdil - Hconc",
+   "law": "Hess’s law"
+  },
+  {
+   "find": "dH318",
+   "equation": "Qinitial + dH318 = dH298 + Qfinal",
+   "law": "Hess’s law"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "-4.00",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "b",
+   "value": "-5.00",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "c",
+   "value": "5.00",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "d",
+   "value": "-3.00",
+   "unit": "kJ mol^-1"
+  }
+ ],
+ "answer_for_options": "dH318"
+}
