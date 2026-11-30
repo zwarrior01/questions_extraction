@@ -72,3 +72,8 @@ Completed through step 6 on 2026-11-30. No git commands, blind pack, chapter ren
 
 - Confirmed that four-chambered heart was a second correct answer alongside homeothermy. Replaced that distractor with internal fertilisation, which all three animals share; retained homeothermy as the unique answer. Updated the explanation, specific distractor reasons and worked solution.
 - E5 set 2 check: 2 of 2 pass. Finalization: 120 items, 0 failures after shuffling. No outstanding issues from this correction; no git, blind pack, render or export commands were run.
+
+## Set 2 exam-realism fixes (2026-11-30)
+
+- Rewrote B1.2-s2 using NCERT sponge structure/function associations, C3.3-s2 using molluscan common names and anatomical distinctions, and E3.1-s2 using competing avian skeletal and respiratory associations. Updated keys, explanations, specific distractor reasons and worked solutions; retained variants, skills and difficulties. Other variants were preserved.
+- B1, C3 and E3 set 2 checks each report 3 of 3 pass. Finalization reports 120 items and 0 failures after shuffling. No outstanding issues from these fixes; no git, blind pack, render or export commands were run.
