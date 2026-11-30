@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-58 generated questions judged side by side with real ones of the same kind (Gemini).
+63 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.29; 1: 1, 2: 4, 3: 38, 4: 7, 5: 8
-- difficulty against the real ones: harder 23, similar 20, easier 15
-- exam fit: JEE Main 22, NEET 21, JEE Advanced 7, school only 6, none 2
+- realism (1-5): average 3.27; 1: 1, 2: 5, 3: 41, 4: 8, 5: 8
+- difficulty against the real ones: harder 25, similar 22, easier 16
+- exam fit: NEET 25, JEE Main 23, JEE Advanced 7, school only 6, none 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,6 +14,7 @@
 
 ## Most common tells
 
+- states assumptions real papers leave implicit (3)
 - uses 'quasistatic' instead of standard indian exam terminology like 'reversible' (1)
 - leaves sign convention for work and heat implicit in a chemistry context (1)
 - reads like a general physics indicator-diagram problem rather than a chemistry exam question (1)
@@ -28,7 +29,6 @@
 - includes the redundant mathematical qualification 'where r > 1' when expansion already implies an increase in volume (1)
 - options include explanatory clauses ('since...') rather than just naming the system type (1)
 - stem explicitly defines the system boundary (1)
-- uses the textbook thought experiment of halving a sample rather than asking for intensive properties directly (1)
 
 ## Lowest realism
 
@@ -37,13 +37,13 @@
 - D1.3 (2, easier, school only): An overly simplified symbolic drill that spoon-feeds Δn_g and renames standard thermodynamic variables, fitting an introductory school worksheet rather than a competitive exam.
 - E2.1 (2, similar, NEET): The question suffers from a major design flaw because two of the answer options are mathematically identical equations, and it lists thermodynamic identities rather than directly expressing the delivered work.
 - C2.4 (2, similar, none): While applying Trouton's rule as a proportionality is straightforward, the topic is completely out of modern exam syllabi and suffers from awkward phrasing.
+- B3.4 (2, similar, NEET): The stem is grammatically unnatural with an awkward double question and pedantically defines reference states that Indian exams take for granted.
 - A3.3 (3, similar, JEE Main): The term 'quasistatic' and the unstated sign convention for work reflect university physics textbooks rather than Indian chemistry exam style, which typically specifies reversible processes.
 - A4.1 (3, similar, NEET): The stem includes an unnecessary disclaimer to neglect condensed phases even though all options are purely gaseous, and uses formal IUPAC subscripts rather than standard exam notation.
 - A4.2 (3, similar, JEE Main): Indian competitive exams refer to 'heat of combustion at constant volume' or 'ΔU of combustion' rather than 'molar combustion internal energy', and rarely enforce rigid significant-figure formatting.
 - A4.3 (3, similar, NEET): Real Indian papers present direct outcome choices or use the Assertion-Reason format rather than embedding explanatory 'because' clauses and university-level Cₚ,ₘ notation into each option.
 - A1.1 (3, harder, school only): The question tests standard system classification, but the options provide explanatory justifications ('since...') and the stem explicitly defines the boundary, typical of a textbook exercise rather than a NEET/JEE question.
 - A1.3 (3, similar, JEE Main): The question tests intensive properties through their operational definition of dividing a sample in half, which reads more like a textbook explanation than a typical direct NEET/JEE question.
-- A2.2 (3, similar, NEET): The question correctly tests first-law sign conventions for paddle work, but frames the setup with formal textbook phrasing rather than standard exam phrasing.
 
 ## Why generated questions were spotted (blind test)
 
