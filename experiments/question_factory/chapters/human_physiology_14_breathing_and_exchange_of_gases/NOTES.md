@@ -50,3 +50,7 @@ Validation: all 20 set 2 level checks passed (60 of 60); `./qf.sh figures human_
 ## Blind disagreement fixes — 2026-11-30
 
 Corrected B3.3-s2 to calculate the change in lung volume from maximal expiration (ERV + TV; residual volume is already present), and rewrote C1.1-s2 choices to state both O₂ and CO₂ directions explicitly. E1.2-s2 remains unchanged because option 2 is correct under the standard assertion–reason convention; documented the rationale in `auto/disputes.json`. Required B3, C1 and E1 set 2 checks passed; finalization passed with 120 items and 0 failures after shuffling. No blind pack, render, export or git command was run.
+
+## Reviewer fixes — 2026-11-30
+
+Corrected A1.3-s2's gas-exchange explanation and capillary distractor rationale, clarified the anatomical comparison in A2.4-s2, and replaced the duplicate inspiratory muscle choice in A5.1-s2 with a distinct distractor and rationale. A1, A2 and A5 set 2 checks passed; finalization passed with 120 items and 0 failures after shuffling. No blind pack, render, export or git command was run. No outstanding fixes from this request.
