@@ -138,3 +138,7 @@ No new factory issue remains unresolved. The previous note about the existing EC
 - Added one new question for each of the 92 variants across all 22 levels. Kept the map and set 1 unchanged. Set 2 varies contexts and, for numerical items, values; revised wording and answer rationales to avoid the prior benchmark's flagged worksheet phrasing and unnecessary qualifications.
 - For A3.3, the second matching list uses a–d labels rather than repeating set 1's 1–4 labels; the matching format and leucocyte-function skill are unchanged. D5.2 uses a different cycle duration and systolic duration from set 1.
 - All 22 set 2 level checks pass. `figures` reports 0 questions waiting. `finalize` reports 184 items and 0 failures after shuffling. No new figure tool was needed. No blind pack, render, export or git command was run.
+
+# Set 2 blind-solve correction — 30 November 2026
+
+- Reworded D4.2-s2 to ask directly for the lower-limb attachment site in NCERT's simplified ECG setup, removing the potentially ambiguous ordinal ‘third electrode’. The key remains left ankle.
