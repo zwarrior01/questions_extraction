@@ -788,63 +788,167 @@
   ],
   "item": {
    "variant": "A2.4",
-   "question": "A non-ideal gas changes from (p₁,V₁) to (p₂,V₂), with internal-energy change u. Its enthalpy change is",
+   "question": "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is",
    "options": [
-    "u",
-    "u + p₁(V₂ − V₁)",
-    "u + (p₂ − p₁)(V₂ − V₁)",
-    "u + p₂V₂ − p₁V₁"
+    "1.20 kJ",
+    "1.90 kJ",
+    "0.600 kJ",
+    "1.00 kJ"
    ],
-   "answer": 4,
-   "nature": "concept",
+   "answer": 2,
+   "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system.",
-    "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+    "H = U + PV, so ΔH = ΔU + P₂V₂ − P₁V₁.",
+    "1 kPa L = 1 J; Δ(PV) = (500 × 3.00 − 200 × 1.00) J.",
+    "ΔH = 0.600 kJ + Δ(PV) = 1.90 kJ."
    ],
    "distractors": {
-    "1": "A nonzero change in pV must be included in enthalpy.",
-    "2": "This incorrectly assumes the pressure remains at p₁.",
-    "3": "The change in a product is not the product of the changes."
+    "1": "This uses (P₂ − P₁)(V₂ − V₁) instead of P₂V₂ − P₁V₁.",
+    "3": "This omits the change in PV from the enthalpy change.",
+    "4": "This uses P₁(V₂ − V₁), although the pressure changes."
    },
    "chunk_ids": [
     "73be61fd-6787-5f56-8509-1f0fc711279d"
    ],
    "solution": {
-    "title": "Non-ideal endpoint enthalpy",
-    "ask": "Find the enthalpy change from the endpoint properties.",
-    "plan": "Apply H = U + pV separately at the two endpoints.",
+    "title": "Enthalpy from endpoint data",
+    "ask": "Find the enthalpy change of the gas.",
+    "plan": "Subtract the initial PV from the final PV and add ΔU.",
     "steps": [
      {
-      "title": "Use the definition at each endpoint",
+      "title": "Apply the enthalpy definition",
       "lines": [
-       "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system."
+       "H = U + PV, so ΔH = ΔU + P₂V₂ − P₁V₁."
       ]
      },
      {
-      "title": "Subtract endpoint values",
+      "title": "Evaluate the endpoint products",
       "lines": [
-       "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+       "1 kPa L = 1 J; Δ(PV) = (500 × 3.00 − 200 × 1.00) J."
+      ]
+     },
+     {
+      "title": "Add the internal energy change",
+      "lines": [
+       "ΔH = 0.600 kJ + Δ(PV) = 1.90 kJ."
       ]
      }
     ],
-    "mistake": "For a general gas use the endpoint pV products, not ΔnRT.",
-    "remember": "The enthalpy definition does not require an ideal gas."
+    "mistake": "The change in a product is not the product of the changes.",
+    "remember": "H = U + PV applies to non-ideal gases too."
    },
-   "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Since H=U+pV, ΔH=u+p₂V₂−p₁V₁.",
-   "doubt": ""
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_thermodynamics-A2.4",
+    "subject": "chemistry",
+    "question": "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "P1",
+      "symbol": "P1",
+      "unit": "kPa",
+      "role": "given",
+      "value": "200",
+      "quote": "200 kPa"
+     },
+     {
+      "id": "V1",
+      "symbol": "V1",
+      "unit": "L",
+      "role": "given",
+      "value": "1.00",
+      "quote": "1.00 L"
+     },
+     {
+      "id": "P2",
+      "symbol": "P2",
+      "unit": "kPa",
+      "role": "given",
+      "value": "500",
+      "quote": "500 kPa"
+     },
+     {
+      "id": "V2",
+      "symbol": "V2",
+      "unit": "L",
+      "role": "given",
+      "value": "3.00",
+      "quote": "3.00 L"
+     },
+     {
+      "id": "dU",
+      "symbol": "dU",
+      "unit": "kJ",
+      "role": "given",
+      "value": "0.600",
+      "quote": "ΔU = 0.600 kJ"
+     },
+     {
+      "id": "dH",
+      "symbol": "dH",
+      "unit": "kJ",
+      "role": "find",
+      "quote": "enthalpy change ΔH",
+      "allow_negative": true
+     }
+    ],
+    "steps": [
+     {
+      "find": "dH",
+      "equation": "dH = dU + P2*V2 - P1*V1",
+      "law": "definition of enthalpy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.20",
+      "unit": "kJ"
+     },
+     {
+      "label": "b",
+      "value": "1.90",
+      "unit": "kJ"
+     },
+     {
+      "label": "c",
+      "value": "0.600",
+      "unit": "kJ"
+     },
+     {
+      "label": "d",
+      "value": "1.00",
+      "unit": "kJ"
+     }
+    ],
+    "answer_for_options": "dH"
+   }
   },
   "checks": {
    "problems": [],
-   "solved": null
+   "solved": {
+    "answers": {
+     "dH": {
+      "value": 1.9,
+      "unit": "kJ",
+      "tex": "1.9",
+      "part": null,
+      "symbol": "dH"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dH)",
+      "message": "'definition of enthalpy' (dH = dU + P2*V2 - P1*V1) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -3471,26 +3575,25 @@
   ],
   "item": {
    "variant": "B3.4",
-   "question": "Relative to infinitely separated ground-state Br and Cl atoms, a stable ground-state BrCl molecule has which potential energy, and what accompanies bond formation?",
+   "question": "When Br(g) and Cl(g) combine to form BrCl(g), bond formation is accompanied by",
    "options": [
-    "Higher potential energy; energy is released",
-    "Lower potential energy; energy is absorbed",
-    "Lower potential energy; energy is released",
-    "The same potential energy; no energy is exchanged"
+    "an increase in potential energy and release of energy",
+    "an increase in potential energy and absorption of energy",
+    "a decrease in potential energy and absorption of energy",
+    "a decrease in potential energy and release of energy"
    ],
-   "answer": 3,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Energy must be supplied to dissociate the stable molecule into separated atoms.",
-    "Reversing this change forms the bond and releases energy.",
-    "The stable molecule therefore has lower potential energy than the separated atoms, and bond formation releases energy."
+    "Separating BrCl(g) into Br(g) and Cl(g) requires energy.",
+    "Bond formation lowers the potential energy of the atoms and releases energy."
    ],
    "distractors": {
-    "1": "A higher molecular potential energy would not account for the positive energy required to separate the bound atoms.",
-    "2": "A decrease in the molecular potential energy releases energy; absorption corresponds to bond breaking.",
-    "4": "A stable bond has a nonzero binding energy, so the bound and separated configurations differ in potential energy."
+    "1": "Energy release on bond formation corresponds to a lower potential energy of the molecule.",
+    "2": "An increase in potential energy and energy absorption describe bond breaking rather than bond formation.",
+    "3": "Formation of a stable bond lowers potential energy and releases energy rather than absorbing it."
    },
    "chunk_ids": [
     "d79a5a23-2c06-5288-9ad9-7649b785a18e",
@@ -3499,34 +3602,25 @@
    "plan": null,
    "solution": {
     "title": "Energy lowering on bond formation",
-    "ask": "Compare bound and separated-atom potential energies and identify the energy change on bond formation.",
-    "plan": "Use the positive energy required for bond dissociation and reverse the process.",
+    "ask": "Identify the energy changes when the Br–Cl bond forms.",
+    "plan": "Reverse the energy change required to separate the bonded atoms.",
     "steps": [
      {
-      "title": "Start from bond dissociation",
+      "title": "Consider dissociation",
       "lines": [
-       "BrCl requires an input of energy to yield separated ground-state Br and Cl atoms."
+       "Separating BrCl(g) into Br(g) and Cl(g) requires energy."
       ]
      },
      {
       "title": "Reverse the process",
       "lines": [
-       "Formation of the stable bond lowers potential energy and releases the corresponding energy.",
-       "The molecule has lower potential energy than the separated atoms; energy is released."
+       "Bond formation lowers the potential energy of the atoms and releases energy."
       ]
      }
     ],
-    "mistake": "A positive bond-dissociation energy does not mean bond formation absorbs energy.",
-    "remember": "Bond breaking requires energy; formation of a stable bond releases energy."
+    "mistake": "A positive bond dissociation energy means bond formation releases energy.",
+    "remember": "A stable molecule has lower potential energy than its separated atoms."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "A stable bonded molecule has lower potential energy than the separated atoms, and the energy difference is released during bond formation.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -4122,65 +4216,181 @@
   ],
   "item": {
    "variant": "B5.3",
-   "question": "At T₁, molar solution enthalpies at two dilutions are a and b, with constant reaction heat-capacity changes u and v, respectively. Enthalpy per mole for dilution from the first to the second at T₂ is",
+   "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
    "options": [
-    "(a − b) + (u − v)(T₂ − T₁)",
-    "(b − a) + (v − u)(T₂ − T₁)",
-    "(b − a) + (v + u)(T₂ − T₁)",
-    "(b − a) + (v − u)(T₁ − T₂)"
+    "−4.00 kJ mol⁻¹",
+    "−5.00 kJ mol⁻¹",
+    "5.00 kJ mol⁻¹",
+    "−3.00 kJ mol⁻¹"
    ],
    "answer": 2,
-   "nature": "concept",
+   "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "At T₁, dilution enthalpy is b − a and its reaction heat-capacity change is v − u.",
-    "Kirchhoff’s relation gives ΔdilH(T₂) = (b − a) + (v − u)(T₂ − T₁)."
+    "Subtract the two dissolution routes: ΔH₂₉₈ = −56.0 − (−52.0) kJ mol⁻¹.",
+    "Heating the concentrated solution and added water, then diluting, gives 151 kJ mol⁻¹ + ΔH₃₁₈.",
+    "Diluting at 298 K, then heating, gives ΔH₂₉₈ + 150 kJ mol⁻¹.",
+    "ΔH₃₁₈ = −56.0 − (−52.0) + 150 − 151 = −5.00 kJ mol⁻¹."
    ],
    "distractors": {
-    "1": "This gives the enthalpy for reversing the dilution.",
-    "3": "The two solution routes are subtracted, so their heat-capacity changes must also be subtracted.",
-    "4": "The temperature correction uses final temperature minus initial temperature."
+    "1": "This is the dilution enthalpy at 298 K and omits the heating enthalpy difference.",
+    "3": "This reverses the sign of the dilution enthalpy at 318 K.",
+    "4": "This reverses the difference between the two heating enthalpies."
    },
    "chunk_ids": [
     "56fddacd-2521-55b2-85ac-d6f951a0478c",
     "8af4437a-7991-50ff-8b3b-2c19a5ba4e97",
-    "e8b0ef67-89a6-5b02-8f19-700a591df1e5"
+    "7b4ef0f9-7008-53e4-b9b1-3af89537d13a",
+    "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
    ],
    "solution": {
-    "title": "Dilution and Kirchhoff correction",
-    "ask": "Find the enthalpy per mole for dilution from the first solution to the second at T₂.",
-    "plan": "Form the difference of solution routes, then apply the constant-heat-capacity correction.",
+    "title": "Dilution by Hess’s law",
+    "ask": "Find the enthalpy change for dilution at 318 K.",
+    "plan": "Compare dilution before heating with dilution after heating.",
     "steps": [
      {
-      "title": "Subtract solution routes",
+      "title": "Find dilution enthalpy at 298 K",
       "lines": [
-       "At T₁, dilution enthalpy is b − a and its reaction heat-capacity change is v − u."
+       "Subtract the two dissolution routes: ΔH₂₉₈ = −56.0 − (−52.0) kJ mol⁻¹."
       ]
      },
      {
-      "title": "Apply the temperature correction",
+      "title": "Compare the two paths",
       "lines": [
-       "Kirchhoff’s relation gives ΔdilH(T₂) = (b − a) + (v − u)(T₂ − T₁)."
+       "Heating the concentrated solution and added water, then diluting, gives 151 kJ mol⁻¹ + ΔH₃₁₈.",
+       "Diluting at 298 K, then heating, gives ΔH₂₉₈ + 150 kJ mol⁻¹."
+      ]
+     },
+     {
+      "title": "Equate changes between the same states",
+      "lines": [
+       "ΔH₃₁₈ = −56.0 − (−52.0) + 150 − 151 = −5.00 kJ mol⁻¹."
       ]
      }
     ],
-    "mistake": "Keep concentration change separate from temperature change.",
-    "remember": "Subtract both enthalpy and heat-capacity changes when subtracting reaction routes."
+    "mistake": "Heating the added water belongs to the initial-state route.",
+    "remember": "A Hess cycle can compare dilution enthalpies at different temperatures using measured heating enthalpies."
    },
-   "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Dilution enthalpy at T₁ is b−a and its heat-capacity change is v−u.",
-   "doubt": ""
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_thermodynamics-B5.3",
+    "subject": "chemistry",
+    "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Hconc",
+      "symbol": "Hconc",
+      "unit": "kJ mol^-1",
+      "role": "given",
+      "value": "-52.0",
+      "quote": "−52.0"
+     },
+     {
+      "id": "Hdil",
+      "symbol": "Hdil",
+      "unit": "kJ mol^-1",
+      "role": "given",
+      "value": "-56.0",
+      "quote": "−56.0 kJ mol⁻¹"
+     },
+     {
+      "id": "Qinitial",
+      "symbol": "Qinitial",
+      "unit": "kJ mol^-1",
+      "role": "given",
+      "value": "151",
+      "quote": "151"
+     },
+     {
+      "id": "Qfinal",
+      "symbol": "Qfinal",
+      "unit": "kJ mol^-1",
+      "role": "given",
+      "value": "150",
+      "quote": "150 kJ mol⁻¹"
+     },
+     {
+      "id": "dH298",
+      "symbol": "dH298",
+      "unit": "kJ mol^-1",
+      "role": "intermediate",
+      "allow_negative": true
+     },
+     {
+      "id": "dH318",
+      "symbol": "dH318",
+      "unit": "kJ mol^-1",
+      "role": "find",
+      "quote": "ΔdilH₃₁₈(1:20→1:100)",
+      "allow_negative": true
+     }
+    ],
+    "steps": [
+     {
+      "find": "dH298",
+      "equation": "dH298 = Hdil - Hconc",
+      "law": "Hess’s law"
+     },
+     {
+      "find": "dH318",
+      "equation": "Qinitial + dH318 = dH298 + Qfinal",
+      "law": "Hess’s law"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "-4.00",
+      "unit": "kJ mol^-1"
+     },
+     {
+      "label": "b",
+      "value": "-5.00",
+      "unit": "kJ mol^-1"
+     },
+     {
+      "label": "c",
+      "value": "5.00",
+      "unit": "kJ mol^-1"
+     },
+     {
+      "label": "d",
+      "value": "-3.00",
+      "unit": "kJ mol^-1"
+     }
+    ],
+    "answer_for_options": "dH318"
+   }
   },
   "checks": {
    "problems": [],
-   "solved": null
+   "solved": {
+    "answers": {
+     "dH318": {
+      "value": -5.0,
+      "unit": "kJ mol^-1",
+      "tex": "-5",
+      "part": null,
+      "symbol": "dH318"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dH298)",
+      "message": "'Hess’s law' (dH298 = Hdil - Hconc) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dH318)",
+      "message": "'Hess’s law' (Qinitial + dH318 = dH298 + Qfinal) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -4881,64 +5091,146 @@
   ],
   "item": {
    "variant": "C2.4",
-   "question": "Two non-associated liquids obey Trouton’s rule at their normal boiling points. If their molar enthalpies of vaporisation are a and b, their boiling-temperature ratio T₁/T₂ is approximately",
+   "question": "Benzene and toluene boil at approximately 80 °C and 110 °C, respectively. Assuming equal molar entropies of vaporisation, the ratio of their molar enthalpies of vaporisation, ΔvapH(benzene) : ΔvapH(toluene), is closest to",
    "options": [
-    "a/b",
-    "(a + b)/a",
-    "√(a/b)",
-    "b/a"
+    "353 : 383",
+    "383 : 353",
+    "8 : 11",
+    "11 : 8"
    ],
    "answer": 1,
-   "nature": "concept",
+   "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Trouton’s rule gives approximately equal molar vaporisation entropies for the stated liquids.",
-    "A/T₁ ≈ b/T₂, so T₁/T₂ ≈ a/b."
+    "At the boiling point, ΔvapH = T_bΔvapS.",
+    "Equal molar entropies of vaporisation make the enthalpy ratio equal to the absolute boiling-temperature ratio.",
+    "The boiling temperatures are approximately 353 K and 383 K.",
+    "ΔvapH(benzene): ΔvapH(toluene) ≈ 353: 383."
    ],
    "distractors": {
-    "2": "This adds the two vaporisation enthalpies rather than comparing the separate phase equilibria.",
-    "3": "The phase-change entropy relation is linear in enthalpy and temperature, not quadratic.",
-    "4": "The ratio is inverted: equal vaporisation entropies make boiling temperature proportional to vaporisation enthalpy."
+    "2": "This inverts the requested benzene-to-toluene ratio.",
+    "3": "This uses Celsius temperatures instead of absolute temperatures.",
+    "4": "This both inverts the ratio and uses Celsius temperatures."
    },
    "chunk_ids": [
     "fa23e140-34da-5140-8e66-27e6be5828b0",
     "ee7aee90-721e-5568-8385-155cc0e59392"
    ],
    "solution": {
-    "title": "Vaporisation entropy scaling",
-    "ask": "Compare the normal boiling temperatures using Trouton’s rule.",
-    "plan": "Use the approximate equality of vaporisation entropies and ΔvapS = ΔvapH/Tb.",
+    "title": "Vaporisation enthalpy scaling",
+    "ask": "Find the ratio of molar enthalpies of vaporisation of benzene and toluene.",
+    "plan": "Use ΔvapS = ΔvapH/T at each boiling point and compare absolute temperatures.",
     "steps": [
      {
-      "title": "Use the approximate common entropy",
+      "title": "Use phase equilibrium",
       "lines": [
-       "Trouton’s rule gives approximately equal molar vaporisation entropies for the stated liquids."
+       "At the boiling point, ΔvapH = T_bΔvapS.",
+       "Equal molar entropies of vaporisation make the enthalpy ratio equal to the absolute boiling-temperature ratio."
       ]
      },
      {
-      "title": "Compare phase equilibria",
+      "title": "Convert to kelvins",
       "lines": [
-       "a/T₁ ≈ b/T₂, so T₁/T₂ ≈ a/b."
+       "The boiling temperatures are approximately 353 K and 383 K."
+      ]
+     },
+     {
+      "title": "Take the requested ratio",
+      "lines": [
+       "ΔvapH(benzene) : ΔvapH(toluene) ≈ 353 : 383."
       ]
      }
     ],
-    "mistake": "Trouton’s rule is approximate and excludes strongly associated liquids.",
-    "remember": "Trouton’s rule is approximate; strongly associated liquids can depart substantially from it."
+    "mistake": "Thermodynamic temperature ratios require kelvins.",
+    "remember": "Given equal vaporisation entropies, vaporisation enthalpy is proportional to the absolute boiling temperature."
    },
-   "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Trouton’s rule gives ΔHvap/Tb approximately constant, hence T₁/T₂≈a/b.",
-   "doubt": ""
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_thermodynamics-C2.4",
+    "subject": "chemistry",
+    "question": "Benzene and toluene boil at approximately 80 °C and 110 °C, respectively. Assuming equal molar entropies of vaporisation, the ratio of their molar enthalpies of vaporisation, ΔvapH(benzene) : ΔvapH(toluene), is closest to",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Tb",
+      "symbol": "Tb",
+      "unit": "°C",
+      "role": "given",
+      "value": "80",
+      "quote": "80 °C"
+     },
+     {
+      "id": "Tt",
+      "symbol": "Tt",
+      "unit": "°C",
+      "role": "given",
+      "value": "110",
+      "quote": "110 °C"
+     },
+     {
+      "id": "ratio",
+      "symbol": "ratio",
+      "unit": "",
+      "role": "find",
+      "quote": "ratio of their molar enthalpies of vaporisation",
+      "allow_negative": true
+     }
+    ],
+    "steps": [
+     {
+      "find": "ratio",
+      "equation": "ratio = Tb/Tt",
+      "law": "entropy of vaporisation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "353:383",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "383:353",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "8:11",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "11:8",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "ratio"
+   }
   },
   "checks": {
    "problems": [],
-   "solved": null
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 0.9217016834138066,
+      "unit": "",
+      "tex": "0.922",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'entropy of vaporisation' (ratio = Tb/Tt) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -5485,25 +5777,26 @@
   ],
   "item": {
    "variant": "D1.3",
-   "question": "For the forward reaction N₂O₄(g) → 2NO₂(g), Δn_g = +1. At temperature T, let ΔᵣU = u and ΔᵣS = s. Treating the gases as ideal, the reaction Gibbs energy is",
+   "question": "For 2C₂H₆(g) + 7O₂(g) → 4CO₂(g) + 6H₂O(l), the internal energy and entropy changes at temperature T are ΔU and ΔS, respectively. The Gibbs free energy change is",
    "options": [
-    "u − RT − Ts",
-    "u + RT − Ts",
-    "u + RT + Ts",
-    "u − Ts"
+    "ΔU − 5RT − TΔS",
+    "ΔU − TΔS",
+    "ΔU + 5RT − TΔS",
+    "ΔU − 5RT + TΔS"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "The forward reaction has Δn_g = 2 − 1 = +1.",
-    "For ideal gases, ΔᵣH = ΔᵣU + Δn_gRT = u + RT."
+    "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded.",
+    "ΔH = ΔU + Δn_gRT = ΔU − 5RT.",
+    "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
    ],
    "distractors": {
-    "1": "Dissociation increases gaseous moles, so the enthalpy correction is positive.",
-    "3": "Gibbs energy subtracts TΔS rather than adding it.",
-    "4": "Internal energy cannot replace enthalpy when the gaseous stoichiometric coefficient changes."
+    "2": "This substitutes internal energy for enthalpy despite the change in gaseous mole number.",
+    "3": "This reverses the gas-mole correction; gaseous products minus reactants is negative.",
+    "4": "The entropy contribution to ΔG is −TΔS, not +TΔS."
    },
    "chunk_ids": [
     "10c3efee-3bcb-5af5-909e-478b5a4147f6",
@@ -5511,34 +5804,32 @@
    ],
    "solution": {
     "title": "Internal energy to Gibbs energy",
-    "ask": "Express reaction Gibbs energy using internal energy and entropy.",
-    "plan": "Apply the gas-mole correction before forming ΔH − TΔS.",
+    "ask": "Express the Gibbs free energy change in terms of ΔU and ΔS.",
+    "plan": "Count only gaseous species, convert ΔU to ΔH, then include entropy.",
     "steps": [
      {
-      "title": "Convert internal energy to enthalpy",
+      "title": "Count gaseous moles",
       "lines": [
-       "The forward reaction has Δn_g = +1, so ΔᵣH = ΔᵣU + Δn_gRT = u + RT."
+       "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded."
+      ]
+     },
+     {
+      "title": "Convert to enthalpy",
+      "lines": [
+       "ΔH = ΔU + Δn_gRT = ΔU − 5RT."
       ]
      },
      {
       "title": "Include entropy",
       "lines": [
-       "ΔᵣG = ΔᵣH − TΔᵣS = u + RT − Ts."
+       "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
       ]
      }
     ],
-    "mistake": "ΔU cannot replace ΔH when gaseous mole number changes.",
-    "remember": "The pressure–volume correction and the entropy term are separate contributions."
+    "mistake": "Counting liquid water in Δn_g gives the wrong pressure–volume correction.",
+    "remember": "Use gaseous stoichiometric coefficients in ΔH − ΔU = Δn_gRT."
    },
    "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "For ideal gases, ΔᵣG = ΔᵣU + Δn_gRT − TΔᵣS, so with Δn_g = +1 it is u + RT − Ts.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -6340,60 +6631,52 @@
   ],
   "item": {
    "variant": "E2.1",
-   "question": "A reversible galvanic cell at constant T,p transfers n moles of electrons per mole of reaction with positive EMF E. Its maximum electrical work delivered per mole is",
+   "question": "A galvanic cell of emf E transfers n moles of electrons per mole of reaction. The maximum electrical work delivered per mole of reaction is (F is the Faraday constant)",
    "options": [
-    "nFE = −ΔrH",
-    "nFE = −ΔrG",
-    "−nFE = ΔrG",
-    "nFE = TΔrS"
+    "nFE",
+    "−nFE",
+    "TΔS",
+    "−ΔH"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "At constant T,p, maximum non-expansion work delivered is −ΔrG.",
-    "For the reaction as written, ΔrG = −nFE, so the maximum electrical work delivered is nFE = −ΔrG."
+    "At constant temperature and pressure, the maximum electrical work delivered is −ΔG.",
+    "ΔG = −nFE; therefore the maximum electrical work delivered is nFE."
    ],
    "distractors": {
-    "1": "Some reaction energy is unavailable as useful work; the relevant potential at fixed T,p is Gibbs energy.",
-    "3": "This is signed work on the cell; delivered work is positive for this galvanic cell.",
-    "4": "The entropy term alone is not the maximum non-expansion work."
+    "2": "This is the signed electrical work on the cell; work delivered has the opposite sign.",
+    "3": "The entropy term alone does not give the maximum electrical work.",
+    "4": "The maximum electrical work is determined by the Gibbs free energy decrease, not the enthalpy decrease alone."
    },
    "chunk_ids": [
     "cbf3ca0a-8552-5045-990a-58039250e2ca",
     "ca3c3582-9315-5e38-ac1f-aa900cbbfada"
    ],
    "solution": {
-    "title": "Electrical work sign",
-    "ask": "Find the maximum electrical work delivered per mole of reaction.",
-    "plan": "Connect reversible electrical work to the Gibbs-energy decrease.",
+    "title": "Maximum electrical work",
+    "ask": "Find the maximum electrical work delivered per mole of cell reaction.",
+    "plan": "Relate the Gibbs free energy decrease to the emf.",
     "steps": [
      {
-      "title": "Identify the useful-work potential",
+      "title": "Identify the reversible work",
       "lines": [
-       "At constant T,p, maximum non-expansion work delivered is −ΔrG."
+       "At constant temperature and pressure, the maximum electrical work delivered is −ΔG."
       ]
      },
      {
-      "title": "Use the reversible cell relation",
+      "title": "Use the cell relation",
       "lines": [
-       "For the reaction as written, ΔrG = −nFE, so the maximum electrical work delivered is nFE = −ΔrG."
+       "ΔG = −nFE; therefore the maximum electrical work delivered is nFE."
       ]
      }
     ],
-    "mistake": "Delivered work has the opposite sign to work on the system.",
-    "remember": "Specify work delivered versus work on the cell before assigning a sign."
+    "mistake": "Work delivered by the cell has the opposite sign to work on the cell.",
+    "remember": "A reversible galvanic cell delivers electrical work equal to the Gibbs free energy decrease."
    },
    "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "At constant T,p a reversible cell delivers maximum electrical work −ΔrG=nFE.",
-   "doubt": "Options b and c are algebraically identical, so the item has a duplicate correct choice."
   },
   "checks": {
    "problems": [],

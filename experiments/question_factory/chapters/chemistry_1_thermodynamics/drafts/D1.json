@@ -162,25 +162,26 @@
     },
     {
       "variant": "D1.3",
-      "question": "For the forward reaction N₂O₄(g) → 2NO₂(g), Δn_g = +1. At temperature T, let ΔᵣU = u and ΔᵣS = s. Treating the gases as ideal, the reaction Gibbs energy is",
+      "question": "For 2C₂H₆(g) + 7O₂(g) → 4CO₂(g) + 6H₂O(l), the internal energy and entropy changes at temperature T are ΔU and ΔS, respectively. The Gibbs free energy change is",
       "options": [
-        "u − RT − Ts",
-        "u − Ts",
-        "u + RT + Ts",
-        "u + RT − Ts"
+        "ΔU + 5RT − TΔS",
+        "ΔU − TΔS",
+        "ΔU − 5RT + TΔS",
+        "ΔU − 5RT − TΔS"
       ],
       "answer": 4,
       "nature": "concept",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "The forward reaction has Δn_g = 2 − 1 = +1.",
-        "For ideal gases, ΔᵣH = ΔᵣU + Δn_gRT = u + RT."
+        "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded.",
+        "ΔH = ΔU + Δn_gRT = ΔU − 5RT.",
+        "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
       ],
       "distractors": {
-        "1": "Dissociation increases gaseous moles, so the enthalpy correction is positive.",
-        "2": "Internal energy cannot replace enthalpy when the gaseous stoichiometric coefficient changes.",
-        "3": "Gibbs energy subtracts TΔS rather than adding it."
+        "1": "This reverses the gas-mole correction; gaseous products minus reactants is negative.",
+        "2": "This substitutes internal energy for enthalpy despite the change in gaseous mole number.",
+        "3": "The entropy contribution to ΔG is −TΔS, not +TΔS."
       },
       "chunk_ids": [
         "10c3efee-3bcb-5af5-909e-478b5a4147f6",
@@ -188,24 +189,30 @@
       ],
       "solution": {
         "title": "Internal energy to Gibbs energy",
-        "ask": "Express reaction Gibbs energy using internal energy and entropy.",
-        "plan": "Apply the gas-mole correction before forming ΔH − TΔS.",
+        "ask": "Express the Gibbs free energy change in terms of ΔU and ΔS.",
+        "plan": "Count only gaseous species, convert ΔU to ΔH, then include entropy.",
         "steps": [
           {
-            "title": "Convert internal energy to enthalpy",
+            "title": "Count gaseous moles",
             "lines": [
-              "The forward reaction has Δn_g = +1, so ΔᵣH = ΔᵣU + Δn_gRT = u + RT."
+              "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded."
+            ]
+          },
+          {
+            "title": "Convert to enthalpy",
+            "lines": [
+              "ΔH = ΔU + Δn_gRT = ΔU − 5RT."
             ]
           },
           {
             "title": "Include entropy",
             "lines": [
-              "ΔᵣG = ΔᵣH − TΔᵣS = u + RT − Ts."
+              "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
             ]
           }
         ],
-        "mistake": "ΔU cannot replace ΔH when gaseous mole number changes.",
-        "remember": "The pressure–volume correction and the entropy term are separate contributions."
+        "mistake": "Counting liquid water in Δn_g gives the wrong pressure–volume correction.",
+        "remember": "Use gaseous stoichiometric coefficients in ΔH − ΔU = Δn_gRT."
       },
       "plan": null
     }

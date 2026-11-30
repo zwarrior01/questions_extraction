@@ -57,3 +57,10 @@
 - Preserved every existing model and level's metadata, all 58 existing variants, every previous draft item, and the complete existing `reference_map`, verified against a pre-edit snapshot. The new descriptions identify their reference provenance; their `refs` arrays are empty so existing variants' reference lists and existing one-to-one placements remain unchanged. No existing codes were changed, renumbered or removed.
 - Validation: map reports five models, 18 levels, **63 variants and 0 problems**. A1 (5/5), A4 (5/5), B2 (5/5), B3 (4/4) and C1 (4/4) all pass their level checks. `figures` reports **0 questions wait for a drawing**. `finalize` reports **63 items; 0 fail after shuffling**.
 - No blind pack, chapter render or export was run. No unresolved factory issues or requested work remain for this extension; independent blind review remains a later session's responsibility.
+
+## Exam-style fixes (2026-11-30)
+
+- Rewrote A2.4, B5.3, D1.3, E2.1, C2.4 and B3.4 only, preserving their variant codes, skills and difficulties. Updated options, distractors and worked solutions together.
+- A2.4 now uses numerical non-ideal endpoint data. B5.3 uses chemical dilution data and measured heating enthalpies in a Hess cycle, retaining the temperature comparison without requiring recall of Kirchhoff's law. C2.4 gives the equal-vaporisation-entropy assumption and actual liquid boiling data instead of requiring Trouton's rule. All three have validated numerical solver plans.
+- D1.3 requires counting gaseous stoichiometric coefficients while excluding liquid water. E2.1 has four distinct work expressions. B3.4 directly asks about the changes accompanying Br–Cl bond formation.
+- Checks: A2 (4/4), B5 (3/3), D1 (3/3), E2 (2/2), C2 (4/4) and B3 (4/4) pass. Finalization: 63 items, 0 fail after shuffling. No unresolved issues or disputes; no git, blind pack, render or export commands were run.

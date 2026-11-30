@@ -272,54 +272,166 @@
    "tag": "A2.4",
    "item": {
     "variant": "A2.4",
-    "question": "A non-ideal gas changes from (p₁,V₁) to (p₂,V₂), with internal-energy change u. Its enthalpy change is",
+    "question": "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is",
     "options": [
-     "u",
-     "u + p₂V₂ − p₁V₁",
-     "u + (p₂ − p₁)(V₂ − V₁)",
-     "u + p₁(V₂ − V₁)"
+     "0.600 kJ",
+     "1.90 kJ",
+     "1.20 kJ",
+     "1.00 kJ"
     ],
     "answer": 2,
-    "nature": "concept",
+    "nature": "numerical",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system.",
-     "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+     "H = U + PV, so ΔH = ΔU + P₂V₂ − P₁V₁.",
+     "1 kPa L = 1 J; Δ(PV) = (500 × 3.00 − 200 × 1.00) J.",
+     "ΔH = 0.600 kJ + Δ(PV) = 1.90 kJ."
     ],
     "distractors": {
-     "1": "A nonzero change in pV must be included in enthalpy.",
-     "3": "The change in a product is not the product of the changes.",
-     "4": "This incorrectly assumes the pressure remains at p₁."
+     "1": "This omits the change in PV from the enthalpy change.",
+     "3": "This uses (P₂ − P₁)(V₂ − V₁) instead of P₂V₂ − P₁V₁.",
+     "4": "This uses P₁(V₂ − V₁), although the pressure changes."
     },
     "chunk_ids": [
      "73be61fd-6787-5f56-8509-1f0fc711279d"
     ],
     "solution": {
-     "title": "Non-ideal endpoint enthalpy",
-     "ask": "Find the enthalpy change from the endpoint properties.",
-     "plan": "Apply H = U + pV separately at the two endpoints.",
+     "title": "Enthalpy from endpoint data",
+     "ask": "Find the enthalpy change of the gas.",
+     "plan": "Subtract the initial PV from the final PV and add ΔU.",
      "steps": [
       {
-       "title": "Use the definition at each endpoint",
+       "title": "Apply the enthalpy definition",
        "lines": [
-        "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system."
+        "H = U + PV, so ΔH = ΔU + P₂V₂ − P₁V₁."
        ]
       },
       {
-       "title": "Subtract endpoint values",
+       "title": "Evaluate the endpoint products",
        "lines": [
-        "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+        "1 kPa L = 1 J; Δ(PV) = (500 × 3.00 − 200 × 1.00) J."
+       ]
+      },
+      {
+       "title": "Add the internal energy change",
+       "lines": [
+        "ΔH = 0.600 kJ + Δ(PV) = 1.90 kJ."
        ]
       }
      ],
-     "mistake": "For a general gas use the endpoint pV products, not ΔnRT.",
-     "remember": "The enthalpy definition does not require an ideal gas."
+     "mistake": "The change in a product is not the product of the changes.",
+     "remember": "H = U + PV applies to non-ideal gases too."
     },
-    "plan": null
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.4",
+     "subject": "chemistry",
+     "question": "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "P1",
+       "symbol": "P1",
+       "unit": "kPa",
+       "role": "given",
+       "value": "200",
+       "quote": "200 kPa"
+      },
+      {
+       "id": "V1",
+       "symbol": "V1",
+       "unit": "L",
+       "role": "given",
+       "value": "1.00",
+       "quote": "1.00 L"
+      },
+      {
+       "id": "P2",
+       "symbol": "P2",
+       "unit": "kPa",
+       "role": "given",
+       "value": "500",
+       "quote": "500 kPa"
+      },
+      {
+       "id": "V2",
+       "symbol": "V2",
+       "unit": "L",
+       "role": "given",
+       "value": "3.00",
+       "quote": "3.00 L"
+      },
+      {
+       "id": "dU",
+       "symbol": "dU",
+       "unit": "kJ",
+       "role": "given",
+       "value": "0.600",
+       "quote": "ΔU = 0.600 kJ"
+      },
+      {
+       "id": "dH",
+       "symbol": "dH",
+       "unit": "kJ",
+       "role": "find",
+       "quote": "enthalpy change ΔH",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "dH",
+       "equation": "dH = dU + P2*V2 - P1*V1",
+       "law": "definition of enthalpy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.600",
+       "unit": "kJ"
+      },
+      {
+       "label": "b",
+       "value": "1.90",
+       "unit": "kJ"
+      },
+      {
+       "label": "c",
+       "value": "1.20",
+       "unit": "kJ"
+      },
+      {
+       "label": "d",
+       "value": "1.00",
+       "unit": "kJ"
+      }
+     ],
+     "answer_for_options": "dH"
+    }
    },
    "problems": [],
-   "solved": null,
+   "solved": {
+    "answers": {
+     "dH": {
+      "value": 1.9,
+      "unit": "kJ",
+      "tex": "1.9",
+      "part": null,
+      "symbol": "dH"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dH)",
+      "message": "'definition of enthalpy' (dH = dU + P2*V2 - P1*V1) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
    "round": "codex"
   }
  ],

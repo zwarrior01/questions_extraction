@@ -122,56 +122,180 @@
    "tag": "B5.3",
    "item": {
     "variant": "B5.3",
-    "question": "At T₁, molar solution enthalpies at two dilutions are a and b, with constant reaction heat-capacity changes u and v, respectively. Enthalpy per mole for dilution from the first to the second at T₂ is",
+    "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
     "options": [
-     "(a − b) + (u − v)(T₂ − T₁)",
-     "(b − a) + (v + u)(T₂ − T₁)",
-     "(b − a) + (v − u)(T₁ − T₂)",
-     "(b − a) + (v − u)(T₂ − T₁)"
+     "−3.00 kJ mol⁻¹",
+     "−4.00 kJ mol⁻¹",
+     "−5.00 kJ mol⁻¹",
+     "5.00 kJ mol⁻¹"
     ],
-    "answer": 4,
-    "nature": "concept",
+    "answer": 3,
+    "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "At T₁, dilution enthalpy is b − a and its reaction heat-capacity change is v − u.",
-     "Kirchhoff’s relation gives ΔdilH(T₂) = (b − a) + (v − u)(T₂ − T₁)."
+     "Subtract the two dissolution routes: ΔH₂₉₈ = −56.0 − (−52.0) kJ mol⁻¹.",
+     "Heating the concentrated solution and added water, then diluting, gives 151 kJ mol⁻¹ + ΔH₃₁₈.",
+     "Diluting at 298 K, then heating, gives ΔH₂₉₈ + 150 kJ mol⁻¹.",
+     "ΔH₃₁₈ = −56.0 − (−52.0) + 150 − 151 = −5.00 kJ mol⁻¹."
     ],
     "distractors": {
-     "1": "This gives the enthalpy for reversing the dilution.",
-     "2": "The two solution routes are subtracted, so their heat-capacity changes must also be subtracted.",
-     "3": "The temperature correction uses final temperature minus initial temperature."
+     "1": "This reverses the difference between the two heating enthalpies.",
+     "2": "This is the dilution enthalpy at 298 K and omits the heating enthalpy difference.",
+     "4": "This reverses the sign of the dilution enthalpy at 318 K."
     },
     "chunk_ids": [
      "56fddacd-2521-55b2-85ac-d6f951a0478c",
      "8af4437a-7991-50ff-8b3b-2c19a5ba4e97",
-     "e8b0ef67-89a6-5b02-8f19-700a591df1e5"
+     "7b4ef0f9-7008-53e4-b9b1-3af89537d13a",
+     "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
     ],
     "solution": {
-     "title": "Dilution and Kirchhoff correction",
-     "ask": "Find the enthalpy per mole for dilution from the first solution to the second at T₂.",
-     "plan": "Form the difference of solution routes, then apply the constant-heat-capacity correction.",
+     "title": "Dilution by Hess’s law",
+     "ask": "Find the enthalpy change for dilution at 318 K.",
+     "plan": "Compare dilution before heating with dilution after heating.",
      "steps": [
       {
-       "title": "Subtract solution routes",
+       "title": "Find dilution enthalpy at 298 K",
        "lines": [
-        "At T₁, dilution enthalpy is b − a and its reaction heat-capacity change is v − u."
+        "Subtract the two dissolution routes: ΔH₂₉₈ = −56.0 − (−52.0) kJ mol⁻¹."
        ]
       },
       {
-       "title": "Apply the temperature correction",
+       "title": "Compare the two paths",
        "lines": [
-        "Kirchhoff’s relation gives ΔdilH(T₂) = (b − a) + (v − u)(T₂ − T₁)."
+        "Heating the concentrated solution and added water, then diluting, gives 151 kJ mol⁻¹ + ΔH₃₁₈.",
+        "Diluting at 298 K, then heating, gives ΔH₂₉₈ + 150 kJ mol⁻¹."
+       ]
+      },
+      {
+       "title": "Equate changes between the same states",
+       "lines": [
+        "ΔH₃₁₈ = −56.0 − (−52.0) + 150 − 151 = −5.00 kJ mol⁻¹."
        ]
       }
      ],
-     "mistake": "Keep concentration change separate from temperature change.",
-     "remember": "Subtract both enthalpy and heat-capacity changes when subtracting reaction routes."
+     "mistake": "Heating the added water belongs to the initial-state route.",
+     "remember": "A Hess cycle can compare dilution enthalpies at different temperatures using measured heating enthalpies."
     },
-    "plan": null
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B5.3",
+     "subject": "chemistry",
+     "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Hconc",
+       "symbol": "Hconc",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "-52.0",
+       "quote": "−52.0"
+      },
+      {
+       "id": "Hdil",
+       "symbol": "Hdil",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "-56.0",
+       "quote": "−56.0 kJ mol⁻¹"
+      },
+      {
+       "id": "Qinitial",
+       "symbol": "Qinitial",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "151",
+       "quote": "151"
+      },
+      {
+       "id": "Qfinal",
+       "symbol": "Qfinal",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "150",
+       "quote": "150 kJ mol⁻¹"
+      },
+      {
+       "id": "dH298",
+       "symbol": "dH298",
+       "unit": "kJ mol^-1",
+       "role": "intermediate",
+       "allow_negative": true
+      },
+      {
+       "id": "dH318",
+       "symbol": "dH318",
+       "unit": "kJ mol^-1",
+       "role": "find",
+       "quote": "ΔdilH₃₁₈(1:20→1:100)",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "dH298",
+       "equation": "dH298 = Hdil - Hconc",
+       "law": "Hess’s law"
+      },
+      {
+       "find": "dH318",
+       "equation": "Qinitial + dH318 = dH298 + Qfinal",
+       "law": "Hess’s law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "-3.00",
+       "unit": "kJ mol^-1"
+      },
+      {
+       "label": "b",
+       "value": "-4.00",
+       "unit": "kJ mol^-1"
+      },
+      {
+       "label": "c",
+       "value": "-5.00",
+       "unit": "kJ mol^-1"
+      },
+      {
+       "label": "d",
+       "value": "5.00",
+       "unit": "kJ mol^-1"
+      }
+     ],
+     "answer_for_options": "dH318"
+    }
    },
    "problems": [],
-   "solved": null,
+   "solved": {
+    "answers": {
+     "dH318": {
+      "value": -5.0,
+      "unit": "kJ mol^-1",
+      "tex": "-5",
+      "part": null,
+      "symbol": "dH318"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dH298)",
+      "message": "'Hess’s law' (dH298 = Hdil - Hconc) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dH318)",
+      "message": "'Hess’s law' (Qinitial + dH318 = dH298 + Qfinal) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
    "round": "codex"
   }
  ],
