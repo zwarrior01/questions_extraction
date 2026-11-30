@@ -2,24 +2,24 @@
   "items": [
     {
       "variant": "A3.1",
-      "question": "For H₂(g) + I₂(g) ⇌ 2HI(g), initial concentrations are [H₂] = 0.50 M and [I₂] = 0.80 M. At equilibrium [HI] = 0.40 M. Kc is",
+      "question": "A mixture initially contains 0.50 M N₂ and 1.8 M H₂. For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), the equilibrium concentration of NH₃ is 0.60 M. Calculate Kc.",
       "options": [
-        "0.444",
-        "0.889",
-        "1.78",
-        "0.250"
+        "2.47 L² mol⁻²",
+        "1.23 L² mol⁻²",
+        "0.247 L² mol⁻²",
+        "4.44 L² mol⁻²"
       ],
-      "answer": 2,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "The reaction consumes 0.30 M of each reactant, leaving 0.60 M H₂ and 0.30 M I₂. Thus Kc = [HI]²/([H₂][I₂]) = 2."
+        "The extent is 0.30 M, leaving [N₂] = 0.20 M and [H₂] = 0.90 M. Hence Kc = 0.60²/(0.20 × 0.90³) = 2.47 L² mol⁻²."
       ],
       "distractors": {
-        "1": "This uses [C] rather than [C]² in the numerator.",
-        "3": "Using initial reactant concentrations ignores their consumption.",
-        "4": "This is the reciprocal of the required equilibrium constant."
+        "2": "This doubles the extent when converting the ammonia concentration.",
+        "3": "This omits the cube on the hydrogen concentration.",
+        "4": "This substitutes the initial nitrogen concentration for its equilibrium value."
       },
       "chunk_ids": [
         "7fb966dc-70a9-565b-b9c7-1ddf478e9136",
@@ -32,124 +32,135 @@
         "schema": "wsp-1",
         "id": "A3.1",
         "subject": "chemistry",
-        "question": "For H₂(g) + I₂(g) ⇌ 2HI(g), initial concentrations are [H₂] = 0.50 M and [I₂] = 0.80 M. At equilibrium [HI] = 0.40 M. Kc is",
+        "question": "A mixture initially contains 0.50 M N₂ and 1.8 M H₂. For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), the equilibrium concentration of NH₃ is 0.60 M. Calculate Kc.",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "a0",
-            "symbol": "a0",
+            "id": "n0",
+            "symbol": "n_0",
             "unit": "mol/L",
             "role": "given",
-            "value": ".50",
-            "quote": "[H₂] = 0.50 M"
+            "value": "0.50",
+            "quote": "0.50 M N₂"
           },
           {
-            "id": "b0",
-            "symbol": "b0",
+            "id": "h0",
+            "symbol": "h_0",
             "unit": "mol/L",
             "role": "given",
-            "value": ".80",
-            "quote": "[I₂] = 0.80 M"
+            "value": "1.8",
+            "quote": "1.8 M H₂"
           },
           {
-            "id": "ce",
-            "symbol": "ce",
+            "id": "ne",
+            "symbol": "n_e",
             "unit": "mol/L",
             "role": "given",
-            "value": ".40",
-            "quote": "[HI] = 0.40 M"
+            "value": "0.60",
+            "quote": "0.60 M"
           },
           {
-            "id": "ae",
-            "symbol": "ae",
+            "id": "n",
+            "symbol": "n",
             "unit": "mol/L",
             "role": "intermediate"
           },
           {
-            "id": "be",
-            "symbol": "be",
+            "id": "h",
+            "symbol": "h",
             "unit": "mol/L",
             "role": "intermediate"
           },
           {
-            "id": "K",
-            "symbol": "K",
-            "unit": "",
+            "id": "k",
+            "symbol": "K_c",
+            "unit": "L^2/mol^2",
             "role": "find",
             "quote": "Kc"
           }
         ],
         "steps": [
           {
-            "find": "ae",
-            "equation": "ae = a0-ce/2"
+            "find": "n",
+            "equation": "n = n0-ne/2"
           },
           {
-            "find": "be",
-            "equation": "be = b0-ce/2"
+            "find": "h",
+            "equation": "h = h0-3*ne/2"
           },
           {
-            "find": "K",
-            "equation": "K = ce^2/(ae*be)"
+            "find": "k",
+            "equation": "k = ne^2/(n*h^3)"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "0.444"
+            "value": "2.47",
+            "unit": "L^2/mol^2"
           },
           {
             "label": "b",
-            "value": "0.889"
+            "value": "1.23",
+            "unit": "L^2/mol^2"
           },
           {
             "label": "c",
-            "value": "1.78"
+            "value": "0.247",
+            "unit": "L^2/mol^2"
           },
           {
             "label": "d",
-            "value": "0.250"
+            "value": "4.44",
+            "unit": "L^2/mol^2"
           }
         ],
-        "answer_for_options": "K"
+        "answer_for_options": "k"
       },
       "solution": {
-        "title": "Extent and equilibrium concentrations",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Equilibrium constant from composition",
+        "ask": "Calculate Kc from the equilibrium composition.",
+        "plan": "Use the ammonia concentration and reaction coefficients to find the remaining reactants.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Find the equilibrium concentrations",
             "lines": [
-              "The reaction consumes 0.30 M of each reactant, leaving 0.60 M H₂ and 0.30 M I₂. Thus Kc = [HI]²/([H₂][I₂]) = 2."
+              "The extent is 0.60/2 = 0.30 M.",
+              "[N₂] = 0.50 − 0.30 = 0.20 M and [H₂] = 1.8 − 3(0.30) = 0.90 M."
+            ]
+          },
+          {
+            "title": "Evaluate Kc",
+            "lines": [
+              "Kc = [NH₃]²/([N₂][H₂]³) = 0.60²/(0.20 × 0.90³) = 2.47 L² mol⁻²."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The reaction consumes 0.30 M of each reactant, leaving 0.60 M H₂ and 0.30 M I₂. Thus Kc = [HI]²/([H₂][I₂]) = 2."
+        "mistake": "Using the starting amounts in the equilibrium expression.",
+        "remember": "Use the balanced equation to calculate the equilibrium amount of each reactant."
       }
     },
     {
       "variant": "A3.3",
-      "question": "Pure N₂O₄(g), initially at 300 torr, dissociates as N₂O₄(g) ⇌ 2NO₂(g). At constant temperature and volume, total equilibrium pressure is 450 torr. Kp is",
+      "question": "At constant temperature and volume, 300 torr of NH₃(g) dissociates according to 2NH₃(g) ⇌ N₂(g) + 3H₂(g). If the total pressure at equilibrium is 450 torr, Kp is",
       "options": [
-        "80 torr",
-        "150 torr",
-        "240 torr",
-        "600 torr"
+        "3.80 × 10⁴ torr²",
+        "1.90 × 10⁴ torr²",
+        "7.59 × 10⁴ torr²",
+        "1.27 × 10⁴ torr²"
       ],
-      "answer": 4,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "The pressure increase is 120 torr; pN₂O₄ = 180 torr and pNO₂ = 240 torr. Thus Kp = pNO₂²/pN₂O₄ = 320 torr."
+        "The pressure rise is 150 torr = 2x, so x = 75 torr. The equilibrium partial pressures are 150 torr NH₃, 75 torr N₂ and 225 torr H₂. Kp = p(N₂)p(H₂)³/p(NH₃)² = 3.80 × 10⁴ torr²."
       ],
       "distractors": {
-        "1": "The total-pressure rise gives each product partial pressure, not Kp.",
-        "2": "Using the initial parent pressure in the denominator ignores dissociation.",
-        "3": "Adding the product pressures is not the equilibrium-constant expression."
+        "2": "This omits the cube on the hydrogen partial pressure.",
+        "3": "This uses the total pressure in place of the NH₃ partial pressure.",
+        "4": "This treats the total pressure increase as x rather than 2x."
       },
       "chunk_ids": [
         "dfdc191f-47cd-5ee4-98ea-9f57fd2ebff1",
@@ -169,20 +180,20 @@
         "schema": "wsp-1",
         "id": "A3.3",
         "subject": "chemistry",
-        "question": "Pure N₂O₄(g), initially at 300 torr, dissociates as N₂O₄(g) ⇌ 2NO₂(g). At constant temperature and volume, total equilibrium pressure is 450 torr. Kp is",
+        "question": "At constant temperature and volume, 300 torr of NH₃(g) dissociates according to 2NH₃(g) ⇌ N₂(g) + 3H₂(g). If the total pressure at equilibrium is 450 torr, Kp is",
         "unit_mode": "as_given",
         "quantities": [
           {
             "id": "p0",
-            "symbol": "p0",
+            "symbol": "p_0",
             "unit": "torr",
             "role": "given",
             "value": "300",
-            "quote": "300 torr"
+            "quote": "300 torr of NH₃(g)"
           },
           {
             "id": "pt",
-            "symbol": "pt",
+            "symbol": "p_t",
             "unit": "torr",
             "role": "given",
             "value": "450",
@@ -196,14 +207,26 @@
           },
           {
             "id": "pa",
-            "symbol": "pa",
+            "symbol": "p_{NH3}",
             "unit": "torr",
             "role": "intermediate"
           },
           {
-            "id": "K",
-            "symbol": "K",
+            "id": "pn",
+            "symbol": "p_{N2}",
             "unit": "torr",
+            "role": "intermediate"
+          },
+          {
+            "id": "ph",
+            "symbol": "p_{H2}",
+            "unit": "torr",
+            "role": "intermediate"
+          },
+          {
+            "id": "k",
+            "symbol": "K_p",
+            "unit": "torr^2",
             "role": "find",
             "quote": "Kp"
           }
@@ -211,56 +234,72 @@
         "steps": [
           {
             "find": "x",
-            "equation": "pt = p0+x"
+            "equation": "pt = p0+2*x"
           },
           {
             "find": "pa",
-            "equation": "pa = p0-x"
+            "equation": "pa = p0-2*x"
           },
           {
-            "find": "K",
-            "equation": "K = 4*x^2/pa"
+            "find": "pn",
+            "equation": "pn = x"
+          },
+          {
+            "find": "ph",
+            "equation": "ph = 3*x"
+          },
+          {
+            "find": "k",
+            "equation": "k = pn*ph^3/pa^2"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "80",
-            "unit": "torr"
+            "value": "3.80e4",
+            "unit": "torr^2"
           },
           {
             "label": "b",
-            "value": "150",
-            "unit": "torr"
+            "value": "1.90e4",
+            "unit": "torr^2"
           },
           {
             "label": "c",
-            "value": "240",
-            "unit": "torr"
+            "value": "7.59e4",
+            "unit": "torr^2"
           },
           {
             "label": "d",
-            "value": "600",
-            "unit": "torr"
+            "value": "1.27e4",
+            "unit": "torr^2"
           }
         ],
-        "answer_for_options": "K"
+        "answer_for_options": "k"
       },
       "solution": {
-        "title": "Pressure change and dissociation",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Dissociation from total pressure",
+        "ask": "Calculate Kp from the total pressure change.",
+        "plan": "Relate the pressure increase to the stoichiometric extent, then evaluate the partial-pressure expression.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Find the extent",
             "lines": [
-              "The pressure increase is 120 torr; pN₂O₄ = 180 torr and pNO₂ = 240 torr. Thus Kp = pNO₂²/pN₂O₄ = 320 torr."
+              "For 2NH₃ ⇌ N₂ + 3H₂, the total pressure increases by 2x.",
+              "450 − 300 = 2x, so x = 75 torr."
+            ]
+          },
+          {
+            "title": "Find Kp",
+            "lines": [
+              "At equilibrium the partial pressures are 150 torr NH₃, 75 torr N₂ and 225 torr H₂.",
+              "Kp = p(N₂)p(H₂)³/p(NH₃)² = 3.80 × 10⁴ torr²."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The pressure increase is 120 torr; pN₂O₄ = 180 torr and pNO₂ = 240 torr. Thus Kp = pNO₂²/pN₂O₄ = 320 torr."
+        "mistake": "Treating the total pressure rise as the pressure of a single product.",
+        "remember": "Use the full stoichiometric change in total gas moles to relate the pressure rise to extent."
       }
     },
     {

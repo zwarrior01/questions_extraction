@@ -49,24 +49,24 @@
     },
     {
       "variant": "E1.2",
-      "question": "The mass solubility of a non-hydrolysing 1:1 salt QZ is 1.2 × 10⁻³ g L⁻¹. Its molar mass is 120 g mol⁻¹. Its Ksp is",
+      "question": "The solubility of PbSO₄ in water at 25°C is 0.041 g L⁻¹. Taking its molar mass as 303 g mol⁻¹, its Ksp is approximately",
       "options": [
-        "1.0 × 10⁻⁵ mol² L⁻²",
-        "1.0 × 10⁻¹⁰ mol² L⁻²",
-        "1.0 × 10⁻⁸ mol² L⁻²",
-        "1.0 × 10⁻⁶ mol² L⁻²"
+        "1.8 × 10⁻⁸ mol² L⁻²",
+        "1.4 × 10⁻⁴ mol² L⁻²",
+        "1.8 × 10⁻⁴ mol² L⁻²",
+        "4.1 × 10⁻² mol² L⁻²"
       ],
-      "answer": 2,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "The molar solubility is 1.0 × 10⁻⁵ mol L⁻¹; for a 1:1 salt Ksp = s² = 1.0 × 10⁻¹⁰ mol² L⁻²."
+        "The molar solubility is 0.041/303 = 1.35 × 10⁻⁴ mol L⁻¹. For PbSO₄ ⇌ Pb²⁺ + SO₄²⁻, Ksp = s² ≈ 1.8 × 10⁻⁸ mol² L⁻²."
       ],
       "distractors": {
-        "1": "This is the molar solubility, not its square.",
-        "3": "This loses two powers of ten when squaring the molar solubility.",
-        "4": "This squares the mass concentration without converting it to molar concentration."
+        "2": "This is approximately the molar solubility, not Ksp.",
+        "3": "This squares the mass solubility rather than converting to molarity first.",
+        "4": "This uses the mass solubility directly as Ksp."
       },
       "chunk_ids": [
         "30b4fd2c-aaa3-5e3e-820b-7d3874b6a61e",
@@ -81,7 +81,7 @@
         "schema": "wsp-1",
         "id": "E1.2",
         "subject": "chemistry",
-        "question": "The mass solubility of a non-hydrolysing 1:1 salt QZ is 1.2 × 10⁻³ g L⁻¹. Its molar mass is 120 g mol⁻¹. Its Ksp is",
+        "question": "The solubility of PbSO₄ in water at 25°C is 0.041 g L⁻¹. Taking its molar mass as 303 g mol⁻¹, its Ksp is approximately",
         "unit_mode": "as_given",
         "quantities": [
           {
@@ -89,16 +89,16 @@
             "symbol": "w",
             "unit": "g/L",
             "role": "given",
-            "value": "1.2e-3",
-            "quote": "1.2 × 10⁻³ g L⁻¹"
+            "value": "0.041",
+            "quote": "0.041 g L⁻¹"
           },
           {
             "id": "mm",
-            "symbol": "mm",
+            "symbol": "M",
             "unit": "g/mol",
             "role": "given",
-            "value": "120",
-            "quote": "120 g mol⁻¹"
+            "value": "303",
+            "quote": "303 g mol⁻¹"
           },
           {
             "id": "s",
@@ -108,7 +108,7 @@
           },
           {
             "id": "k",
-            "symbol": "k",
+            "symbol": "Ksp",
             "unit": "mol^2/L^2",
             "role": "find",
             "quote": "Ksp"
@@ -128,63 +128,65 @@
         "options": [
           {
             "label": "a",
-            "value": "1e-5",
+            "value": "1.8e-8",
             "unit": "mol^2/L^2"
           },
           {
             "label": "b",
-            "value": "1e-10",
+            "value": "1.4e-4",
             "unit": "mol^2/L^2"
           },
           {
             "label": "c",
-            "value": "1e-8",
+            "value": "1.8e-4",
             "unit": "mol^2/L^2"
           },
           {
             "label": "d",
-            "value": "1e-6",
+            "value": "4.1e-2",
             "unit": "mol^2/L^2"
           }
         ],
         "answer_for_options": "k"
       },
       "solution": {
-        "title": "Mass solubility to Ksp",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Solubility product from mass solubility",
+        "ask": "Calculate Ksp for the sparingly soluble salt.",
+        "plan": "Convert mass solubility to molar solubility, then use the 1:1 dissolution equation.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Solubility product from mass solubility",
             "lines": [
-              "The molar solubility is 1.0 × 10⁻⁵ mol L⁻¹; for a 1:1 salt Ksp = s² = 1.0 × 10⁻¹⁰ mol² L⁻²."
+              "s = 0.041/303 = 1.35 × 10⁻⁴ mol L⁻¹.",
+              "PbSO₄(s) ⇌ Pb²⁺ + SO₄²⁻, so Ksp = s².",
+              "Ksp ≈ 1.8 × 10⁻⁸ mol² L⁻²."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The molar solubility is 1.0 × 10⁻⁵ mol L⁻¹; for a 1:1 salt Ksp = s² = 1.0 × 10⁻¹⁰ mol² L⁻²."
+        "mistake": "Squaring mass solubility without converting it to molar solubility.",
+        "remember": "For a 1:1 salt, Ksp is the square of molar solubility."
       }
     },
     {
       "variant": "E1.3",
-      "question": "For non-hydrolysing QZ₂(s) ⇌ Q²⁺(aq) + 2Z⁻(aq), Ksp = 2.0 × 10⁻¹¹ mol³ L⁻³. Its molar solubility in pure water is",
+      "question": "Silver chromate dissolves in water as Ag₂CrO₄(s) ⇌ 2Ag⁺(aq) + CrO₄²⁻(aq). For Ksp = 3.2 × 10⁻¹¹ mol³ L⁻³, calculate its molar solubility.",
       "options": [
-        "1.71 × 10⁻⁴ mol L⁻¹",
-        "3.42 × 10⁻⁴ mol L⁻¹",
-        "8.55 × 10⁻⁵ mol L⁻¹",
-        "5.85 × 10⁻⁴ mol L⁻¹"
+        "2.0 × 10⁻⁴ mol L⁻¹",
+        "1.0 × 10⁻⁴ mol L⁻¹",
+        "4.0 × 10⁻⁴ mol L⁻¹",
+        "8.0 × 10⁻⁴ mol L⁻¹"
       ],
       "answer": 1,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "Ksp = s(2s)² = 4s³; hence s = (5.0 × 10⁻¹²)^(1/3) ≈ 1.71 × 10⁻⁴ mol L⁻¹."
+        "The concentrations are [Ag⁺] = 2s and [CrO₄²⁻] = s, so Ksp = (2s)²s = 4s³. Hence s = 2.0 × 10⁻⁴ mol L⁻¹."
       ],
       "distractors": {
-        "2": "This divides the metal-ion molar solubility by two unnecessarily.",
-        "3": "This gives the anion concentration 2s rather than the salt molar solubility.",
-        "4": "This takes a cube root but omits the factor four from (2s)²."
+        "2": "This divides the molar solubility by two, confusing it with a concentration ratio.",
+        "3": "This omits one factor of two from the silver-ion concentration.",
+        "4": "This omits the factor four in (2s)²."
       },
       "chunk_ids": [
         "30b4fd2c-aaa3-5e3e-820b-7d3874b6a61e",
@@ -199,16 +201,16 @@
         "schema": "wsp-1",
         "id": "E1.3",
         "subject": "chemistry",
-        "question": "For non-hydrolysing QZ₂(s) ⇌ Q²⁺(aq) + 2Z⁻(aq), Ksp = 2.0 × 10⁻¹¹ mol³ L⁻³. Its molar solubility in pure water is",
+        "question": "Silver chromate dissolves in water as Ag₂CrO₄(s) ⇌ 2Ag⁺(aq) + CrO₄²⁻(aq). For Ksp = 3.2 × 10⁻¹¹ mol³ L⁻³, calculate its molar solubility.",
         "unit_mode": "as_given",
         "quantities": [
           {
             "id": "k",
-            "symbol": "k",
+            "symbol": "Ksp",
             "unit": "mol^3/L^3",
             "role": "given",
-            "value": "2.0e-11",
-            "quote": "Ksp = 2.0 × 10⁻¹¹ mol³ L⁻³"
+            "value": "3.2e-11",
+            "quote": "Ksp = 3.2 × 10⁻¹¹ mol³ L⁻³"
           },
           {
             "id": "s",
@@ -221,48 +223,56 @@
         "steps": [
           {
             "find": "s",
-            "equation": "k = s*(2*s)^2"
+            "equation": "k = (2*s)^2*s"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "1.71e-4",
+            "value": "2.0e-4",
             "unit": "mol/L"
           },
           {
             "label": "b",
-            "value": "3.42e-4",
+            "value": "1.0e-4",
             "unit": "mol/L"
           },
           {
             "label": "c",
-            "value": "8.55e-5",
+            "value": "4.0e-4",
             "unit": "mol/L"
           },
           {
             "label": "d",
-            "value": "5.85e-4",
+            "value": "8.0e-4",
             "unit": "mol/L"
           }
         ],
         "answer_for_options": "s"
       },
       "solution": {
-        "title": "Molar solubility of AB2",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Molar solubility from Ksp",
+        "ask": "Find the molar solubility of silver chromate.",
+        "plan": "Write each ion concentration in terms of solubility and substitute in Ksp.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Form the solubility product",
             "lines": [
-              "Ksp = s(2s)² = 4s³; hence s = (5.0 × 10⁻¹²)^(1/3) ≈ 1.71 × 10⁻⁴ mol L⁻¹."
+              "[Ag⁺] = 2s and [CrO₄²⁻] = s.",
+              "Ksp = (2s)²s = 4s³."
+            ]
+          },
+          {
+            "title": "Solve for solubility",
+            "lines": [
+              "s³ = 3.2 × 10⁻¹¹/4 = 8.0 × 10⁻¹².",
+              "s = 2.0 × 10⁻⁴ mol L⁻¹."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "Ksp = s(2s)² = 4s³; hence s = (5.0 × 10⁻¹²)^(1/3) ≈ 1.71 × 10⁻⁴ mol L⁻¹."
+        "mistake": "Taking the square root for a salt that produces three ions per formula unit.",
+        "remember": "The ion coefficients determine both the concentrations and their powers in Ksp."
       }
     }
   ]

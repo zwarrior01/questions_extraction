@@ -2,24 +2,24 @@
   "items": [
     {
       "variant": "C2.2",
-      "question": "At temperature T, Kw = 1.0 × 10⁻¹³. A solution has [H₃O⁺] = 1.0 × 10⁻⁶ M. Compared with pure water at T, the solution is",
+      "question": "At 60°C, Kw = 4.0 × 10⁻¹⁴. A solution has pH 6.8. The solution is",
       "options": [
-        "more acidic",
-        "less acidic",
+        "acidic",
         "neutral",
-        "basic"
+        "basic",
+        "not classifiable from pH"
       ],
       "answer": 1,
       "nature": "concept",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "Neutral water has [H₃O⁺] = √Kw = 3.16 × 10⁻⁷ M; the given solution has a larger hydronium concentration and is more acidic."
+        "At this temperature pHneutral = ½pKw = ½(13.40) = 6.70. Since 6.8 is greater than 6.70, the solution is basic."
       ],
       "distractors": {
-        "2": "The hydronium concentration exceeds that of neutral water at the same temperature.",
-        "3": "The given hydronium concentration is greater, not smaller.",
-        "4": "The neutral concentration would be √Kw, not 1.0 × 10⁻⁶ M."
+        "2": "Neutrality is at pH 6.70, not at 6.8.",
+        "3": "A pH above the temperature-dependent neutral value is basic.",
+        "4": "The supplied Kw determines the neutral pH."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -36,41 +36,43 @@
       ],
       "plan": null,
       "solution": {
-        "title": "Neutrality at another temperature",
-        "ask": "Select the correct conclusion for the stated equilibrium.",
-        "plan": "Apply the equilibrium relation to the stated chemical system.",
+        "title": "Neutral pH at elevated temperature",
+        "ask": "Classify the solution using the given ionic product of water.",
+        "plan": "Find the neutral pH from Kw and compare it with the stated pH.",
         "steps": [
           {
-            "title": "Apply the equilibrium principle",
+            "title": "Neutral pH at elevated temperature",
             "lines": [
-              "Neutral water has [H₃O⁺] = √Kw = 3.16 × 10⁻⁷ M; the given solution has a larger hydronium concentration and is more acidic."
+              "pKw = −log(4.0 × 10⁻¹⁴) = 13.40, so pHneutral = 6.70.",
+              "The solution pH, 6.8, is above the neutral value.",
+              "The solution is basic."
             ]
           }
         ],
-        "mistake": "Confusing the immediate change with the condition for equilibrium.",
-        "remember": "Neutral water has [H₃O⁺] = √Kw = 3.16 × 10⁻⁷ M; the given solution has a larger hydronium concentration and is more acidic."
+        "mistake": "Assuming that a neutral solution must have pH 7.",
+        "remember": "Neutral pH depends on Kw at the stated temperature."
       }
     },
     {
       "variant": "C2.3",
-      "question": "A 1.0 × 10⁻⁹ M HCl solution is prepared at 25°C. Allowing for water ionization, the solution is",
+      "question": "At 25°C, an HCl solution has analytical concentration 1.0 × 10⁻¹⁰ M. Its pH is closest to",
       "options": [
-        "slightly acidic",
-        "neutral",
-        "slightly basic",
-        "strongly acidic"
+        "between 6.7 and 6.9",
+        "between 6.0 and 6.2",
+        "between 7.0 and 7.2",
+        "below 6.0"
       ],
       "answer": 1,
       "nature": "concept",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "The added HCl contributes a small excess of H₃O⁺ beyond the 10⁻⁷ M present in pure water, so the solution is slightly acidic."
+        "At this concentration the hydronium from water is nearly 1.0 × 10⁻⁷ M. Adding the acid shifts it slightly upward, so pH is just below 7."
       ],
       "distractors": {
-        "2": "The strong acid adds hydronium ions, even at this very low concentration.",
-        "3": "The solution contains added acid and is not exactly neutral.",
-        "4": "Adding HCl cannot make the solution basic."
+        "2": "This treats the analytical acid concentration as [H₃O⁺].",
+        "3": "Adding a strong acid cannot make the solution basic.",
+        "4": "The added acid is much too dilute for pH below 6."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -88,18 +90,19 @@
       "plan": null,
       "solution": {
         "title": "Very dilute strong acid",
-        "ask": "Select the correct conclusion for the stated equilibrium.",
-        "plan": "Apply the equilibrium relation to the stated chemical system.",
+        "ask": "Choose the pH range for the trace strong-acid solution.",
+        "plan": "Include hydronium from both the acid and water equilibrium.",
         "steps": [
           {
-            "title": "Apply the equilibrium principle",
+            "title": "Include water ionisation",
             "lines": [
-              "The added HCl contributes a small excess of H₃O⁺ beyond the 10⁻⁷ M present in pure water, so the solution is slightly acidic."
+              "The water contribution is about 1.0 × 10⁻⁷ M, much larger than the analytical acid concentration.",
+              "The acid adds a small positive amount of hydronium, so the pH is slightly below 7."
             ]
           }
         ],
-        "mistake": "Confusing the immediate change with the condition for equilibrium.",
-        "remember": "The added HCl contributes a small excess of H₃O⁺ beyond the 10⁻⁷ M present in pure water, so the solution is slightly acidic."
+        "mistake": "Taking −log of the analytical acid concentration alone.",
+        "remember": "When a strong acid concentration is much smaller than 10⁻⁷ M, water ionisation controls most of the hydronium concentration."
       }
     },
     {
@@ -259,24 +262,24 @@
     },
     {
       "variant": "C2.1",
-      "question": "At 25°C, 20 mL of 0.10 M HCl is mixed with 10 mL of 0.20 M Ba(OH)₂. The final pH is approximately (log 2 = 0.30)",
+      "question": "What is the pH after 20 mL of 0.10 M HClO₄ reacts with 5.0 mL of 0.10 M Ca(OH)₂ at 25°C? (log 4 = 0.60)",
       "options": [
-        "12.8",
-        "1.18",
-        "12.5",
-        "13.2"
+        "1.40",
+        "12.6",
+        "2.00",
+        "0.40"
       ],
       "answer": 1,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "The hydroxide excess is 2(0.080)(25) − (0.12)(25) = 1.0 mmol in 50 mL, giving [OH⁻] = 0.020 M and pH = 12.3."
+        "The acid supplies 2.0 mmol H⁺ and the base supplies 1.0 mmol OH⁻. The excess 1.0 mmol H⁺ in 25 mL gives [H₃O⁺] = 0.040 M and pH = 1.40."
       ],
       "distractors": {
-        "2": "This loses a factor ten in the excess hydroxide concentration.",
-        "3": "This reports pOH instead of pH.",
-        "4": "This divides the excess hydroxide by only one initial solution volume, instead of the combined volume."
+        "2": "This reports pOH for an equal excess hydroxide concentration.",
+        "3": "This divides the excess acid amount by the acid volume alone.",
+        "4": "This confuses pH with the logarithm of the concentration."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -295,73 +298,66 @@
         "schema": "wsp-1",
         "id": "C2.1",
         "subject": "chemistry",
-        "question": "At 25°C, 20 mL of 0.10 M HCl is mixed with 10 mL of 0.20 M Ba(OH)₂. The final pH is approximately (log 2 = 0.30)",
+        "question": "What is the pH after 20 mL of 0.10 M HClO₄ reacts with 5.0 mL of 0.10 M Ca(OH)₂ at 25°C? (log 4 = 0.60)",
         "unit_mode": "as_given",
         "quantities": [
           {
             "id": "va",
-            "symbol": "va",
+            "symbol": "V_a",
             "unit": "mL",
             "role": "given",
             "value": "20",
-            "quote": "20 mL of 0.10 M HCl"
+            "quote": "20 mL of 0.10 M HClO₄"
           },
           {
             "id": "ca",
-            "symbol": "ca",
+            "symbol": "c_a",
             "unit": "mol/L",
             "role": "given",
-            "value": ".10",
-            "quote": "0.10 M HCl"
+            "value": "0.10",
+            "quote": "0.10 M HClO₄"
           },
           {
             "id": "vb",
-            "symbol": "vb",
+            "symbol": "V_b",
             "unit": "mL",
             "role": "given",
-            "value": "10",
-            "quote": "10 mL of 0.20 M Ba(OH)₂"
+            "value": "5.0",
+            "quote": "5.0 mL of 0.10 M Ca(OH)₂"
           },
           {
             "id": "cb",
-            "symbol": "cb",
+            "symbol": "c_b",
             "unit": "mol/L",
             "role": "given",
-            "value": ".20",
-            "quote": "0.20 M Ba(OH)₂"
+            "value": "0.10",
+            "quote": "0.10 M Ca(OH)₂"
           },
           {
             "id": "v",
-            "symbol": "v",
+            "symbol": "V",
             "unit": "mL",
             "role": "intermediate"
           },
           {
-            "id": "oh",
-            "symbol": "oh",
+            "id": "h",
+            "symbol": "[H3O+]",
             "unit": "mol/L",
             "role": "intermediate"
           },
           {
             "id": "cs",
-            "symbol": "cs",
+            "symbol": "c°",
             "unit": "mol/L",
             "role": "constant",
             "value": "1"
           },
           {
-            "id": "pkw",
-            "symbol": "pkw",
-            "unit": "",
-            "role": "constant",
-            "value": "14"
-          },
-          {
             "id": "ph",
-            "symbol": "ph",
+            "symbol": "pH",
             "unit": "",
             "role": "find",
-            "quote": "final pH"
+            "quote": "pH"
           }
         ],
         "steps": [
@@ -370,71 +366,80 @@
             "equation": "v = va+vb"
           },
           {
-            "find": "oh",
-            "equation": "oh*v = 2*cb*vb-ca*va"
+            "find": "h",
+            "equation": "h*v = ca*va-2*cb*vb"
           },
           {
             "find": "ph",
-            "equation": "ph = pkw+log(oh/cs)"
+            "equation": "ph = -log(h/cs)",
+            "law": "pH definition"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "12.8"
+            "value": "1.40"
           },
           {
             "label": "b",
-            "value": "1.18"
+            "value": "12.6"
           },
           {
             "label": "c",
-            "value": "12.5"
+            "value": "2.00"
           },
           {
             "label": "d",
-            "value": "13.2"
+            "value": "0.40"
           }
         ],
         "answer_for_options": "ph"
       },
       "solution": {
-        "title": "Strong acid-base mixing",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "pH after acid–base mixing",
+        "ask": "Find the pH after the acid and base react.",
+        "plan": "Subtract hydroxide from hydronium, divide by the combined volume and calculate pH.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Find the excess acid",
             "lines": [
-              "The hydroxide excess is 2(0.080)(25) − (0.12)(25) = 1.0 mmol in 50 mL, giving [OH⁻] = 0.020 M and pH = 12.3."
+              "n(H⁺) = 0.10 × 0.020 = 0.0020 mol.",
+              "n(OH⁻) = 2 × 0.10 × 0.0050 = 0.0010 mol."
+            ]
+          },
+          {
+            "title": "Calculate pH",
+            "lines": [
+              "The excess 0.0010 mol H⁺ in 0.025 L gives 0.040 M.",
+              "pH = −log(0.040) = 1.40."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The hydroxide excess is 2(0.080)(25) − (0.12)(25) = 1.0 mmol in 50 mL, giving [OH⁻] = 0.020 M and pH = 12.3."
+        "mistake": "Forgetting that each Ca(OH)₂ formula unit provides two hydroxide ions.",
+        "remember": "Calculate the excess reacting ion amount before dividing by the total volume."
       }
     },
     {
       "variant": "C2.4",
-      "question": "At 25°C, the pH of a 0.0025 M aqueous HCl solution is approximately (log 2 = 0.30)",
+      "question": "Complete ionisation of 1.0 M HClO₄ at 25°C gives what pH?",
       "options": [
-        "2.60",
-        "11.4",
-        "2.30",
-        "0.398"
+        "0",
+        "1",
+        "7",
+        "14"
       ],
       "answer": 1,
       "nature": "numerical",
       "difficulty": 1,
       "figure": null,
       "explanation": [
-        "HCl ionizes completely, so pH = −log(0.0050) = 2.30."
+        "HClO₄ is a strong monoprotic acid, so [H₃O⁺] = 1.0 M and pH = −log 1 = 0."
       ],
       "distractors": {
-        "2": "This rounds the concentration down to 10⁻³ M before taking its logarithm.",
-        "3": "This reports pOH instead of the acidic solution’s pH.",
-        "4": "This uses the logarithm of the concentration coefficient while dropping the power of ten."
+        "2": "This confuses concentration in mol L⁻¹ with pH.",
+        "3": "This is the pH of neutral water at 25°C.",
+        "4": "This is the pOH of a 1.0 M hydroxide solution."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -453,30 +458,31 @@
         "schema": "wsp-1",
         "id": "C2.4",
         "subject": "chemistry",
-        "question": "At 25°C, the pH of a 0.0025 M aqueous HCl solution is approximately (log 2 = 0.30)",
+        "question": "Complete ionisation of 1.0 M HClO₄ at 25°C gives what pH?",
         "unit_mode": "as_given",
         "quantities": [
           {
             "id": "c",
             "symbol": "c",
-            "role": "given",
-            "value": ".0025",
             "unit": "mol/L",
-            "quote": "0.0025 M"
+            "role": "given",
+            "value": "1.0",
+            "quote": "1.0 M"
           },
           {
             "id": "cs",
-            "symbol": "cs",
+            "symbol": "c°",
+            "unit": "mol/L",
             "role": "constant",
-            "value": "1",
-            "unit": "mol/L"
+            "value": "1"
           },
           {
             "id": "ph",
-            "symbol": "ph",
-            "role": "find",
+            "symbol": "pH",
             "unit": "",
-            "quote": "pH"
+            "role": "find",
+            "quote": "pH",
+            "allow_negative": true
           }
         ],
         "steps": [
@@ -490,59 +496,60 @@
         "options": [
           {
             "label": "a",
-            "value": "2.60"
+            "value": "0"
           },
           {
             "label": "b",
-            "value": "11.4"
+            "value": "1"
           },
           {
             "label": "c",
-            "value": "2.30"
+            "value": "7"
           },
           {
             "label": "d",
-            "value": "0.398"
+            "value": "14"
           }
         ],
         "answer_for_options": "ph"
       },
       "solution": {
-        "title": "Direct strong-acid pH",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "pH of a strong acid",
+        "ask": "Calculate pH from the molarity of the strong acid.",
+        "plan": "A fully dissociated monoprotic acid gives the same molarity of hydronium ions.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "pH of a strong acid",
             "lines": [
-              "HCl ionizes completely, so pH = −log(0.0050) = 2.30."
+              "[H₃O⁺] = 1.0 mol L⁻¹.",
+              "pH = −log(1.0) = 0."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "HCl ionizes completely, so pH = −log(0.0050) = 2.30."
+        "mistake": "Treating the concentration number as the pH.",
+        "remember": "pH is the negative logarithm of hydronium concentration relative to 1 mol L⁻¹."
       }
     },
     {
       "variant": "C2.6",
-      "question": "A KOH solution contains 0.056 g KOH per litre at 25°C. Its pH is approximately (molar mass of KOH = 56.0 g mol⁻¹; log 2 = 0.30)",
+      "question": "At 25°C, 0.0020 M Ba(OH)₂ is completely dissociated in water. Its pH is approximately (log 4 = 0.60)",
       "options": [
-        "12.0",
+        "11.6",
+        "2.4",
         "11.0",
-        "3.0",
-        "10.0"
+        "12.0"
       ],
-      "answer": 2,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "The hydroxide concentration is 0.080/56.0 = 1.43 × 10⁻³ M; pH = 14 + log[OH⁻] ≈ 11.15."
+        "[OH⁻] = 2(0.0020) = 0.0040 M. Thus pOH = 2.40 and pH = 14 − 2.40 = 11.6."
       ],
       "distractors": {
-        "1": "This is pOH, obtained before subtracting from pKw.",
-        "3": "This treats 0.080 g L⁻¹ as 0.080 mol L⁻¹ and omits division by molar mass.",
-        "4": "This places the hydroxide concentration one power of ten too high."
+        "2": "This gives pOH rather than pH.",
+        "3": "This uses the Ba(OH)₂ concentration as the hydroxide concentration.",
+        "4": "This adds the two hydroxide ions but misses the logarithmic pOH step."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -561,100 +568,92 @@
         "schema": "wsp-1",
         "id": "C2.6",
         "subject": "chemistry",
-        "question": "A KOH solution contains 0.056 g KOH per litre at 25°C. Its pH is approximately (molar mass of KOH = 56.0 g mol⁻¹; log 2 = 0.30)",
+        "question": "At 25°C, 0.0020 M Ba(OH)₂ is completely dissociated in water. Its pH is approximately (log 4 = 0.60)",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "rho",
-            "symbol": "rho",
+            "id": "c",
+            "symbol": "c",
+            "unit": "mol/L",
             "role": "given",
-            "value": ".056",
-            "unit": "g/L",
-            "quote": "0.056 g KOH per litre"
-          },
-          {
-            "id": "mm",
-            "symbol": "mm",
-            "role": "given",
-            "value": "56.0",
-            "unit": "g/mol",
-            "quote": "56.0 g mol⁻¹"
-          },
-          {
-            "id": "oh",
-            "symbol": "oh",
-            "role": "intermediate",
-            "unit": "mol/L"
+            "value": "0.0020",
+            "quote": "0.0020 M Ba(OH)₂"
           },
           {
             "id": "cs",
-            "symbol": "cs",
+            "symbol": "c°",
+            "unit": "mol/L",
             "role": "constant",
-            "value": "1",
-            "unit": "mol/L"
+            "value": "1"
+          },
+          {
+            "id": "oh",
+            "symbol": "[OH^-]",
+            "unit": "mol/L",
+            "role": "intermediate"
           },
           {
             "id": "pkw",
-            "symbol": "pkw",
+            "symbol": "pK_w",
+            "unit": "",
             "role": "constant",
-            "value": "14",
-            "unit": ""
+            "value": "14"
           },
           {
             "id": "ph",
-            "symbol": "ph",
-            "role": "find",
+            "symbol": "pH",
             "unit": "",
+            "role": "find",
             "quote": "pH"
           }
         ],
         "steps": [
           {
             "find": "oh",
-            "equation": "oh = rho/mm",
-            "law": "mass concentration to molarity"
+            "equation": "oh = 2*c"
           },
           {
             "find": "ph",
-            "equation": "ph = pkw+log(oh/cs)",
-            "law": "water ionic product and pOH"
+            "equation": "ph = pkw+log(oh/cs)"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "12.0"
+            "value": "11.6"
           },
           {
             "label": "b",
-            "value": "11.0"
+            "value": "2.4"
           },
           {
             "label": "c",
-            "value": "3.0"
+            "value": "11.0"
           },
           {
             "label": "d",
-            "value": "10.0"
+            "value": "12.0"
           }
         ],
         "answer_for_options": "ph"
       },
       "solution": {
-        "title": "Strong-base pH from concentration",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "pH of a strong base",
+        "ask": "Find the pH of the fully dissociated hydroxide.",
+        "plan": "Count hydroxide ions per formula unit before calculating pOH.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "pH of a strong base",
             "lines": [
-              "The hydroxide concentration is 0.080/56.0 = 1.43 × 10⁻³ M; pH = 14 + log[OH⁻] ≈ 11.15."
+              "[OH⁻] = 2 × 0.0020 = 0.0040 M.",
+              "pOH = −log(0.0040) = 2.40.",
+              "At 25°C, pH = 14 − 2.40 = 11.6."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The hydroxide concentration is 0.080/56.0 = 1.43 × 10⁻³ M; pH = 14 + log[OH⁻] ≈ 11.15."
+        "mistake": "Using the formula-unit concentration as [OH⁻].",
+        "remember": "Include the number of hydroxide ions released by each formula unit."
       }
     },
     {
@@ -774,24 +773,24 @@
     },
     {
       "variant": "C2.8",
-      "question": "A 10.0 mL aqueous solution has pH 12.0. Approximately how many hydronium ions does it contain? (Avogadro constant = 6.02 × 10²³ mol⁻¹)",
+      "question": "A lab sample has pH = 10.0. How many H₃O⁺ particles are present in a 50.0 mL portion? (Nₐ = 6.02 × 10²³ mol⁻¹)",
       "options": [
-        "6.02 × 10¹¹",
-        "6.02 × 10⁹",
-        "6.02 × 10¹⁰",
-        "6.02 × 10⁸"
+        "3.01 × 10¹²",
+        "3.01 × 10¹⁴",
+        "3.01 × 10¹⁰",
+        "3.01 × 10¹⁷"
       ],
-      "answer": 2,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "The hydronium amount is 10⁻¹¹ mol L⁻¹ × 0.0400 L = 4.0 × 10⁻¹³ mol, or 2.41 × 10¹¹ ions."
+        "The hydronium concentration is 1.0 × 10⁻¹⁰ mol L⁻¹. Multiplying by 0.0500 L and Nₐ gives 3.01 × 10¹² particles."
       ],
       "distractors": {
-        "1": "This uses the numerical volume in mL as if it were in litres.",
-        "3": "This counts hydroxide ions at 25°C instead of hydronium ions.",
-        "4": "This loses a power of ten in the volume or the hydronium concentration."
+        "2": "This uses the hydroxide concentration, which is 10⁴ times larger.",
+        "3": "This converts the volume incorrectly by a factor of 100.",
+        "4": "This omits the negative power in the hydronium concentration."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -810,52 +809,52 @@
         "schema": "wsp-1",
         "id": "C2.8",
         "subject": "chemistry",
-        "question": "A 10.0 mL aqueous solution has pH 12.0. Approximately how many hydronium ions does it contain? (Avogadro constant = 6.02 × 10²³ mol⁻¹)",
+        "question": "A lab sample has pH = 10.0. How many H₃O⁺ particles are present in a 50.0 mL portion? (Nₐ = 6.02 × 10²³ mol⁻¹)",
         "unit_mode": "si",
         "quantities": [
           {
             "id": "vol",
-            "symbol": "vol",
-            "role": "given",
-            "value": "10.0",
+            "symbol": "V",
             "unit": "mL",
-            "quote": "10.0 mL"
+            "role": "given",
+            "value": "50.0",
+            "quote": "50.0 mL portion"
           },
           {
             "id": "ph",
-            "symbol": "ph",
-            "role": "given",
-            "value": "12.0",
+            "symbol": "pH",
             "unit": "",
-            "quote": "pH 12.0"
+            "role": "given",
+            "value": "10.0",
+            "quote": "pH = 10.0"
           },
           {
             "id": "na",
-            "symbol": "na",
+            "symbol": "N_A",
+            "unit": "mol^-1",
             "role": "given",
             "value": "6.02e23",
-            "unit": "mol^-1",
             "quote": "6.02 × 10²³ mol⁻¹"
           },
           {
             "id": "cs",
-            "symbol": "cs",
+            "symbol": "c°",
+            "unit": "mol/L",
             "role": "constant",
-            "value": "1",
-            "unit": "mol/L"
+            "value": "1"
           },
           {
             "id": "h",
-            "symbol": "h",
-            "role": "intermediate",
-            "unit": "mol/L"
+            "symbol": "[H3O+]",
+            "unit": "mol/L",
+            "role": "intermediate"
           },
           {
             "id": "count",
-            "symbol": "count",
-            "role": "find",
+            "symbol": "N",
             "unit": "",
-            "quote": "how many hydronium ions"
+            "role": "find",
+            "quote": "How many H₃O⁺ particles"
           }
         ],
         "steps": [
@@ -874,46 +873,48 @@
         "options": [
           {
             "label": "a",
-            "value": "6.02e11"
+            "value": "3.01e12"
           },
           {
             "label": "b",
-            "value": "6.02e9"
+            "value": "3.01e14"
           },
           {
             "label": "c",
-            "value": "6.02e10"
+            "value": "3.01e10"
           },
           {
             "label": "d",
-            "value": "6.02e8"
+            "value": "3.01e17"
           }
         ],
         "answer_for_options": "count"
       },
       "solution": {
-        "title": "Ion count from pH and volume",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Hydronium ion count",
+        "ask": "Find the number of hydronium ions in the aliquot.",
+        "plan": "Use pH to find hydronium concentration, then multiply by volume and Avogadro constant.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Hydronium ion count",
             "lines": [
-              "The hydronium amount is 10⁻¹¹ mol L⁻¹ × 0.0400 L = 4.0 × 10⁻¹³ mol, or 2.41 × 10¹¹ ions."
+              "[H₃O⁺] = 10⁻¹⁰ mol L⁻¹.",
+              "Amount in 0.0500 L = 5.00 × 10⁻¹² mol.",
+              "Number of ions = 5.00 × 10⁻¹² × 6.02 × 10²³ = 3.01 × 10¹²."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The hydronium amount is 10⁻¹¹ mol L⁻¹ × 0.0400 L = 4.0 × 10⁻¹³ mol, or 2.41 × 10¹¹ ions."
+        "mistake": "Using hydroxide concentration instead of hydronium concentration.",
+        "remember": "Convert pH to [H₃O⁺] before calculating the particle count."
       }
     },
     {
       "variant": "C2.9",
-      "question": "At 25°C, 10.0 mL of 0.060 M HCl is added to 290 mL of aqueous NaCl. The resulting pH is approximately (log 2 = 0.30)",
+      "question": "A 5.0 mL portion of 0.20 M HBr is transferred to 95.0 mL aqueous NaClO₄ at 25°C. What pH does the mixture have?",
       "options": [
-        "2.70",
+        "2.00",
+        "0.70",
         "7.00",
-        "1.52",
         "3.00"
       ],
       "answer": 1,
@@ -921,12 +922,12 @@
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "The final hydronium concentration is (0.030 × 10.0)/300 = 1.0 × 10⁻³ M, so pH = 3.00."
+        "The acid provides 0.0010 mol H⁺. In the 0.1000 L mixture, [H₃O⁺] = 0.010 M and pH = 2.00."
       ],
       "distractors": {
-        "2": "KNO₃ is a neutral salt and supplies no hydroxide to neutralize HNO₃.",
-        "3": "This retains the original acid concentration and ignores dilution by the salt solution.",
-        "4": "This drops the coefficient in the final hydronium concentration before taking the logarithm."
+        "2": "This uses the acid concentration before dilution.",
+        "3": "This treats the neutral salt as if it neutralised the strong acid.",
+        "4": "This divides the acid amount by 1.0 L instead of the actual final volume."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -946,70 +947,68 @@
         "schema": "wsp-1",
         "id": "C2.9",
         "subject": "chemistry",
-        "question": "At 25°C, 10.0 mL of 0.060 M HCl is added to 290 mL of aqueous NaCl. The resulting pH is approximately (log 2 = 0.30)",
+        "question": "A 5.0 mL portion of 0.20 M HBr is transferred to 95.0 mL aqueous NaClO₄ at 25°C. What pH does the mixture have?",
         "unit_mode": "as_given",
         "quantities": [
           {
             "id": "va",
-            "symbol": "va",
-            "role": "given",
-            "value": "10.0",
+            "symbol": "V_a",
             "unit": "mL",
-            "quote": "10.0 mL"
+            "role": "given",
+            "value": "5.0",
+            "quote": "5.0 mL portion"
           },
           {
             "id": "ca",
-            "symbol": "ca",
-            "role": "given",
-            "value": ".060",
+            "symbol": "c_a",
             "unit": "mol/L",
-            "quote": "0.060 M HCl"
+            "role": "given",
+            "value": "0.20",
+            "quote": "0.20 M HBr"
           },
           {
             "id": "vs",
-            "symbol": "vs",
-            "role": "given",
-            "value": "290",
+            "symbol": "V_s",
             "unit": "mL",
-            "quote": "290 mL"
+            "role": "given",
+            "value": "95.0",
+            "quote": "95.0 mL aqueous NaClO₄"
           },
           {
             "id": "vt",
-            "symbol": "vt",
-            "role": "intermediate",
-            "unit": "mL"
+            "symbol": "V_t",
+            "unit": "mL",
+            "role": "intermediate"
           },
           {
             "id": "h",
-            "symbol": "h",
-            "role": "intermediate",
-            "unit": "mol/L"
+            "symbol": "[H3O+]",
+            "unit": "mol/L",
+            "role": "intermediate"
           },
           {
             "id": "cs",
-            "symbol": "cs",
+            "symbol": "c°",
+            "unit": "mol/L",
             "role": "constant",
-            "value": "1",
-            "unit": "mol/L"
+            "value": "1"
           },
           {
             "id": "ph",
-            "symbol": "ph",
-            "role": "find",
+            "symbol": "pH",
             "unit": "",
-            "quote": "resulting pH"
+            "role": "find",
+            "quote": "what pH does the mixture have"
           }
         ],
         "steps": [
           {
             "find": "vt",
-            "equation": "vt = va+vs",
-            "law": "additive solution volumes"
+            "equation": "vt = va+vs"
           },
           {
             "find": "h",
-            "equation": "h*vt = ca*va",
-            "law": "conservation of acid amount"
+            "equation": "h*vt = ca*va"
           },
           {
             "find": "ph",
@@ -1021,15 +1020,15 @@
         "options": [
           {
             "label": "a",
-            "value": "2.70"
+            "value": "2.00"
           },
           {
             "label": "b",
-            "value": "7.00"
+            "value": "0.70"
           },
           {
             "label": "c",
-            "value": "1.52"
+            "value": "7.00"
           },
           {
             "label": "d",
@@ -1039,41 +1038,42 @@
         "answer_for_options": "ph"
       },
       "solution": {
-        "title": "Strong acid diluted by neutral salt",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Strong acid added to a salt solution",
+        "ask": "Find the pH after dilution in the salt solution.",
+        "plan": "Conserve the amount of strong acid and divide by the final volume.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Strong acid added to a salt solution",
             "lines": [
-              "The final hydronium concentration is (0.030 × 10.0)/300 = 1.0 × 10⁻³ M, so pH = 3.00."
+              "The final volume is 0.1000 L, so [H₃O⁺] = 0.010 M.",
+              "The resulting pH is 2.00."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "The final hydronium concentration is (0.030 × 10.0)/300 = 1.0 × 10⁻³ M, so pH = 3.00."
+        "mistake": "Treating the neutral salt as a base that consumes the acid.",
+        "remember": "A neutral salt adds volume but does not neutralise a strong acid."
       }
     },
     {
       "variant": "C2.10",
-      "question": "Equal volumes of three strong monoprotic acid solutions with pH 1.0, 2.0 and 2.0 are mixed at 25°C. The hydronium concentration of the mixture is approximately",
+      "question": "At 25°C, 20.0 mL of 0.10 M HCl is mixed with 80.0 mL of 0.010 M HNO₃. The hydronium concentration in the mixture is",
       "options": [
-        "4.00 × 10⁻²",
-        "1.00 × 10⁻²",
-        "1.20 × 10⁻¹",
-        "2.00 × 10⁻²"
+        "2.8 × 10⁻² M",
+        "5.5 × 10⁻² M",
+        "1.8 × 10⁻² M",
+        "1.0 × 10⁻² M"
       ],
       "answer": 1,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "For equal volumes, [H₃O⁺] = (10⁻¹ + 10⁻² + 10⁻²)/3 = 4.0 × 10⁻² M."
+        "The acid amounts are 2.0 mmol and 0.80 mmol. Their sum in 100.0 mL gives [H₃O⁺] = 0.028 M."
       ],
       "distractors": {
-        "2": "This adds concentrations but omits division by the threefold total volume.",
-        "3": "This ignores the hydronium supplied by the solution of lowest pH.",
-        "4": "This averages pH values before converting back to concentration."
+        "2": "This is the arithmetic mean of the initial concentrations.",
+        "3": "This omits the smaller acid amount.",
+        "4": "This divides by the wrong total volume."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -1092,116 +1092,133 @@
         "schema": "wsp-1",
         "id": "C2.10",
         "subject": "chemistry",
-        "question": "Equal volumes of three strong monoprotic acid solutions with pH 1.0, 2.0 and 2.0 are mixed at 25°C. The hydronium concentration of the mixture is approximately",
+        "question": "At 25°C, 20.0 mL of 0.10 M HCl is mixed with 80.0 mL of 0.010 M HNO₃. The hydronium concentration in the mixture is",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "pa",
-            "symbol": "pa",
+            "id": "va",
+            "symbol": "V_a",
+            "unit": "mL",
             "role": "given",
-            "value": "1.0",
-            "unit": "",
-            "quote": "pH 1.0"
+            "value": "20.0",
+            "quote": "20.0 mL"
           },
           {
-            "id": "pb",
-            "symbol": "pb",
+            "id": "ca",
+            "symbol": "c_a",
+            "unit": "mol/L",
             "role": "given",
-            "value": "2.0",
-            "unit": "",
-            "quote": "2.0"
+            "value": "0.10",
+            "quote": "0.10 M HCl"
           },
           {
-            "id": "pc",
-            "symbol": "pc",
+            "id": "vb",
+            "symbol": "V_b",
+            "unit": "mL",
             "role": "given",
-            "value": "2.0",
-            "unit": "",
-            "quote": "2.0"
+            "value": "80.0",
+            "quote": "80.0 mL"
           },
           {
-            "id": "cs",
-            "symbol": "cs",
-            "role": "constant",
-            "value": "1",
-            "unit": "mol/L"
+            "id": "cb",
+            "symbol": "c_b",
+            "unit": "mol/L",
+            "role": "given",
+            "value": "0.010",
+            "quote": "0.010 M HNO₃"
+          },
+          {
+            "id": "v",
+            "symbol": "V",
+            "unit": "mL",
+            "role": "intermediate"
           },
           {
             "id": "h",
-            "symbol": "h",
-            "role": "find",
+            "symbol": "[H3O+]",
             "unit": "mol/L",
-            "quote": "hydronium concentration of the mixture"
+            "role": "find",
+            "quote": "hydronium concentration in the mixture"
           }
         ],
         "steps": [
           {
+            "find": "v",
+            "equation": "v = va+vb"
+          },
+          {
             "find": "h",
-            "equation": "h = cs*(10^(-pa)+10^(-pb)+10^(-pc))/3",
-            "law": "equal-volume ion balance"
+            "equation": "h*v = ca*va+cb*vb",
+            "law": "conservation of hydronium amount"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "4.00e-2",
+            "value": "2.8e-2",
             "unit": "mol/L"
           },
           {
             "label": "b",
-            "value": "1.00e-2",
+            "value": "5.5e-2",
             "unit": "mol/L"
           },
           {
             "label": "c",
-            "value": "1.20e-1",
+            "value": "1.8e-2",
             "unit": "mol/L"
           },
           {
             "label": "d",
-            "value": "2.00e-2",
+            "value": "1.0e-2",
             "unit": "mol/L"
           }
         ],
         "answer_for_options": "h"
       },
       "solution": {
-        "title": "Mixing strong acids",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Mixing strong acid solutions",
+        "ask": "Find the hydronium concentration after mixing.",
+        "plan": "Add the hydronium amounts from both acids and divide by the combined volume.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Add the acid amounts",
             "lines": [
-              "For equal volumes, [H₃O⁺] = (10⁻¹ + 10⁻² + 10⁻²)/3 = 4.0 × 10⁻² M."
+              "The two solutions contribute 2.0 mmol and 0.80 mmol H₃O⁺."
+            ]
+          },
+          {
+            "title": "Divide by total volume",
+            "lines": [
+              "The total is 2.80 mmol in 100.0 mL, giving [H₃O⁺] = 2.8 × 10⁻² M."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "For equal volumes, [H₃O⁺] = (10⁻¹ + 10⁻² + 10⁻²)/3 = 4.0 × 10⁻² M."
+        "mistake": "Averaging the two concentrations without weighting by volume.",
+        "remember": "Add hydronium amounts before dividing by the combined volume."
       }
     },
     {
       "variant": "C2.12",
-      "question": "Two solutions have pH values 2.0 and pH 4.0. What is the ratio of their hydronium concentrations, for the first solution divided by the second?",
+      "question": "Solution R has pH 5.0 and solution S has pH 2.0. The ratio [H₃O⁺]S/[H₃O⁺]R is",
       "options": [
-        "1.00 × 10²",
-        "1.00 × 10⁻²",
-        "2.00",
-        "1.00 × 10⁴"
+        "1.00 × 10³",
+        "1.00 × 10⁻³",
+        "3.00",
+        "2.00"
       ],
       "answer": 1,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "A pH difference of 3 corresponds to a hydronium concentration ratio of 10³."
+        "A pH difference of three units means a hydronium concentration ratio of 10³; the lower-pH solution S has the greater concentration."
       ],
       "distractors": {
-        "2": "This divides the pH values instead of comparing the corresponding hydronium concentrations.",
-        "3": "This reverses the requested concentration ratio; P has the lower pH and greater hydronium concentration.",
-        "4": "This reports the pH difference instead of raising ten to that difference."
+        "2": "This reverses the ratio.",
+        "3": "This subtracts the pH values but does not convert the difference to a concentration ratio.",
+        "4": "This divides the pH values instead of comparing concentrations."
       },
       "chunk_ids": [
         "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -1220,37 +1237,37 @@
         "schema": "wsp-1",
         "id": "C2.12",
         "subject": "chemistry",
-        "question": "Two solutions have pH values 2.0 and pH 4.0. What is the ratio of their hydronium concentrations, for the first solution divided by the second?",
+        "question": "Solution R has pH 5.0 and solution S has pH 2.0. The ratio [H₃O⁺]S/[H₃O⁺]R is",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "pp",
-            "symbol": "pp",
+            "id": "pr",
+            "symbol": "pH_R",
+            "unit": "",
+            "role": "given",
+            "value": "5.0",
+            "quote": "pH 5.0"
+          },
+          {
+            "id": "ps",
+            "symbol": "pH_S",
+            "unit": "",
             "role": "given",
             "value": "2.0",
-            "unit": "",
             "quote": "pH 2.0"
           },
           {
-            "id": "pq",
-            "symbol": "pq",
-            "role": "given",
-            "value": "4.0",
-            "unit": "",
-            "quote": "pH 4.0"
-          },
-          {
             "id": "ratio",
-            "symbol": "ratio",
-            "role": "find",
+            "symbol": "r",
             "unit": "",
-            "quote": "ratio of their hydronium concentrations, for the first solution divided by the second"
+            "role": "find",
+            "quote": "ratio [H₃O⁺]S/[H₃O⁺]R"
           }
         ],
         "steps": [
           {
             "find": "ratio",
-            "equation": "ratio = 10^(pq-pp)",
+            "equation": "ratio = 10^(pr-ps)",
             "law": "pH definition"
           }
         ],
@@ -1258,37 +1275,38 @@
         "options": [
           {
             "label": "a",
-            "value": "1.00e2"
+            "value": "1e3"
           },
           {
             "label": "b",
-            "value": "1.00e-2"
+            "value": "1e-3"
           },
           {
             "label": "c",
-            "value": "2.00"
+            "value": "3"
           },
           {
             "label": "d",
-            "value": "1.00e4"
+            "value": "2"
           }
         ],
         "answer_for_options": "ratio"
       },
       "solution": {
-        "title": "Relative acidity from pH difference",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Hydronium ratio from pH",
+        "ask": "Compare hydronium concentrations in the two solutions.",
+        "plan": "Raise ten to the pH difference, with the lower-pH solution in the numerator.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Hydronium ratio from pH",
             "lines": [
-              "A pH difference of 3 corresponds to a hydronium concentration ratio of 10³."
+              "The pH difference is 5.0 − 2.0 = 3.0.",
+              "[H₃O⁺]S/[H₃O⁺]R = 10³."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "A pH difference of 3 corresponds to a hydronium concentration ratio of 10³."
+        "mistake": "Taking the ratio of pH values rather than the ratio of hydronium concentrations.",
+        "remember": "A difference of three pH units corresponds to a thousandfold concentration ratio."
       }
     }
   ]
