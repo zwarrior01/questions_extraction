@@ -1,0 +1,254 @@
+{
+ "level": "D1",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D1.1",
+   "set": 2,
+   "tag": "D1.1-s2",
+   "item": {
+    "variant": "D1.1",
+    "question": "A reaction absorbs heat and has a negative entropy change. At constant pressure its forward direction is favourable",
+    "options": [
+     "at no positive temperature",
+     "above a particular temperature",
+     "at every positive temperature",
+     "below a particular temperature"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "ΔG = ΔH − TΔS. With ΔH>0 and ΔS<0, both terms make ΔG positive for every T>0."
+    ],
+    "distractors": {
+     "2": "A positive entropy change would be needed for high-temperature favourability.",
+     "3": "The positive enthalpy does not favour the forward change.",
+     "4": "A negative enthalpy would be needed for low-temperature favourability."
+    },
+    "chunk_ids": [
+     "ea3a4d96-8f8d-5f1c-9702-6cf713d325dc",
+     "5a40cce6-2758-5c27-80ed-433149226faf"
+    ],
+    "solution": {
+     "title": "Signs and spontaneity",
+     "ask": "Decide whether the forward reaction is favourable at any positive temperature.",
+     "plan": "Compare the negative enthalpy with the positive −TΔS term.",
+     "steps": [
+      {
+       "title": "Check the Gibbs energy",
+       "lines": [
+        "ΔG = ΔH − TΔS.",
+        "For ΔH>0 and ΔS<0, ΔG remains positive at every T>0."
+       ]
+      }
+     ],
+     "mistake": "Exothermic is not sufficient for spontaneity at every temperature.",
+     "remember": "For negative ΔH and ΔS, increasing temperature reduces forward favourability."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D1.2",
+   "set": 2,
+   "tag": "D1.2-s2",
+   "item": {
+    "variant": "D1.2",
+    "question": "For a reaction, ΔH=+36 kJ mol⁻¹ and ΔS=+60 J mol⁻¹ K⁻¹. At what temperature does ΔG change sign?",
+    "options": [
+     "1.2 × 10³ K",
+     "−600 K",
+     "600 K",
+     "300 K"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "At the threshold, ΔG = ΔH − TΔS = 0.",
+     "Thus T = ΔH/ΔS, and ΔG is negative above 600 K."
+    ],
+    "distractors": {
+     "1": "An extra factor of two has been inserted into ΔH/ΔS.",
+     "2": "The entropy contribution has incorrectly been doubled.",
+     "4": "The kilojoule-to-joule conversion has been missed."
+    },
+    "chunk_ids": [
+     "1addc65c-3d22-5285-a380-c90c6ae0da03"
+    ],
+    "solution": {
+     "title": "Crossover temperature",
+     "ask": "A reaction has δh=+36 kj mol⁻¹ and δs=+60 j mol⁻¹ k⁻¹, both temperature-independent. above which temperature does δg become negative?",
+     "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+     "steps": [
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "At the threshold, ΔG = ΔH − TΔS = 0.",
+        "Thus T = ΔH/ΔS, and ΔG is negative above 600 K."
+       ]
+      }
+     ],
+     "mistake": "Convert entropy and enthalpy to compatible units.",
+     "remember": "The crossover itself has ΔG = 0, not ΔG < 0."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D1.2",
+     "subject": "chemistry",
+     "question": "For a reaction, ΔH=+36 kJ mol⁻¹ and ΔS=+60 J mol⁻¹ K⁻¹. At what temperature does ΔG change sign?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "H",
+       "symbol": "H",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "quote": "36 kJ mol⁻¹",
+       "value": "36"
+      },
+      {
+       "id": "S",
+       "symbol": "S",
+       "unit": "J mol^-1 K^-1",
+       "role": "given",
+       "quote": "60 J mol⁻¹ K⁻¹",
+       "value": "60"
+      },
+      {
+       "id": "Tc",
+       "symbol": "Tc",
+       "unit": "K",
+       "role": "find",
+       "quote": "temperature",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "Tc",
+       "equation": "H = Tc*S",
+       "law": "Gibbs crossover"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.2e+03",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "-600",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "600",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "300",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "Tc"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Tc": {
+      "value": 600.0,
+      "unit": "K",
+      "tex": "600",
+      "part": null,
+      "symbol": "Tc"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Tc)",
+      "message": "'Gibbs crossover' (H = Tc*S) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D1.3",
+   "set": 2,
+   "tag": "D1.3-s2",
+   "item": {
+    "variant": "D1.3",
+    "question": "For CO₂(g)→CO(g)+½O₂(g), let ΔrU=u and ΔrS=s at temperature T. The reaction Gibbs energy is",
+    "options": [
+     "u + ½RT − Ts",
+     "u − Ts",
+     "u − ½RT − Ts",
+     "u + ½RT + Ts"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Apply the relevant thermodynamic definition to the stated process.",
+     "The correct result is u + ½RT − Ts."
+    ],
+    "distractors": {
+     "2": "The reaction has a change in gaseous stoichiometric amount, so ΔH differs from ΔU.",
+     "3": "The gas-mole correction has the wrong sign and the entropy term must be subtracted.",
+     "4": "The entropy contribution to Gibbs energy is −TΔS."
+    },
+    "chunk_ids": [
+     "10c3efee-3bcb-5af5-909e-478b5a4147f6",
+     "ca3c3582-9315-5e38-ac1f-aa900cbbfada"
+    ],
+    "solution": {
+     "title": "Internal energy to Gibbs energy",
+     "ask": "Express the Gibbs free energy change in terms of ΔU and ΔS.",
+     "plan": "Count only gaseous species, convert ΔU to ΔH, then include entropy.",
+     "steps": [
+      {
+       "title": "Count gaseous moles",
+       "lines": [
+        "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded."
+       ]
+      },
+      {
+       "title": "Convert to enthalpy",
+       "lines": [
+        "ΔH = ΔU + Δn_gRT = ΔU − 5RT."
+       ]
+      },
+      {
+       "title": "Include entropy",
+       "lines": [
+        "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
+       ]
+      }
+     ],
+     "mistake": "Counting liquid water in Δn_g gives the wrong pressure–volume correction.",
+     "remember": "Use gaseous stoichiometric coefficients in ΔH − ΔU = Δn_gRT."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -64,3 +64,9 @@
 - A2.4 now uses numerical non-ideal endpoint data. B5.3 uses chemical dilution data and measured heating enthalpies in a Hess cycle, retaining the temperature comparison without requiring recall of Kirchhoff's law. C2.4 gives the equal-vaporisation-entropy assumption and actual liquid boiling data instead of requiring Trouton's rule. All three have validated numerical solver plans.
 - D1.3 requires counting gaseous stoichiometric coefficients while excluding liquid water. E2.1 has four distinct work expressions. B3.4 directly asks about the changes accompanying Br–Cl bond formation.
 - Checks: A2 (4/4), B5 (3/3), D1 (3/3), E2 (2/2), C2 (4/4) and B3 (4/4) pass. Finalization: 63 items, 0 fail after shuffling. No unresolved issues or disputes; no git, blind pack, render or export commands were run.
+
+## Set 2 (2026-11-30)
+
+- Worked unattended as requested; chose new chemical contexts, process conditions and numerical data for all 58 variants, preserving each mapped form, difficulty and role. Kept the pattern map and set 1 unchanged.
+- Applied the benchmark notes while writing: used standard chemistry notation and concise stems, stated only needed conditions, removed explanatory clauses from options, and used fresh numerical values. Reused the chapter's existing graph tool where a figure was needed.
+- All 18 set 2 level checks pass, including earlier-set similarity and numerical-plan checks. `figures` reports 0 questions waiting; `finalize` reports 126 items and 0 fail. No blind pack, render, export or git command was run.

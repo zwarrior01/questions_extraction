@@ -1,0 +1,350 @@
+{
+  "items": [
+    {
+      "variant": "A2.1",
+      "question": "In a closed chemical reaction, 480 J of heat escapes while the contents receive 310 J of work. What is the change in internal energy?",
+      "options": [
+        "−340 J",
+        "170 J",
+        "−85 J",
+        "−170 J"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Heat leaving has a negative sign, while work done on the system is positive.",
+        "ΔU = −480 J + 310 J = −170 J."
+      ],
+      "distractors": {
+        "1": "Reversing the signs of both energy transfers gives this value.",
+        "2": "Adding the magnitudes treats work supplied as another energy loss.",
+        "3": "Adding the magnitudes treats heat released as heat absorbed."
+      },
+      "chunk_ids": [
+        "f0f259d3-0a76-5751-8455-26a19157e14a"
+      ],
+      "solution": {
+        "title": "Heat and work signs",
+        "ask": "Done on it. the change in internal energy is",
+        "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+        "steps": [
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Heat leaving has a negative sign, while work done on the system is positive.",
+              "ΔU = −480 J + 310 J = −170 J."
+            ]
+          }
+        ],
+        "mistake": "Heat evolved has negative q.",
+        "remember": "Energy entering the system contributes positively to ΔU."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.1",
+        "subject": "chemistry",
+        "question": "In a closed chemical reaction, 480 J of heat escapes while the contents receive 310 J of work. What is the change in internal energy?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Qout",
+            "symbol": "Qout",
+            "unit": "J",
+            "role": "given",
+            "quote": "480 J",
+            "value": "480"
+          },
+          {
+            "id": "win",
+            "symbol": "win",
+            "unit": "J",
+            "role": "given",
+            "quote": "310 J",
+            "value": "310"
+          },
+          {
+            "id": "q",
+            "symbol": "q",
+            "unit": "J",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "dU",
+            "symbol": "dU",
+            "unit": "J",
+            "role": "find",
+            "quote": "change in internal energy",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "q",
+            "equation": "q = -Qout",
+            "law": "heat sign convention"
+          },
+          {
+            "find": "dU",
+            "equation": "dU = q+win",
+            "law": "first law"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-340",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "170",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "-85",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "-170",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "dU"
+      }
+    },
+    {
+      "variant": "A2.2",
+      "question": "A paddle stirs a liquid in a rigid, insulated container and the liquid warms. The signs of q, w and ΔU are",
+      "options": [
+        "q = 0, w > 0 and ΔU > 0",
+        "q > 0, w = 0 and ΔU > 0",
+        "q = 0, w = 0 and ΔU = 0",
+        "q = 0, w < 0 and ΔU < 0"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Insulation gives q = 0; the paddle transfers energy as work on the liquid.",
+        "ΔU = w > 0, hence q = 0, w > 0 and ΔU > 0."
+      ],
+      "distractors": {
+        "2": "Warming alone does not prove heat entered; the insulating wall prevents heat transfer.",
+        "3": "Rigidity prevents volume work, but the paddle still supplies shaft work.",
+        "4": "The paddle does work on the liquid, which is positive in the chemistry convention."
+      },
+      "chunk_ids": [
+        "64eaf9c3-e51a-5d61-b733-ba14c84ba6e8",
+        "9180c040-139f-520f-8617-90e468b84309"
+      ],
+      "solution": {
+        "title": "Adiabatic work",
+        "ask": "Identify the signs of heat, work and internal-energy change during stirring.",
+        "plan": "Distinguish work through the paddle from heat through the wall.",
+        "steps": [
+          {
+            "title": "Identify the transfer",
+            "lines": [
+              "Insulation gives q = 0; the paddle transfers energy as work on the liquid."
+            ]
+          },
+          {
+            "title": "Apply the first law",
+            "lines": [
+              "ΔU = w > 0, hence q = 0, w > 0 and ΔU > 0."
+            ]
+          }
+        ],
+        "mistake": "Adiabatic does not mean no energy exchange.",
+        "remember": "A rigid insulated system can still receive non-expansion work."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A2.3",
+      "question": "A gas completes a cycle and delivers net work W. If work delivered is positive, the net heat absorbed and ΔU are",
+      "options": [
+        "ΔU = −W and net heat absorbed is W",
+        "ΔU = 0 and net heat absorbed is W",
+        "ΔU = W and net heat absorbed is zero",
+        "ΔU = 0 and net heat released is W"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "A cycle returns the gas to its initial state, giving ΔU = 0.",
+        "Work on the gas is −W; 0 = q − W gives net heat absorbed equal to W."
+      ],
+      "distractors": {
+        "1": "The return to the starting state requires zero net change in internal energy.",
+        "3": "Internal energy returns to its starting value over a cycle.",
+        "4": "Work output requires equal net heat input, not heat output."
+      },
+      "chunk_ids": [
+        "22e4a695-a6e6-5219-8004-0b86335256d8",
+        "f0f259d3-0a76-5751-8455-26a19157e14a"
+      ],
+      "solution": {
+        "title": "Cyclic energy balance",
+        "ask": "Relate net heat input to work output over the cycle.",
+        "plan": "Use the cyclic change in internal energy before applying energy conservation.",
+        "steps": [
+          {
+            "title": "Use the endpoint condition",
+            "lines": [
+              "A cycle returns the gas to its initial state, giving ΔU = 0."
+            ]
+          },
+          {
+            "title": "Balance transfers",
+            "lines": [
+              "Work on the gas is −W; 0 = q − W gives net heat absorbed equal to W."
+            ]
+          }
+        ],
+        "mistake": "A cyclic process need not have zero heat and work separately.",
+        "remember": "Net heat input equals net work output for a complete cycle."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A2.4",
+      "question": "A real gas goes from state 1 (150 kPa, 2.00 L) to state 2 (400 kPa, 4.00 L), with ΔU = 0.800 kJ. Find ΔH.",
+      "options": [
+        "4.2 kJ",
+        "2.1 kJ",
+        "−2.1 kJ",
+        "1.05 kJ"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a real gas, H = U + pV.",
+        "ΔH = ΔU + (p₂V₂ − p₁V₁) = 2.1 kJ."
+      ],
+      "distractors": {
+        "1": "This omits the change in PV from the enthalpy change.",
+        "3": "This uses (P₂ − P₁)(V₂ − V₁) instead of P₂V₂ − P₁V₁.",
+        "4": "This uses P₁(V₂ − V₁), although the pressure changes."
+      },
+      "chunk_ids": [
+        "73be61fd-6787-5f56-8509-1f0fc711279d"
+      ],
+      "solution": {
+        "title": "Enthalpy from endpoint data",
+        "ask": "Find the requested quantity.",
+        "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+        "steps": [
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "For a real gas, H = U + pV.",
+              "ΔH = ΔU + (p₂V₂ − p₁V₁) = 2.1 kJ."
+            ]
+          }
+        ],
+        "mistake": "The change in a product is not the product of the changes.",
+        "remember": "H = U + PV applies to non-ideal gases too."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.4",
+        "subject": "chemistry",
+        "question": "A real gas goes from state 1 (150 kPa, 2.00 L) to state 2 (400 kPa, 4.00 L), with ΔU = 0.800 kJ. Find ΔH.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "P1",
+            "symbol": "P1",
+            "unit": "kPa",
+            "role": "given",
+            "value": "150",
+            "quote": "150 kPa"
+          },
+          {
+            "id": "V1",
+            "symbol": "V1",
+            "unit": "L",
+            "role": "given",
+            "value": "2.00",
+            "quote": "2.00 L"
+          },
+          {
+            "id": "P2",
+            "symbol": "P2",
+            "unit": "kPa",
+            "role": "given",
+            "value": "400",
+            "quote": "400 kPa"
+          },
+          {
+            "id": "V2",
+            "symbol": "V2",
+            "unit": "L",
+            "role": "given",
+            "value": "4.00",
+            "quote": "4.00 L"
+          },
+          {
+            "id": "dU",
+            "symbol": "dU",
+            "unit": "kJ",
+            "role": "given",
+            "value": "0.800",
+            "quote": "ΔU = 0.800 kJ"
+          },
+          {
+            "id": "dH",
+            "symbol": "dH",
+            "unit": "kJ",
+            "role": "find",
+            "quote": "ΔH",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "dH",
+            "equation": "dH = dU + P2*V2 - P1*V1",
+            "law": "definition of enthalpy"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "4.2",
+            "unit": "kJ"
+          },
+          {
+            "label": "b",
+            "value": "2.1",
+            "unit": "kJ"
+          },
+          {
+            "label": "c",
+            "value": "-2.1",
+            "unit": "kJ"
+          },
+          {
+            "label": "d",
+            "value": "1.05",
+            "unit": "kJ"
+          }
+        ],
+        "answer_for_options": "dH"
+      }
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+ "level": "C2",
+ "set": 2,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "set": 2,
+   "tag": "C2.1-s2",
+   "item": {
+    "variant": "C2.1",
+    "question": "A crystalline solid absorbs 7.0 kJ mol⁻¹ as it melts reversibly at 350 K. What is its molar entropy of fusion?",
+    "options": [
+     "40 J mol⁻¹ K⁻¹",
+     "−20 J mol⁻¹ K⁻¹",
+     "10 J mol⁻¹ K⁻¹",
+     "20 J mol⁻¹ K⁻¹"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "At melting equilibrium, ΔS = ΔH/T.",
+     "The molar entropy of fusion is 20 J mol⁻¹ K⁻¹."
+    ],
+    "distractors": {
+     "1": "This is the entropy sign for freezing, the reverse transition.",
+     "2": "The fusion enthalpy in kilojoules has not been converted to joules.",
+     "3": "The entropy for two moles has been used instead of the molar value."
+    },
+    "chunk_ids": [
+     "fa23e140-34da-5140-8e66-27e6be5828b0",
+     "ee7aee90-721e-5568-8385-155cc0e59392"
+    ],
+    "solution": {
+     "title": "Reversible phase change",
+     "ask": "Find the requested quantity.",
+     "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+     "steps": [
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "At melting equilibrium, ΔS = ΔH/T.",
+        "The molar entropy of fusion is 20 J mol⁻¹ K⁻¹."
+       ]
+      }
+     ],
+     "mistake": "Use kelvin and consistent energy units.",
+     "remember": "An equilibrium phase change can have nonzero system entropy change and zero total entropy production."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.1",
+     "subject": "chemistry",
+     "question": "A crystalline solid absorbs 7.0 kJ mol⁻¹ as it melts reversibly at 350 K. What is its molar entropy of fusion?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Tm",
+       "symbol": "Tm",
+       "unit": "K",
+       "role": "given",
+       "quote": "350 K",
+       "value": "350"
+      },
+      {
+       "id": "Hf",
+       "symbol": "Hf",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "quote": "7.0 kJ mol⁻¹",
+       "value": "7.0"
+      },
+      {
+       "id": "Sm",
+       "symbol": "Sm",
+       "unit": "J mol^-1 K^-1",
+       "role": "find",
+       "quote": "molar entropy of fusion",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "Sm",
+       "equation": "Sm = Hf/Tm",
+       "law": "entropy of phase transition"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "40",
+       "unit": "J mol^-1 K^-1"
+      },
+      {
+       "label": "b",
+       "value": "-20",
+       "unit": "J mol^-1 K^-1"
+      },
+      {
+       "label": "c",
+       "value": "10",
+       "unit": "J mol^-1 K^-1"
+      },
+      {
+       "label": "d",
+       "value": "20",
+       "unit": "J mol^-1 K^-1"
+      }
+     ],
+     "answer_for_options": "Sm"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Sm": {
+      "value": 20.0,
+      "unit": "J mol^-1 K^-1",
+      "tex": "20",
+      "part": null,
+      "symbol": "Sm"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Sm)",
+      "message": "'entropy of phase transition' (Sm = Hf/Tm) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.2",
+   "set": 2,
+   "tag": "C2.2-s2",
+   "item": {
+    "variant": "C2.2",
+    "question": "For H₂(g)+Cl₂(g)→2HCl(g), let the standard molar entropies of H₂, Cl₂ and HCl be a, b and c, respectively. ΔrS° is",
+    "options": [
+     "2c − a − b",
+     "2c − 2a − b",
+     "c − a − b",
+     "a + b − 2c"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Apply the relevant thermodynamic definition to the stated process.",
+     "The correct result is 2c − a − b."
+    ],
+    "distractors": {
+     "2": "Elemental O₂ has nonzero absolute entropy at the specified nonzero temperature.",
+     "3": "This omits the coefficients of NO and NO₂.",
+     "4": "This evaluates the entropy change for the reverse reaction."
+    },
+    "chunk_ids": [
+     "a6a6987f-a847-5b46-8ef3-fdc328365130",
+     "fa23e140-34da-5140-8e66-27e6be5828b0"
+    ],
+    "solution": {
+     "title": "Standard reaction entropy",
+     "ask": "Express standard reaction entropy using the supplied molar entropies.",
+     "plan": "Multiply each absolute molar entropy by its reaction coefficient.",
+     "steps": [
+      {
+       "title": "Apply a stoichiometric sum",
+       "lines": [
+        "Standard reaction entropy is the products’ sum minus the reactants’ sum."
+       ]
+      },
+      {
+       "title": "Retain elemental entropy",
+       "lines": [
+        "Use every coefficient, including the O₂ term: ΔrS° = 2c − 2a − b."
+       ]
+      }
+     ],
+     "mistake": "Do not confuse elemental entropy with formation enthalpy.",
+     "remember": "An element’s standard molar entropy is not set to zero at room temperature."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.3",
+   "set": 2,
+   "tag": "C2.3-s2",
+   "item": {
+    "variant": "C2.3",
+    "question": "One mole of an ideal gas is heated from T to 2T while its volume changes from V to 3V. With constant Cᵥ,ₘ, its entropy change is",
+    "options": [
+     "Cᵥ ln 2 + R ln 3",
+     "Cᵥ ln 2 − R ln 3",
+     "Cₚ ln 2 + R ln 3",
+     "Cᵥ + R"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Apply the relevant thermodynamic definition to the stated process.",
+     "The correct result is Cᵥ,ₘ ln 2 + R ln 3."
+    ],
+    "distractors": {
+     "2": "The volume change contributes +R ln 3, not a negative term.",
+     "3": "The constant-volume form uses Cv, not Cp.",
+     "4": "Entropy depends logarithmically on the temperature and volume ratios."
+    },
+    "chunk_ids": [
+     "fa23e140-34da-5140-8e66-27e6be5828b0",
+     "de6e19c3-bca0-5377-aac6-b0c6a0dbdcdc"
+    ],
+    "solution": {
+     "title": "Gas entropy and heating",
+     "ask": "Find the molar entropy change between the stated gas states.",
+     "plan": "Use a reversible two-stage route between the same endpoints.",
+     "steps": [
+      {
+       "title": "Choose a reversible route",
+       "lines": [
+        "Heat at constant V from T to rT, then expand isothermally from V to sV."
+       ]
+      },
+      {
+       "title": "Add the entropy changes",
+       "lines": [
+        "The two contributions are Cᵥ,ₘ ln r and R ln s, giving Cᵥ,ₘ ln r + R ln s."
+       ]
+      }
+     ],
+     "mistake": "Entropy can change during an irreversible adiabatic process.",
+     "remember": "Entropy depends on endpoints even when the actual route is irreversible."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.4",
+   "set": 2,
+   "tag": "C2.4-s2",
+   "item": {
+    "variant": "C2.4",
+    "question": "Methanol and ethanol boil at 65 °C and 78 °C, respectively. If their molar entropies of vaporisation are equal, the ratio ΔvapH(methanol):ΔvapH(ethanol) is closest to",
+    "options": [
+     "0.963",
+     "1.04",
+     "0.185",
+     "1.17"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "With equal entropies of vaporisation, ΔvapH₁/ΔvapH₂ = T₁/T₂.",
+     "Using absolute boiling temperatures gives 338/351 ≈ 0.963."
+    ],
+    "distractors": {
+     "2": "This inverts the requested benzene-to-toluene ratio.",
+     "3": "This uses Celsius temperatures instead of absolute temperatures.",
+     "4": "This both inverts the ratio and uses Celsius temperatures."
+    },
+    "chunk_ids": [
+     "fa23e140-34da-5140-8e66-27e6be5828b0",
+     "ee7aee90-721e-5568-8385-155cc0e59392"
+    ],
+    "solution": {
+     "title": "Vaporisation enthalpy scaling",
+     "ask": "Find the ratio of molar enthalpies of vaporisation of benzene and toluene.",
+     "plan": "Use ΔvapS = ΔvapH/T at each boiling point and compare absolute temperatures.",
+     "steps": [
+      {
+       "title": "Use the boiling temperatures",
+       "lines": [
+        "At boiling, ΔvapH = TᵦΔvapS. Equal ΔvapS gives the ratio of absolute temperatures.",
+        "The ratio is 338/351 ≈ 0.963."
+       ]
+      }
+     ],
+     "mistake": "Thermodynamic temperature ratios require kelvins.",
+     "remember": "Given equal vaporisation entropies, vaporisation enthalpy is proportional to the absolute boiling temperature."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.4",
+     "subject": "chemistry",
+     "question": "Methanol and ethanol boil at 65 °C and 78 °C, respectively. If their molar entropies of vaporisation are equal, the ratio ΔvapH(methanol):ΔvapH(ethanol) is closest to",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Tb",
+       "symbol": "Tb",
+       "unit": "°C",
+       "role": "given",
+       "value": "65",
+       "quote": "65 °C"
+      },
+      {
+       "id": "Tt",
+       "symbol": "Tt",
+       "unit": "°C",
+       "role": "given",
+       "value": "78",
+       "quote": "78 °C"
+      },
+      {
+       "id": "ratio",
+       "symbol": "ratio",
+       "unit": "",
+       "role": "find",
+       "quote": "ratio ΔvapH(methanol):ΔvapH(ethanol)",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "ratio",
+       "equation": "ratio = Tb/Tt",
+       "law": "Trouton rule"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.963"
+      },
+      {
+       "label": "b",
+       "value": "1.04"
+      },
+      {
+       "label": "c",
+       "value": "0.185"
+      },
+      {
+       "label": "d",
+       "value": "1.17"
+      }
+     ],
+     "answer_for_options": "ratio"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 0.9629787839954436,
+      "unit": "",
+      "tex": "0.963",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'Trouton rule' (ratio = Tb/Tt) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,410 @@
+{
+  "items": [
+    {
+      "variant": "B2.1",
+      "question": "In the diagram, the direct route X→Z has enthalpy change a, while X→Y has change b. What is ΔH for the remaining step Y→Z?",
+      "options": [
+        "a − b",
+        "a + b",
+        "b − a",
+        "−a − b"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "route",
+            "min": 0,
+            "max": 5
+          },
+          "y": {
+            "label": "H",
+            "min": 0,
+            "max": 5
+          },
+          "items": [
+            {
+              "type": "line",
+              "id": "Xlevel",
+              "from": [
+                0.7,
+                4
+              ],
+              "to": [
+                4.4,
+                4
+              ],
+              "color": "ink",
+              "label": "X"
+            },
+            {
+              "type": "line",
+              "id": "Ylevel",
+              "from": [
+                0.7,
+                2.7
+              ],
+              "to": [
+                4.4,
+                2.7
+              ],
+              "color": "ink",
+              "label": "Y"
+            },
+            {
+              "type": "line",
+              "id": "Zlevel",
+              "from": [
+                0.7,
+                0.8
+              ],
+              "to": [
+                4.4,
+                0.8
+              ],
+              "color": "ink",
+              "label": "Z"
+            },
+            {
+              "type": "line",
+              "id": "direct",
+              "from": [
+                1.1,
+                4
+              ],
+              "to": [
+                1.1,
+                0.8
+              ],
+              "color": "a",
+              "label": "a"
+            },
+            {
+              "type": "line",
+              "id": "first",
+              "from": [
+                2.6,
+                4
+              ],
+              "to": [
+                2.6,
+                2.7
+              ],
+              "color": "v",
+              "label": "b"
+            },
+            {
+              "type": "line",
+              "id": "missing",
+              "from": [
+                3.8,
+                2.7
+              ],
+              "to": [
+                3.8,
+                0.8
+              ],
+              "color": "v",
+              "label": "c"
+            }
+          ]
+        },
+        "caption": "Schematic levels/paths for the stated thermodynamic changes; no numerical scale."
+      },
+      "explanation": [
+        "Hess’s law gives ΔH(X→Z) = ΔH(X→Y) + ΔH(Y→Z).",
+        "Thus a = b + c and c = a − b."
+      ],
+      "distractors": {
+        "2": "The first step must be subtracted from the total rather than added again.",
+        "3": "This is the enthalpy for the reverse step Z→Y.",
+        "4": "This reverses the total route without making the corresponding route balance."
+      },
+      "chunk_ids": [
+        "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
+      ],
+      "solution": {
+        "title": "Route diagram",
+        "ask": "Express the missing signed enthalpy step in terms of the two given steps.",
+        "plan": "Equate the direct enthalpy change to the sum along the indirect route.",
+        "steps": [
+          {
+            "title": "Compare the two routes",
+            "lines": [
+              "Hess’s law gives ΔH(X→Z) = ΔH(X→Y) + ΔH(Y→Z)."
+            ]
+          },
+          {
+            "title": "Isolate the missing step",
+            "lines": [
+              "Thus a = b + c and c = a − b."
+            ]
+          }
+        ],
+        "mistake": "Subtract the already known steps from the total.",
+        "remember": "Use signed changes, even when all arrows describe downward changes."
+      },
+      "plan": null
+    },
+    {
+      "variant": "B2.2",
+      "question": "For C(graphite)+O₂(g)→CO₂(g), ΔH₁=−394 kJ; for 2C(graphite)+O₂(g)→2CO(g), ΔH₂=−222 kJ. Find ΔH for CO(g)+½O₂(g)→CO₂(g).",
+      "options": [
+        "−172 kJ",
+        "−283 kJ",
+        "172 kJ",
+        "25 kJ"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Use Hess’s law to combine the formation of CO₂ with the reverse of CO formation.",
+        "ΔH = ΔH₁ − ½ΔH₂ = −283 kJ."
+      ],
+      "distractors": {
+        "1": "The enthalpy for CO formation has been added with the wrong coefficient.",
+        "3": "The sign of the reverse CO formation step has been mishandled.",
+        "4": "The half-mole coefficient on O₂ does not halve the entire equation enthalpy."
+      },
+      "chunk_ids": [
+        "8b85c10c-9daa-55b1-8367-dc1b6595e25e"
+      ],
+      "solution": {
+        "title": "Reaction combination",
+        "ask": "Find the requested quantity.",
+        "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+        "steps": [
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Combine the balanced equations by Hess’s law to obtain the target reaction.",
+              "The corresponding signed enthalpy change is −210 kJ."
+            ]
+          }
+        ],
+        "mistake": "Reverse the subtracted reaction and its enthalpy.",
+        "remember": "An equation multiplied by two contributes twice its reaction enthalpy."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.2",
+        "subject": "chemistry",
+        "question": "For C(graphite)+O₂(g)→CO₂(g), ΔH₁=−394 kJ; for 2C(graphite)+O₂(g)→2CO(g), ΔH₂=−222 kJ. Find ΔH for CO(g)+½O₂(g)→CO₂(g).",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "h1",
+            "symbol": "h1",
+            "unit": "kJ",
+            "role": "given",
+            "quote": "−394 kJ",
+            "value": "−394"
+          },
+          {
+            "id": "h2",
+            "symbol": "h2",
+            "unit": "kJ",
+            "role": "given",
+            "quote": "−222 kJ",
+            "value": "−222"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "kJ",
+            "role": "find",
+            "quote": "ΔH",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "h",
+            "equation": "h = h1-h2/2",
+            "law": "Hess law"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-172",
+            "unit": "kJ"
+          },
+          {
+            "label": "b",
+            "value": "-283",
+            "unit": "kJ"
+          },
+          {
+            "label": "c",
+            "value": "172",
+            "unit": "kJ"
+          },
+          {
+            "label": "d",
+            "value": "25",
+            "unit": "kJ"
+          }
+        ],
+        "answer_for_options": "h"
+      }
+    },
+    {
+      "variant": "B2.3",
+      "question": "Two isomers form the same products on complete combustion. Their molar combustion enthalpies are −a and −b, with a>b>0. What follows about the conversion of the isomer with combustion enthalpy −a to the other?",
+      "options": [
+        "P→Q is endothermic; P has lower enthalpy",
+        "P→Q has zero enthalpy change",
+        "P→Q is exothermic; P has higher enthalpy",
+        "P→Q is endothermic; P has higher enthalpy"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "H_products − H_P = −a and H_products − H_Q = −b, so H_P − H_Q = a − b > 0.",
+        "ΔH(P→Q) = b − a < 0: P→Q is exothermic and P has higher molar enthalpy."
+      ],
+      "distractors": {
+        "1": "P releases more heat to the common combustion products, so it starts at higher enthalpy.",
+        "2": "Isomers with the same products can still have different enthalpies.",
+        "4": "A conversion from higher to lower enthalpy is exothermic."
+      },
+      "chunk_ids": [
+        "94abb19f-4daa-55b1-8bb5-0f30d6eb4652",
+        "addbf0e6-50c0-5cd3-b3be-faabea32c2e7"
+      ],
+      "solution": {
+        "title": "Combustion and stability",
+        "ask": "Infer the relative enthalpies and the sign of the isomer conversion.",
+        "plan": "Use the common combustion products to eliminate their enthalpy.",
+        "steps": [
+          {
+            "title": "Compare a common final state",
+            "lines": [
+              "H_products − H_P = −a and H_products − H_Q = −b, so H_P − H_Q = a − b > 0."
+            ]
+          },
+          {
+            "title": "Find the transition direction",
+            "lines": [
+              "ΔH(P→Q) = b − a < 0: P→Q is exothermic and P has higher molar enthalpy."
+            ]
+          }
+        ],
+        "mistake": "Compare reactions that reach identical final states.",
+        "remember": "Combustion differences compare enthalpies; Gibbs energy is needed for stability at fixed T,p."
+      },
+      "plan": null
+    },
+    {
+      "variant": "B2.4",
+      "question": "A CH₄–H₂ blend burns completely. Its total amount is n mol, oxygen uptake is z mol, and molar combustion enthalpies are −a and −b, respectively. What is the heat released?",
+      "options": [
+        "[a(2z − n) + b(4n − 2z)]/3",
+        "[b(2z − n) + a(4n − 2z)]/3",
+        "a(2z − n) + b(4n − 2z)",
+        "[a(2z + n) + b(4n + 2z)]/3"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Let x be CH₄ and y be H₂. Then x+y=n and 2x+y/2=z.",
+        "Solving gives x=(2z−n)/3 and y=(4n−2z)/3.",
+        "The heat released is ax+by=[a(2z−n)+b(4n−2z)]/3."
+      ],
+      "distractors": {
+        "2": "The heat releases for methane and hydrogen have been interchanged.",
+        "3": "The amounts have not been divided by three after solving the balances.",
+        "4": "The oxygen balance has been added instead of solved with the total amount."
+      },
+      "chunk_ids": [
+        "addbf0e6-50c0-5cd3-b3be-faabea32c2e7",
+        "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
+      ],
+      "solution": {
+        "title": "Fuel-mixture combustion",
+        "ask": "Find the combustion heat of the mixture from its oxygen uptake.",
+        "plan": "Determine each fuel amount from two balances, then add their heat releases.",
+        "steps": [
+          {
+            "title": "Use the two balances",
+            "lines": [
+              "Let x and y be the amounts of CH₄ and H₂.",
+              "x+y=n and 2x+y/2=z."
+            ]
+          },
+          {
+            "title": "Find the heat released",
+            "lines": [
+              "x=(2z−n)/3 and y=(4n−2z)/3.",
+              "Q=ax+by=[a(2z−n)+b(4n−2z)]/3."
+            ]
+          }
+        ],
+        "mistake": "Oxygen uptake alone is not the amount of fuel burnt.",
+        "remember": "Complete combustion uses two moles O₂ per mole CH₄ and half a mole O₂ per mole CO."
+      },
+      "plan": null
+    },
+    {
+      "variant": "B2.5",
+      "question": "A reaction has the same initial and final states whether it occurs in one step or several. Which law makes the total enthalpy change independent of route?",
+      "options": [
+        "zeroth law of thermodynamics",
+        "second law of thermodynamics",
+        "third law of thermodynamics",
+        "Hess’s law"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "The first law expresses conservation of energy and makes internal energy a state function.",
+        "Since H = U + pV is also a state function, its change depends only on the endpoint states.",
+        "The equal enthalpy totals in Hess’s law therefore follow from the first law of thermodynamics."
+      ],
+      "distractors": {
+        "1": "The zeroth law defines thermal equilibrium.",
+        "2": "The second law concerns entropy and direction of spontaneous change.",
+        "3": "The third law concerns entropy at absolute zero."
+      },
+      "chunk_ids": [
+        "94abb19f-4daa-55b1-8bb5-0f30d6eb4652"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Thermodynamic basis of Hess’s law",
+        "ask": "Identify the thermodynamic law underlying the equality of enthalpy changes along alternative reaction routes.",
+        "plan": "Connect conservation of energy to the state-function character of enthalpy.",
+        "steps": [
+          {
+            "title": "Apply energy conservation",
+            "lines": [
+              "The first law expresses energy conservation, with internal energy U a state function."
+            ]
+          },
+          {
+            "title": "Connect to reaction enthalpy",
+            "lines": [
+              "H = U + pV is a state function, so route enthalpy changes telescope to the same final-minus-initial value.",
+              "Hess’s law is consequently an application of the first law of thermodynamics."
+            ]
+          }
+        ],
+        "mistake": "Do not confuse the law governing energy accounting with the entropy criterion for spontaneity.",
+        "remember": "Hess’s law rests on energy conservation and the state-function character of enthalpy."
+      }
+    }
+  ]
+}

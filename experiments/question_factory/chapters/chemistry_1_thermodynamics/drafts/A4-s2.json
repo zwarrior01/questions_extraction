@@ -1,0 +1,413 @@
+{
+  "items": [
+    {
+      "variant": "A4.1",
+      "question": "For ideal gases at temperature T, which reaction has ΔrH − ΔrU = −2RT?",
+      "options": [
+        "2CO(g) + O₂(g) → 2CO₂(g)",
+        "N₂(g) + 3H₂(g) → 2NH₃(g)",
+        "H₂(g) + I₂(g) → 2HI(g)",
+        "N₂O₄(g) → 2NO₂(g)"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "ΔrH − ΔrU = Δn_gRT; only gaseous stoichiometric coefficients enter Δn_g.",
+        "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g = 2 − 4 = −2, giving ΔrH − ΔrU = −2RT."
+      ],
+      "distractors": {
+        "1": "The gaseous coefficient decreases by one, rather than by two.",
+        "3": "There is no change in the total gaseous stoichiometric coefficient.",
+        "4": "The gaseous coefficient increases, giving a positive correction."
+      },
+      "chunk_ids": [
+        "10c3efee-3bcb-5af5-909e-478b5a4147f6"
+      ],
+      "solution": {
+        "title": "Gas stoichiometry correction",
+        "ask": "Identify the reaction with an enthalpy correction of −2RT.",
+        "plan": "Count gaseous coefficients without including condensed species.",
+        "steps": [
+          {
+            "title": "Count gaseous species",
+            "lines": [
+              "ΔrH − ΔrU = Δn_gRT; only gaseous stoichiometric coefficients enter Δn_g."
+            ]
+          },
+          {
+            "title": "Apply the count",
+            "lines": [
+              "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g = 2 − 4 = −2, giving ΔrH − ΔrU = −2RT."
+            ]
+          }
+        ],
+        "mistake": "Do not count condensed species in Δn_g.",
+        "remember": "Physical states determine the enthalpy–internal-energy correction."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A4.2",
+      "question": "A 0.025 mol portion of a compound is combusted in a bomb calorimeter (C = 6.0 kJ K⁻¹); the temperature rises by 2.0 K. Find the heat of combustion at constant volume per mole.",
+      "options": [
+        "−960 kJ mol⁻¹",
+        "480 kJ mol⁻¹",
+        "−480 kJ mol⁻¹",
+        "−240 kJ mol⁻¹"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The calorimeter absorbs CΔT; combustion releases the same amount.",
+        "Divide this heat by the amount burnt to obtain −480 kJ mol⁻¹."
+      ],
+      "distractors": {
+        "1": "This is the heat for the sample, without division by its amount.",
+        "2": "An extra factor of two has been introduced when converting to molar energy.",
+        "4": "This is the calorimeter heat gain per mole, with the reaction sign reversed."
+      },
+      "chunk_ids": [
+        "c20656a4-9f38-5050-b8eb-9c6cafb5742b",
+        "7b4ef0f9-7008-53e4-b9b1-3af89537d13a"
+      ],
+      "solution": {
+        "title": "Bomb calorimeter",
+        "ask": "Find the requested quantity.",
+        "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+        "steps": [
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "The calorimeter absorbs CΔT; combustion releases the same amount.",
+              "Divide this heat by the amount burnt to obtain −480 kJ mol⁻¹."
+            ]
+          }
+        ],
+        "mistake": "The calorimeter gains the heat the reaction loses.",
+        "remember": "Bomb calorimetry measures constant-volume reaction energy."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A4.2",
+        "subject": "chemistry",
+        "question": "A 0.025 mol portion of a compound is combusted in a bomb calorimeter (C = 6.0 kJ K⁻¹); the temperature rises by 2.0 K. Find the heat of combustion at constant volume per mole.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "mol",
+            "role": "given",
+            "quote": "0.025 mol",
+            "value": "0.025"
+          },
+          {
+            "id": "C",
+            "symbol": "C",
+            "unit": "kJ K^-1",
+            "role": "given",
+            "quote": "6.0 kJ K⁻¹",
+            "value": "6.0"
+          },
+          {
+            "id": "dT",
+            "symbol": "dT",
+            "unit": "K",
+            "role": "given",
+            "quote": "2.0 K",
+            "value": "2.0"
+          },
+          {
+            "id": "qr",
+            "symbol": "qr",
+            "unit": "kJ",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "Um",
+            "symbol": "Um",
+            "unit": "kJ mol^-1",
+            "role": "find",
+            "quote": "heat of combustion at constant volume per mole",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "qr",
+            "equation": "qr = -C*dT",
+            "law": "calorimetry"
+          },
+          {
+            "find": "Um",
+            "equation": "qr = n*Um",
+            "law": "molar energy"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-960",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "b",
+            "value": "480",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "c",
+            "value": "-480",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "d",
+            "value": "-240",
+            "unit": "kJ mol^-1"
+          }
+        ],
+        "answer_for_options": "Um"
+      }
+    },
+    {
+      "variant": "A4.3",
+      "question": "Two equal gas samples receive the same heat. One is heated in a rigid vessel and the other under constant pressure. Which has the larger temperature rise?",
+      "options": [
+        "The rigid-vessel sample",
+        "The constant-pressure sample",
+        "Both have the same temperature rise",
+        "The comparison cannot be made"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Apply the relevant thermodynamic definition to the stated process.",
+        "The correct result is The rigid-vessel sample."
+      ],
+      "distractors": {
+        "2": "At constant pressure, part of the supplied heat raises the gas internal energy after expansion work is done.",
+        "3": "For the same initial state, Cp is greater than Cv, so the temperature rises are not equal.",
+        "4": "The heat capacity relation and amount of gas are specified, so the comparison is determined."
+      },
+      "chunk_ids": [
+        "4547e457-364d-5cfa-8fdd-8dc0830511a3",
+        "73be61fd-6787-5f56-8509-1f0fc711279d"
+      ],
+      "solution": {
+        "title": "Heat capacities and heating",
+        "ask": "Identify which heating constraint gives the greater temperature rise.",
+        "plan": "Use the heat-capacity relation to compare q/(nCₘ).",
+        "steps": [
+          {
+            "title": "Compare capacities",
+            "lines": [
+              "With only volume work, q_v = ΔU and q_p = ΔH.",
+              "For equal amounts, Cₚ,ₘ = Cᵥ,ₘ + R > Cᵥ,ₘ."
+            ]
+          },
+          {
+            "title": "Use equal heat input",
+            "lines": [
+              "ΔT = q/(nCₘ), so the constant-volume sample has the larger temperature rise."
+            ]
+          }
+        ],
+        "mistake": "The molar Mayer relation differs from the relation for n moles.",
+        "remember": "Constant-pressure heating spends some heat on expansion work."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A4.4",
+      "question": "For an ideal gas with constant γ, a reversible adiabatic expansion takes it from Vᵢ=V to Vᶠ=rV. If the initial temperature is T, the final temperature is",
+      "options": [
+        "T r^(1−γ)",
+        "T r^(γ−1)",
+        "T/r",
+        "T"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "For a reversible adiabatic change of an ideal gas, TV^(γ−1) is constant.",
+        "T_f(rV)^(γ−1) = TV^(γ−1), hence T_f = T r^(1−γ)."
+      ],
+      "distractors": {
+        "2": "This predicts heating during a reversible adiabatic expansion.",
+        "3": "This imposes the isobaric volume–temperature ratio rather than the adiabatic relation.",
+        "4": "Constant temperature describes an isothermal change, not this adiabatic expansion."
+      },
+      "chunk_ids": [
+        "5a031fa6-d0c9-5022-9c91-3d4bcdc15008",
+        "4547e457-364d-5cfa-8fdd-8dc0830511a3"
+      ],
+      "solution": {
+        "title": "Reversible adiabatic path",
+        "ask": "Find the final temperature after reversible adiabatic expansion.",
+        "plan": "Apply the reversible adiabatic temperature–volume invariant.",
+        "steps": [
+          {
+            "title": "Use the adiabatic invariant",
+            "lines": [
+              "For a reversible adiabatic change of an ideal gas, TV^(γ−1) is constant."
+            ]
+          },
+          {
+            "title": "Compare the states",
+            "lines": [
+              "T_f(rV)^(γ−1) = TV^(γ−1), hence T_f = T r^(1−γ)."
+            ]
+          }
+        ],
+        "mistake": "A reversible adiabatic expansion cools an ideal gas.",
+        "remember": "For γ > 1 and r > 1, reversible adiabatic expansion cools the gas."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A4.5",
+      "question": "A gaseous mixture contains 1.0 mol He and 2.0 mol Ne, both monatomic ideal gases. The ratio Cₚ/Cᵥ for the mixture is",
+      "options": [
+        "3.33",
+        "−1.67",
+        "1.67",
+        "0.833"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "For monatomic ideal gases, Cᵥ = 3nR/2 and Cₚ = 5nR/2.",
+        "Their ratio for the mixture is 1.67."
+      ],
+      "distractors": {
+        "1": "This is the inverse ratio Cᵥ/Cₚ.",
+        "2": "This uses the heat-capacity ratio for a rigid diatomic ideal gas.",
+        "4": "This adds the two component ratios instead of taking the ratio of the summed heat capacities."
+      },
+      "chunk_ids": [
+        "4547e457-364d-5cfa-8fdd-8dc0830511a3",
+        "73be61fd-6787-5f56-8509-1f0fc711279d"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A4.5",
+        "subject": "chemistry",
+        "question": "A gaseous mixture contains 1.0 mol He and 2.0 mol Ne, both monatomic ideal gases. The ratio Cₚ/Cᵥ for the mixture is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "nHe",
+            "symbol": "n_He",
+            "unit": "mol",
+            "role": "given",
+            "quote": "1.0 mol",
+            "value": "1.0"
+          },
+          {
+            "id": "nNe",
+            "symbol": "n_Ne",
+            "unit": "mol",
+            "role": "given",
+            "quote": "2.0 mol",
+            "value": "2.0"
+          },
+          {
+            "id": "R",
+            "symbol": "R",
+            "unit": "J mol^-1 K^-1",
+            "role": "constant",
+            "value": "8.314"
+          },
+          {
+            "id": "Cv",
+            "symbol": "C_v",
+            "unit": "J K^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "Cp",
+            "symbol": "C_p",
+            "unit": "J K^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "gamma",
+            "symbol": "gamma",
+            "unit": "",
+            "role": "find",
+            "quote": "ratio Cₚ/Cᵥ"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Cv",
+            "equation": "Cv = (3/2)*(nHe+nNe)*R",
+            "law": "monatomic ideal-gas heat capacity"
+          },
+          {
+            "find": "Cp",
+            "equation": "Cp = Cv+(nHe+nNe)*R",
+            "law": "Mayer relation for an ideal-gas mixture"
+          },
+          {
+            "find": "gamma",
+            "equation": "gamma = Cp/Cv",
+            "law": "heat-capacity ratio"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3.33",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "-1.67",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.67",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.833",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "gamma"
+      },
+      "solution": {
+        "title": "Heat-capacity ratio of a monatomic gas mixture",
+        "ask": "Find the requested quantity.",
+        "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
+        "steps": [
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "For monatomic ideal gases, Cᵥ = 3nR/2 and Cₚ = 5nR/2.",
+              "Their ratio for the mixture is 1.67."
+            ]
+          }
+        ],
+        "mistake": "Add heat capacities, not the heat-capacity ratios.",
+        "remember": "Any mixture of monatomic ideal gases has the monatomic heat-capacity ratio."
+      }
+    }
+  ]
+}
