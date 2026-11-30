@@ -1,0 +1,89 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.8",
+ "subject": "chemistry",
+ "question": "A 25.0 mL aqueous solution has pH 11.0. Approximately how many hydronium ions does it contain? (Avogadro constant = 6.02 × 10²³ mol⁻¹)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "vol",
+   "symbol": "vol",
+   "role": "given",
+   "value": "25.0",
+   "unit": "mL",
+   "quote": "25.0 mL"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "role": "given",
+   "value": "11.0",
+   "unit": "",
+   "quote": "pH 11.0"
+  },
+  {
+   "id": "na",
+   "symbol": "na",
+   "role": "given",
+   "value": "6.02e23",
+   "unit": "mol^-1",
+   "quote": "6.02 × 10²³ mol⁻¹"
+  },
+  {
+   "id": "cs",
+   "symbol": "cs",
+   "role": "constant",
+   "value": "1",
+   "unit": "mol/L"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "role": "intermediate",
+   "unit": "mol/L"
+  },
+  {
+   "id": "count",
+   "symbol": "count",
+   "role": "find",
+   "unit": "",
+   "quote": "how many hydronium ions"
+  }
+ ],
+ "steps": [
+  {
+   "find": "h",
+   "equation": "h = cs*10^(-ph)",
+   "law": "pH definition"
+  },
+  {
+   "find": "count",
+   "equation": "count = h*vol*na",
+   "law": "Avogadro relation"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.51e11",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "1.51e14",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "1.51e19",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "1.51e10",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "count"
+}

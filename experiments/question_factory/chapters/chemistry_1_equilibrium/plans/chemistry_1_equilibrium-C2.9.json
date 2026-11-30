@@ -1,0 +1,100 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.9",
+ "subject": "chemistry",
+ "question": "At 25°C, 20.0 mL of 0.030 M HNO₃ is added to 280 mL of aqueous KNO₃. The resulting pH is approximately (log 2 = 0.30)",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "va",
+   "symbol": "va",
+   "role": "given",
+   "value": "20.0",
+   "unit": "mL",
+   "quote": "20.0 mL"
+  },
+  {
+   "id": "ca",
+   "symbol": "ca",
+   "role": "given",
+   "value": "0.030",
+   "unit": "mol/L",
+   "quote": "0.030 M HNO₃"
+  },
+  {
+   "id": "vs",
+   "symbol": "vs",
+   "role": "given",
+   "value": "280",
+   "unit": "mL",
+   "quote": "280 mL"
+  },
+  {
+   "id": "vt",
+   "symbol": "vt",
+   "role": "intermediate",
+   "unit": "mL"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "role": "intermediate",
+   "unit": "mol/L"
+  },
+  {
+   "id": "cs",
+   "symbol": "cs",
+   "role": "constant",
+   "value": "1",
+   "unit": "mol/L"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "role": "find",
+   "unit": "",
+   "quote": "resulting pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "vt",
+   "equation": "vt = va+vs",
+   "law": "additive solution volumes"
+  },
+  {
+   "find": "h",
+   "equation": "h*vt = ca*va",
+   "law": "conservation of acid amount"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = -log(h/cs)",
+   "law": "pH definition"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "3.00",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "1.52",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "2.70",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "7.00",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "ph"
+}
