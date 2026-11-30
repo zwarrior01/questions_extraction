@@ -62,3 +62,8 @@ Completed through step 6 on 2026-11-30. No git commands, blind pack, chapter ren
 - Added one new question for each of the 60 variants across all 23 levels. Kept each mapped form, nature and difficulty; used NCERT terminology, standard exam stems and plausible same-category distractors in response to the benchmark. Reused `body_cavity_section` for A3.2.
 - All 23 set 2 level checks pass. `./qf.sh figures biology_4_animal_kingdom` reports 0 questions waiting; finalization reports 120 items and 0 failures after shuffling.
 - No map or earlier-set draft was changed. No blind pack, render, export or git command was run. No outstanding factory issues noted.
+
+## Reviewer fixes (2026-11-30)
+
+- Fixed A5.1-s2's second same-phylum pair by changing it to Aurelia and Asterias and updating the rationale. Corrected the combination references in D1.1-s2 and E3.2-s2. Replaced E5.1-s2's four-chambered heart distractor with pulmonary respiration, a trait shared by all three animals.
+- Set 2 checks for A5, D1, E3 and E5 pass. Finalization reports 120 items and 0 failures after shuffling. No outstanding issues; no git commands, blind pack, render or export were run.
