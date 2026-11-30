@@ -255,6 +255,148 @@
     "warnings": []
    },
    "round": "codex"
+  },
+  {
+   "variant": "A1.4",
+   "set": 1,
+   "tag": "A1.4",
+   "item": {
+    "variant": "A1.4",
+    "question": "Which pair gives the approximate percentages of plasma and formed elements, respectively, in normal human blood?",
+    "options": [
+     "55% and 45%",
+     "45% and 55%",
+     "90% and 10%",
+     "65% and 35%"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "Plasma forms nearly 55% of blood volume.",
+     "The complementary formed-element fraction is nearly 45%.",
+     "55% and 45%"
+    ],
+    "distractors": {
+     "2": "This reverses the plasma and formed-element fractions.",
+     "3": "The water fraction of plasma is being confused with the plasma fraction of whole blood.",
+     "4": "The neutrophil percentage among leucocytes is being confused with the plasma fraction."
+    },
+    "chunk_ids": [
+     "8a2ee0f3-4774-54db-a501-cdeec6b5579f",
+     "b86f5b5b-36ab-5ea0-b39f-7183df6b943e",
+     "9ff27dfd-b76d-5840-b1bb-e74147ba50ac",
+     "18c002d1-5254-5ddc-848f-bbb8414c4dc1"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A1.4",
+     "subject": "biology",
+     "question": "Which pair gives the approximate percentages of plasma and formed elements, respectively, in normal human blood?",
+     "unit_mode": "as_given",
+     "figure": null,
+     "quantities": [
+      {
+       "id": "plasma",
+       "symbol": "p",
+       "unit": "%",
+       "role": "constant",
+       "value": "55"
+      },
+      {
+       "id": "whole",
+       "symbol": "w",
+       "unit": "%",
+       "role": "constant",
+       "value": "100"
+      },
+      {
+       "id": "formed",
+       "symbol": "e",
+       "unit": "%",
+       "role": "intermediate"
+      },
+      {
+       "id": "ratio",
+       "symbol": "r",
+       "unit": "",
+       "role": "find",
+       "quote": "pair gives the approximate percentages of plasma and formed elements"
+      }
+     ],
+     "steps": [
+      {
+       "find": "formed",
+       "equation": "formed = whole - plasma"
+      },
+      {
+       "find": "ratio",
+       "equation": "ratio = plasma/formed"
+      }
+     ],
+     "options": [
+      {
+       "label": "a",
+       "value": "55:45",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "45:55",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "90:10",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "65:35",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ratio"
+    },
+    "solution": {
+     "title": "Plasma and formed-element proportions",
+     "ask": "Which pair gives the approximate percentages of plasma and formed elements, respectively, in normal human blood?",
+     "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+     "steps": [
+      {
+       "title": "Recall the relevant principle",
+       "lines": [
+        "Plasma forms nearly 55% of blood volume."
+       ]
+      },
+      {
+       "title": "Apply it to the question",
+       "lines": [
+        "The complementary formed-element fraction is nearly 45%.",
+        "55% and 45%"
+       ]
+      }
+     ],
+     "mistake": "Applying the water percentage within plasma to whole blood.",
+     "remember": "Whole blood is approximately 55% plasma and 45% formed elements."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 1.2222222222222223,
+      "unit": "",
+      "tex": "1.22",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
   }
  ],
  "usage": []

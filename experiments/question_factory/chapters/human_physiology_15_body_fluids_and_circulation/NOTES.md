@@ -41,3 +41,83 @@ The existing ECG tool’s five letter labels measure 9.3 px at the harness’s p
 The reference extensions noted above and the existing ECG phone-label size are the remaining review considerations. No known ambiguity or incorrect key remains in the authored questions; independent blind solving is still a later pipeline step.
 
 No git command, blind pack, chapter render or export was run. The launching program owns those subsequent steps. Authoring helpers build_map.py and write_drafts.py are confined to this chapter and do not modify the factory or solver.
+
+# Exam-gap extension — 30 November 2026
+
+Added **32 exam variants and 32 original set 1 questions**, covering **34 of the 41 uncovered kinds**. Seven kinds were excluded as belonging principally to other chapters, with reasons below. All supplied kinds were readable. The chapter now has five models, 22 levels and 92 variants/questions. Every addition has `"extension": "exam"`; descriptions explicitly say **"beyond the textbook passages"** wherever the supplied passages do not establish the added fact.
+
+## New variants and placement decisions
+
+| Code | New exam kind and reason for placement |
+| --- | --- |
+| A1.4 | Recall plasma and formed-element percentages: composition recall differs from the existing calculation with a supplied plasma fraction. |
+| A2.4 | Identify haemoglobin's four-chain/four-haem arrangement: a molecular erythrocyte property absent from the previous count/lifespan questions. |
+| A2.5 | Predict hypotonic erythrocyte swelling and haemolysis: retained as a blood-cell behaviour application, not a general plant-cell osmosis exercise. |
+| A2.6 | Identify erythrocytes as the cells undergoing characteristic G6PD-associated haemolysis: tests the blood-cell consequence, not inheritance or enzyme kinetics. |
+| A2.7 | Identify methaemoglobin in nitrate-associated infant cyanosis: tests the abnormal blood pigment, not environmental pollutant limits or treatment. |
+| A3.4 | Identify leucocytes capable of diapedesis: a distinct circulating defence-cell property, including agranulocytes. |
+| A3.5 | Identify red marrow as the adult granulocyte production site: distinct from erythropoiesis and platelet origin. |
+| A4.4 | Distinguish early restoration of plasma volume from slower replacement of erythrocyte mass: connects fluid return with blood-volume recovery. |
+| B4.4 | Classify prothrombin as a protein: chemical identity differs from ordering clotting conversions. |
+| B4.5 | Identify the endogenous anticoagulant heparin: differs from calcium removal and from identifying basophils by their secretions. |
+| C1.4 | Identify cephalopods as the closed-circulation exception among molluscs: preserves the actual reference's exceptional group rather than replacing it with the already-taught annelid example. |
+| C2.4 | Identify the external coronary/atrioventricular sulcus: distinct from internal septa. |
+| C2.5 | Assertion–reason on the chamber/valve endocardial lining and its continuity with vascular endothelium: extends heart-wall anatomy. |
+| C3.4 | Pair the ventricular location of chordae with direct attachment to AV cusps: **combines two uncovered kinds** in one location-and-attachment question. |
+| C3.5 | Predict cusp prolapse after mitral chordal rupture: tests the systolic supporting function rather than merely naming an incompetent valve. |
+| C3.6 | Recall the tricuspid cusp number together with its right AV location: distinct anatomical detail. |
+| C3.7 | Recognise valveless pulmonary venous ostia and adjacent atrial myocardial sleeves: treats local anatomy and functional narrowing without claiming a perfect seal. |
+| C4.4 | Name the normal pacesetter node: identity recall differs from the existing SAN-location question and myogenic-heart assertion–reason. |
+| C4.5 | Assertion–reason on marked extracellular sodium reduction and sodium-dependent pacemaker depolarisation: addresses ionic nodal excitability without a universal sodium–rate rule. |
+| D1.4 | Order the three major mechanical phases from a specified starting phase: avoids ambiguous cyclic ordering. |
+| D1.5 | Associate peak aortic pressure with left ventricular ejection: distinct from sound/valve closure identification. |
+| D1.6 | Recall NCERT's approximate 30% atrial-systolic increase in ventricular inflow: preserves the book's wording rather than redefining its denominator. |
+| D5.1 | Calculate semilunar-closure-to-next-AV-closure time in an explicit simplified timing model: new D5 groups temporal-interval skills. |
+| D5.2 | Calculate standard ventricular diastole from a supplied cycle and systolic duration: distinguishes whole ventricular diastole from joint diastole. |
+| E1.4 | Identify the left atrium/ventricle as the systemic heart and the aorta as ventricular outlet: **combines two uncovered kinds** into one pump-and-outlet pairing. |
+| E1.5 | Identify foramen ovale and ductus arteriosus as prenatal pulmonary bypasses: extends the special-route level. |
+| E1.6 | Identify the spleen's systemic arterial inflow, distinguishing organs with an additional portal or pulmonary arterial inflow: a special-supply comparison. |
+| E2.4 | Compare aortic, pulmonary arterial and pulmonary venous pressures: extends pressure-driven circuit flow. |
+| E2.5 | Identify intravenous administration as direct entry into circulating blood: tests the route and absorption distinction. |
+| E3.4 | Predict reduced cardiac contractile force when extracellular calcium is markedly lowered at fixed stimulation rate: extends cardiac regulation to ionic availability. |
+| E4.4 | Identify streptokinase as a textbook clot-buster in selected coronary-thrombus infarctions: tests drug function in a circulatory disorder. |
+| E5.1 | Evaluate an integrated set covering vessel histology, angina, ABO compatibility and coagulation: new E5 keeps a multi-topic exam form separate from each single-topic skill. |
+
+All existing model and level metadata, all 60 existing variant objects, all 60 existing draft items, and their order were preserved. The two new levels use the next free codes D5 and E5; additions to existing levels use their next free variant codes. The immutable legacy reference placements remain intact. Each new variant instead records its exact source kind and source identifiers in `exam_evidence`, including the coverage audit's original reference ID. `exam_extension_manifest.json` provides a complete, disjoint audit of all 41 kinds: 34 covered, seven excluded.
+
+## Exclusions decided unattended
+
+- **Foetal versus adult haemoglobin oxygen affinity:** Breathing and Exchange of Gases, specifically oxygen affinity/dissociation physiology. The retained haemoglobin question concerns its structural haem groups.
+- **Respiratory gas transport percentages:** Breathing and Exchange of Gases, specifically oxygen and carbon-dioxide transport fractions.
+- **Animal size versus metabolic rate/uphill running:** Organisms and Populations / energetics; also requires care to distinguish absolute from mass-specific metabolic rate.
+- **Parental ABO phenotype to offspring blood groups:** Principles of Inheritance and Variation; requires genotype inference and segregation rather than this chapter's antigen–antibody compatibility.
+- **T-lymphocyte maturation organ:** Human Health and Disease; tests primary lymphoid organs and maturation, while the retained granulocyte question tests formation of blood elements.
+- **Highest-urea blood vessel:** Excretory Products and their Elimination; the decisive fact is hepatic urea production and nitrogenous-waste gradients.
+- **Mixed medical imaging/biomedical technology statements:** General biomedical technologies outside this chapter. A single coronary-angiography statement does not justify importing the whole CT/X-ray/surgery set.
+
+## Factual and style decisions
+
+The additions keep short four-option exam stems: the median for these 32 is 14 words; only the assertion–reason and integrated statement formats require longer presentation. They add two assertion–reason items and one integrated statement item. Every question has a worked solution and an explanation of each wrong alternative. None requires a new drawing.
+
+Several source formulations were made precise instead of copied. Sodium availability affects pacemaker currents, but the reference's blanket claim that elevated sodium increases both rate and contractile force was not adopted. The pulmonary-vein question tests valveless ostia and adjacent myocardial sleeves; it does not assert that ostial obliquity is a complete physiological explanation or that atrial-systolic reflux is impossible. The intravenous question does not repeat “no risk of any kind.” Early blood-volume recovery is qualitative and distinguishes plasma volume from erythrocyte mass; no guaranteed next-day volume after a one-litre withdrawal is asserted. Streptokinase is identified by textbook function without prescribing immediate treatment for every infarction. Nitrate exposure specifies the methaemoglobin context, since “blue baby” alone can also refer to congenital cardiac causes.
+
+D5.1 states the simplified closure-boundary convention explicitly. D5.2 supplies the standard durations rather than equating NCERT's rounded 0.8-second cycle with an exact rate of 72 beats per minute. Both interval keys were obtained from wordless-solver subtraction plans. A1.4 carries a solver plan for the ordered plasma-to-formed-element ratio, with the formed fraction derived as the complement; D1.6 carries a fact-recall percentage plan. Percentage plans use the supported `as_given` mode consistently. Composite haemoglobin and tricuspid options describe structures rather than an isolated numeric answer.
+
+Additional verification sources for the less direct extensions were consulted, without copying their question text:
+
+- [Pulmonary venous evaluation using ECG-gated CT](https://pmc.ncbi.nlm.nih.gov/articles/PMC3474072/): ostial dynamics and myocardial sleeves; the functional-narrowing account is qualified rather than asserted as a perfect valve.
+- [Primary study of extracellular sodium and sinoatrial pacemaking](https://pmc.ncbi.nlm.nih.gov/articles/PMC1805802/): marked sodium reduction can suppress spontaneous activity.
+- [Experimental extracellular-calcium effects on cardiac myocytes](https://stacks.cdc.gov/view/cdc/198026/cdc_198026_DS1.pdf): extracellular calcium availability changes systolic intracellular calcium and contractile behaviour.
+- [G6PD activity and RBC fragility under oxidative stress](https://pubmed.ncbi.nlm.nih.gov/19941843/): erythrocyte haemolysis with oxidative challenge.
+- [CDC/ATSDR nitrate and nitrite assessment](https://archive.cdc.gov/www_atsdr_cdc_gov/csem/nitrate-nitrite/clinical_assessment.html): nitrate/nitrite-associated infant methaemoglobinaemia.
+- [American Red Cross donation FAQ](https://www.redcrossblood.org/faq.html): plasma replacement occurs more rapidly than red-cell replacement.
+
+## Verification and remaining work
+
+- Map check: **0 problems**, five models, 22 levels, 92 variants, all 16 subtopics covered.
+- Level checks: **92/92 pass**, including every level with additions.
+- Figures: **0 questions wait for a drawing**.
+- Finalization: **92 items; 0 fail after shuffling**.
+- Independent preservation and coverage audit: all 60 original variants and draft items unchanged; one set 1 item per variant; all 41 requested kinds accounted for exactly once as covered or excluded.
+
+No new factory issue remains unresolved. The previous note about the existing ECG phone-label sizing still applies. The numerical plans, figure queue and finalized bank are clean. Independent blind solving and the owner's later review remain later pipeline work. No git command, blind pack, render or export was run; existing export and blind artifacts were left for the launching program's later stages.
