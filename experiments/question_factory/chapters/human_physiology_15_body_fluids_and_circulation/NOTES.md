@@ -121,3 +121,7 @@ Additional verification sources for the less direct extensions were consulted, w
 - Independent preservation and coverage audit: all 60 original variants and draft items unchanged; one set 1 item per variant; all 41 requested kinds accounted for exactly once as covered or excluded.
 
 No new factory issue remains unresolved. The previous note about the existing ECG phone-label sizing still applies. The numerical plans, figure queue and finalized bank are clean. Independent blind solving and the owner's later review remain later pipeline work. No git command, blind pack, render or export was run; existing export and blind artifacts were left for the launching program's later stages.
+
+# Review correction — 30 November 2026
+
+- Corrected C4.4 terminology from “pacesetter” to “pacemaker” in the stem and aligned solution wording with the NCERT designation of the SA node. C4 check and chapter finalization passed; no blind pack, render or export was run.
