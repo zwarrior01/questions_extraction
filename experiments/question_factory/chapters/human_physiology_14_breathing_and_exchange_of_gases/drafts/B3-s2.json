@@ -98,26 +98,25 @@
     },
     {
       "variant": "B3.3",
-      "question": "A spirometry record gives RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. What volume is inhaled from maximal expiration to normal end-inspiration?",
+      "question": "RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. Find the air inhaled from maximal expiration to normal end-inspiration.",
       "options": [
         "1600 mL",
         "1700 mL",
         "2800 mL",
         "1200 mL"
       ],
-      "answer": 3,
+      "answer": 1,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "From maximal expiration, air must first cover RV and ERV to reach the normal end-expiratory level, then TV for a normal inspiration.",
-        "The total is 1200 + 1100 + 500 = 2800 mL."
+        "At maximal expiration, the lungs already contain the residual volume; this air is not inhaled during the manoeuvre.",
+        "The inhaled volume to the end of a normal inspiration is ERV + TV = 1100 + 500 = 1600 mL."
       ],
       "distractors": {
-        "1": "This omits tidal volume.",
-        "3": "",
-        "4": "This counts residual volume but omits the reserve and tidal volumes.",
-        "2": "This omits residual volume."
+        "2": "This adds residual volume but omits tidal volume.",
+        "3": "This adds residual volume, which is already in the lungs at maximal expiration.",
+        "4": "This counts residual volume alone, which is not the volume inhaled."
       },
       "chunk_ids": [
         "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
@@ -126,7 +125,7 @@
         "schema": "wsp-1",
         "id": "new-question",
         "subject": "biology",
-        "question": "A spirometry record gives RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. What volume is inhaled from maximal expiration to normal end-inspiration?",
+        "question": "RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. Find the air inhaled from maximal expiration to normal end-inspiration.",
         "unit_mode": "as_given",
         "quantities": [
           {
@@ -158,13 +157,13 @@
             "symbol": "V",
             "unit": "mL",
             "role": "find",
-            "quote": "volume is inhaled"
+            "quote": "air inhaled"
           }
         ],
         "steps": [
           {
             "find": "Vin",
-            "equation": "Vin = RV + ERV + TV"
+            "equation": "Vin = ERV + TV"
           }
         ],
         "figure": null,
@@ -193,25 +192,25 @@
         "answer_for_options": "Vin"
       },
       "solution": {
-        "title": "Forced expiration to quiet endpoint",
-        "ask": "A spirometry record gives RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. What volume is inhaled from maximal expiration to normal end-inspiration?",
-        "plan": "Compute air inhaled from maximal expiration to the end of a usual inspiration.",
+        "title": "Inhaled volume from maximal expiration",
+        "ask": "RV = 1200 mL, ERV = 1100 mL and TV = 500 mL. Find the air inhaled from maximal expiration to normal end-inspiration.",
+        "plan": "Find the change in lung volume from maximal expiration to the end of a normal inspiration.",
         "steps": [
           {
             "title": "Recall the principle",
             "lines": [
-              "From maximal expiration, the lungs contain residual volume; ERV and TV are then inhaled to reach normal end-inspiration."
+              "Residual volume is the air left in the lungs at maximal expiration; it is already present and is not part of the volume inhaled."
             ]
           },
           {
             "title": "Apply it",
             "lines": [
-              "The volume is RV + ERV + TV = 2800 mL."
+              "The inhaled volume is ERV + TV = 1100 + 500 = 1600 mL."
             ]
           }
         ],
-        "mistake": "This omits tidal volume.",
-        "remember": "From maximal expiration to normal end-inspiration, the inhaled volume is RV + ERV + TV."
+        "mistake": "Adding residual volume counts air already present at the start.",
+        "remember": "Inhaled volume is the change in lung volume; do not include residual volume already in the lungs."
       }
     }
   ]
