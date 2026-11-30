@@ -2,9 +2,9 @@
 
 60 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.62; 2: 3, 3: 29, 4: 16, 5: 12
-- difficulty against the real ones: similar 32, easier 19, harder 9
-- exam fit: NEET 53, school only 7
+- realism (1-5): average 3.68; 3: 31, 4: 17, 5: 12
+- difficulty against the real ones: similar 33, easier 18, harder 9
+- exam fit: NEET 55, school only 5
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -15,6 +15,7 @@
 ## Most common tells
 
 - omits standard 'which of the following' stem opener (2)
+- options not in exam style (2)
 - unconventional stem phrasing ('symmetry sequence applies') (1)
 - arrow notation in options instead of standard 'respectively' format (1)
 - paraphrases pseudocoelom rather than naming the anatomical condition directly (1)
@@ -28,13 +29,9 @@
 - phrasing 'no separate anus' deviates from standard ncert definition ('single opening that serves as both mouth and anus') (1)
 - category error in distractors: 'intracellular' refers to the mode of digestion rather than anatomical completeness of the digestive tract (1)
 - sentence-completion format reads like an elementary worksheet fill-in-the-blank item rather than a competitive entrance question (1)
-- abrupt and inverted stem syntax ('...in which pair?') rather than standard neet framing ('in which of the following pairs of animals...') (1)
 
 ## Lowest realism
 
-- B4.2 (2, similar, school only): The question artificially forces two unrelated flatworm features into a confused stem asking to distinguish attachment from regeneration.
-- B1.2 (2, harder, NEET): Ambiguous phrasing implies spicules support choanocyte cells rather than the sponge body, creating confusion while testing multiple phyla across two features.
-- C1.1 (2, easier, school only): The question uses an informal worksheet-style linkage stem with crude cross-phylum distractors, making it substantially easier than real NEET exam questions.
 - A3.2 (3, similar, NEET): Directly tests NCERT diagrammatic body plans, but the trailing article 'a' in the stem and the biologically mismatched distractor 'spongocoel' give it a worksheet feel.
 - A4.1 (3, easier, school only): Reads like a school worksheet question where obvious, non-competing distractors make identifying the textbook definition of metamerism trivial.
 - A1.2 (3, easier, school only): The question uses informal terminology ('gut') and an irrelevant distractor category ('intracellular'), reading like an elementary school worksheet rather than a NEET question.
@@ -44,6 +41,9 @@
 - B2.2 (3, similar, NEET): Tests a core NCERT fact on Obelia metagenesis, but the conversational phrasing 'by what mode?' and uncapitalized options give it a worksheet tone.
 - B2.3 (3, similar, NEET): Tests high-yield NCERT examples for polyp and medusa body forms, but uses atypical phrasing ('Which association combines...') rather than the standard NEET match format.
 - B3.1 (3, easier, NEET): Identifies Ctenophora using two prominent diagnostic traits, but substitutes exact NCERT terminology with informal paraphrasing and ends abruptly.
+- B4.3 (3, easier, school only): The introductory sentence about absorbing nutrients directly is irrelevant fluff before asking an elementary recall question on sucker function.
+- A5.1 (3, easier, NEET): The qualifier 'despite different common names' is unnatural and unnecessary since the options list generic scientific names rather than common names.
+- B1.1 (3, easier, NEET): Uses Western worksheet phrasing and cross-phylum distractors that make the correct cavity trivial to identify without tracing the canal system.
 
 ## Why generated questions were spotted (blind test)
 
