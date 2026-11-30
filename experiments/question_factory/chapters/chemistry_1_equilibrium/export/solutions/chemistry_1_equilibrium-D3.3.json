@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Weak-acid salt expression",
+  "chip": "Chemistry · Equilibrium · Hydrolysis of Salts and the pH of their Solutions",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Hydrolysis of Salts and the pH of their Solutions"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For a sodium salt NaA of a weak acid with pKa, let c be its concentration in mol L⁻¹. In the weak-hydrolysis approximation at 25°C, its pH is"
+  ],
+  "options": [
+   {
+    "text": "(14 − pKa − log c)/2",
+    "why_wrong": "This is pOH for the basic salt; subtracting it from 14 gives the required pH."
+   },
+   {
+    "text": "(14 + pKa + log c)/2"
+   },
+   {
+    "text": "(pKa − log c)/2",
+    "why_wrong": "This is the approximate pH of the parent weak acid, not its sodium salt."
+   },
+   {
+    "text": "(14 + pKa − log c)/2",
+    "why_wrong": "This gives the wrong concentration dependence for an anion that produces hydroxide."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Select the correct conclusion for the stated system.",
+ "steps": [
+  {
+   "title": "Find hydroxide concentration",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[OH⁻] ≈ √(Kw c/Ka), with concentrations expressed in mol L⁻¹."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Take logarithms",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "pOH = (14 − pKa − log c)/2, so pH = (14 + pKa + log c)/2."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Treat A⁻ as a weak base with Kb = Kw/Ka.",
+ "mistake": "Using the parent acid pH expression for its basic salt.",
+ "remember": "Hydrolysis of a weak-acid anion raises pH, and higher salt concentration raises it further.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-D3.3",
+  "variant": "D3.3",
+  "role": "practice"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Acid buffer after a strong-base dose",
+  "chip": "Chemistry · Equilibrium · Designing Buffer Solution",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Designing Buffer Solution"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A buffer contains 0.060 mol HA and 0.020 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70; log 0.6 = −0.22; volume change negligible)"
+  ],
+  "options": [
+   {
+    "text": "9.52",
+    "why_wrong": "This reports the complementary pOH instead of pH."
+   },
+   {
+    "text": "4.48"
+   },
+   {
+    "text": "4.22",
+    "why_wrong": "This uses the original salt-to-acid ratio and ignores the added hydroxide."
+   },
+   {
+    "text": "4.92",
+    "why_wrong": "This inverts the final salt-to-acid ratio."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the approximate buffer pH after adding NaOH.",
+ "steps": [
+  {
+   "title": "Neutralize first",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "HA + OH⁻ → A⁻ + H₂O.",
+       "The final amounts are 0.050 mol HA and 0.030 mol A⁻."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate the new pH",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "pH ≈ pKa + log(nA⁻/nHA) = 4.70 + log(0.6) = 4.48."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Consume HA with hydroxide before applying the Henderson equation to the new mole ratio.",
+ "mistake": "Putting the original buffer amounts into the Henderson equation after a strong-base addition.",
+ "remember": "For a buffer dose problem, do stoichiometry first and equilibrium second.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-D2.2",
+  "variant": "D2.2",
+  "role": "challenge"
+ }
+}

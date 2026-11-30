@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Fractional precipitation",
+  "chip": "Chemistry · Equilibrium · Solubility Product Constant",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Solubility Product Constant"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A solution contains 0.010 M M⁺ and 0.010 M N²⁺. For MX and NX₂, Ksp values are 1.0 × 10⁻⁹ and 4.0 × 10⁻¹² respectively. On adding X⁻ slowly, which precipitates first?"
+  ],
+  "options": [
+   {
+    "text": "Both together, because the initial metal concentrations are equal",
+    "why_wrong": "Equal metal concentrations do not make their different solubility-product thresholds equal."
+   },
+   {
+    "text": "NX₂, because it requires twice as many anions per formula unit",
+    "why_wrong": "The required ion count enters the equilibrium concentration power, not a rule that makes NX₂ precipitate first."
+   },
+   {
+    "text": "NX₂, because its numerical Ksp is smaller",
+    "why_wrong": "Different anion exponents require comparison of threshold concentrations, not raw Ksp values."
+   },
+   {
+    "text": "MX, because its threshold [X⁻] is lower"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Select the correct conclusion for the stated system.",
+ "steps": [
+  {
+   "title": "Find the MX threshold",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[X⁻] = Ksp/[M⁺] = 10⁻⁹/10⁻² = 1.0 × 10⁻⁷ M."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the NX₂ threshold",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[X⁻] = √(Ksp/[N²⁺]) = √(4.0 × 10⁻¹⁰) = 2.0 × 10⁻⁵ M. The lower threshold belongs to MX, which precipitates first."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Solve each saturation condition for the common added anion concentration.",
+ "mistake": "Choosing the smaller Ksp without respecting different stoichiometric powers.",
+ "remember": "Fractional precipitation is decided by the free-ion concentration needed to reach each saturation threshold.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-E3.2",
+  "variant": "E3.2",
+  "role": "challenge"
+ }
+}

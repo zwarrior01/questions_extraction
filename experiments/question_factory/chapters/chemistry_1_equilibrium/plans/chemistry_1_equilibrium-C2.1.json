@@ -1,0 +1,112 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.1",
+ "subject": "chemistry",
+ "question": "At 25°C, 25 mL of 0.12 M HNO₃ is mixed with 25 mL of 0.080 M Ba(OH)₂. The final pH is approximately (log 2 = 0.30)",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "va",
+   "symbol": "va",
+   "unit": "mL",
+   "role": "given",
+   "value": "25",
+   "quote": "25 mL of 0.12 M HNO₃"
+  },
+  {
+   "id": "ca",
+   "symbol": "ca",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".12",
+   "quote": "0.12 M HNO₃"
+  },
+  {
+   "id": "vb",
+   "symbol": "vb",
+   "unit": "mL",
+   "role": "given",
+   "value": "25",
+   "quote": "25 mL of 0.080 M Ba(OH)₂"
+  },
+  {
+   "id": "cb",
+   "symbol": "cb",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".080",
+   "quote": "0.080 M Ba(OH)₂"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "mL",
+   "role": "intermediate"
+  },
+  {
+   "id": "oh",
+   "symbol": "oh",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "cs",
+   "symbol": "cs",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "pkw",
+   "symbol": "pkw",
+   "unit": "",
+   "role": "constant",
+   "value": "14"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "unit": "",
+   "role": "find",
+   "quote": "final pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v",
+   "equation": "v = va+vb"
+  },
+  {
+   "find": "oh",
+   "equation": "oh*v = 2*cb*vb-ca*va"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = pkw+log(oh/cs)"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.7",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "12.3",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "12.6",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "11.3",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "ph"
+}

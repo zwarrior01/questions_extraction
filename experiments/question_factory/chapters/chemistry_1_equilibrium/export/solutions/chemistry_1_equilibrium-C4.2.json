@@ -1,0 +1,82 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Amphiprotic mass balances",
+  "chip": "Chemistry · Equilibrium · Di- and Polybasic Acids and Di- and Polyacidic Bases",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Di- and Polybasic Acids and Di- and Polyacidic Bases"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An amino acid has forms H₂G⁺, HG and G⁻, with successive constants K₁ and K₂. For its chloride salt of concentration c, which equation determines h = [H⁺]? Include water ionization."
+  ],
+  "options": [
+   {
+    "text": "h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)"
+   },
+   {
+    "text": "h = Kw/h + c(h² − K₁K₂)/(h² + K₁h + K₁K₂)",
+    "why_wrong": "This replaces the proton-release balance by the net amino-acid charge and ignores the chloride counterion."
+   },
+   {
+    "text": "h = Kw/h + cK₁h/(h² + K₁h + K₁K₂)",
+    "why_wrong": "Each G⁻ represents two lost protons relative to H₂G⁺, so its contribution cannot be omitted."
+   },
+   {
+    "text": "h² = K₁K₂",
+    "why_wrong": "The mean-pKa approximation describes the amphiprotic form HG under restrictions, not the fully protonated chloride salt."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Select the correct conclusion for the stated system.",
+ "steps": [
+  {
+   "title": "Express the species",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Let D = h² + K₁h + K₁K₂. Then [H₂G⁺] = ch²/D and [G⁻] = cK₁K₂/D.",
+       "The chloride concentration is c, and [OH⁻] = Kw/h."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use electroneutrality",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "h + [H₂G⁺] = c + [G⁻] + Kw/h.",
+       "Substitution gives h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Combine amino-acid mass balance, the two dissociation ratios and electroneutrality.",
+ "mistake": "Using the mean of two pKa values for the fully protonated chloride salt.",
+ "remember": "For coupled proton equilibria, account for the preparation form and every counterion before making approximations.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-C4.2",
+  "variant": "C4.2",
+  "role": "challenge"
+ }
+}

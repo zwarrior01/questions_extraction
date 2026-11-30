@@ -1,0 +1,98 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-D2.2",
+ "subject": "chemistry",
+ "question": "A buffer contains 0.060 mol HA and 0.020 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70; log 0.6 = −0.22; volume change negligible)",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "na",
+   "symbol": "na",
+   "unit": "mol",
+   "role": "given",
+   "value": ".060",
+   "quote": "0.060 mol HA"
+  },
+  {
+   "id": "ns",
+   "symbol": "ns",
+   "unit": "mol",
+   "role": "given",
+   "value": ".020",
+   "quote": "0.020 mol NaA"
+  },
+  {
+   "id": "nb",
+   "symbol": "nb",
+   "unit": "mol",
+   "role": "given",
+   "value": ".010",
+   "quote": "0.010 mol NaOH"
+  },
+  {
+   "id": "pka",
+   "symbol": "pka",
+   "unit": "",
+   "role": "given",
+   "value": "4.70",
+   "quote": "pKa = 4.70"
+  },
+  {
+   "id": "naf",
+   "symbol": "naf",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "nsf",
+   "symbol": "nsf",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "unit": "",
+   "role": "find",
+   "quote": "pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "naf",
+   "equation": "naf = na-nb"
+  },
+  {
+   "find": "nsf",
+   "equation": "nsf = ns+nb"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = pka+log(nsf/naf)"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "9.52",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "4.48",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "4.22",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "4.92",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "ph"
+}

@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Dilution scaling",
+  "chip": "Chemistry · Equilibrium · Ionization Constants of Weak Acids",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Ionization Constants of Weak Acids"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A weak monoprotic acid is diluted to nine times its original volume at constant temperature. In the small-ionization limit, how do its ionization fraction α and [H⁺] change?"
+  ],
+  "options": [
+   {
+    "text": "α becomes 3α; [H⁺] becomes [H⁺]/3"
+   },
+   {
+    "text": "α becomes α/3; [H⁺] becomes [H⁺]/3",
+    "why_wrong": "Ion concentration falls, but fractional ionization rises on dilution."
+   },
+   {
+    "text": "α becomes 9α; [H⁺] is unchanged",
+    "why_wrong": "Fractional ionization scales as the square root of the dilution factor, not the factor itself."
+   },
+   {
+    "text": "α becomes 3α; [H⁺] becomes 3[H⁺]",
+    "why_wrong": "The increase in ionization fraction does not outweigh the ninefold decrease in analytical concentration."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Select the correct conclusion for the stated system.",
+ "steps": [
+  {
+   "title": "Apply dilution to α",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "α ≈ √(Ka/C). Replacing C by C/9 multiplies α by three."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply dilution to [H⁺]",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[H⁺] ≈ √(KaC), so it falls by three: α becomes 3α and [H⁺] becomes [H⁺]/3."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the separate concentration dependences of ionization fraction and hydrogen-ion concentration.",
+ "mistake": "Confusing a fraction ionized with the number of ions per unit volume.",
+ "remember": "Dilution raises fractional ionization while lowering ion concentration in the weak-ionization regime.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-C3.3",
+  "variant": "C3.3",
+  "role": "practice"
+ }
+}

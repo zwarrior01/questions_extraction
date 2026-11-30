@@ -1,0 +1,82 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Two salts sharing an ion",
+  "chip": "Chemistry · Equilibrium · Solubility Product Constant",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Solubility Product Constant"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "AB(s) and A₂C(s), with solubility products K₁ and K₂, coexist in excess neutral ligand L. Only AL⁺ forms, with β = [AL⁺]/([A⁺][L]). For fixed free [L] = l, which equation determines x = [A⁺]? Neglect hydrolysis."
+  ],
+  "options": [
+   {
+    "text": "(1 + βl)x³ = K₁x + K₂",
+    "why_wrong": "The divalent C²⁻ contributes twice its concentration to the negative charge."
+   },
+   {
+    "text": "x³ = K₁x + 2K₂",
+    "why_wrong": "This omits the extra dissolved cation bound in AL⁺."
+   },
+   {
+    "text": "x³ = (1 + βl)(K₁x + 2K₂)",
+    "why_wrong": "The factor 1 + βl multiplies the total cation contribution on the left; this expression puts that factor on the wrong side."
+   },
+   {
+    "text": "(1 + βl)x³ = K₁x + 2K₂"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Select the correct conclusion for the stated system.",
+ "steps": [
+  {
+   "title": "Express free and bound ions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[B⁻] = K₁/x, [C²⁻] = K₂/x² and [AL⁺] = βlx.",
+       "The ligand is neutral, and AB and A₂C supply no other counterions."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Impose electroneutrality",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "x + βlx = K₁/x + 2K₂/x².",
+       "Multiply by x² to obtain (1 + βl)x³ = K₁x + 2K₂."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Combine both solubility products, the complex-formation relation and charge balance.",
+ "mistake": "Adding the separate pure-water salt solubilities, or forgetting the charge carried by the complex.",
+ "remember": "Coexisting salts and complex formation require free-ion products plus a shared charge balance.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-E4.1",
+  "variant": "E4.1",
+  "role": "anchor"
+ }
+}
