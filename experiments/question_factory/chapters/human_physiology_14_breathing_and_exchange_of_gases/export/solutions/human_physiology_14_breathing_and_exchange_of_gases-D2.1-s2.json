@@ -1,0 +1,123 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Curve axes and sigmoid form",
+  "chip": "Biology · 14: Breathing and Exchange of Gases · Transport of Oxygen",
+  "subject": "Biology",
+  "chapter": "14: Breathing and Exchange of Gases",
+  "subtopic": "Transport of Oxygen"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "On the oxygen dissociation curve, which marked point lies in the region where a small fall in pO₂ causes the larger fall in haemoglobin saturation?"
+  ],
+  "options": [
+   {
+    "text": "Point Q",
+    "why_wrong": "Point Q is on the plateau where saturation changes less."
+   },
+   {
+    "text": "Neither point",
+    "why_wrong": "The steep and plateau regions have different slopes."
+   },
+   {
+    "text": "Both equally",
+    "why_wrong": "The two points lie in regions with different slopes."
+   },
+   {
+    "text": "Point P"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "pO₂",
+     "min": 0,
+     "max": 100,
+     "ticks": 20
+    },
+    "y": {
+     "label": "Hb saturation (%)",
+     "min": 0,
+     "max": 100,
+     "ticks": 20
+    },
+    "items": [
+     {
+      "id": "curve",
+      "type": "curve",
+      "fn": "100*x^3/(x^3+27^3)",
+      "color": "ink"
+     },
+     {
+      "id": "p",
+      "type": "point",
+      "at": [
+       20,
+       28.87
+      ],
+      "label": "P"
+     },
+     {
+      "id": "q",
+      "type": "point",
+      "at": [
+       80,
+       96.05
+      ],
+      "label": "Q"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "On the oxygen dissociation curve, which marked point lies in the region where a small fall in pO₂ causes the larger fall in haemoglobin saturation?",
+ "steps": [
+  {
+   "title": "Recall the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The steep part of the sigmoid curve shows a large change in saturation for a small change in pO₂."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply it",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Point P is in the steep region; point Q lies on the plateau."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Interpret a qualitative oxygen dissociation curve and identify the change in saturation across its steep and plateau regions.",
+ "mistake": "Point Q is on the plateau where saturation changes less.",
+ "remember": "Point P is in the steep region; point Q lies on the plateau.",
+ "source": {
+  "factory_id": "human_physiology_14_breathing_and_exchange_of_gases-D2.1-s2",
+  "variant": "D2.1",
+  "role": "anchor"
+ }
+}
