@@ -155,10 +155,15 @@
    "time": "2026-11-30 09:11",
    "step": "review",
    "result": "Gemini reviewed 15 of 15: 6 ok, 9 fix, 0 drop"
+  },
+  {
+   "time": "2026-11-30 09:20",
+   "step": "fix-review",
+   "result": "fix round 3 (the reviewer's verdicts): 9 questions; unchanged (disputed): []"
   }
  ],
  "make_tries": 1,
- "fix_rounds": 2,
+ "fix_rounds": 3,
  "disputed": {
   "A1.2": "At fixed temperature, the equilibrium vapour pressure of each pure condensed phase is independent of headspace volume as long as that phase remains. After isothermal expansion, evaporation or sublimation restores the original pressure, so option 4 is correct.",
   "A2.4": "The gas forms in the stoichiometric mole ratio 2:1:1, so the partial pressures are P/2, P/4, and P/4. Omitting the pure solid gives Kp = (P/2)^2(P/4)(P/4) = P^4/64, option 1.",
@@ -811,6 +816,19 @@
    },
    "5h_used": 44,
    "week_used": 49
+  },
+  {
+   "time": "2026-11-30 09:20",
+   "tool": "codex",
+   "tag": "fix [gpt-6.1-sol medium]",
+   "minutes": 9.1,
+   "tokens": {
+    "input": 547612,
+    "cached": 500096,
+    "output": 6107
+   },
+   "5h_used": 22.0,
+   "week_used": 40.0
   }
  ],
  "fix_seen": [
@@ -866,6 +884,7 @@
   "2": 58
  },
  "escalated": {
-  "blind": "6 disagreed and 0 unanswered of 58; solved again"
+  "blind": "6 disagreed and 0 unanswered of 58; solved again",
+  "fix": "9 questions needed fixing again (A2.3-s2, B3.1-s2, C1.1-s2, C1.2-s2, C1.4-s2)"
  }
 }

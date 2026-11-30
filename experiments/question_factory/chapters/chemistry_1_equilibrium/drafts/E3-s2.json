@@ -17,9 +17,9 @@
         "After mixing, [Ag⁺] = 2.0 × 10⁻⁴ M and [Cl⁻] = 1.67 × 10⁻⁴ M, so Qsp ≈ 3.3 × 10⁻⁸ > Ksp."
       ],
       "distractors": {
-        "2": "The ion product exceeds Ksp, so the solution is not unsaturated.",
-        "3": "Ksp is specified at the mixture temperature, so the comparison can be made without another temperature value.",
-        "4": "Qsp is greater than Ksp, not equal to it; the mixture is supersaturated."
+        "2": "Qsp ≈ 3.3 × 10⁻⁸ exceeds Ksp = 1.8 × 10⁻¹⁰, so the mixture is supersaturated and precipitation occurs.",
+        "3": "Qsp ≈ 3.3 × 10⁻⁸ > Ksp = 1.8 × 10⁻¹⁰, so the mixture is supersaturated and precipitation occurs; just saturation requires Qsp = Ksp.",
+        "4": "Ksp is already specified at the mixture temperature, so no additional temperature value is needed."
       },
       "chunk_ids": [
         "30b4fd2c-aaa3-5e3e-820b-7d3874b6a61e",
@@ -129,24 +129,26 @@
     },
     {
       "variant": "E3.3",
-      "question": "CaF₂(s) is in equilibrium with a solution whose final free [F⁻] = 0.020 M. Given Ksp = 4.0 × 10⁻¹¹ mol³ L⁻³, the free [Ca²⁺] is",
+      "question": "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration.",
       "options": [
-        "1.0 × 10⁻⁷ mol L⁻¹",
-        "2.0 × 10⁻⁹ mol L⁻¹",
-        "2.0 × 10⁻⁵ mol L⁻¹",
-        "4.0 × 10⁻¹¹ mol L⁻¹"
+        "4.0 × 10⁻⁹ mol L⁻¹",
+        "4.0 × 10⁻¹¹ mol L⁻¹",
+        "8.0 × 10⁻⁷ mol L⁻¹",
+        "4.0 × 10⁻⁷ mol L⁻¹"
       ],
-      "answer": 1,
+      "answer": 4,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "Ksp = [Ca²⁺][F⁻]², so [Ca²⁺] = 4.0 × 10⁻¹¹/(0.020)² = 1.0 × 10⁻⁷ M."
+        "[F⁻] = 10⁻²·⁰⁰ M = 0.0100 M.",
+        "CaF₂(s) ⇌ Ca²⁺ + 2F⁻, so Ksp = [Ca²⁺][F⁻]².",
+        "[Ca²⁺] = (4.0 × 10⁻¹¹)/(0.0100)² = 4.0 × 10⁻⁷ mol L⁻¹."
       ],
       "distractors": {
-        "2": "This divides by [I⁻] rather than its square.",
-        "3": "This inserts an extra factor two even though the final iodide concentration is already supplied.",
-        "4": "This uses the pure-water molar-solubility formula instead of the specified final common-ion concentration."
+        "1": "This divides Ksp by [F⁻] instead of [F⁻]².",
+        "2": "This treats Ksp itself as the calcium concentration and omits the fluoride factor.",
+        "3": "This adds an unnecessary factor of two; the measured equilibrium fluoride concentration already enters Ksp as [F⁻]²."
       },
       "chunk_ids": [
         "7d9e8a6f-a05a-573d-abfe-a581994e0f07",
@@ -187,78 +189,103 @@
         "schema": "wsp-1",
         "id": "E3.3",
         "subject": "chemistry",
-        "question": "CaF₂(s) is in equilibrium with a solution whose final free [F⁻] = 0.020 M. Given Ksp = 4.0 × 10⁻¹¹ mol³ L⁻³, the free [Ca²⁺] is",
+        "question": "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration.",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "ci",
-            "symbol": "ci",
-            "unit": "mol/L",
+            "id": "pf",
+            "symbol": "pf",
+            "unit": "",
             "role": "given",
-            "value": ".020",
-            "quote": "[F⁻] = 0.020 M"
+            "value": "2.00",
+            "quote": "pF = 2.00"
           },
           {
             "id": "k",
             "symbol": "k",
             "unit": "mol^3/L^3",
             "role": "given",
-            "value": "4.0e-11",
-            "quote": "Ksp = 4.0 × 10⁻¹¹ mol³ L⁻³"
+            "value": "4e-11",
+            "quote": "4.0 × 10⁻¹¹ mol³ L⁻³"
+          },
+          {
+            "id": "cref",
+            "symbol": "cref",
+            "unit": "mol/L",
+            "role": "constant",
+            "value": "1",
+            "quote": "1 M"
+          },
+          {
+            "id": "cf",
+            "symbol": "cf",
+            "unit": "mol/L",
+            "role": "intermediate"
           },
           {
             "id": "cp",
             "symbol": "cp",
             "unit": "mol/L",
             "role": "find",
-            "quote": "[Ca²⁺]"
+            "quote": "free calcium concentration"
           }
         ],
         "steps": [
           {
+            "find": "cf",
+            "equation": "cf = cref*10^(-pf)"
+          },
+          {
             "find": "cp",
-            "equation": "k = cp*ci^2"
+            "equation": "k = cp*cf^2"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "1.0e-7",
+            "value": "4e-9",
             "unit": "mol/L"
           },
           {
             "label": "b",
-            "value": "2.0e-9",
+            "value": "4e-11",
             "unit": "mol/L"
           },
           {
             "label": "c",
-            "value": "2.0e-5",
+            "value": "8e-7",
             "unit": "mol/L"
           },
           {
             "label": "d",
-            "value": "4.0e-11",
+            "value": "4e-7",
             "unit": "mol/L"
           }
         ],
         "answer_for_options": "cp"
       },
       "solution": {
-        "title": "Residual ion after precipitation",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Residual calcium from a fluoride measurement",
+        "ask": "Find the equilibrium free calcium concentration.",
+        "plan": "Convert pF to free fluoride concentration, then apply Ksp.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Convert the fluoride measurement",
             "lines": [
-              "Ksp = [Ca²⁺][F⁻]², so [Ca²⁺] = 4.0 × 10⁻¹¹/(0.020)² = 1.0 × 10⁻⁷ M."
+              "[F⁻] = 10⁻²·⁰⁰ M = 0.0100 M."
+            ]
+          },
+          {
+            "title": "Apply the solubility product",
+            "lines": [
+              "CaF₂(s) ⇌ Ca²⁺ + 2F⁻, so Ksp = [Ca²⁺][F⁻]².",
+              "[Ca²⁺] = (4.0 × 10⁻¹¹)/(0.0100)² = 4.0 × 10⁻⁷ mol L⁻¹."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "Ksp = [Ca²⁺][F⁻]², so [Ca²⁺] = 4.0 × 10⁻¹¹/(0.020)² = 1.0 × 10⁻⁷ M."
+        "mistake": "Using the pure-water relation [F⁻] = 2[Ca²⁺] in fluoride-treated water.",
+        "remember": "With solid CaF₂ present, measured free fluoride fixes free calcium through Ksp."
       }
     }
   ]

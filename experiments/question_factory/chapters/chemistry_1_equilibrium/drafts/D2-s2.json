@@ -18,7 +18,7 @@
       ],
       "distractors": {
         "1": "Complete neutralization leaves no weak acid.",
-        "3": "The acid is in excess and both HCOOH and HCOO⁻ remain.",
+        "3": "NaOH is in excess, completely neutralizing HCOOH to leave 0.50 mol OH⁻ and 1.0 mol HCOO⁻, resulting in a strongly basic solution rather than an acidic buffer.",
         "4": "NaCl does not provide the conjugate base HCOO⁻, so this mixture is not a buffer."
       },
       "chunk_ids": [
@@ -178,24 +178,26 @@
     },
     {
       "variant": "D2.2",
-      "question": "A buffer contains 0.040 mol HA and 0.030 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70)",
+      "question": "A flask holds 100 mL of 0.200 M CH₃COOH and 200 mL of 0.100 M CH₃COONa. Then 50 mL of 0.200 M NaOH is added. Calculate the approximate final pH (pKa = 4.76; log 3 = 0.477).",
       "options": [
-        "4.82",
-        "4.58",
-        "9.18",
-        "4.70"
+        "4.76",
+        "5.24",
+        "4.28",
+        "4.94"
       ],
-      "answer": 1,
+      "answer": 2,
       "nature": "numerical",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "NaOH converts 0.010 mol HA to A⁻, leaving 0.030 mol HA and 0.040 mol A⁻; pH = 4.70 + log(4/3) ≈ 4.82."
+        "Initially there are 0.0200 mol each of acetic acid and acetate; the dose supplies 0.0100 mol OH⁻.",
+        "CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O leaves 0.0100 mol acid and 0.0300 mol acetate.",
+        "pH ≈ pKa + log(nacetate/nacid) = 4.76 + log 3 ≈ 5.24."
       ],
       "distractors": {
-        "2": "This uses the original salt-to-acid ratio and ignores the added hydroxide.",
-        "3": "This inverts the final salt-to-acid ratio.",
-        "4": "This reports the complementary pOH instead of pH."
+        "1": "This retains the original equal acid and acetate amounts and ignores the hydroxide dose.",
+        "3": "This inverts the final acetate-to-acid ratio, incorrectly predicting that adding base lowers pH.",
+        "4": "This counts the additional acetate but fails to subtract the acid consumed, using 0.0300/0.0200."
       },
       "chunk_ids": [
         "368798be-107c-57be-bbd9-5f1c02db6b71",
@@ -207,40 +209,82 @@
         "schema": "wsp-1",
         "id": "D2.2",
         "subject": "chemistry",
-        "question": "A buffer contains 0.040 mol HA and 0.030 mol NaA. After adding 0.010 mol NaOH, its approximate pH is (pKa = 4.70)",
+        "question": "A flask holds 100 mL of 0.200 M CH₃COOH and 200 mL of 0.100 M CH₃COONa. Then 50 mL of 0.200 M NaOH is added. Calculate the approximate final pH (pKa = 4.76; log 3 = 0.477).",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "na",
-            "symbol": "na",
-            "unit": "mol",
+            "id": "va",
+            "symbol": "va",
+            "unit": "L",
             "role": "given",
-            "value": ".040",
-            "quote": "0.040 mol HA"
+            "value": ".100",
+            "quote": "100 mL"
           },
           {
-            "id": "ns",
-            "symbol": "ns",
-            "unit": "mol",
+            "id": "ca",
+            "symbol": "ca",
+            "unit": "mol/L",
             "role": "given",
-            "value": ".030",
-            "quote": "0.030 mol NaA"
+            "value": ".200",
+            "quote": "0.200 M CH₃COOH"
           },
           {
-            "id": "nb",
-            "symbol": "nb",
-            "unit": "mol",
+            "id": "vs",
+            "symbol": "vs",
+            "unit": "L",
             "role": "given",
-            "value": ".010",
-            "quote": "0.010 mol NaOH"
+            "value": ".200",
+            "quote": "200 mL"
+          },
+          {
+            "id": "cs",
+            "symbol": "cs",
+            "unit": "mol/L",
+            "role": "given",
+            "value": ".100",
+            "quote": "0.100 M CH₃COONa"
+          },
+          {
+            "id": "vb",
+            "symbol": "vb",
+            "unit": "L",
+            "role": "given",
+            "value": ".050",
+            "quote": "50 mL"
+          },
+          {
+            "id": "cb",
+            "symbol": "cb",
+            "unit": "mol/L",
+            "role": "given",
+            "value": ".200",
+            "quote": "0.200 M NaOH"
           },
           {
             "id": "pka",
             "symbol": "pka",
             "unit": "",
             "role": "given",
-            "value": "4.70",
-            "quote": "pKa = 4.70"
+            "value": "4.76",
+            "quote": "pKa = 4.76"
+          },
+          {
+            "id": "na",
+            "symbol": "na",
+            "unit": "mol",
+            "role": "intermediate"
+          },
+          {
+            "id": "ns",
+            "symbol": "ns",
+            "unit": "mol",
+            "role": "intermediate"
+          },
+          {
+            "id": "nb",
+            "symbol": "nb",
+            "unit": "mol",
+            "role": "intermediate"
           },
           {
             "id": "naf",
@@ -264,6 +308,18 @@
         ],
         "steps": [
           {
+            "find": "na",
+            "equation": "na = va*ca"
+          },
+          {
+            "find": "ns",
+            "equation": "ns = vs*cs"
+          },
+          {
+            "find": "nb",
+            "equation": "nb = vb*cb"
+          },
+          {
             "find": "naf",
             "equation": "naf = na-nb"
           },
@@ -280,37 +336,48 @@
         "options": [
           {
             "label": "a",
-            "value": "4.82"
+            "value": "4.76",
+            "unit": ""
           },
           {
             "label": "b",
-            "value": "4.58"
+            "value": "5.24",
+            "unit": ""
           },
           {
             "label": "c",
-            "value": "9.18"
+            "value": "4.28",
+            "unit": ""
           },
           {
             "label": "d",
-            "value": "4.70"
+            "value": "4.94",
+            "unit": ""
           }
         ],
         "answer_for_options": "ph"
       },
       "solution": {
-        "title": "Acid buffer after a strong-base dose",
-        "ask": "Find the requested equilibrium quantity.",
-        "plan": "Use the stated equilibrium relation and substitute the given values.",
+        "title": "Acetate buffer after mixing with alkali",
+        "ask": "Calculate the final buffer pH.",
+        "plan": "Convert volumes and molarities to moles, neutralize, then use the final acetate-to-acid ratio.",
         "steps": [
           {
-            "title": "Use the equilibrium relation",
+            "title": "Neutralize the acid first",
             "lines": [
-              "NaOH converts 0.010 mol HA to A⁻, leaving 0.030 mol HA and 0.040 mol A⁻; pH = 4.70 + log(4/3) ≈ 4.82."
+              "Initially there are 0.0200 mol each of acetic acid and acetate; the dose supplies 0.0100 mol OH⁻.",
+              "CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O leaves 0.0100 mol acid and 0.0300 mol acetate."
+            ]
+          },
+          {
+            "title": "Use the final buffer ratio",
+            "lines": [
+              "pH ≈ pKa + log(nacetate/nacid) = 4.76 + log 3 ≈ 5.24."
             ]
           }
         ],
-        "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-        "remember": "NaOH converts 0.010 mol HA to A⁻, leaving 0.030 mol HA and 0.040 mol A⁻; pH = 4.70 + log(4/3) ≈ 4.82."
+        "mistake": "Using concentrations from separate stock solutions directly in the buffer equation.",
+        "remember": "Neutralization changes both buffer amounts; their mole ratio equals their concentration ratio in the final mixture."
       }
     }
   ]

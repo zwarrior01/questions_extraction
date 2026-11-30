@@ -115,3 +115,8 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Ran the requested set 2 checks and finalized the chapter. No blind pack, render, export or git command was run.
 
 - Set 2 reviewer fixes: corrected ambiguity, option rationales, and stems/options across A1–E3. Requested level checks were run; affected variants pass, while other variants in C2, C4, D2, and E3 report duplicate-question or quote errors. Finalization completed with 0 fail; no blind pack, render, or export run.
+## Set 2 rationale alignment fixes, 2026-11-30
+
+- Corrected feedback for A2.3, B3.1, C1.1, C1.2, C1.4, C4.1, C4.2, D2.1 and E3.1 against the actual draft option order; removed feedback attached to keyed answers. Changed B3.1's catalyst distractor to increasing temperature to eliminate a second correct answer.
+- Required file checks exposed existing earlier-set similarity failures in C4.4, D2.2 and E3.3. Replaced those set 2 items with a diprotic acid in added HCl, a buffer prepared from solution volumes followed by alkali dosing, and residual calcium from measured pF. Updated their numerical plans, options and worked solutions; the solver caught a C4.4 exponent error and an E3.3 missing concentration unit, both corrected before acceptance.
+- Validation: A2 5/5, B3 3/3, C1 4/4, C4 4/4, D2 5/5 and E3 3/3 pass with --set 2. Finalization: 137 items, 0 fail after shuffling. No unresolved factory issues for these changes. No git, blind pack, render or export commands were run.
