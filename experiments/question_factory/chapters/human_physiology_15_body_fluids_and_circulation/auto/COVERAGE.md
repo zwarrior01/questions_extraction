@@ -1,307 +1,306 @@
 # Coverage of real exam questions
 
-311 reference questions; 311 classified: 78 exact, 192 partial, 41 not covered by any variant.
+311 reference questions; 311 classified: 111 exact, 189 partial, 11 not covered by any variant.
 
 ## Per variant (references served: exact / partial)
 
 | variant | name | exact | partial |
 |---|---|---|---|
-| A1.1 | Protein function | 1 | 9 |
-| A1.2 | Serum versus plasma | 8 | 2 |
+| A1.1 | Protein function | 1 | 8 |
+| A1.2 | Serum versus plasma | 8 | 1 |
 | A1.3 | Plasma volume | 0 | 0 |
+| A1.4 | Plasma and formed-element proportions | 1 | 1 |
 | A2.1 | RBC life history | 0 | 9 |
 | A2.2 | RBC specialisation | 0 | 5 |
 | A2.3 | Normal erythrocyte profile | 0 | 2 |
+| A2.4 | Haemoglobin haem-group arrangement | 0 | 1 |
+| A2.5 | Osmotic haemolysis | 1 | 0 |
+| A2.6 | G6PD-associated haemolysis | 1 | 0 |
+| A2.7 | Methaemoglobin and blue baby syndrome | 1 | 0 |
 | A3.1 | Phagocytic pair | 1 | 3 |
 | A3.2 | Basophil secretions | 5 | 0 |
-| A3.3 | WBC function matching | 0 | 1 |
+| A3.3 | WBC function matching | 0 | 0 |
+| A3.4 | Leucocyte diapedesis | 0 | 1 |
+| A3.5 | Granulocyte formation site | 1 | 1 |
 | A4.1 | Platelet origin and deficit | 1 | 7 |
 | A4.2 | Tissue fluid and return | 1 | 2 |
-| A4.3 | Lymph transport statements | 1 | 4 |
-| B1.1 | Infer ABO phenotype | 1 | 6 |
-| B1.2 | Group O profile | 2 | 1 |
+| A4.3 | Lymph transport statements | 0 | 4 |
+| A4.4 | Early blood-volume recovery | 1 | 0 |
+| B1.1 | Infer ABO phenotype | 1 | 8 |
+| B1.2 | Group O profile | 1 | 2 |
 | B1.3 | Basis of grouping | 0 | 0 |
-| B2.1 | Compatible donor erythrocytes | 0 | 3 |
-| B2.2 | Recipient assertion-reason | 3 | 5 |
-| B2.3 | Agglutination mechanism | 0 | 0 |
+| B2.1 | Compatible donor erythrocytes | 0 | 2 |
+| B2.2 | Recipient assertion-reason | 3 | 3 |
+| B2.3 | Agglutination mechanism | 0 | 1 |
 | B3.1 | Rh antigen | 0 | 1 |
 | B3.2 | Sensitisation and later pregnancy | 0 | 5 |
 | B3.3 | Preventing sensitisation | 1 | 2 |
-| B4.1 | Cascade substrates | 0 | 7 |
+| B4.1 | Cascade substrates | 1 | 6 |
 | B4.2 | Calcium and anticoagulation | 0 | 8 |
 | B4.3 | Initiation at injury | 0 | 3 |
+| B4.4 | Chemical nature of prothrombin | 1 | 1 |
+| B4.5 | Natural anticoagulant identity | 1 | 0 |
 | C1.1 | Open versus closed | 1 | 2 |
 | C1.2 | Single circulation | 1 | 0 |
 | C1.3 | Chamber comparisons | 0 | 2 |
+| C1.4 | Closed circulation in cephalopods | 1 | 0 |
 | C2.1 | Origin and protection | 0 | 1 |
 | C2.2 | Septa | 0 | 0 |
 | C2.3 | Muscular walls | 1 | 1 |
-| C3.1 | Atrioventricular valve | 8 | 2 |
-| C3.2 | Valve incompetence | 0 | 4 |
+| C2.4 | External atrioventricular groove | 1 | 0 |
+| C2.5 | Endocardial lining continuity | 1 | 0 |
+| C3.1 | Atrioventricular valve | 3 | 2 |
+| C3.2 | Valve incompetence | 0 | 0 |
 | C3.3 | Semilunar function | 0 | 0 |
-| C4.1 | SAN location | 10 | 2 |
-| C4.2 | Pacemaker assertion-reason | 1 | 3 |
+| C3.4 | Chordae location and direct attachment | 0 | 2 |
+| C3.5 | Chordae function during systole | 2 | 2 |
+| C3.6 | Tricuspid cusp number and position | 3 | 3 |
+| C3.7 | Valveless pulmonary venous openings | 0 | 1 |
+| C4.1 | SAN location | 8 | 1 |
+| C4.2 | Pacemaker assertion-reason | 0 | 3 |
 | C4.3 | Conduction sequence | 1 | 6 |
-| D1.1 | Joint diastole | 0 | 3 |
+| C4.4 | Pacesetter node identity | 4 | 1 |
+| C4.5 | Sodium availability and nodal automaticity | 0 | 1 |
+| D1.1 | Joint diastole | 0 | 2 |
 | D1.2 | Pressure-driven sequence | 0 | 2 |
-| D1.3 | Heart sound sequence | 2 | 10 |
-| D2.1 | Volume definitions | 1 | 9 |
-| D2.2 | Compute cardiac output | 0 | 2 |
+| D1.3 | Heart sound sequence | 3 | 10 |
+| D1.4 | Mechanical phase ordering | 1 | 0 |
+| D1.5 | Peak aortic pressure phase | 1 | 0 |
+| D1.6 | Atrial contribution to ventricular filling | 1 | 0 |
+| D2.1 | Volume definitions | 2 | 9 |
+| D2.2 | Compute cardiac output | 1 | 0 |
 | D2.3 | Infer stroke volume | 0 | 0 |
-| D3.1 | P wave on trace | 2 | 1 |
-| D3.2 | QRS complex | 1 | 4 |
-| D3.3 | T wave endpoint | 2 | 5 |
+| D3.1 | P wave on trace | 0 | 4 |
+| D3.2 | QRS complex | 3 | 1 |
+| D3.3 | T wave endpoint | 1 | 5 |
 | D4.1 | Count QRS complexes | 0 | 2 |
 | D4.2 | Standard lead positions | 1 | 0 |
 | D4.3 | Rate and cycle duration | 0 | 1 |
-| E1.1 | Pulmonary route | 0 | 8 |
-| E1.2 | Hepatic portal route | 6 | 5 |
+| D5.1 | Semilunar-to-AV closure interval | 1 | 0 |
+| D5.2 | Standard ventricular diastolic duration | 1 | 0 |
+| E1.1 | Pulmonary route | 1 | 2 |
+| E1.2 | Hepatic portal route | 6 | 4 |
 | E1.3 | Coronary supply | 1 | 1 |
+| E1.4 | Systemic heart and arterial outlet | 5 | 2 |
+| E1.5 | Foetal bypass channels | 1 | 0 |
+| E1.6 | Organ receiving systemic arterial inflow | 1 | 0 |
 | E2.1 | Artery versus vein | 1 | 0 |
 | E2.2 | Vessel wall layers | 0 | 5 |
 | E2.3 | Pressure and backflow | 1 | 0 |
-| E3.1 | Sympathetic moderation | 3 | 3 |
+| E2.4 | Pulmonary and systemic pressure comparison | 1 | 0 |
+| E2.5 | Intravenous route and rapid distribution | 1 | 0 |
+| E3.1 | Sympathetic moderation | 6 | 0 |
 | E3.2 | Parasympathetic assertion-reason | 0 | 10 |
 | E3.3 | Adrenal influence | 0 | 0 |
+| E3.4 | Extracellular calcium and force | 0 | 1 |
 | E4.1 | Blood pressure interpretation | 7 | 0 |
 | E4.2 | CAD and angina | 0 | 12 |
 | E4.3 | Failure, infarction and arrest | 2 | 1 |
+| E4.4 | Clot-buster identity in infarction | 1 | 0 |
+| E5.1 | Integrated circulation statement selection | 1 | 0 |
 
 ## Not covered by any variant (kinds, in Gemini's words)
 
-- Comparing blood pressure levels across pulmonary artery and other vessels (aakash)
-- Identifying the blood vessel carrying the highest concentration of urea (aakash)
-- Comparing metabolic rate and uphill running efficiency across animal body sizes (aakash)
-- Cardiac cycle phase during which systemic aortic pressure reaches its peak (aakash)
-- Genetics problem determining possible offspring blood groups from parental ABO phenotypes (aakash)
-- Clot-buster medication administered during acute myocardial infarction (aakash)
-- Recalling the number of heme groups present per haemoglobin molecule (aakash)
-- Identifying the anatomical site where granulocytes are formed (aakash)
-- Identifying leukocyte types exhibiting diapedesis through capillary walls (aakash)
-- Classifying the biomolecular chemical nature of prothrombin (aakash)
-- Identifying endogenous anticoagulant preventing intravascular blood clotting (aakash)
-- Identifying maturation organ site for T-lymphocytes (aakash)
-- Predicting osmotic hemolysis of red blood cells in hypotonic medium (aakash)
-- Calculation of time duration between semilunar valve closure and AV valve closure (aakash)
-- Physiological recovery of blood volume following acute blood withdrawal (aakash)
-- Identification of the external groove separating atria from ventricles (aakash)
-- Ordering of successive mechanical phases within a complete cardiac cycle (aakash)
-- Duration of ventricular diastole during a standard human cardiac cycle (aakash)
-- Anatomical location of chordae tendineae within the heart chambers (aakash)
-- Invertebrate group possessing a closed capillary vascular system (aakash)
-- Anatomical and physiological reason for absence of valves at pulmonary vein openings (aakash)
-- Identify respiratory gas transport percentages associated with human red blood cells (aakash)
-- Select correct statements combining circulatory vessel histology, pathology, blood grouping, and clotting (aakash)
-- Compare the oxygen affinity of foetal haemoglobin relative to adult haemoglobin (aakash)
-- Optimal vascular injection site for rapid and safe systemic medication distribution (aakash)
-- Vertebrate organ receiving systemic arterial oxygenated blood only (aakash)
-- Foetal vascular bypass channels present before birth (aakash)
-- Effects of specific extracellular ion concentrations on myocardial contractile strength (aakash)
-- Assertion-reason on sodium ion concentration effects on nodal excitability and rate (aakash)
-- Assertion-reason on anatomical continuity and role of the cardiac endocardial lining (aakash)
-- Evaluating validity of various medical imaging and biomedical technology statements (aakash)
-- Identifying the biochemical cause of blue baby syndrome (aakash)
-- Identifying blood cells affected by glucose-6-phosphate dehydrogenase deficiency (aakash)
-- Defining what constitutes the systemic heart in circulation (aakash)
-- Identifying anatomical structures attached directly to atrioventricular valve cusps (aakash)
-- Identifying the pacesetter node of the heart (aakash)
-- Identifying the cardiac chamber and vessel initiating systemic circulation (pyq_aipmt_pyq)
-- Recalling the percentage proportions of plasma and formed elements in human blood (pyq_curated_anchors)
-- Recalling the number of flaps composing the tricuspid valve (pyq_curated_anchors)
-- Describing the functional role of chordae tendineae during systole (pyq_curated_anchors)
-- Recalling percentage increase in ventricular filling due to atrial systole (pyq_curated_anchors)
+- Identify the blood vessel carrying the highest concentration of urea (aakash)
+- Explain size-dependent metabolic rate differences in animal locomotion physiology (aakash)
+- Determine offspring blood group possibilities from parental ABO genotypes (aakash)
+- Evaluate primary immune and filtration functions of lymph nodes (aakash)
+- Identification of leucocyte type providing immune defense (aakash)
+- Phylogenetic distribution of the hepatic portal system among animal groups (aakash)
+- Evaluation of statements about medical imaging and surgical technologies (aakash)
+- Evaluating respiratory gas transport percentages in human erythrocytes. (aakash)
+- Comparing fetal and adult haemoglobin oxygen binding affinity. (aakash)
+- ECG wave alterations associated with myocardial ischaemia or hypoxia (aakash)
+- Rapid ventricular filling phase and third heart sound generation (aakash)
 
 ## Partial fits (what the variant does not ask)
 
-- E4.2: Alternative clinical name for coronary artery disease (aakash)
-- C3.1: Matching cardiac valves with their anatomical locations (aakash)
-- A1.1: Matching major plasma proteins to their primary physiological functions (aakash)
-- A2.2: Functional significance of enucleation in mature human erythrocytes (aakash)
-- A1.2: Evaluating correct mathematical or compositional equations for blood and fluids (aakash)
-- A2.1: Identifying the site of erythropoiesis in the human body (aakash)
-- E3.2: Physiological effect of parasympathetic stimulation on heart rate and cardiac output (aakash)
-- E1.1: Identifying labeled vessels in human circulatory scheme along with functional properties (aakash)
-- B2.1: Selecting emergency universal donor blood group for unknown recipient transfusion (aakash)
-- A4.1: Identifying medical terminology for reduced blood platelet count (aakash)
-- A2.1: Identifying the site of erythropoiesis in adult humans (aakash)
-- A3.3: Identifying the formed element responsible for immune responses (aakash)
-- A3.1: Identifying phagocytic cell types among circulating leukocytes and tissue cells (aakash)
-- A4.1: Identifying blood formed elements that represent cell fragments (aakash)
-- B4.3: Identifying formed elements that trigger blood clotting factor activation (aakash)
-- B1.1: Identifying antigen and antibody characteristics of blood group AB (aakash)
-- B2.1: Evaluating ABO red blood cell transfusion compatibility between donor and recipient (aakash)
-- B3.2: Identifying maternal and fetal Rh incompatibility leading to erythroblastosis foetalis (aakash)
-- B4.3: Identifying clotting substances released by activated platelets at injury sites (aakash)
-- B4.1: Identifying the blood compartment containing the clotting protein prothrombin (aakash)
-- C2.1: Identifying the germ layer giving embryonic origin to the heart (aakash)
-- C1.3: Identifying vertebrate animal with mixing of oxygenated and deoxygenated blood (aakash)
-- D2.2: Determining normal frequency of cardiac cycles per minute (aakash)
-- D2.1: Identifying standard resting minute cardiac output volume (aakash)
-- E1.1: Identifying the major systemic artery receiving left ventricular output (aakash)
-- E1.1: Identifying the pulmonary vessel receiving right ventricular output (aakash)
-- D2.2: Determining total completed double circulation passes per minute (aakash)
-- E1.1: Identifying the chamber where systemic circulation originates (aakash)
-- E1.3: Identifying nature of blood carried by cardiac venous drainage (aakash)
-- E2.2: Identifying the specific epithelial tissue forming capillary endothelium (aakash)
-- E2.2: Identifying structural tissue component of outermost blood vessel tunic (aakash)
-- E3.2: Locating the brainstem centre regulating cardiac activity (aakash)
-- A3.1: Identifying early phagocytic granulocyte responding to infection (aakash)
-- B4.1: Identifying enzymatic conversion of fibrinogen to fibrin in clotting (aakash)
-- B2.2: Identifying universal recipient ABO and Rh blood group (aakash)
-- A4.2: Identifying interstitial fluid as the physiological middleman of body (aakash)
-- A4.3: Recognizing filtration and immune defence roles of lymphatic nodes (aakash)
-- A4.3: Compositional difference between lymph and whole blood regarding protein and waste levels (aakash)
-- C1.1: Identification of an animal group exhibiting an open circulatory system with sinuses (aakash)
-- E1.2: Definition of a portal system based on capillary-to-organ vascular arrangement (aakash)
-- E2.2: Matching blood vessel types and tunic layers to their structural features (aakash)
-- E1.1: Identification of the heart-to-lungs circulatory loop definition (aakash)
-- E1.2: Taxonomic occurrence of the hepatic portal system among vertebrate groups (aakash)
-- E3.1: Neural autonomic pathway responsible for increasing the strength of ventricular contraction (aakash)
-- C3.2: Pathology underlying abnormal heart sounds caused by defective valves (aakash)
-- A2.1: Identify the human organ acting as the destruction site of erythrocytes (aakash)
-- B2.1: Identify the universal donor blood group suitable for an emergency transfusion (aakash)
-- C4.3: Identify the human organ containing the cardiac conducting structure Bundle of His (aakash)
-- A1.1: Identify the specific plasma protein responsible for blood coagulation (aakash)
-- D3.2: Identify the correct physiological interpretation of components in an electrocardiogram trace (aakash)
-- C3.2: Infer the hemodynamic consequence of tricuspid valve incompetence on forward flow (aakash)
-- A2.3: Recall normal adult human haemoglobin concentration range per unit blood volume (aakash)
-- A4.3: Compare the cellular and fluid composition of lymph relative to blood (aakash)
-- A2.2: Identify the cell type lacking DNA due to enucleation at maturity (aakash)
-- A1.1: Identify the primary physiological function of plasma globulins in body defence (aakash)
-- D1.1: Identify the physical driving force responsible for venous return into relaxed atrium (aakash)
-- D3.3: ECG signs of myocardial ischemia and insufficient oxygen supply to cardiac muscles (aakash)
-- E2.2: Structural differences in wall thickness and lumen between pulmonary arteries and veins (aakash)
-- E2.2: Distinguishing arterial and venous walls in the pulmonary circulation by wall thickness (aakash)
-- E4.2: Pathological thickening and hardening of arterial walls (aakash)
-- D1.2: Defining isovolumetric contraction phase by the opening and closing of cardiac valves (aakash)
-- C4.3: Assertion-reason on electrical insulation and conduction path between atria and ventricles (aakash)
-- D1.1: Assertion-reason on rapid ventricular filling mechanisms and third heart sound (aakash)
-- D1.3: Assertion-reason on the characteristics and valve closure causing the second heart sound (aakash)
-- E1.2: Assertion-reason on structural definition and occurrence of the hepatic portal system (aakash)
-- E3.2: Assertion-reason on resting vagal tone depressing intrinsic SA node firing rate (aakash)
-- D1.2: Assertion-reason on ventricular pressure during isovolumetric systole opening semilunar valves (aakash)
-- A2.2: Assertion-reason explaining erythrocyte enucleation and organelle absence maximizing hemoglobin packaging (pyq_aiims_pyq)
-- A1.1: Assertion-reason linking low albumin levels to edema via plasma colloid osmotic pressure (pyq_aiims_pyq)
-- B3.3: Assertion-reason explaining prevention of Rh sensitization by postpartum anti-Rh antibody administration (pyq_aiims_pyq)
-- B4.2: Assertion-reason on calcium chelation inhibiting blood clotting via prothrombinase and fibrin formation (pyq_aiims_pyq)
-- C3.2: Assertion-reason linking chordae tendineae rupture and papillary muscle anchoring to valvular regurgitation (pyq_aiims_pyq)
-- C4.2: Assertion-reason identifying SA node pacemaker status due to its highest depolarization rate (pyq_aiims_pyq)
-- C4.3: Assertion-reason explaining the physiological significance of conduction delay at the AV node (pyq_aiims_pyq)
-- D4.1: Assertion-reason relating heart rate calculation to QRS complex representation of ventricular depolarization (pyq_aiims_pyq)
-- E3.2: Assertion-reason on vagal stimulation causing bradycardia via acetylcholine hyperpolarizing pacemaker cells (pyq_aiims_pyq)
-- E4.2: Assertion-reason linking coronary atherosclerosis and reduced myocardial oxygen supply to angina pectoris (pyq_aiims_pyq)
-- E1.2: Assertion-reason describing intestinal blood routing through the hepatic portal system before systemic circulation (pyq_aiims_pyq)
-- E4.3: Assertion-reason relating left-sided heart failure and elevated venous backpressure to pulmonary edema (pyq_aiims_pyq)
-- A2.2: Assertion-reason explaining erythrocyte enucleation and organelle absence maximizing hemoglobin packaging (pyq_aiims_pyq)
-- A1.1: Assertion-reason linking low albumin levels to edema via plasma colloid osmotic pressure (pyq_aiims_pyq)
-- B3.3: Assertion-reason explaining prevention of Rh sensitization by postpartum anti-Rh antibody administration (pyq_aiims_pyq)
-- B4.2: Assertion-reason on calcium chelation inhibiting blood clotting via prothrombinase and fibrin formation (pyq_aiims_pyq)
-- C3.2: Assertion-reason linking chordae tendineae rupture and papillary muscle anchoring to valvular regurgitation (pyq_aiims_pyq)
-- A1.1: Identifying the plasma protein fraction containing circulating antibodies (aakash)
-- A2.2: Identifying human cells lacking mitochondria for aerobic respiration (aakash)
-- A1.2: Identifying which biological fluid lacks clotting factors and will not clot (aakash)
-- B4.3: Identifying the clotting factor that triggers coagulation upon tissue injury (aakash)
-- A4.2: Identifying the specific vein returning lymph from the thoracic duct (aakash)
-- C2.3: Identifying the cardiac wall layer responsible for chamber wall thickness (aakash)
-- C4.3: Identifying the tissue composition and ventricular distribution of the AV bundle (aakash)
-- C4.1: Identifying the normal anatomical pacemaker site replaced by an artificial device (aakash)
-- C4.2: Identifying the pacemaker structure setting the intrinsic rate of heartbeat (aakash)
+- E4.2: Identify the alternative medical term for coronary artery disease (aakash)
+- C3.1: Match heart valves with their anatomical locations between chambers and vessels (aakash)
+- A1.1: Match major plasma proteins with their specific physiological functions (aakash)
+- A2.2: Evaluate functional explanations for the lack of nuclei in mature erythrocytes (aakash)
+- A1.4: Identify the correct compositional formula defining blood and its cellular elements (aakash)
+- A2.1: Identify the primary anatomical site of red blood cell production (aakash)
+- E3.2: Infer cardiac output and heart rate reduction under parasympathetic regulation (aakash)
+- D3.1: Interpret the atrial event represented by the P wave on ECG (aakash)
+- E1.1: Identify labelled vessels in circulatory scheme with their functions and gas pressures (aakash)
+- B2.1: Identify universal donor blood group O for emergency transfusion without typing (aakash)
+- D2.1: Recall standard resting human cardiac cycle frequency per minute (aakash)
+- D2.1: Recall number of complete circulatory circuits completed per minute at rest (aakash)
+- E1.4: Identify heart chamber initiating systemic oxygenated blood circulation (aakash)
+- E1.3: Identify nature of blood conveyed by coronary sinus to right atrium (aakash)
+- E2.2: Identify epithelial tissue type composing capillary endothelial wall (aakash)
+- E2.2: Identify primary tissue component forming tunica externa of blood vessels (aakash)
+- E3.2: Identify brainstem centre regulating cardiac function (aakash)
+- A3.5: Identify primary lymphoid organ responsible for T-cell maturation (aakash)
+- A3.1: Identify earliest granulocyte responder at infection site (aakash)
+- B4.1: Identify essential conversion step in blood coagulation cascade (aakash)
+- B2.2: Identify blood group acting as universal recipient with Rh system (aakash)
+- A4.2: Identify extracellular fluid acting as internal exchange medium of body (aakash)
+- A4.1: Term for abnormally decreased blood platelet count (aakash)
+- A2.4: Number of haem groups present in a haemoglobin molecule (aakash)
+- A2.1: Site of red blood cell formation in adults (aakash)
+- A3.4: Ability of white blood cells to perform diapedesis (aakash)
+- A3.1: Recognition of phagocytic cells among leucocyte populations (aakash)
+- A4.1: Identifying thrombocytes as cell fragments rather than true cells (aakash)
+- B4.3: Formed element responsible for initiating coagulation cascade (aakash)
+- B1.1: Antibody profile of blood group AB (aakash)
+- B2.3: Identification of an incompatible ABO transfusion combination (aakash)
+- B3.2: Maternal and foetal Rh incompatibility predisposing to erythroblastosis foetalis (aakash)
+- B4.3: Substance released by platelets to initiate blood clotting (aakash)
+- B4.4: Localization of prothrombin within blood components (aakash)
+- C2.1: Germ layer origin of the human heart (aakash)
+- C1.3: Animal exhibiting mixed circulation in an incompletely partitioned heart (aakash)
+- A4.3: Comparison of protein and metabolic waste levels between lymph and whole blood (aakash)
+- A4.3: Evaluation of statements regarding lymphatic fat absorption lacteals and transport functions (aakash)
+- C1.1: Identification of an animal group possessing an open circulatory system with sinuses (aakash)
+- D3.3: Identification of the electrocardiogram wave corresponding to ventricular repolarisation (aakash)
+- C3.4: Localization of chordae tendineae to the ventricular chambers of the heart (aakash)
+- E1.2: Definition of a portal system based on vessel start and end points (aakash)
+- E2.2: Matching blood vessel types and tunic layers with their histological characteristics (aakash)
+- C3.7: Anatomical basis for the absence of valves at pulmonary venous openings (aakash)
+- E1.1: Identification of the blood pathway between heart and lungs as pulmonary circulation (aakash)
+- D1.3: Association of abnormal heart sounds or murmurs with defective cardiac valves (aakash)
+- A1.1: Identifying the plasma protein fraction providing humoral immune defense (aakash)
+- A2.2: Identifying mammalian erythrocytes lacking mitochondria and aerobic glucose metabolism (aakash)
+- A1.2: Distinguishing non-clotting serum from coagulable fluid samples lacking clotting factors (aakash)
+- B4.3: Identifying thromboplastin as the clot-triggering factor released upon injury (aakash)
+- A4.2: Identifying the systemic venous junction draining thoracic duct lymph (aakash)
+- E1.4: Identifying the left heart chambers comprising the systemic heart (aakash)
+- C2.3: Relating the myocardial layer to differing chamber wall thicknesses (aakash)
+- C3.4: Identifying chordae tendineae attached directly to AV valves preventing eversion (aakash)
+- C4.3: Identifying bundle of His as specialized muscular conducting fibres in ventricles (aakash)
+- C4.1: Identifying the natural pacemaker site requiring artificial pacemaker replacement (aakash)
+- C4.4: Identifying the pacemaker node that dictates normal heart rate (aakash)
 - D1.3: Associating the second heart sound with semilunar valve closure (aakash)
-- D1.1: Estimating ventricular filling extent during passive joint diastole (aakash)
-- C4.3: Assertion-reason explaining physiological function of conduction delay at atrioventricular node (pyq_aiims_pyq)
-- D4.1: Assertion-reason linking heart rate determination from QRS count to ventricular depolarization (pyq_aiims_pyq)
-- E3.2: Assertion-reason explaining bradycardia caused by vagal parasympathetic stimulation of SA node (pyq_aiims_pyq)
-- E4.2: Assertion-reason linking coronary atherosclerosis and lumen narrowing to exertion-induced angina (pyq_aiims_pyq)
-- E1.2: Assertion-reason on gut venous drainage traversing hepatic portal system before systemic circulation (pyq_aiims_pyq)
-- A2.1: Identifying the organ serving as the site of erythrocyte destruction (pyq_aipmt_pyq)
-- B1.1: Identifying the ABO blood group that lacks antibodies in plasma (pyq_aipmt_pyq)
-- B4.2: Identifying the essential mineral ion required for normal blood clotting (pyq_aipmt_pyq)
-- D2.1: Identifying the normal resting stroke volume value of a healthy adult (pyq_aipmt_pyq)
-- D3.3: Identifying the electrical event represented by the electrocardiogram T wave (pyq_aipmt_pyq)
-- A2.1: Identifying the organ known as the graveyard of red blood cells (pyq_aipmt_pyq)
-- B1.1: Recall ABO blood group characterized by absence of antibodies in plasma (pyq_aipmt_pyq)
-- B4.2: Identify the critical inorganic ion required for blood clotting cascade (pyq_aipmt_pyq)
-- D1.3: Identify the valves whose closure produces the second heart sound (pyq_aipmt_pyq)
-- D2.1: State the typical resting stroke volume value for a healthy adult human (pyq_aipmt_pyq)
-- D3.3: Identify the electrical recovery event represented by the ECG T wave (pyq_aipmt_pyq)
-- E1.1: Identify the origin chamber and major artery initiating systemic circulation (pyq_aipmt_pyq)
-- A2.1: Identify the primary destruction and disposal organ for aged erythrocytes (pyq_aipmt_pyq)
-- B1.1: Recall ABO blood group characterized by absence of antibodies in plasma (pyq_aipmt_pyq)
-- B4.2: Identify the critical inorganic ion required for blood clotting cascade (pyq_aipmt_pyq)
-- D1.3: Identify the valves whose closure produces the second heart sound (pyq_aipmt_pyq)
-- D2.1: State the typical resting stroke volume value for a healthy adult human (pyq_aipmt_pyq)
-- D3.3: Identify the electrical recovery event represented by the ECG T wave (pyq_aipmt_pyq)
-- E1.1: Identify the origin chamber and major artery initiating systemic circulation (pyq_aipmt_pyq)
-- E3.1: Effect of sympathetic stimulation on cardiac performance (pyq_aipmt_pyq)
-- A2.1: Primary organ of erythrocyte destruction (pyq_aipmt_pyq)
-- B1.1: Identifying ABO group lacking plasma antibodies (pyq_aipmt_pyq)
-- B4.2: Identification of the essential coagulation cation (pyq_aipmt_pyq)
-- D1.3: Heart sound associated with semilunar valve closure (pyq_aipmt_pyq)
-- D2.1: Normal resting human stroke volume value (pyq_aipmt_pyq)
-- D3.3: Electrical event signified by the electrocardiogram T wave (pyq_aipmt_pyq)
-- E1.1: Origin and vessel of systemic circulation route (pyq_aipmt_pyq)
-- E3.1: Effect of sympathetic stimulation on cardiac performance (pyq_aipmt_pyq)
-- A2.1: Primary organ of erythrocyte destruction (pyq_aipmt_pyq)
-- B1.1: Identifying ABO group lacking plasma antibodies (pyq_aipmt_pyq)
-- B4.2: Identification of the essential coagulation cation (pyq_aipmt_pyq)
-- D1.3: Matching the second heart sound with the closing of semilunar valves (pyq_aipmt_pyq)
-- A1.1: Identifying the plasma protein responsible for maintaining colloidal osmotic pressure (pyq_curated_anchors)
-- A2.3: Stating the normal physiological red blood cell count in healthy adults (pyq_curated_anchors)
-- A3.1: Identifying neutrophils as the most abundant phagocytic granulocytes (pyq_curated_anchors)
-- A4.1: Identifying megakaryocytes as the bone marrow precursors of blood platelets (pyq_curated_anchors)
-- A2.1: Recalling erythrocyte average lifespan alongside its primary site of destruction (pyq_curated_anchors)
-- A4.3: Identifying lacteals as specialized intestinal lymphatic vessels absorbing dietary fats (pyq_curated_anchors)
-- B2.2: Explaining the universal recipient status of blood group AB using antigens and antibodies (pyq_curated_anchors)
-- B1.2: Identifying the absence of A and B antigens on group O red cells (pyq_curated_anchors)
-- B3.2: Identifying maternal-foetal Rh incompatibility conditions leading to erythroblastosis foetalis (pyq_curated_anchors)
-- B4.1: Identifying the enzyme complex catalyzing the conversion of prothrombin to thrombin (pyq_curated_anchors)
-- B4.2: Identifying calcium ions as essential for blood coagulation cascade reactions (pyq_curated_anchors)
-- B4.1: Identifying fibrinogen as the substrate converted into insoluble fibrin by thrombin (pyq_curated_anchors)
-- A4.1: Relating platelet deficiency to clotting disorders and excessive blood loss (pyq_curated_anchors)
-- B3.1: Recalling the population percentage carrying the Rh antigen on red blood cells (pyq_curated_anchors)
-- C1.1: Identifying invertebrate animal groups characterized by an open circulatory system (pyq_curated_anchors)
-- E3.2: Cardiovascular actions produced by vagal parasympathetic stimulation (pyq_curated_anchors)
-- E4.2: Pathological vascular deposits defining coronary atherosclerosis (pyq_curated_anchors)
-- E4.2: Underlying physiological cause triggering anginal chest pain (pyq_curated_anchors)
-- A4.1: Identification of precursor bone marrow cells yielding platelets (pyq_neet_pyq)
-- B2.2: Immunological basis of universal recipient status in group AB (pyq_neet_pyq)
-- B3.2: Parental Rh incompatibility conditions predisposing to erythroblastosis foetalis (pyq_neet_pyq)
-- B4.1: Enzyme catalyzing conversion of soluble fibrinogen to fibrin (pyq_neet_pyq)
-- C4.1: Identification of the primary pacemaker tissue in human heart (pyq_neet_pyq)
-- D2.1: Normal resting adult human cardiac output value (pyq_neet_pyq)
-- D1.3: Valve closures responsible for producing the first heart sound (pyq_neet_pyq)
-- D3.2: Electrical cardiac event represented by the ECG QRS complex (pyq_neet_pyq)
-- E3.2: Cardiac effects induced by vagal parasympathetic neural stimulation (pyq_neet_pyq)
-- E4.2: Lumen-narrowing deposits that characterize coronary atherosclerosis (pyq_neet_pyq)
-- C1.3: Identifying the reptilian exception possessing a four-chambered heart (pyq_curated_anchors)
-- C3.1: Locating the bicuspid valve between cardiac chambers (pyq_curated_anchors)
-- C4.2: Explaining why the SAN functions as the cardiac pacemaker (pyq_curated_anchors)
-- C4.3: Identifying the nodal conducting pathway descending through the interventricular septum (pyq_curated_anchors)
-- D4.3: Calculating duration of one cardiac cycle from resting heart rate (pyq_curated_anchors)
-- D2.1: Defining cardiac output and stating its standard resting value (pyq_curated_anchors)
-- D1.3: Identifying valves whose closure produces the first heart sound (pyq_curated_anchors)
-- D1.3: Identifying valves whose closure produces the second heart sound (pyq_curated_anchors)
-- D3.1: Identifying atrial electrical event represented by the ECG P wave (pyq_curated_anchors)
-- D3.2: Identifying the ECG wave representing ventricular depolarization (pyq_curated_anchors)
-- E3.2: Locating the medullary neural centre controlling autonomic cardiac regulation (pyq_curated_anchors)
-- E4.2: Identification of cardiac condition causing acute chest pain due to oxygen deficit (pyq_neet_pyq)
-- A1.1: Identification of major plasma protein responsible for regulating osmotic equilibrium (pyq_neet_pyq)
-- A4.1: Identification of bone marrow precursor cells that fragment to form platelets (pyq_neet_pyq)
-- B2.2: Explanation of universal recipient status based on ABO antigens and plasma antibodies (pyq_neet_pyq)
-- B3.2: Identification of parental Rh phenotypes associated with erythroblastosis foetalis risk (pyq_neet_pyq)
-- B4.1: Identification of enzyme catalysing the conversion of fibrinogen to insoluble fibrin (pyq_neet_pyq)
-- D2.1: Recall of resting cardiac output volume per minute in adult humans (pyq_neet_pyq)
-- D1.3: Identification of heart valve closures generating the first heart sound (pyq_neet_pyq)
-- D3.2: Interpretation of electrical event represented by QRS complex in ECG (pyq_neet_pyq)
-- E3.2: Physiological effects of parasympathetic vagal stimulation on cardiac performance (pyq_neet_pyq)
-- E4.2: Identification of arterial luminal deposits leading to coronary artery disease (pyq_neet_pyq)
-- E4.2: Identification of cardiac disorder defined by acute chest pain from ischemia (pyq_neet_pyq)
-- A1.1: Recall of plasma protein maintaining colloid osmotic pressure (pyq_neet_pyq)
-- A4.1: Origin of thrombocytes from fragmented bone marrow precursor cells (pyq_neet_pyq)
-- B2.2: Immunological basis of blood group AB universal recipient compatibility (pyq_neet_pyq)
-- B3.2: Identification of parental Rh combinations responsible for maternal-fetal incompatibility. (pyq_neet_pyq)
-- B4.1: Direct identification of the enzyme converting soluble fibrinogen into insoluble fibrin. (pyq_neet_pyq)
-- D2.1: Recall of resting minute ventricular pumping output in healthy adults. (pyq_neet_pyq)
-- E3.2: Effect of vagal parasympathetic input on cardiac rate and conduction speed. (pyq_neet_pyq)
-- E4.2: Identifying the arterial lumen-narrowing deposits responsible for coronary artery disease. (pyq_neet_pyq)
-- E4.2: Identifying the clinical condition featuring chest pain caused by myocardial oxygen deficiency. (pyq_neet_pyq)
+- D1.1: Assessing ventricular filling fraction during joint diastole before atrial systole (aakash)
+- A2.1: Identifying the principal organ responsible for destroying worn-out erythrocytes. (aakash)
+- B2.1: Selecting universal donor blood for emergency transfusion to an unspecified recipient. (aakash)
+- C4.3: Locating the cardiac conduction tissue bundle within human organ systems. (aakash)
+- B4.1: Identifying the plasma protein involved in blood clotting. (aakash)
+- D3.1: Interpreting normal electrocardiogram wave components and pulse relationship. (aakash)
+- A2.3: Recalling the normal reference range for haemoglobin concentration in adult blood. (aakash)
+- B1.2: Explaining the naming of blood group O by lack of ABO surface antigens. (aakash)
+- A4.3: Comparing the cellular and protein composition of lymph with blood. (aakash)
+- A2.2: Identifying mature mammalian erythrocytes as lacking nuclear DNA due to enucleation. (aakash)
+- D3.1: Correlating standard electrocardiogram deflections with their corresponding cardiac electrical events. (aakash)
+- A1.1: Identifying the physiological function of plasma globulins in host defence. (aakash)
+- D1.1: Explaining passive atrial filling driven by pressure difference from vena cava. (aakash)
+- E2.2: Structural differences in wall thickness between arteries and veins (aakash)
+- E2.2: Structural differences in wall thickness between arteries and veins (aakash)
+- E4.2: Identification of arterial wall hardening and thickening pathology (aakash)
+- D1.2: Valve events defining the interval of isovolumetric ventricular contraction (aakash)
+- E3.4: Influence of extracellular ion concentrations on myocardial contractile force (aakash)
+- C4.3: Atrioventricular electrical insulation and impulse conduction pathway via AV bundle (aakash)
+- D1.3: Evaluation of second heart sound characteristics and valve causation (aakash)
+- E1.2: Vascular definition and phylogenetic presence of portal circulatory systems (aakash)
+- E3.2: Parasympathetic vagal tone maintaining resting heart rate below intrinsic SAN rate (aakash)
+- C4.5: Effect of elevated sodium ions on nodal automaticity and rate (aakash)
+- D1.2: Assertion-reason on isovolumetric contraction increasing intraventricular pressure to open semilunar valves (aakash)
+- A2.2: Assertion-reason explaining why mature human erythrocytes lack nuclei and organelles (pyq_aiims_pyq)
+- A1.1: Assertion-reason linking hypoalbuminemia to tissue edema via loss of colloid osmotic pressure (pyq_aiims_pyq)
+- B3.3: Assertion-reason on post-delivery Rhogam administration preventing Rh sensitisation in mothers (pyq_aiims_pyq)
+- B4.2: Assertion-reason on calcium chelation inhibiting blood clotting via prothrombinase and fibrin conversion (pyq_aiims_pyq)
+- C3.5: Assertion-reason on chordae tendineae preventing atrioventricular valve inversion during systole (pyq_aiims_pyq)
+- C4.2: Assertion-reason on SAN acting as primary pacemaker due to highest automaticity rate (pyq_aiims_pyq)
+- C4.3: Assertion-reason on physiological AV nodal delay permitting complete atrial emptying into ventricles (pyq_aiims_pyq)
+- D4.1: Assertion-reason linking ECG QRS complex count to heart rate via ventricular depolarization (pyq_aiims_pyq)
+- E3.2: Assertion-reason on vagal stimulation and acetylcholine slowing heart rate by SA node hyperpolarization (pyq_aiims_pyq)
+- E4.2: Assertion-reason on coronary atherosclerosis causing angina pectoris due to reduced myocardial oxygen supply (pyq_aiims_pyq)
+- E1.2: Assertion-reason on hepatic portal circulation routing absorbed nutrients to liver before general circulation (pyq_aiims_pyq)
+- E4.3: Assertion-reason on left-sided heart failure causing backpressure and pulmonary congestion (pyq_aiims_pyq)
+- A2.2: Assertion-reason explaining why mature human erythrocytes lack nuclei and organelles (pyq_aiims_pyq)
+- A1.1: Assertion-reason linking hypoalbuminemia to tissue edema via loss of colloid osmotic pressure (pyq_aiims_pyq)
+- B3.3: Assertion-reason on post-delivery Rhogam administration preventing Rh sensitisation in mothers (pyq_aiims_pyq)
+- B4.2: Assertion-reason on calcium chelation inhibiting blood clotting via prothrombinase and fibrin conversion (pyq_aiims_pyq)
+- C3.5: Assertion-reason on chordae tendineae preventing atrioventricular valve inversion during systole (pyq_aiims_pyq)
+- B1.1: Identification of the ABO blood group lacking antibodies in its plasma (pyq_aipmt_pyq)
+- B4.2: Identification of the essential mineral ion required for blood clotting (pyq_aipmt_pyq)
+- C3.6: Anatomical position of the tricuspid valve between cardiac chambers (pyq_aipmt_pyq)
+- D1.3: Valve closure responsible for producing the second heart sound (pyq_aipmt_pyq)
+- D2.1: Recall of typical resting human stroke volume value (pyq_aipmt_pyq)
+- D3.3: Electrical cardiac event represented by the ECG T wave (pyq_aipmt_pyq)
+- A2.1: Identification of the primary organ responsible for erythrocyte destruction (pyq_aipmt_pyq)
+- B1.1: Identification of the ABO blood group lacking antibodies in its plasma (pyq_aipmt_pyq)
+- B4.2: Identification of the essential mineral ion required for blood clotting (pyq_aipmt_pyq)
+- C3.6: Anatomical position of the tricuspid valve between cardiac chambers (pyq_aipmt_pyq)
+- D1.3: Valve closure responsible for producing the second heart sound (pyq_aipmt_pyq)
+- D2.1: Recall of typical resting human stroke volume value (pyq_aipmt_pyq)
+- D3.3: Electrical cardiac event represented by the ECG T wave (pyq_aipmt_pyq)
+- C4.2: Assertion-reason on SAN as primary pacemaker due to highest firing rate (pyq_aiims_pyq)
+- C4.3: Assertion-reason on physiological delay at AV node and atrial emptying (pyq_aiims_pyq)
+- D4.1: Assertion-reason on determining heart rate by counting QRS complexes (pyq_aiims_pyq)
+- E3.2: Assertion-reason on vagal slowing of heart rate via acetylcholine (pyq_aiims_pyq)
+- E4.2: Assertion-reason relating coronary atherosclerosis to exertional angina pectoris (pyq_aiims_pyq)
+- E1.2: Assertion-reason on hepatic portal blood routing and nutrient processing (pyq_aiims_pyq)
+- A2.1: Recall spleen as the destruction site of red blood cells (pyq_aipmt_pyq)
+- B1.1: Identification of the blood group lacking antibodies in plasma (pyq_aipmt_pyq)
+- B4.2: Identification of calcium ion as essential for blood coagulation (pyq_aipmt_pyq)
+- D1.3: Association of the second heart sound with semilunar valve closure (pyq_aipmt_pyq)
+- D2.1: Normal resting stroke volume value in a healthy human (pyq_aipmt_pyq)
+- D3.3: Electrical event represented by the ECG T wave (pyq_aipmt_pyq)
+- A2.1: Recall spleen as the destruction site of red blood cells (pyq_aipmt_pyq)
+- D1.3: Valve closure responsible for second heart sound (pyq_aipmt_pyq)
+- A2.3: Normal concentration of red blood cells in healthy adults (pyq_curated_anchors)
+- A3.1: Abundant phagocytic granulocyte identity and proportion (pyq_curated_anchors)
+- A4.1: Precursor cell producing blood platelets (pyq_curated_anchors)
+- A2.1: Erythrocyte lifespan and main destruction organ (pyq_curated_anchors)
+- A4.3: Lymphatic vessels absorbing dietary lipids from intestinal villi (pyq_curated_anchors)
+- B2.2: Antigen and antibody basis for universal recipient AB phenotype (pyq_curated_anchors)
+- B1.2: Surface antigen status conferring universal donor status to group O (pyq_curated_anchors)
+- B3.2: Maternal and foetal Rh incompatibility predisposing to erythroblastosis foetalis (pyq_curated_anchors)
+- B4.1: Enzyme converting prothrombin into active thrombin (pyq_curated_anchors)
+- B4.2: Essential mineral ion required for clotting cascade (pyq_curated_anchors)
+- B4.1: Enzymatic conversion of fibrinogen to fibrin strands (pyq_curated_anchors)
+- A4.1: Clinical consequence of reduced platelet count on haemostasis (pyq_curated_anchors)
+- B3.1: Prevalence of Rh surface antigen in the human population (pyq_curated_anchors)
+- C1.1: Taxonomic groups possessing open hemocoelic circulation (pyq_curated_anchors)
+- A2.1: Primary anatomical site of red blood cell destruction (pyq_aipmt_pyq)
+- B1.1: Identification of ABO blood group lacking plasma antibodies (pyq_aipmt_pyq)
+- B4.2: Essential mineral cation required for blood coagulation cascade (pyq_aipmt_pyq)
+- D1.3: Heart sound association with semilunar valve closure (pyq_aipmt_pyq)
+- D2.1: Typical resting stroke volume in a healthy adult human (pyq_aipmt_pyq)
+- D3.3: Electrical event represented by the ECG T wave (pyq_aipmt_pyq)
+- A2.1: Primary anatomical site of red blood cell destruction (pyq_aipmt_pyq)
+- B1.1: Identification of ABO blood group lacking plasma antibodies (pyq_aipmt_pyq)
+- B4.2: Essential mineral cation required for blood coagulation cascade (pyq_aipmt_pyq)
+- E3.2: Cardiac effects mediated by parasympathetic vagal innervation (pyq_curated_anchors)
+- E4.2: Pathological arterial lumen narrowing defining coronary artery disease (pyq_curated_anchors)
+- E4.2: Ischaemic underlying mechanism causing acute angina pectoris chest pain (pyq_curated_anchors)
+- A1.1: Identification of plasma protein regulating osmotic balance (pyq_neet_pyq)
+- A4.1: Megakaryocyte origin of circulating blood platelets (pyq_neet_pyq)
+- B2.2: Universal red blood cell recipient status of group AB (pyq_neet_pyq)
+- B3.2: Parental Rh incompatibility pattern precipitating erythroblastosis foetalis (pyq_neet_pyq)
+- B4.1: Enzyme catalysing conversion of soluble fibrinogen to fibrin (pyq_neet_pyq)
+- D2.1: Resting cardiac minute output volume in a healthy adult (pyq_neet_pyq)
+- D1.3: Valve closure causing the first heart sound (pyq_neet_pyq)
+- E3.2: Cardiac slowing and conduction deceleration via vagus nerve (pyq_neet_pyq)
+- E4.2: Vessel deposition of lipid and calcium in coronary atherosclerosis (pyq_neet_pyq)
+- B3.2: Identify parental Rh combination leading to erythroblastosis foetalis (pyq_neet_pyq)
+- D2.1: Recall standard resting cardiac output in an adult human (pyq_neet_pyq)
+- E3.2: Identify cardiac rate and conduction effects induced by parasympathetic stimulation (pyq_neet_pyq)
+- E4.2: Identify deposited materials causing coronary artery lumen narrowing in atherosclerosis (pyq_neet_pyq)
+- E4.2: Identify chest pain resulting from deficient myocardial oxygenation (pyq_neet_pyq)
+- E4.2: Identifying clinical condition causing acute chest pain from myocardial ischaemia (pyq_neet_pyq)
+- A1.1: Identifying the plasma protein responsible for osmotic pressure regulation (pyq_neet_pyq)
+- A4.1: Identifying precursor cell producing blood platelets in bone marrow (pyq_neet_pyq)
+- B1.1: Explaining universal recipient status of AB blood group from antigens and antibodies (pyq_neet_pyq)
+- B3.2: Identifying parental Rh combination that causes erythroblastosis foetalis (pyq_neet_pyq)
+- B4.1: Identifying the enzyme catalysing conversion of fibrinogen to fibrin (pyq_neet_pyq)
+- C3.1: Identifying the heart chambers separated by the bicuspid valve (pyq_neet_pyq)
+- D2.1: Recalling normal resting human cardiac output per minute (pyq_neet_pyq)
+- D1.3: Identifying the valve closures producing the first heart sound (pyq_neet_pyq)
+- E3.2: Predicting cardiac effects of parasympathetic vagal stimulation (pyq_neet_pyq)
+- E4.2: Identifying arterial wall deposits that cause coronary artery disease (pyq_neet_pyq)
+- E4.2: Identifying clinical condition causing acute chest pain from myocardial ischaemia (pyq_neet_pyq)
+- A1.1: Identifying the plasma protein responsible for osmotic pressure regulation (pyq_neet_pyq)
+- A4.1: Identifying precursor cell producing blood platelets in bone marrow (pyq_neet_pyq)
+- B1.1: Explaining universal recipient status of AB blood group from antigens and antibodies (pyq_neet_pyq)
+- C1.3: Identifying the four-chambered reptilian exception to typical vertebrate heart patterns (pyq_curated_anchors)
+- C3.6: Recalling the number of cusps making up the tricuspid valve (pyq_curated_anchors)
+- C4.2: Explaining why the sinoatrial node functions as the cardiac pacemaker (pyq_curated_anchors)
+- C4.3: Identifying the specialized nodal pathway emerging through the interventricular septum (pyq_curated_anchors)
+- D4.3: Determining total cardiac cycle duration from a standard resting heart rate (pyq_curated_anchors)
+- D3.1: Identifying the electrical event represented by the ECG P wave (pyq_curated_anchors)
+- D3.2: Identifying the ECG complex representing ventricular depolarization (pyq_curated_anchors)
+- E3.2: Identifying the medullary brainstem center responsible for autonomic cardiac regulation (pyq_curated_anchors)

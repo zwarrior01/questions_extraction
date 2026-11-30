@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-60 generated questions judged side by side with real ones of the same kind (Gemini).
+92 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.40; 1: 1, 2: 6, 3: 31, 4: 12, 5: 10
-- difficulty against the real ones: similar 31, easier 15, harder 14
-- exam fit: NEET 54, school only 5, none 1
+- realism (1-5): average 3.35; 1: 3, 2: 8, 3: 50, 4: 16, 5: 15
+- difficulty against the real ones: similar 43, harder 25, easier 24
+- exam fit: NEET 82, school only 6, none 4
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,6 +14,8 @@
 
 ## Most common tells
 
+- states many assumptions real papers leave implicit (2)
+- options not in exam style (2)
 - states assumptions real papers leave implicit ('ignoring rh') (1)
 - clinical specification ('donate red cells' rather than 'donate blood') (1)
 - states explicit scope qualification ('within abo red-cell compatibility') where real exams speak generally of blood transfusion (1)
@@ -27,23 +29,21 @@
 - redundant structural constraint ('one granulocyte and one agranulocyte') since only one listed option contains phagocytic cells anyway (1)
 - didactic phrasing that guides the student more than authentic neet questions (1)
 - riddle-like two-sentence phrasing ending with 'which cell is it?' (1)
-- uses non-ncert colloquial wording ('rare granulocyte') instead of standard textbook phrasing ('least abundant' or '0.5–1%') (1)
-- uses p, q, r, s and 1, 2, 3, 4 labels instead of standard nta neet list-i (a, b, c, d) and list-ii (i, ii, iii, iv) conventions (1)
 
 ## Lowest realism
 
 - A1.3 (1, easier, none): This is a trivial middle-school percentage calculation that requires no biological understanding and would never be set in any biology examination.
+- C3.7 (1, harder, none): This question requires specialized knowledge of myocardial sleeve contraction around pulmonary veins, which is far beyond the scope of secondary exams and would never be set.
+- E3.4 (1, harder, none): The question relies on undergraduate-level experimental cardiac physiology and breaks item-writing rules by giving an explanatory clause only in the first option.
 - C2.2 (2, easier, school only): The leading contrast and self-answering terminology make this question far too simple for NEET, making it suitable only for school-level exams.
 - B1.3 (2, easier, school only): An elementary definitional question with bizarrely paired distractors that has no counterpart in competitive entrance exams and belongs only in a school worksheet.
 - C3.3 (2, harder, NEET): The underlying physiological mechanism is correct, but the negative counterfactual phrasing and post-ejection terminology make it far too convoluted for a NEET paper.
 - E2.3 (2, easier, school only): Reads like a lower-grade school worksheet question with conversational phrasing and transparently implausible distractors.
 - D2.1 (2, easier, NEET): Defines stroke volume correctly for NEET, but spoon-feeds the concept by explicitly ruling out cardiac output in the question stem.
 - E4.1 (2, easier, school only): Artificially combines a clinical reading with the trivial convention of systolic-diastolic order while citing NCERT, making it read like a school worksheet question.
+- A4.4 (2, easier, NEET): The stem is framed as a clinical vignette that gives away the underlying mechanism, while the options contain appended justifications uncharacteristic of NEET.
+- D5.1 (2, easier, none): Artificial cardiac cycle durations and explicit boundary assumptions turn a standard physiology concept into a contrived numerical problem that fits no real biology exam.
 - B2.1 (3, similar, NEET): The question tests standard universal donor recall but introduces textbook qualifications ('Ignoring Rh', 'red cells') that real NEET questions leave implicit.
-- B2.2 (3, similar, NEET): An accurate Assertion-Reason item on universal recipients that is slightly weighed down by cautious textbook scoping ('Within ABO red-cell compatibility').
-- B2.3 (3, harder, NEET): A sound conceptual question testing the immunology of agglutination, but framed as an analytical mechanism drill unlike typical NEET recall questions.
-- B3.1 (3, harder, NEET): Tests the NCERT concept that anti-Rh antibodies are induced rather than innate, but uses an abrupt stem structure and artificial ABO distractors.
-- A2.3 (3, harder, NEET): While all the numerical values are accurate NCERT facts, compiling them into a composite 'profile' question feels like a coaching summary worksheet rather than an authentic NEET exam question.
 
 ## Why generated questions were spotted (blind test)
 
