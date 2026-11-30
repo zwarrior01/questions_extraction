@@ -1,5 +1,9 @@
 # Animal Kingdom — factory notes
 
+## Reviewer correction (2026-11-30)
+
+- Reworded B1.2 to ask which sponge cell is paired with its skeletal support. B1 passed; finalized the chapter with 0 failures.
+
 ## Blind-solve correction (2026-11-30)
 
 - Clarified B2.2 to ask directly which Obelia phase produces medusae and by what mode. The blind response described the medusa's sexual role, exposing ambiguity in “medusa-forming phase”; the keyed answer remains polyp; asexual.
