@@ -56,3 +56,9 @@ Completed through step 6 on 2026-11-30. No git commands, blind pack, chapter ren
 - No blocking question-factory issues; no checks were bypassed and no factory/solver/book code was changed.
 - Figkit's physical-unit heuristic does not recognise SVG units. The inspected pre-existing `layered_section` reports 15 errors and 3 warnings (mainly clipping/tiny labels); it is not attached to this chapter and was not modified. `hanging_wires` has two pre-existing metadata warnings. These comparison-tool findings do not affect the new tool's check result.
 - Biological correctness has been reviewed during authoring; an independent blind solve has not occurred. The launcher handles the blind pack, render and export. Independent review/promotion of the new figure remains the reviewer's task.
+
+## Set 2 (2026-11-30)
+
+- Added one new question for each of the 60 variants across all 23 levels. Kept each mapped form, nature and difficulty; used NCERT terminology, standard exam stems and plausible same-category distractors in response to the benchmark. Reused `body_cavity_section` for A3.2.
+- All 23 set 2 level checks pass. `./qf.sh figures biology_4_animal_kingdom` reports 0 questions waiting; finalization reports 120 items and 0 failures after shuffling.
+- No map or earlier-set draft was changed. No blind pack, render, export or git command was run. No outstanding factory issues noted.
