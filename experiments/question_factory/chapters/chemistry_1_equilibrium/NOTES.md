@@ -89,3 +89,8 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Validation: map **0 problems**, **76 variants**, **21 levels**, **34/34 subtopics**. Affected levels pass: A1 **5/5**, A2 **5/5**, B1 **4/4**, C1 **4/4**, C2 **13/13**, D2 **5/5**. Figures: **0 questions wait**. Finalize: **76 items, 0 fail after shuffling**. `exam_extension_review.json` records set 1 coverage, solver results and preservation checks; the older `scientific_review.json` remains the prior 60-item review.
 - One initial C2 plan label exceeded the solver schema's length limit; shortened the label and reran the check successfully. Corrected a displayed halfway rounding result for the hydronium count to agree with its keyed three-significant-figure value. Solver `LAW_NEW` notices for uncatalogued chemistry law labels are informational; no factory/catalogue files were changed. **Factory issues: no unresolved check failure.**
 - Completed the requested extension and checks. No git, blind pack, render or export commands were run. Subsequent independent review and commits remain with the runner.
+
+## Blind disagreement review, 2026-11-30 (C2)
+
+- Reviewed C2.11. Its key is correct: at equal concentration HClO₄ is the lowest-pH solution, weak propanoic acid remains below neutral KBr, and NaOH is basic. The blind choice reverses the clear acid/base ordering. Left the item unchanged and recorded the reasoning in `auto/disputes.json`.
+- Ran the C2 level check and finalized the chapter. No blind pack, render, export or git command was run.
