@@ -2,9 +2,9 @@
 
 92 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.35; 1: 3, 2: 8, 3: 50, 4: 16, 5: 15
-- difficulty against the real ones: similar 43, harder 25, easier 24
-- exam fit: NEET 82, school only 6, none 4
+- realism (1-5): average 3.66; 3: 53, 4: 17, 5: 22
+- difficulty against the real ones: similar 49, harder 25, easier 18
+- exam fit: NEET 90, school only 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -32,18 +32,18 @@
 
 ## Lowest realism
 
-- A1.3 (1, easier, none): This is a trivial middle-school percentage calculation that requires no biological understanding and would never be set in any biology examination.
-- C3.7 (1, harder, none): This question requires specialized knowledge of myocardial sleeve contraction around pulmonary veins, which is far beyond the scope of secondary exams and would never be set.
-- E3.4 (1, harder, none): The question relies on undergraduate-level experimental cardiac physiology and breaks item-writing rules by giving an explanatory clause only in the first option.
-- C2.2 (2, easier, school only): The leading contrast and self-answering terminology make this question far too simple for NEET, making it suitable only for school-level exams.
-- B1.3 (2, easier, school only): An elementary definitional question with bizarrely paired distractors that has no counterpart in competitive entrance exams and belongs only in a school worksheet.
-- C3.3 (2, harder, NEET): The underlying physiological mechanism is correct, but the negative counterfactual phrasing and post-ejection terminology make it far too convoluted for a NEET paper.
-- E2.3 (2, easier, school only): Reads like a lower-grade school worksheet question with conversational phrasing and transparently implausible distractors.
-- D2.1 (2, easier, NEET): Defines stroke volume correctly for NEET, but spoon-feeds the concept by explicitly ruling out cardiac output in the question stem.
-- E4.1 (2, easier, school only): Artificially combines a clinical reading with the trivial convention of systolic-diastolic order while citing NCERT, making it read like a school worksheet question.
-- A4.4 (2, easier, NEET): The stem is framed as a clinical vignette that gives away the underlying mechanism, while the options contain appended justifications uncharacteristic of NEET.
-- D5.1 (2, easier, none): Artificial cardiac cycle durations and explicit boundary assumptions turn a standard physiology concept into a contrived numerical problem that fits no real biology exam.
 - B2.1 (3, similar, NEET): The question tests standard universal donor recall but introduces textbook qualifications ('Ignoring Rh', 'red cells') that real NEET questions leave implicit.
+- B2.2 (3, similar, NEET): An accurate Assertion-Reason item on universal recipients that is slightly weighed down by cautious textbook scoping ('Within ABO red-cell compatibility').
+- B2.3 (3, harder, NEET): A sound conceptual question testing the immunology of agglutination, but framed as an analytical mechanism drill unlike typical NEET recall questions.
+- B3.1 (3, harder, NEET): Tests the NCERT concept that anti-Rh antibodies are induced rather than innate, but uses an abrupt stem structure and artificial ABO distractors.
+- A2.3 (3, harder, NEET): While all the numerical values are accurate NCERT facts, compiling them into a composite 'profile' question feels like a coaching summary worksheet rather than an authentic NEET exam question.
+- A3.2 (3, similar, NEET): Framing the question as a two-sentence riddle ending with 'Which cell is it?' and calling basophils 'rare' reflects informal study worksheet phrasing rather than NEET paper style.
+- A4.1 (3, harder, NEET): The question turns a straightforward NCERT recall point into a two-step deduction by masking platelets as 'megakaryocyte-derived fragments', which is characteristic of coaching prep rather than actual NEET papers.
+- C1.2 (3, similar, NEET): The question relies on arrow-flow notation and an over-explanatory clause typical of textbook study guides rather than the standard terminology of NEET.
+- C1.3 (3, harder, NEET): Real NEET questions test these vertebrate heart facts directly without explicitly citing NCERT in the stem.
+- A4.2 (3, similar, NEET): Tests NCERT lymphatic drainage into major veins, but the arrow-format options inconsistently mix tissue spaces and lymphatic vessels as starting points.
+- B1.2 (3, similar, NEET): Tests standard NCERT antigen-antibody table knowledge for blood group O, but relies on clinical textbook phrasing like 'ABO profile' instead of Indian exam conventions.
+- B3.3 (3, easier, NEET): The question tests the correct immunological purpose of Rhogam from NCERT, but the distractors are implausible and characteristic of a textbook worksheet rather than NEET.
 
 ## Why generated questions were spotted (blind test)
 
