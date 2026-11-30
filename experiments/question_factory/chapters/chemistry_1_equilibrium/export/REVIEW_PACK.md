@@ -1,4 +1,4 @@
-# Review pack: Chemistry, Equilibrium (76 questions)
+# Review pack: Chemistry, Equilibrium (134 questions)
 
 Paste this whole file into a NEW ChatGPT chat, then upload `questions.csv` and the images in `figs/` (each image is
 named after the question's `tag` column; `figure_png` names it).
