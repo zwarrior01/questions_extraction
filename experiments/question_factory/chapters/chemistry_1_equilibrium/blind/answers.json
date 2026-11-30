@@ -1,440 +1,966 @@
 {
- "chemistry_1_equilibrium-A4.1-s2": {
-  "answer": 2,
-  "reason": "The reaction quotient is below the equilibrium constant, so the forward reaction is favored.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-A4.2-s2": {
-  "answer": 2,
-  "reason": "The extremely small equilibrium constant favors the reactants at equilibrium.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-B3.2-s2": {
-  "answer": 2,
-  "reason": "The equilibrium constant increases with temperature, so dissociation is endothermic and cooling favors N₂O₄.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-C1.2-s2": {
-  "answer": 1,
-  "reason": "NH₃ and F⁻ each donate an electron pair to electron-deficient BF₃.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-C1.4-s2": {
-  "answer": 4,
-  "reason": "Strong acids transfer their protons to water, making H₃O⁺ the limiting strong acid in dilute aqueous solution.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-C4.2-s2": {
-  "answer": 4,
-  "reason": "The first dissociation equilibrium with charge and mass balance gives the stated relation when the second dissociation is negligible.",
-  "doubt": "The expression neglects hydroxide and the very small second dissociation."
- },
- "chemistry_1_equilibrium-D3.3-s2": {
-  "answer": 2,
-  "reason": "Acetate hydrolysis has Kb = Kw/Ka, giving the square-root expression when hydrolysis is small.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-D5.1-s2": {
-  "answer": 3,
-  "reason": "The Henderson–Hasselbalch relation makes [HIn]/[In⁻] fall by two powers of ten when pH rises by two.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-E2.2-s2": {
-  "answer": 4,
-  "reason": "The two solubility products have different powers of molar solubility, so their ordering depends on the value of Ksp.",
-  "doubt": "The numerical comparison also depends on the standard-state convention for Ksp."
- },
- "chemistry_1_equilibrium-E2.3-s2": {
-  "answer": 3,
-  "reason": "Ammonium ions consume hydroxide, shifting Mg(OH)₂ dissolution toward dissolved ions.",
-  "doubt": ""
- },
- "chemistry_1_equilibrium-A4.3-s2": {
+ "chemistry_1_equilibrium-A3.1-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "chemistry_1_equilibrium-A4.3-s2",
+   "id": "chemistry_1_equilibrium-A3.1-s2",
    "subject": "chemistry",
-   "question": "The standard Gibbs energy change of a reaction at 400 K is −22.96 kJ mol⁻¹. Its equilibrium constant K is approximately (R = 8.31 J mol⁻¹ K⁻¹; ln 10 = 2.303)",
-   "unit_mode": "si",
+   "question": "A mixture initially contains 0.50 M N₂ and 1.8 M H₂. For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), the equilibrium concentration of NH₃ is 0.60 M. Calculate Kc.",
+   "unit_mode": "as_given",
    "quantities": [
     {
-     "id": "G",
-     "symbol": "\\Delta G^\\circ",
-     "unit": "kJ mol^-1",
+     "id": "N0",
+     "symbol": "N0",
+     "unit": "mol/L",
      "role": "given",
-     "value": "-22.96",
-     "quote": "−22.96 kJ mol⁻¹"
+     "value": "0.50",
+     "quote": "0.50 M N₂"
     },
     {
-     "id": "T",
-     "symbol": "T",
-     "unit": "K",
+     "id": "H0",
+     "symbol": "H0",
+     "unit": "mol/L",
      "role": "given",
-     "value": "400",
-     "quote": "400 K"
+     "value": "1.8",
+     "quote": "1.8 M H₂"
     },
     {
-     "id": "R",
-     "symbol": "R",
-     "unit": "J mol^-1 K^-1",
+     "id": "A",
+     "symbol": "A",
+     "unit": "mol/L",
      "role": "given",
-     "value": "8.31",
-     "quote": "R = 8.31 J mol⁻¹ K⁻¹"
+     "value": "0.60",
+     "quote": "0.60 M"
+    },
+    {
+     "id": "x",
+     "symbol": "x",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "N",
+     "symbol": "N",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "intermediate"
     },
     {
      "id": "K",
      "symbol": "K",
-     "unit": "",
+     "unit": "L^2 mol^-2",
      "role": "find",
-     "quote": "equilibrium constant K"
+     "quote": "Calculate Kc"
     }
    ],
    "steps": [
     {
+     "find": "x",
+     "equation": "A = 2*x"
+    },
+    {
+     "find": "N",
+     "equation": "N = N0 - x"
+    },
+    {
+     "find": "H",
+     "equation": "H = H0 - 3*x"
+    },
+    {
      "find": "K",
-     "equation": "G = -R*T*ln(K)",
-     "law": "Gibbs energy and equilibrium"
+     "equation": "K = A^2/(N*H^3)"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "1.0e3"
+     "value": "4.44",
+     "unit": "L^2 mol^-2"
     },
     {
      "label": "b",
-     "value": "0.0010"
+     "value": "0.247",
+     "unit": "L^2 mol^-2"
     },
     {
      "label": "c",
-     "value": "1.0e2"
+     "value": "1.23",
+     "unit": "L^2 mol^-2"
     },
     {
      "label": "d",
-     "value": "3.0"
+     "value": "2.47",
+     "unit": "L^2 mol^-2"
     }
    ],
    "answer_for_options": "K"
   }
  },
- "chemistry_1_equilibrium-C4.4-s2": {
+ "chemistry_1_equilibrium-A3.3-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "chemistry_1_equilibrium-C4.4-s2",
+   "id": "chemistry_1_equilibrium-A3.3-s2",
    "subject": "chemistry",
-   "question": "An aqueous solution contains 0.020 M H₂A and 0.100 M HCl. If K₁ = 1.0 × 10⁻⁴ and K₂ = 2.0 × 10⁻⁹ for H₂A, the concentration of A²⁻ is approximately",
+   "question": "At constant temperature and volume, 300 torr of NH₃(g) dissociates according to 2NH₃(g) ⇌ N₂(g) + 3H₂(g). If the total pressure at equilibrium is 450 torr, Kp is",
    "unit_mode": "as_given",
    "quantities": [
     {
-     "id": "C",
-     "symbol": "c",
-     "unit": "M",
+     "id": "P0",
+     "symbol": "P0",
+     "unit": "torr",
      "role": "given",
-     "value": "0.020",
-     "quote": "0.020 M H₂A"
+     "value": "300",
+     "quote": "300 torr"
     },
     {
-     "id": "H",
-     "symbol": "[H^+]",
-     "unit": "M",
+     "id": "Pt",
+     "symbol": "Pt",
+     "unit": "torr",
      "role": "given",
-     "value": "0.100",
-     "quote": "0.100 M HCl"
+     "value": "450",
+     "quote": "450 torr"
     },
     {
-     "id": "K1",
-     "symbol": "K_1",
-     "unit": "M",
-     "role": "given",
-     "value": "1.0e-4",
-     "quote": "K₁ = 1.0 × 10⁻⁴"
-    },
-    {
-     "id": "K2",
-     "symbol": "K_2",
-     "unit": "M",
-     "role": "given",
-     "value": "2.0e-9",
-     "quote": "K₂ = 2.0 × 10⁻⁹"
-    },
-    {
-     "id": "HA",
-     "symbol": "[HA^-]",
-     "unit": "M",
+     "id": "x",
+     "symbol": "x",
+     "unit": "torr",
      "role": "intermediate"
     },
     {
      "id": "A",
-     "symbol": "[A^{2-}]",
-     "unit": "M",
-     "role": "find",
-     "quote": "concentration of A²⁻"
-    }
-   ],
-   "steps": [
-    {
-     "find": "HA",
-     "equation": "K1 = H*HA/C",
-     "law": "first acid dissociation"
-    },
-    {
-     "find": "A",
-     "equation": "K2 = H*A/HA",
-     "law": "second acid dissociation"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "4.0e-15",
-     "unit": "M"
-    },
-    {
-     "label": "b",
-     "value": "2.0e-5",
-     "unit": "M"
-    },
-    {
-     "label": "c",
-     "value": "4.0e-13",
-     "unit": "M"
-    },
-    {
-     "label": "d",
-     "value": "2.0e-9",
-     "unit": "M"
-    }
-   ],
-   "answer_for_options": "A"
-  }
- },
- "chemistry_1_equilibrium-D3.2-s2": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "chemistry_1_equilibrium-D3.2-s2",
-   "subject": "chemistry",
-   "question": "At 25°C, 50 mL of 0.40 M NH₃ is mixed with 50 mL of 0.40 M HCl. The pH of the resulting solution is approximately (Kb of NH₃ = 2.0 × 10⁻⁵; Kw = 1.0 × 10⁻¹⁴)",
-   "unit_mode": "as_given",
-   "quantities": [
-    {
-     "id": "Vb",
-     "symbol": "V_b",
-     "unit": "mL",
-     "role": "given",
-     "value": "50",
-     "quote": "50 mL of 0.40 M NH₃"
-    },
-    {
-     "id": "Va",
-     "symbol": "V_a",
-     "unit": "mL",
-     "role": "given",
-     "value": "50",
-     "quote": "50 mL of 0.40 M HCl"
-    },
-    {
-     "id": "Cb",
-     "symbol": "c_b",
-     "unit": "M",
-     "role": "given",
-     "value": "0.40",
-     "quote": "0.40 M NH₃"
-    },
-    {
-     "id": "Kb",
-     "symbol": "K_b",
-     "unit": "M",
-     "role": "given",
-     "value": "2.0e-5",
-     "quote": "Kb of NH₃ = 2.0 × 10⁻⁵"
-    },
-    {
-     "id": "Kw",
-     "symbol": "K_w",
-     "unit": "M^2",
-     "role": "given",
-     "value": "1.0e-14",
-     "quote": "Kw = 1.0 × 10⁻¹⁴"
-    },
-    {
-     "id": "c0",
-     "symbol": "c^\\circ",
-     "unit": "M",
-     "role": "constant",
-     "value": "1"
-    },
-    {
-     "id": "C",
-     "symbol": "c",
-     "unit": "M",
+     "symbol": "A",
+     "unit": "torr",
      "role": "intermediate"
     },
     {
-     "id": "Ka",
-     "symbol": "K_a",
-     "unit": "M",
+     "id": "N",
+     "symbol": "N",
+     "unit": "torr",
      "role": "intermediate"
     },
     {
      "id": "H",
-     "symbol": "[H^+]",
-     "unit": "M",
+     "symbol": "H",
+     "unit": "torr",
      "role": "intermediate"
     },
     {
-     "id": "pH",
-     "symbol": "\\mathrm{pH}",
-     "unit": "",
+     "id": "K",
+     "symbol": "K",
+     "unit": "torr^2",
      "role": "find",
-     "quote": "pH of the resulting solution"
+     "quote": "Kp"
     }
    ],
    "steps": [
     {
-     "find": "C",
-     "equation": "C*(Vb+Va) = Cb*Vb",
-     "law": "dilution"
+     "find": "x",
+     "equation": "Pt = P0 + 2*x"
     },
     {
-     "find": "Ka",
-     "equation": "Ka*Kb = Kw",
-     "law": "conjugate acid-base relation"
+     "find": "A",
+     "equation": "A = P0 - 2*x"
+    },
+    {
+     "find": "N",
+     "equation": "N = x"
     },
     {
      "find": "H",
-     "equation": "H^2 = Ka*C",
-     "law": "weak acid equilibrium"
+     "equation": "H = 3*x"
     },
     {
-     "find": "pH",
-     "equation": "pH = -log(H/c0)",
-     "law": "pH definition"
+     "find": "K",
+     "equation": "K = N*H^3/A^2"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "7.0"
+     "value": "7.59e4",
+     "unit": "torr^2"
     },
     {
      "label": "b",
-     "value": "9.0"
+     "value": "1.27e4",
+     "unit": "torr^2"
     },
     {
      "label": "c",
-     "value": "4.85"
+     "value": "3.80e4",
+     "unit": "torr^2"
     },
     {
      "label": "d",
-     "value": "5.0"
+     "value": "1.90e4",
+     "unit": "torr^2"
+    }
+   ],
+   "answer_for_options": "K"
+  }
+ },
+ "chemistry_1_equilibrium-C2.1-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.1-s2",
+   "subject": "chemistry",
+   "question": "What is the pH after 20 mL of 0.10 M HClO₄ reacts with 5.0 mL of 0.10 M Ca(OH)₂ at 25°C? (log 4 = 0.60)",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "Va",
+     "symbol": "Va",
+     "unit": "mL",
+     "role": "given",
+     "value": "20",
+     "quote": "20 mL"
+    },
+    {
+     "id": "Ca",
+     "symbol": "Ca",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.10",
+     "quote": "0.10 M HClO₄"
+    },
+    {
+     "id": "Vb",
+     "symbol": "Vb",
+     "unit": "mL",
+     "role": "given",
+     "value": "5.0",
+     "quote": "5.0 mL"
+    },
+    {
+     "id": "Cb",
+     "symbol": "Cb",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.10",
+     "quote": "0.10 M Ca(OH)₂"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "Cref",
+     "symbol": "Cref",
+     "unit": "mol/L",
+     "role": "constant",
+     "value": "1"
+    },
+    {
+     "id": "pH",
+     "symbol": "pH",
+     "unit": "",
+     "role": "find",
+     "quote": "pH"
+    }
+   ],
+   "steps": [
+    {
+     "find": "H",
+     "equation": "H*(Va+Vb) = Ca*Va - 2*Cb*Vb"
+    },
+    {
+     "find": "pH",
+     "equation": "pH = -log(H/Cref)"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "12.6"
+    },
+    {
+     "label": "b",
+     "value": "0.40"
+    },
+    {
+     "label": "c",
+     "value": "1.40"
+    },
+    {
+     "label": "d",
+     "value": "2.00"
     }
    ],
    "answer_for_options": "pH"
   }
  },
- "chemistry_1_equilibrium-E3.3-s2": {
+ "chemistry_1_equilibrium-C2.2-s2": {
+  "answer": 3,
+  "reason": "At 60°C, neutral pH is half of pKw, which is less than 6.8, so the solution is basic.",
+  "doubt": ""
+ },
+ "chemistry_1_equilibrium-C2.3-s2": {
+  "answer": 4,
+  "reason": "Water autoionisation keeps the pH just below 7 for such a dilute strong acid.",
+  "doubt": "None of the listed intervals contains the actual pH, approximately 6.9998; option 4 is the closest."
+ },
+ "chemistry_1_equilibrium-C2.4-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "chemistry_1_equilibrium-E3.3-s2",
+   "id": "chemistry_1_equilibrium-C2.4-s2",
    "subject": "chemistry",
-   "question": "Ni(OH)₂ is precipitated by adding NaOH to a nickel(II) salt solution at 25°C. If the equilibrium pH is 10.0, [Ni²⁺] is (Ksp = 2.0 × 10⁻¹⁵; Kw = 1.0 × 10⁻¹⁴)",
+   "question": "Complete ionisation of 1.0 M HClO₄ at 25°C gives what pH?",
    "unit_mode": "as_given",
    "quantities": [
     {
-     "id": "pH",
-     "symbol": "\\mathrm{pH}",
-     "unit": "",
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
      "role": "given",
-     "value": "10.0",
-     "quote": "pH is 10.0"
+     "value": "1.0",
+     "quote": "1.0 M HClO₄"
     },
     {
-     "id": "Ksp",
-     "symbol": "K_{sp}",
-     "unit": "M^3",
-     "role": "given",
-     "value": "2.0e-15",
-     "quote": "Ksp = 2.0 × 10⁻¹⁵"
-    },
-    {
-     "id": "Kw",
-     "symbol": "K_w",
-     "unit": "M^2",
-     "role": "given",
-     "value": "1.0e-14",
-     "quote": "Kw = 1.0 × 10⁻¹⁴"
-    },
-    {
-     "id": "c0",
-     "symbol": "c^\\circ",
-     "unit": "M",
+     "id": "Cref",
+     "symbol": "Cref",
+     "unit": "mol/L",
      "role": "constant",
      "value": "1"
     },
     {
-     "id": "H",
-     "symbol": "[H^+]",
-     "unit": "M",
-     "role": "intermediate"
-    },
-    {
-     "id": "OH",
-     "symbol": "[OH^-]",
-     "unit": "M",
-     "role": "intermediate"
-    },
-    {
-     "id": "Ni",
-     "symbol": "[Ni^{2+}]",
-     "unit": "M",
+     "id": "pH",
+     "symbol": "pH",
+     "unit": "",
      "role": "find",
-     "quote": "[Ni²⁺] is"
+     "quote": "what pH",
+     "allow_negative": true
     }
    ],
    "steps": [
     {
-     "find": "H",
-     "equation": "pH = -log(H/c0)",
-     "law": "pH definition"
-    },
-    {
-     "find": "OH",
-     "equation": "Kw = H*OH",
-     "law": "water ion product"
-    },
-    {
-     "find": "Ni",
-     "equation": "Ksp = Ni*OH^2",
-     "law": "solubility product"
+     "find": "pH",
+     "equation": "pH = -log(H/Cref)"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "2.0e-7",
-     "unit": "M"
+     "value": "14"
     },
     {
      "label": "b",
-     "value": "1.0e-7",
-     "unit": "M"
+     "value": "0"
     },
     {
      "label": "c",
-     "value": "2.0e-5",
-     "unit": "M"
+     "value": "1"
     },
     {
      "label": "d",
-     "value": "2.0e-11",
-     "unit": "M"
+     "value": "7"
     }
    ],
-   "answer_for_options": "Ni"
+   "answer_for_options": "pH"
   }
+ },
+ "chemistry_1_equilibrium-C2.6-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.6-s2",
+   "subject": "chemistry",
+   "question": "At 25°C, 0.0020 M Ba(OH)₂ is completely dissociated in water. Its pH is approximately (log 4 = 0.60)",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "B",
+     "symbol": "B",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.0020",
+     "quote": "0.0020 M Ba(OH)₂"
+    },
+    {
+     "id": "Cref",
+     "symbol": "Cref",
+     "unit": "mol/L",
+     "role": "constant",
+     "value": "1"
+    },
+    {
+     "id": "pKw",
+     "symbol": "pKw",
+     "unit": "",
+     "role": "constant",
+     "value": "14"
+    },
+    {
+     "id": "OH",
+     "symbol": "OH",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "pOH",
+     "symbol": "pOH",
+     "unit": "",
+     "role": "intermediate"
+    },
+    {
+     "id": "pH",
+     "symbol": "pH",
+     "unit": "",
+     "role": "find",
+     "quote": "pH"
+    }
+   ],
+   "steps": [
+    {
+     "find": "OH",
+     "equation": "OH = 2*B"
+    },
+    {
+     "find": "pOH",
+     "equation": "pOH = -log(OH/Cref)"
+    },
+    {
+     "find": "pH",
+     "equation": "pH + pOH = pKw"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "12.0"
+    },
+    {
+     "label": "b",
+     "value": "2.4"
+    },
+    {
+     "label": "c",
+     "value": "11.6"
+    },
+    {
+     "label": "d",
+     "value": "11.0"
+    }
+   ],
+   "answer_for_options": "pH"
+  }
+ },
+ "chemistry_1_equilibrium-C2.8-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.8-s2",
+   "subject": "chemistry",
+   "question": "A lab sample has pH = 10.0. How many H₃O⁺ particles are present in a 50.0 mL portion? (Nₐ = 6.02 × 10²³ mol⁻¹)",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "pH",
+     "symbol": "pH",
+     "unit": "",
+     "role": "given",
+     "value": "10.0",
+     "quote": "pH = 10.0"
+    },
+    {
+     "id": "V",
+     "symbol": "V",
+     "unit": "mL",
+     "role": "given",
+     "value": "50.0",
+     "quote": "50.0 mL"
+    },
+    {
+     "id": "NA",
+     "symbol": "NA",
+     "unit": "mol^-1",
+     "role": "given",
+     "value": "6.02e23",
+     "quote": "Nₐ = 6.02 × 10²³ mol⁻¹"
+    },
+    {
+     "id": "Cref",
+     "symbol": "Cref",
+     "unit": "mol/L",
+     "role": "constant",
+     "value": "1"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "N",
+     "symbol": "N",
+     "unit": "",
+     "role": "find",
+     "quote": "How many H₃O⁺ particles"
+    }
+   ],
+   "steps": [
+    {
+     "find": "H",
+     "equation": "H = Cref*10^(-pH)"
+    },
+    {
+     "find": "N",
+     "equation": "N = H*V*NA"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "3.01e12"
+    },
+    {
+     "label": "b",
+     "value": "3.01e14"
+    },
+    {
+     "label": "c",
+     "value": "3.01e17"
+    },
+    {
+     "label": "d",
+     "value": "3.01e10"
+    }
+   ],
+   "answer_for_options": "N"
+  }
+ },
+ "chemistry_1_equilibrium-C2.9-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.9-s2",
+   "subject": "chemistry",
+   "question": "A 5.0 mL portion of 0.20 M HBr is transferred to 95.0 mL aqueous NaClO₄ at 25°C. What pH does the mixture have?",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "V1",
+     "symbol": "V1",
+     "unit": "mL",
+     "role": "given",
+     "value": "5.0",
+     "quote": "5.0 mL"
+    },
+    {
+     "id": "V2",
+     "symbol": "V2",
+     "unit": "mL",
+     "role": "given",
+     "value": "95.0",
+     "quote": "95.0 mL"
+    },
+    {
+     "id": "C1",
+     "symbol": "C1",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.20",
+     "quote": "0.20 M HBr"
+    },
+    {
+     "id": "Cref",
+     "symbol": "Cref",
+     "unit": "mol/L",
+     "role": "constant",
+     "value": "1"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "pH",
+     "symbol": "pH",
+     "unit": "",
+     "role": "find",
+     "quote": "What pH"
+    }
+   ],
+   "steps": [
+    {
+     "find": "H",
+     "equation": "H*(V1+V2) = C1*V1"
+    },
+    {
+     "find": "pH",
+     "equation": "pH = -log(H/Cref)"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "2.00"
+    },
+    {
+     "label": "b",
+     "value": "3.00"
+    },
+    {
+     "label": "c",
+     "value": "0.70"
+    },
+    {
+     "label": "d",
+     "value": "7.00"
+    }
+   ],
+   "answer_for_options": "pH"
+  }
+ },
+ "chemistry_1_equilibrium-C2.10-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.10-s2",
+   "subject": "chemistry",
+   "question": "At 25°C, 20.0 mL of 0.10 M HCl is mixed with 80.0 mL of 0.010 M HNO₃. The hydronium concentration in the mixture is",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "V1",
+     "symbol": "V1",
+     "unit": "mL",
+     "role": "given",
+     "value": "20.0",
+     "quote": "20.0 mL"
+    },
+    {
+     "id": "V2",
+     "symbol": "V2",
+     "unit": "mL",
+     "role": "given",
+     "value": "80.0",
+     "quote": "80.0 mL"
+    },
+    {
+     "id": "C1",
+     "symbol": "C1",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.10",
+     "quote": "0.10 M HCl"
+    },
+    {
+     "id": "C2",
+     "symbol": "C2",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.010",
+     "quote": "0.010 M HNO₃"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "find",
+     "quote": "hydronium concentration"
+    }
+   ],
+   "steps": [
+    {
+     "find": "H",
+     "equation": "H*(V1+V2) = C1*V1 + C2*V2"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "5.5e-2",
+     "unit": "mol/L"
+    },
+    {
+     "label": "b",
+     "value": "1.0e-2",
+     "unit": "mol/L"
+    },
+    {
+     "label": "c",
+     "value": "2.8e-2",
+     "unit": "mol/L"
+    },
+    {
+     "label": "d",
+     "value": "1.8e-2",
+     "unit": "mol/L"
+    }
+   ],
+   "answer_for_options": "H"
+  }
+ },
+ "chemistry_1_equilibrium-C2.12-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C2.12-s2",
+   "subject": "chemistry",
+   "question": "Solution R has pH 5.0 and solution S has pH 2.0. The ratio [H₃O⁺]S/[H₃O⁺]R is",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "pR",
+     "symbol": "pR",
+     "unit": "",
+     "role": "given",
+     "value": "5.0",
+     "quote": "pH 5.0"
+    },
+    {
+     "id": "pS",
+     "symbol": "pS",
+     "unit": "",
+     "role": "given",
+     "value": "2.0",
+     "quote": "pH 2.0"
+    },
+    {
+     "id": "ratio",
+     "symbol": "ratio",
+     "unit": "",
+     "role": "find",
+     "quote": "ratio [H₃O⁺]S/[H₃O⁺]R"
+    }
+   ],
+   "steps": [
+    {
+     "find": "ratio",
+     "equation": "ratio = 10^(pR-pS)"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "1.00e3"
+    },
+    {
+     "label": "b",
+     "value": "1.00e-3"
+    },
+    {
+     "label": "c",
+     "value": "3.00"
+    },
+    {
+     "label": "d",
+     "value": "2.00"
+    }
+   ],
+   "answer_for_options": "ratio"
+  }
+ },
+ "chemistry_1_equilibrium-C3.1-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-C3.1-s2",
+   "subject": "chemistry",
+   "question": "A 0.10 M aqueous CH₃COOH solution has Ka = 1.8 × 10⁻⁵ mol L⁻¹. Its approximate equilibrium [H₃O⁺] is",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "C0",
+     "symbol": "C0",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "0.10",
+     "quote": "0.10 M"
+    },
+    {
+     "id": "Ka",
+     "symbol": "Ka",
+     "unit": "mol/L",
+     "role": "given",
+     "value": "1.8e-5",
+     "quote": "1.8 × 10⁻⁵ mol L⁻¹"
+    },
+    {
+     "id": "H",
+     "symbol": "H",
+     "unit": "mol/L",
+     "role": "find",
+     "quote": "approximate equilibrium [H₃O⁺]"
+    }
+   ],
+   "steps": [
+    {
+     "find": "H",
+     "equation": "H^2 = Ka*C0"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "0.10",
+     "unit": "mol/L"
+    },
+    {
+     "label": "b",
+     "value": "1.8e-5",
+     "unit": "mol/L"
+    },
+    {
+     "label": "c",
+     "value": "1.8e-6",
+     "unit": "mol/L"
+    },
+    {
+     "label": "d",
+     "value": "1.34e-3",
+     "unit": "mol/L"
+    }
+   ],
+   "answer_for_options": "H"
+  }
+ },
+ "chemistry_1_equilibrium-E1.2-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-E1.2-s2",
+   "subject": "chemistry",
+   "question": "The solubility of PbSO₄ in water at 25°C is 0.041 g L⁻¹. Taking its molar mass as 303 g mol⁻¹, its Ksp is approximately",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "s",
+     "symbol": "s",
+     "unit": "g/L",
+     "role": "given",
+     "value": "0.041",
+     "quote": "0.041 g L⁻¹"
+    },
+    {
+     "id": "M",
+     "symbol": "M",
+     "unit": "g/mol",
+     "role": "given",
+     "value": "303",
+     "quote": "303 g mol⁻¹"
+    },
+    {
+     "id": "S",
+     "symbol": "S",
+     "unit": "mol/L",
+     "role": "intermediate"
+    },
+    {
+     "id": "K",
+     "symbol": "K",
+     "unit": "mol^2 L^-2",
+     "role": "find",
+     "quote": "Ksp"
+    }
+   ],
+   "steps": [
+    {
+     "find": "S",
+     "equation": "S = s/M"
+    },
+    {
+     "find": "K",
+     "equation": "K = S^2"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "1.8e-8",
+     "unit": "mol^2 L^-2"
+    },
+    {
+     "label": "b",
+     "value": "1.4e-4",
+     "unit": "mol^2 L^-2"
+    },
+    {
+     "label": "c",
+     "value": "1.8e-4",
+     "unit": "mol^2 L^-2"
+    },
+    {
+     "label": "d",
+     "value": "4.1e-2",
+     "unit": "mol^2 L^-2"
+    }
+   ],
+   "answer_for_options": "K"
+  }
+ },
+ "chemistry_1_equilibrium-E1.3-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_equilibrium-E1.3-s2",
+   "subject": "chemistry",
+   "question": "Silver chromate dissolves in water as Ag₂CrO₄(s) ⇌ 2Ag⁺(aq) + CrO₄²⁻(aq). For Ksp = 3.2 × 10⁻¹¹ mol³ L⁻³, calculate its molar solubility.",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "K",
+     "symbol": "K",
+     "unit": "mol^3 L^-3",
+     "role": "given",
+     "value": "3.2e-11",
+     "quote": "3.2 × 10⁻¹¹ mol³ L⁻³"
+    },
+    {
+     "id": "S",
+     "symbol": "S",
+     "unit": "mol/L",
+     "role": "find",
+     "quote": "molar solubility"
+    }
+   ],
+   "steps": [
+    {
+     "find": "S",
+     "equation": "K = 4*S^3"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "1.0e-4",
+     "unit": "mol/L"
+    },
+    {
+     "label": "b",
+     "value": "8.0e-4",
+     "unit": "mol/L"
+    },
+    {
+     "label": "c",
+     "value": "4.0e-4",
+     "unit": "mol/L"
+    },
+    {
+     "label": "d",
+     "value": "2.0e-4",
+     "unit": "mol/L"
+    }
+   ],
+   "answer_for_options": "S"
+  }
+ },
+ "chemistry_1_equilibrium-E2.2-s2": {
+  "answer": 4,
+  "reason": "The relations Ksp = s² for MX and Ksp = 4s³ for QY₂ imply that their relative solubilities depend on the common numerical value.",
+  "doubt": "The comparison also assumes a consistent standard-state convention because the concentration-based Ksp expressions have different units."
  }
 }
