@@ -94,3 +94,9 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 
 - Reviewed C2.11. Its key is correct: at equal concentration HClO₄ is the lowest-pH solution, weak propanoic acid remains below neutral KBr, and NaOH is basic. The blind choice reverses the clear acid/base ordering. Left the item unchanged and recorded the reasoning in `auto/disputes.json`.
 - Ran the C2 level check and finalized the chapter. No blind pack, render, export or git command was run.
+
+## Exam realism fixes, 2026-11-30
+
+- Rewrote A1.3, C4.2, D3.1 and C2.5 in their named drafts, retaining their variant IDs, conceptual nature and difficulty. Shortened gas-solubility and salt-classification stems, removed answer cues and explanatory options, and classified zero pH without activity terminology.
+- Replaced C4.2's coupled charge-balance polynomial with a first-ionization equilibrium for the protonated amino-acid salt. Supplied constants require retaining acid depletion and distinguish this preparation from the amphiprotic form; revised its solution and distractors accordingly.
+- Validation: A1 5/5, C4 4/4, D3 3/3 and C2 13/13 pass. Finalize: 76 items, 0 fail after shuffling. Nothing remains for these fixes; no unresolved factory issues. No git, blind pack, render or export commands were run.

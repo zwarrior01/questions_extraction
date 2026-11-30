@@ -52,27 +52,26 @@
     },
     {
       "variant": "C4.2",
-      "question": "An amino acid has forms H₂G⁺, HG and G⁻, with successive constants K₁ and K₂. For its chloride salt of concentration c, which equation determines h = [H⁺]? Include water ionization.",
+      "question": "For an amino acid, H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻ have constants K₁ = 10⁻² and K₂ = 10⁻¹⁰. Which relation gives [H⁺] in a c = 0.020 M solution of H₂GCl approximately?",
       "options": [
-        "h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)",
-        "h = Kw/h + cK₁h/(h² + K₁h + K₁K₂)",
-        "h = Kw/h + c(h² − K₁K₂)/(h² + K₁h + K₁K₂)",
-        "h² = K₁K₂"
+        "[H⁺]² = K₁(c − [H⁺])",
+        "[H⁺]² = K₁c",
+        "[H⁺]² = K₁K₂",
+        "[H⁺]² = K₂(c − [H⁺])"
       ],
       "answer": 1,
       "nature": "concept",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "Let D = h² + K₁h + K₁K₂. Then [H₂G⁺] = ch²/D and [G⁻] = cK₁K₂/D.",
-        "The chloride concentration is c, and [OH⁻] = Kw/h.",
-        "h + [H₂G⁺] = c + [G⁻] + Kw/h.",
-        "Substitution gives h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)."
+        "H₂GCl supplies H₂G⁺, so H⁺ is produced mainly by H₂G⁺ ⇌ H⁺ + HG.",
+        "Neglecting the second ionization and water ionization, [HG] ≈ [H⁺] and [H₂G⁺] ≈ c − [H⁺].",
+        "K₁ = [H⁺][HG]/[H₂G⁺] therefore gives [H⁺]² = K₁(c − [H⁺])."
       ],
       "distractors": {
-        "2": "Each G⁻ represents two lost protons relative to H₂G⁺, so its contribution cannot be omitted.",
-        "3": "This replaces the proton-release balance by the net amino-acid charge and ignores the chloride counterion.",
-        "4": "The mean-pKa approximation describes the amphiprotic form HG under restrictions, not the fully protonated chloride salt."
+        "2": "This neglects depletion of H₂G⁺, which is not justified when c is comparable to K₁.",
+        "3": "This applies the amphiprotic approximation for HG to a solution prepared from H₂GCl.",
+        "4": "H₂G⁺ loses its first proton with constant K₁; K₂ describes proton loss from HG."
       },
       "chunk_ids": [
         "f2e0b4f7-d8f0-5d4b-b91c-101a49704ff0",
@@ -85,27 +84,34 @@
       ],
       "plan": null,
       "solution": {
-        "title": "Amphiprotic mass balances",
-        "ask": "Select the correct conclusion for the stated system.",
-        "plan": "Combine amino-acid mass balance, the two dissociation ratios and electroneutrality.",
+        "title": "Ionization of a protonated amino acid",
+        "ask": "Select the relation governing the hydrogen ion concentration.",
+        "plan": "Identify the initially supplied acid and retain its depletion in the first-ionization equilibrium.",
         "steps": [
           {
-            "title": "Express the species",
+            "title": "Identify the relevant equilibrium",
             "lines": [
-              "Let D = h² + K₁h + K₁K₂. Then [H₂G⁺] = ch²/D and [G⁻] = cK₁K₂/D.",
-              "The chloride concentration is c, and [OH⁻] = Kw/h."
+              "H₂GCl dissociates into H₂G⁺ and Cl⁻.",
+              "Since K₂ ≪ K₁, H⁺ comes mainly from H₂G⁺ ⇌ H⁺ + HG."
             ]
           },
           {
-            "title": "Use electroneutrality",
+            "title": "Express the concentrations",
             "lines": [
-              "h + [H₂G⁺] = c + [G⁻] + Kw/h.",
-              "Substitution gives h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)."
+              "Neglecting the second ionization and water ionization, [HG] ≈ [H⁺] and [H₂G⁺] ≈ c − [H⁺].",
+              "Since c is comparable to K₁, the decrease in [H₂G⁺] cannot be neglected."
+            ]
+          },
+          {
+            "title": "Apply the first ionization constant",
+            "lines": [
+              "K₁ = [H⁺][HG]/[H₂G⁺] ≈ [H⁺]²/(c − [H⁺]).",
+              "Hence [H⁺]² = K₁(c − [H⁺])."
             ]
           }
         ],
-        "mistake": "Using the mean of two pKa values for the fully protonated chloride salt.",
-        "remember": "For coupled proton equilibria, account for the preparation form and every counterion before making approximations."
+        "mistake": "Using the amphiprotic formula for HG when the dissolved salt supplies H₂G⁺.",
+        "remember": "The preparation form decides the acid equilibrium; the square-root approximation also requires small ionization."
       }
     },
     {

@@ -183,14 +183,14 @@
   ],
   "item": {
    "variant": "A1.3",
-   "question": "At constant temperature, nitrogen above water is replaced by a nitrogen–helium mixture at the same total pressure. Helium is inert. At the new equilibrium, dissolved nitrogen concentration",
+   "question": "Nitrogen above water is replaced by a nitrogen–helium mixture at the same temperature and total pressure. On re-establishing equilibrium, the concentration of dissolved nitrogen",
    "options": [
-    "Remains constant because total pressure is unchanged",
-    "Becomes zero because helium prevents dissolution",
-    "Increases because helium pushes nitrogen into water",
-    "Decreases because nitrogen partial pressure decreases"
+    "Remains unchanged",
+    "Increases",
+    "Decreases",
+    "Becomes zero"
    ],
-   "answer": 4,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
@@ -199,9 +199,9 @@
     "Replacing some nitrogen with helium lowers nitrogen partial pressure, so dissolved nitrogen concentration decreases."
    ],
    "distractors": {
-    "1": "Gas solubility depends on its own partial pressure.",
-    "2": "Nitrogen still has a nonzero partial pressure and remains partly dissolved.",
-    "3": "Adding a different gas supplies no additional nitrogen partial pressure at fixed total pressure."
+    "1": "Gas solubility depends on the partial pressure of nitrogen, not the total pressure.",
+    "2": "The nitrogen mole fraction, and hence its partial pressure, decreases at unchanged total pressure.",
+    "4": "The mixture still contains nitrogen at a nonzero partial pressure."
    },
    "chunk_ids": [
     "489e2f31-d5a4-57d7-bbcc-7dde8efdaf76",
@@ -211,34 +211,28 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Saturation and gas dissolution",
-    "ask": "Select the correct conclusion for the stated system.",
-    "plan": "Apply the pressure dependence of gas dissolution to nitrogen alone.",
+    "title": "Gas solubility and partial pressure",
+    "ask": "Predict the change in dissolved nitrogen concentration.",
+    "plan": "Compare nitrogen partial pressures before and after replacing the gas.",
     "steps": [
      {
-      "title": "Identify the relevant pressure",
+      "title": "Compare partial pressures",
       "lines": [
-       "Nitrogen partial pressure equals its mole fraction multiplied by total pressure."
+       "Initially the gas is nitrogen. In the mixture its mole fraction is less than unity.",
+       "At unchanged total pressure, the nitrogen partial pressure therefore decreases."
       ]
      },
      {
-      "title": "Compare the dissolved concentrations",
+      "title": "Apply Henry’s law",
       "lines": [
-       "Replacing some nitrogen with helium lowers nitrogen partial pressure, so dissolved nitrogen concentration decreases."
+       "At fixed temperature, dissolved nitrogen concentration is proportional to its partial pressure.",
+       "The concentration of dissolved nitrogen decreases."
       ]
      }
     ],
-    "mistake": "Substituting total gas pressure for the dissolving gas partial pressure.",
-    "remember": "At fixed temperature, dilute gas solubility follows the gas partial pressure."
+    "mistake": "Using total pressure instead of the dissolving gas’s partial pressure.",
+    "remember": "At fixed temperature, gas solubility depends on its own partial pressure."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "At fixed total pressure, adding helium lowers nitrogen partial pressure and therefore its equilibrium dissolved concentration.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -3938,25 +3932,25 @@
   ],
   "item": {
    "variant": "C2.5",
-   "question": "An aqueous solution at 25°C has pH zero. Which statement about its acid–base nature follows from this value?",
+   "question": "An aqueous solution has pH zero at 25°C. The solution is",
    "options": [
-    "It is neutral because zero pH means no acidity",
-    "It is acidic because hydronium activity is much greater than in neutral water",
-    "Its nature cannot be determined without knowing the solute",
-    "It is basic because the logarithm is zero"
+    "Neutral",
+    "Unclassifiable without the identity of the solute",
+    "Acidic",
+    "Alkaline"
    ],
-   "answer": 2,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "PH = −log a(H₃O⁺), so pH zero means hydronium activity is unity, not zero.",
-    "Neutral water at 25°C has pH 7. The much lower pH shows that the solution is acidic."
+    "Neutral water at 25°C has pH 7.",
+    "Since 0 < 7, the solution is acidic."
    ],
    "distractors": {
-    "1": "Neutrality at 25°C corresponds to pH 7, not to pH zero.",
-    "3": "The pH at a stated temperature is sufficient to classify the solution relative to neutral water.",
-    "4": "A zero logarithmic pH corresponds to unit hydronium activity, not to basicity."
+    "1": "Neutrality corresponds to pH 7 at 25°C; zero pH does not mean zero acidity.",
+    "2": "The pH and temperature suffice to classify the solution, irrespective of the solute’s identity.",
+    "4": "An alkaline solution has pH greater than 7 at 25°C."
    },
    "chunk_ids": [
     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -3974,33 +3968,26 @@
    "plan": null,
    "solution": {
     "title": "Nature of a zero-pH solution",
-    "ask": "Classify the solution using its pH.",
-    "plan": "Interpret zero on a logarithmic scale and compare with neutrality at 25°C.",
+    "ask": "Classify the solution from its pH.",
+    "plan": "Compare the given pH with the neutral pH at 25°C.",
     "steps": [
      {
-      "title": "Interpret zero pH",
+      "title": "Identify the neutral pH",
       "lines": [
-       "pH = −log a(H₃O⁺), so pH zero means hydronium activity is unity, not zero."
+       "Neutral water at 25°C has pH 7."
       ]
      },
      {
-      "title": "Compare with neutral water",
+      "title": "Compare the given value",
       "lines": [
-       "Neutral water at 25°C has pH 7. The much lower pH shows that the solution is acidic."
+       "The given pH is 0, which is less than 7.",
+       "The solution is acidic."
       ]
      }
     ],
-    "mistake": "Confusing a zero logarithm with zero hydronium ions.",
-    "remember": "Zero pH is acidic; zero hydronium activity would not have a finite pH."
+    "mistake": "Treating zero pH as an absence of acidity.",
+    "remember": "At 25°C, a solution with pH below 7 is acidic."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "pH zero corresponds to hydronium activity far above that of neutral water at 25°C, so the solution is acidic.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -6362,27 +6349,26 @@
   ],
   "item": {
    "variant": "C4.2",
-   "question": "An amino acid has forms H₂G⁺, HG and G⁻, with successive constants K₁ and K₂. For its chloride salt of concentration c, which equation determines h = [H⁺]? Include water ionization.",
+   "question": "For an amino acid, H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻ have constants K₁ = 10⁻² and K₂ = 10⁻¹⁰. Which relation gives [H⁺] in a c = 0.020 M solution of H₂GCl approximately?",
    "options": [
-    "h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)",
-    "h = Kw/h + c(h² − K₁K₂)/(h² + K₁h + K₁K₂)",
-    "h = Kw/h + cK₁h/(h² + K₁h + K₁K₂)",
-    "h² = K₁K₂"
+    "[H⁺]² = K₁K₂",
+    "[H⁺]² = K₁(c − [H⁺])",
+    "[H⁺]² = K₁c",
+    "[H⁺]² = K₂(c − [H⁺])"
    ],
-   "answer": 1,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Let D = h² + K₁h + K₁K₂. Then [H₂G⁺] = ch²/D and [G⁻] = cK₁K₂/D.",
-    "The chloride concentration is c, and [OH⁻] = Kw/h.",
-    "H + [H₂G⁺] = c + [G⁻] + Kw/h.",
-    "Substitution gives h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)."
+    "H₂GCl supplies H₂G⁺, so H⁺ is produced mainly by H₂G⁺ ⇌ H⁺ + HG.",
+    "Neglecting the second ionization and water ionization, [HG] ≈ [H⁺] and [H₂G⁺] ≈ c − [H⁺].",
+    "K₁ = [H⁺][HG]/[H₂G⁺] therefore gives [H⁺]² = K₁(c − [H⁺])."
    ],
    "distractors": {
-    "2": "This replaces the proton-release balance by the net amino-acid charge and ignores the chloride counterion.",
-    "3": "Each G⁻ represents two lost protons relative to H₂G⁺, so its contribution cannot be omitted.",
-    "4": "The mean-pKa approximation describes the amphiprotic form HG under restrictions, not the fully protonated chloride salt."
+    "1": "This applies the amphiprotic approximation for HG to a solution prepared from H₂GCl.",
+    "3": "This neglects depletion of H₂G⁺, which is not justified when c is comparable to K₁.",
+    "4": "H₂G⁺ loses its first proton with constant K₁; K₂ describes proton loss from HG."
    },
    "chunk_ids": [
     "f2e0b4f7-d8f0-5d4b-b91c-101a49704ff0",
@@ -6395,36 +6381,35 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Amphiprotic mass balances",
-    "ask": "Select the correct conclusion for the stated system.",
-    "plan": "Combine amino-acid mass balance, the two dissociation ratios and electroneutrality.",
+    "title": "Ionization of a protonated amino acid",
+    "ask": "Select the relation governing the hydrogen ion concentration.",
+    "plan": "Identify the initially supplied acid and retain its depletion in the first-ionization equilibrium.",
     "steps": [
      {
-      "title": "Express the species",
+      "title": "Identify the relevant equilibrium",
       "lines": [
-       "Let D = h² + K₁h + K₁K₂. Then [H₂G⁺] = ch²/D and [G⁻] = cK₁K₂/D.",
-       "The chloride concentration is c, and [OH⁻] = Kw/h."
+       "H₂GCl dissociates into H₂G⁺ and Cl⁻.",
+       "Since K₂ ≪ K₁, H⁺ comes mainly from H₂G⁺ ⇌ H⁺ + HG."
       ]
      },
      {
-      "title": "Use electroneutrality",
+      "title": "Express the concentrations",
       "lines": [
-       "h + [H₂G⁺] = c + [G⁻] + Kw/h.",
-       "Substitution gives h = Kw/h + c(K₁h + 2K₁K₂)/(h² + K₁h + K₁K₂)."
+       "Neglecting the second ionization and water ionization, [HG] ≈ [H⁺] and [H₂G⁺] ≈ c − [H⁺].",
+       "Since c is comparable to K₁, the decrease in [H₂G⁺] cannot be neglected."
+      ]
+     },
+     {
+      "title": "Apply the first ionization constant",
+      "lines": [
+       "K₁ = [H⁺][HG]/[H₂G⁺] ≈ [H⁺]²/(c − [H⁺]).",
+       "Hence [H⁺]² = K₁(c − [H⁺])."
       ]
      }
     ],
-    "mistake": "Using the mean of two pKa values for the fully protonated chloride salt.",
-    "remember": "For coupled proton equilibria, account for the preparation form and every counterion before making approximations."
+    "mistake": "Using the amphiprotic formula for HG when the dissolved salt supplies H₂G⁺.",
+    "remember": "The preparation form decides the acid equilibrium; the square-root approximation also requires small ionization."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Charge balance for the chloride salt, with the amino-acid distribution fractions and water ions, gives option 1.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -7602,14 +7587,14 @@
   ],
   "item": {
    "variant": "D3.1",
-   "question": "Which salt gives an acidic aqueous solution at 25°C because its cation hydrolyses? Methylamine is a weak base.",
+   "question": "Which of the following salts gives an acidic solution in water?",
    "options": [
-    "KNO₃",
     "HCOONa",
-    "CH₃NH₃Cl",
-    "KBr"
+    "KNO₃",
+    "KBr",
+    "CH₃NH₃Cl"
    ],
-   "answer": 3,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
@@ -7618,9 +7603,9 @@
     "CH₃NH₃⁺ + H₂O ⇌ CH₃NH₂ + H₃O⁺ produces an acidic solution; the salt is CH₃NH₃Cl."
    ],
    "distractors": {
-    "1": "Its ions derive from a strong base and strong acid and do not appreciably hydrolyse.",
-    "2": "Formate is the conjugate base of a weak acid and produces an alkaline solution by anion hydrolysis.",
-    "4": "Neither K⁺ nor Br⁻ appreciably hydrolyses in water."
+    "1": "Formate is the conjugate base of a weak acid and produces an alkaline solution by anion hydrolysis.",
+    "2": "Its ions derive from a strong base and strong acid and do not appreciably hydrolyse.",
+    "3": "Neither K⁺ nor Br⁻ appreciably hydrolyses in water."
    },
    "chunk_ids": [
     "3a84ebe1-1446-52a3-9261-5818f979bfc1",
@@ -7629,33 +7614,27 @@
    "plan": null,
    "solution": {
     "title": "Salt classification",
-    "ask": "Select the correct conclusion for the stated system.",
-    "plan": "Identify the conjugate acid of the stated weak base.",
+    "ask": "Identify the salt whose aqueous solution is acidic.",
+    "plan": "Determine whether the ions of each salt undergo hydrolysis.",
     "steps": [
      {
-      "title": "Identify the hydrolysing cation",
+      "title": "Identify the hydrolysing ion",
       "lines": [
-       "CH₃NH₃⁺ is the conjugate acid of weak base CH₃NH₂."
+       "CH₃NH₃⁺ is the conjugate acid of the weak base CH₃NH₂.",
+       "Cl⁻ does not appreciably hydrolyse."
       ]
      },
      {
-      "title": "Write the water reaction",
+      "title": "Write the hydrolysis reaction",
       "lines": [
-       "CH₃NH₃⁺ + H₂O ⇌ CH₃NH₂ + H₃O⁺ produces an acidic solution; the salt is CH₃NH₃Cl."
+       "CH₃NH₃⁺ + H₂O ⇌ CH₃NH₂ + H₃O⁺.",
+       "Formation of H₃O⁺ makes the aqueous solution of CH₃NH₃Cl acidic."
       ]
      }
     ],
-    "mistake": "Assuming complete salt dissociation implies a neutral solution.",
-    "remember": "The conjugate acid of a weak base can hydrolyse even when its salt dissociates completely."
+    "mistake": "Assuming that every completely dissociated salt gives a neutral solution.",
+    "remember": "A salt of a weak base and a strong acid gives an acidic solution through cation hydrolysis."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "CH₃NH₃⁺ is the conjugate acid of weak methylamine and hydrolyses to produce an acidic solution.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
