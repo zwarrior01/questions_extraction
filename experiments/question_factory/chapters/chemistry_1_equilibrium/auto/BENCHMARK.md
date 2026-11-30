@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-138 generated questions judged side by side with real ones of the same kind (Gemini).
+152 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.54; 2: 1, 3: 81, 4: 36, 5: 20
-- difficulty against the real ones: similar 70, easier 40, harder 28
-- exam fit: NEET 98, JEE Main 18, school only 16, JEE Advanced 6
+- realism (1-5): average 3.52; 2: 1, 3: 92, 4: 38, 5: 21
+- difficulty against the real ones: similar 79, easier 42, harder 31
+- exam fit: NEET 111, JEE Main 19, school only 16, JEE Advanced 6
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -16,6 +16,7 @@
 
 - options not in exam style (5)
 - states many assumptions real papers leave implicit (3)
+- states assumptions real papers leave implicit (2)
 - uses a generic hypothetical reaction instead of a real chemical system like fe³⁺/scn⁻ (1)
 - states artificial conditions like 'without dilution' that real papers leave implicit (1)
 - options bundle equilibrium shift with equilibrium constant invariance in worksheet style (1)
@@ -28,7 +29,6 @@
 - options not in exam style (appends 'because' explanatory clauses instead of concise outcomes) (1)
 - unidiomatic phrasing ('undergoing [reaction]') (1)
 - uses hypothetical formula x₂y₄ instead of a real chemical reaction like n₂o₄ or pcl₅ (1)
-- unusually wordy stem (1)
 
 ## Lowest realism
 
