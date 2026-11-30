@@ -11638,6 +11638,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Lower temperature favors the exothermic forward reaction, and higher pressure favors the side with fewer gas molecules.",
+   "doubt": ""
   }
  },
  {
@@ -13172,6 +13180,105 @@
     "chosen": "d",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_equilibrium-C4.4-s2",
+    "subject": "chemistry",
+    "question": "An acid bath contains 0.020 M H₂A and 0.100 M HCl. For H₂A, K₁ = 1.0 × 10⁻⁴ mol L⁻¹ and K₂ = 2.0 × 10⁻⁹ mol L⁻¹. Taking [H⁺] from HCl and neglecting acid depletion, estimate [A²⁻].",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "acid",
+      "symbol": "[H_2A]",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "0.020",
+      "quote": "0.020 M H₂A"
+     },
+     {
+      "id": "h",
+      "symbol": "[H^+]",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "0.100",
+      "quote": "0.100 M HCl"
+     },
+     {
+      "id": "k1",
+      "symbol": "K_1",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "1.0e-4",
+      "quote": "K₁ = 1.0 × 10⁻⁴ mol L⁻¹"
+     },
+     {
+      "id": "k2",
+      "symbol": "K_2",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "2.0e-9",
+      "quote": "K₂ = 2.0 × 10⁻⁹ mol L⁻¹"
+     },
+     {
+      "id": "ha",
+      "symbol": "[HA^-]",
+      "unit": "mol L^-1",
+      "role": "intermediate"
+     },
+     {
+      "id": "aa",
+      "symbol": "[A^{2-}]",
+      "unit": "mol L^-1",
+      "role": "find",
+      "quote": "estimate [A²⁻]"
+     }
+    ],
+    "steps": [
+     {
+      "find": "ha",
+      "equation": "k1 = h*ha/acid",
+      "law": "acid dissociation"
+     },
+     {
+      "find": "aa",
+      "equation": "k2 = h*aa/ha",
+      "law": "acid dissociation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2.0e-5",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "b",
+      "value": "2.0e-9",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "c",
+      "value": "4.0e-15",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "d",
+      "value": "4.0e-13",
+      "unit": "mol L^-1"
+     }
+    ],
+    "answer_for_options": "aa"
+   },
+   "values": {
+    "aa": "4\\times10^{-13} mol L^-1"
+   }
   }
  },
  {
@@ -13651,6 +13758,164 @@
     },
     "chosen": "c",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_equilibrium-D2.2-s2",
+    "subject": "chemistry",
+    "question": "A flask holds 100 mL of 0.200 M CH₃COOH and 200 mL of 0.100 M CH₃COONa. Then 50 mL of 0.200 M NaOH is added. Calculate the approximate final pH (pKa = 4.76; log 3 = 0.477).",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "va",
+      "symbol": "V_a",
+      "unit": "mL",
+      "role": "given",
+      "value": "100",
+      "quote": "100 mL"
+     },
+     {
+      "id": "ca",
+      "symbol": "c_a",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "0.200",
+      "quote": "0.200 M CH₃COOH"
+     },
+     {
+      "id": "vb",
+      "symbol": "V_b",
+      "unit": "mL",
+      "role": "given",
+      "value": "200",
+      "quote": "200 mL"
+     },
+     {
+      "id": "cb",
+      "symbol": "c_b",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "0.100",
+      "quote": "0.100 M CH₃COONa"
+     },
+     {
+      "id": "vn",
+      "symbol": "V_n",
+      "unit": "mL",
+      "role": "given",
+      "value": "50",
+      "quote": "50 mL"
+     },
+     {
+      "id": "cn",
+      "symbol": "c_n",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "0.200",
+      "quote": "0.200 M NaOH"
+     },
+     {
+      "id": "pka",
+      "symbol": "pK_a",
+      "unit": "",
+      "role": "given",
+      "value": "4.76",
+      "quote": "pKa = 4.76"
+     },
+     {
+      "id": "na",
+      "symbol": "n_a",
+      "unit": "mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "nb",
+      "symbol": "n_b",
+      "unit": "mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "nn",
+      "symbol": "n_n",
+      "unit": "mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "naf",
+      "symbol": "n_{a,f}",
+      "unit": "mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "nbf",
+      "symbol": "n_{b,f}",
+      "unit": "mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "ph",
+      "symbol": "pH",
+      "unit": "",
+      "role": "find",
+      "quote": "final pH"
+     }
+    ],
+    "steps": [
+     {
+      "find": "na",
+      "equation": "na = ca*va"
+     },
+     {
+      "find": "nb",
+      "equation": "nb = cb*vb"
+     },
+     {
+      "find": "nn",
+      "equation": "nn = cn*vn"
+     },
+     {
+      "find": "naf",
+      "equation": "naf = na - nn"
+     },
+     {
+      "find": "nbf",
+      "equation": "nbf = nb + nn"
+     },
+     {
+      "find": "ph",
+      "equation": "ph = pka + log(nbf/naf)",
+      "law": "Henderson–Hasselbalch equation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4.28"
+     },
+     {
+      "label": "b",
+      "value": "4.94"
+     },
+     {
+      "label": "c",
+      "value": "5.24"
+     },
+     {
+      "label": "d",
+      "value": "4.76"
+     }
+    ],
+    "answer_for_options": "ph"
+   },
+   "values": {
+    "ph": "5.24 "
    }
   }
  },
@@ -14468,7 +14733,7 @@
    "ok": true,
    "answer": 4,
    "agrees": false,
-   "reason": "The solubilities satisfy Ksp = s(MX)² and Ksp = 4s(QY₂)³, so their ordering depends on the common Ksp value.",
+   "reason": "The solubilities satisfy Ksp = s(MX)² = 4s(QY₂)³, so their ordering depends on the common Ksp value.",
    "doubt": ""
   },
   "checks": {
@@ -14952,6 +15217,97 @@
     },
     "chosen": "b",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_equilibrium-E3.3-s2",
+    "subject": "chemistry",
+    "question": "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration.",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "pf",
+      "symbol": "pF",
+      "unit": "",
+      "role": "given",
+      "value": "2.00",
+      "quote": "pF = 2.00"
+     },
+     {
+      "id": "standard",
+      "symbol": "c^\\circ",
+      "unit": "mol L^-1",
+      "role": "given",
+      "value": "1",
+      "quote": "1 M"
+     },
+     {
+      "id": "ksp",
+      "symbol": "K_{sp}",
+      "unit": "mol^3 L^-3",
+      "role": "given",
+      "value": "4.0e-11",
+      "quote": "4.0 × 10⁻¹¹ mol³ L⁻³"
+     },
+     {
+      "id": "f",
+      "symbol": "[F^-]",
+      "unit": "mol L^-1",
+      "role": "intermediate"
+     },
+     {
+      "id": "ca",
+      "symbol": "[Ca^{2+}]",
+      "unit": "mol L^-1",
+      "role": "find",
+      "quote": "residual free calcium concentration"
+     }
+    ],
+    "steps": [
+     {
+      "find": "f",
+      "equation": "pf = -log(f/standard)",
+      "law": "pF definition"
+     },
+     {
+      "find": "ca",
+      "equation": "ksp = ca*f^2",
+      "law": "solubility product"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4.0e-9",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "b",
+      "value": "4.0e-7",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "c",
+      "value": "4.0e-11",
+      "unit": "mol L^-1"
+     },
+     {
+      "label": "d",
+      "value": "8.0e-7",
+      "unit": "mol L^-1"
+     }
+    ],
+    "answer_for_options": "ca"
+   },
+   "values": {
+    "ca": "4\\times10^{-7} mol L^-1"
    }
   }
  },
