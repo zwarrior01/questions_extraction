@@ -67,3 +67,8 @@ Completed through step 6 on 2026-11-30. No git commands, blind pack, chapter ren
 
 - Fixed A5.1-s2's second same-phylum pair by changing it to Aurelia and Asterias and updating the rationale. Corrected the combination references in D1.1-s2 and E3.2-s2. Replaced E5.1-s2's four-chambered heart distractor with pulmonary respiration, a trait shared by all three animals.
 - Set 2 checks for A5, D1, E3 and E5 pass. Finalization reports 120 items and 0 failures after shuffling. No outstanding issues; no git commands, blind pack, render or export were run.
+
+## E5.1-s2 blind-solve correction (2026-11-30)
+
+- Confirmed that four-chambered heart was a second correct answer alongside homeothermy. Replaced that distractor with internal fertilisation, which all three animals share; retained homeothermy as the unique answer. Updated the explanation, specific distractor reasons and worked solution.
+- E5 set 2 check: 2 of 2 pass. Finalization: 120 items, 0 failures after shuffling. No outstanding issues from this correction; no git, blind pack, render or export commands were run.
