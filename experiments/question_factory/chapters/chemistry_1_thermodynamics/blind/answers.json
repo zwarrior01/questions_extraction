@@ -1,121 +1,271 @@
 {
- "chemistry_1_thermodynamics-A1.5": {
-  "answer": 3,
-  "reason": "At the triple point all three phases are at the same temperature, and the mean translational kinetic energy per molecule depends only on temperature.",
-  "doubt": ""
- },
- "chemistry_1_thermodynamics-A4.5": {
+ "chemistry_1_thermodynamics-A2.4": {
   "plan": {
    "schema": "wsp-1",
-   "id": "chemistry_1_thermodynamics-A4.5",
+   "id": "chemistry_1_thermodynamics-A2.4",
    "subject": "chemistry",
-   "question": "A mixture contains 2.0 mol of helium and 3.0 mol of neon, both treated as monatomic ideal gases. The ratio Cₚ/Cᵥ of the mixture is",
+   "question": "A non-ideal gas changes from (200 kPa, 1.00 L) to (500 kPa, 3.00 L). If ΔU = 0.600 kJ, the enthalpy change ΔH is",
    "unit_mode": "si",
    "quantities": [
     {
-     "id": "nHe",
-     "symbol": "n_{\\mathrm{He}}",
-     "unit": "mol",
+     "id": "P1",
+     "symbol": "P_1",
+     "unit": "kPa",
      "role": "given",
-     "value": "2.0",
-     "quote": "2.0 mol of helium"
+     "value": "200",
+     "quote": "200 kPa"
     },
     {
-     "id": "nNe",
-     "symbol": "n_{\\mathrm{Ne}}",
-     "unit": "mol",
+     "id": "V1",
+     "symbol": "V_1",
+     "unit": "L",
      "role": "given",
-     "value": "3.0",
-     "quote": "3.0 mol of neon"
+     "value": "1.00",
+     "quote": "1.00 L"
     },
     {
-     "id": "R",
-     "symbol": "R",
-     "unit": "J mol^-1 K^-1",
-     "role": "constant",
-     "value": "8.314"
+     "id": "P2",
+     "symbol": "P_2",
+     "unit": "kPa",
+     "role": "given",
+     "value": "500",
+     "quote": "500 kPa"
     },
     {
-     "id": "ntot",
-     "symbol": "n_{\\mathrm{tot}}",
-     "unit": "mol",
+     "id": "V2",
+     "symbol": "V_2",
+     "unit": "L",
+     "role": "given",
+     "value": "3.00",
+     "quote": "3.00 L"
+    },
+    {
+     "id": "dU",
+     "symbol": "\\Delta U",
+     "unit": "kJ",
+     "role": "given",
+     "value": "0.600",
+     "quote": "ΔU = 0.600 kJ"
+    },
+    {
+     "id": "dPV",
+     "symbol": "\\Delta(PV)",
+     "unit": "kJ",
      "role": "intermediate"
     },
     {
-     "id": "Cp",
-     "symbol": "C_p",
-     "unit": "J K^-1",
-     "role": "intermediate"
-    },
-    {
-     "id": "Cv",
-     "symbol": "C_v",
-     "unit": "J K^-1",
-     "role": "intermediate"
-    },
-    {
-     "id": "gamma",
-     "symbol": "C_p/C_v",
-     "unit": "",
+     "id": "dH",
+     "symbol": "\\Delta H",
+     "unit": "kJ",
      "role": "find",
-     "quote": "ratio Cₚ/Cᵥ of the mixture"
+     "quote": "enthalpy change ΔH"
     }
    ],
    "steps": [
     {
-     "find": "ntot",
-     "equation": "ntot = nHe + nNe"
+     "find": "dPV",
+     "equation": "dPV = P2*V2 - P1*V1"
     },
     {
-     "find": "Cp",
-     "equation": "Cp = (5/2)*ntot*R",
-     "law": "ideal gas"
-    },
-    {
-     "find": "Cv",
-     "equation": "Cv = (3/2)*ntot*R",
-     "law": "ideal gas"
-    },
-    {
-     "find": "gamma",
-     "equation": "gamma = Cp/Cv"
+     "find": "dH",
+     "equation": "dH = dU + dPV",
+     "law": "enthalpy definition"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "1.40"
+     "value": "1.20",
+     "unit": "kJ"
     },
     {
      "label": "b",
-     "value": "3.33"
+     "value": "1.90",
+     "unit": "kJ"
     },
     {
      "label": "c",
-     "value": "0.600"
+     "value": "0.600",
+     "unit": "kJ"
     },
     {
      "label": "d",
-     "value": "1.67"
+     "value": "1.00",
+     "unit": "kJ"
     }
    ],
-   "answer_for_options": "gamma"
+   "answer_for_options": "dH"
   }
  },
- "chemistry_1_thermodynamics-B2.5": {
-  "answer": 1,
-  "reason": "Enthalpy is a state function, so its change depends only on the initial and final states; this path independence is a consequence of the first law.",
-  "doubt": ""
- },
  "chemistry_1_thermodynamics-B3.4": {
-  "answer": 3,
-  "reason": "A stable bonded molecule has lower potential energy than the separated atoms, and the energy difference is released during bond formation.",
+  "answer": 4,
+  "reason": "Bond formation lowers the system's potential energy and releases energy.",
   "doubt": ""
  },
- "chemistry_1_thermodynamics-C1.4": {
-  "answer": 4,
-  "reason": "Total entropy has SI units J K⁻¹, and dividing by amount in moles gives molar entropy in J mol⁻¹ K⁻¹.",
+ "chemistry_1_thermodynamics-B5.3": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_thermodynamics-B5.3",
+   "subject": "chemistry",
+   "question": "At 298 K, ΔsolH for KOH:water mole ratios 1:20 and 1:100 is −52.0 and −56.0 kJ mol⁻¹. Heating dilution reactants and products separately to 318 K at constant pressure requires 151 and 150 kJ mol⁻¹, respectively. ΔdilH₃₁₈(1:20→1:100) is",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "H20",
+     "symbol": "\\Delta_{sol}H_{1:20}",
+     "unit": "kJ mol^-1",
+     "role": "given",
+     "value": "-52.0",
+     "quote": "−52.0"
+    },
+    {
+     "id": "H100",
+     "symbol": "\\Delta_{sol}H_{1:100}",
+     "unit": "kJ mol^-1",
+     "role": "given",
+     "value": "-56.0",
+     "quote": "−56.0 kJ mol⁻¹"
+    },
+    {
+     "id": "qR",
+     "symbol": "q_{reactants}",
+     "unit": "kJ mol^-1",
+     "role": "given",
+     "value": "151",
+     "quote": "151"
+    },
+    {
+     "id": "qP",
+     "symbol": "q_{products}",
+     "unit": "kJ mol^-1",
+     "role": "given",
+     "value": "150",
+     "quote": "150 kJ mol⁻¹"
+    },
+    {
+     "id": "Hdil298",
+     "symbol": "\\Delta_{dil}H_{298}",
+     "unit": "kJ mol^-1",
+     "role": "intermediate",
+     "allow_negative": true
+    },
+    {
+     "id": "Hdil318",
+     "symbol": "\\Delta_{dil}H_{318}",
+     "unit": "kJ mol^-1",
+     "role": "find",
+     "quote": "ΔdilH₃₁₈(1:20→1:100)",
+     "allow_negative": true
+    }
+   ],
+   "steps": [
+    {
+     "find": "Hdil298",
+     "equation": "Hdil298 = H100 - H20",
+     "law": "Hess's law"
+    },
+    {
+     "find": "Hdil318",
+     "equation": "Hdil318 = Hdil298 + qP - qR",
+     "law": "Hess's law"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "-4.00",
+     "unit": "kJ mol^-1"
+    },
+    {
+     "label": "b",
+     "value": "-5.00",
+     "unit": "kJ mol^-1"
+    },
+    {
+     "label": "c",
+     "value": "5.00",
+     "unit": "kJ mol^-1"
+    },
+    {
+     "label": "d",
+     "value": "-3.00",
+     "unit": "kJ mol^-1"
+    }
+   ],
+   "answer_for_options": "Hdil318"
+  }
+ },
+ "chemistry_1_thermodynamics-C2.4": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_thermodynamics-C2.4",
+   "subject": "chemistry",
+   "question": "Benzene and toluene boil at approximately 80 °C and 110 °C, respectively. Assuming equal molar entropies of vaporisation, the ratio of their molar enthalpies of vaporisation, ΔvapH(benzene) : ΔvapH(toluene), is closest to",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "Tb",
+     "symbol": "T_{b,benzene}",
+     "unit": "°C",
+     "role": "given",
+     "value": "80",
+     "quote": "80 °C"
+    },
+    {
+     "id": "Tt",
+     "symbol": "T_{b,toluene}",
+     "unit": "°C",
+     "role": "given",
+     "value": "110",
+     "quote": "110 °C"
+    },
+    {
+     "id": "ratio",
+     "symbol": "\\Delta_{vap}H_b : \\Delta_{vap}H_t",
+     "unit": "",
+     "role": "find",
+     "quote": "ratio of their molar enthalpies of vaporisation"
+    }
+   ],
+   "steps": [
+    {
+     "find": "ratio",
+     "equation": "ratio = Tb/Tt",
+     "law": "Clausius–Clapeyron at boiling point"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "353:383"
+    },
+    {
+     "label": "b",
+     "value": "383:353"
+    },
+    {
+     "label": "c",
+     "value": "8:11"
+    },
+    {
+     "label": "d",
+     "value": "11:8"
+    }
+   ],
+   "answer_for_options": "ratio"
+  }
+ },
+ "chemistry_1_thermodynamics-D1.3": {
+  "answer": 1,
+  "reason": "For the reaction, Δn(gas) = 4 − 9 = −5, so ΔH = ΔU − 5RT and ΔG = ΔH − TΔS.",
+  "doubt": ""
+ },
+ "chemistry_1_thermodynamics-E2.1": {
+  "answer": 1,
+  "reason": "The maximum electrical work delivered is the magnitude nFE of the cell's Gibbs energy decrease.",
   "doubt": ""
  }
 }
