@@ -1,5 +1,10 @@
 # Animal Kingdom — factory notes
 
+## Blind-solve correction (2026-11-30)
+
+- Clarified B2.2 to ask directly which Obelia phase produces medusae and by what mode. The blind response described the medusa's sexual role, exposing ambiguity in “medusa-forming phase”; the keyed answer remains polyp; asexual.
+- Rechecked B2 and finalized the chapter after the edit. No other work remains from this correction.
+
 Completed through step 6 on 2026-11-30. No git commands, blind pack, chapter render or export were run.
 
 ## Starting point and work completed
