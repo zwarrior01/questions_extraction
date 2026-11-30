@@ -113,3 +113,5 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Rewrote B1.4's choices to include the unchanged phase equilibrium explicitly and keyed that response.
 - Left E2.2 unchanged: equal Ksp alone does not establish a universal solubility ordering for salts with unlike stoichiometries. Recorded the rationale in `auto/disputes.json`.
 - Ran the requested set 2 checks and finalized the chapter. No blind pack, render, export or git command was run.
+
+- Set 2 reviewer fixes: corrected ambiguity, option rationales, and stems/options across A1–E3. Requested level checks were run; affected variants pass, while other variants in C2, C4, D2, and E3 report duplicate-question or quote errors. Finalization completed with 0 fail; no blind pack, render, or export run.
