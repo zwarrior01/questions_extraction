@@ -1,0 +1,84 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_thermodynamics-A4.2-s2",
+ "subject": "chemistry",
+ "question": "A 0.025 mol portion of a compound is combusted in a bomb calorimeter (C = 6.0 kJ K⁻¹); the temperature rises by 2.0 K. Find the heat of combustion at constant volume per mole.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "n",
+   "symbol": "n",
+   "unit": "mol",
+   "role": "given",
+   "quote": "0.025 mol",
+   "value": "0.025"
+  },
+  {
+   "id": "C",
+   "symbol": "C",
+   "unit": "kJ K^-1",
+   "role": "given",
+   "quote": "6.0 kJ K⁻¹",
+   "value": "6.0"
+  },
+  {
+   "id": "dT",
+   "symbol": "dT",
+   "unit": "K",
+   "role": "given",
+   "quote": "2.0 K",
+   "value": "2.0"
+  },
+  {
+   "id": "qr",
+   "symbol": "qr",
+   "unit": "kJ",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "Um",
+   "symbol": "Um",
+   "unit": "kJ mol^-1",
+   "role": "find",
+   "quote": "heat of combustion at constant volume per mole",
+   "allow_negative": true
+  }
+ ],
+ "steps": [
+  {
+   "find": "qr",
+   "equation": "qr = -C*dT",
+   "law": "calorimetry"
+  },
+  {
+   "find": "Um",
+   "equation": "qr = n*Um",
+   "law": "molar energy"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "-960",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "b",
+   "value": "-480",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "c",
+   "value": "480",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "d",
+   "value": "-240",
+   "unit": "kJ mol^-1"
+  }
+ ],
+ "answer_for_options": "Um"
+}

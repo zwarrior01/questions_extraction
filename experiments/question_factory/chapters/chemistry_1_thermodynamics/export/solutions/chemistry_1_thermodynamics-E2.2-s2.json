@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Cell entropy relation",
+  "chip": "Chemistry · Thermodynamics · Gibbs Energy and Spontaneity",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Gibbs Energy and Spontaneity"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "At constant pressure a reversible cell has emf E(T), electron number n, and dE/dT=α. Its reaction entropy and enthalpy at T are"
+  ],
+  "options": [
+   {
+    "text": "nFα and −nFE",
+    "why_wrong": "The enthalpy also includes TΔrS; −nFE alone is Gibbs energy."
+   },
+   {
+    "text": "nFE/T and zero",
+    "why_wrong": "Entropy depends on the temperature derivative of EMF, not generally on E/T."
+   },
+   {
+    "text": "−nFα and −nF(E + Tα)",
+    "why_wrong": "Differentiating ΔrG = −nFE gives positive nF times the EMF slope for reaction entropy."
+   },
+   {
+    "text": "nFα and nF(Tα − E)"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find reaction entropy and enthalpy from the cell’s temperature dependence.",
+ "steps": [
+  {
+   "title": "Differentiate the Gibbs relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔrG = −nFE and (∂ΔrG/∂T)ₚ = −ΔrS give ΔrS = nFα."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Recover enthalpy",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔrH = ΔrG + TΔrS = −nFE + TnFα = nF(Tα − E)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Differentiate the reversible cell relation, then reconstruct enthalpy from Gibbs energy.",
+ "mistake": "The entropy sign follows the EMF slope for a fixed reaction.",
+ "remember": "EMF determines reaction Gibbs energy; its temperature slope determines reaction entropy.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-E2.2-s2",
+  "variant": "E2.2",
+  "role": "challenge"
+ }
+}

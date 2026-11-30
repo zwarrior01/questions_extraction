@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Absolute entropy route",
+  "chip": "Chemistry · Thermodynamics · Absolute Entropy and the Third Law of Thermodynamics",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Absolute Entropy and the Third Law of Thermodynamics"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For a perfect crystal heated reversibly from 0 K past its melting point Tₘ to T, which sum of entropy contributions gives Sₘ(T)?"
+  ],
+  "options": [
+   {
+    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′"
+   },
+   {
+    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + ∫(Tₘ→T)(Cₚ,l/T′)dT′",
+    "why_wrong": "This omits the finite entropy gain during melting."
+   },
+   {
+    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/T + ∫(Tₘ→T)(Cₚ,l/T′)dT′",
+    "why_wrong": "The fusion heat is exchanged at Tₘ, so its entropy contribution is h/Tₘ."
+   },
+   {
+    "text": "∫(0→Tₘ) Cₚ,s dT′ + h + ∫(Tₘ→T) Cₚ,l dT′",
+    "why_wrong": "These terms have units of enthalpy rather than entropy."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Express absolute molar entropy including the melting contribution.",
+ "steps": [
+  {
+   "title": "Integrate within each phase",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Starting from Sₘ(0) = 0, reversible heating contributes ∫Cₚ,ₘ(T′)/T′ dT′ separately in solid and liquid."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Include the phase transition",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Melting adds h/Tₘ, giving ∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Add reversible entropy changes for solid heating, melting and liquid heating.",
+ "mistake": "Phase transitions add entropy jumps.",
+ "remember": "A heat-capacity integral alone misses entropy jumps at first-order phase transitions.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-E1.3-s2",
+  "variant": "E1.3",
+  "role": "challenge"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_thermodynamics-B5.3-s2",
+ "subject": "chemistry",
+ "question": "At 300 K, NH₄NO₃ solution enthalpies at two dilutions are −48.0 and −53.0 kJ mol⁻¹. Heating them separately to 325 K requires 120 and 118 kJ mol⁻¹. Find the dilution enthalpy at 325 K.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "Hconc",
+   "symbol": "Hconc",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "−48.0",
+   "quote": "−48.0"
+  },
+  {
+   "id": "Hdil",
+   "symbol": "Hdil",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "−53.0",
+   "quote": "−53.0 kJ mol⁻¹"
+  },
+  {
+   "id": "Qinitial",
+   "symbol": "Qinitial",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "120",
+   "quote": "120"
+  },
+  {
+   "id": "Qfinal",
+   "symbol": "Qfinal",
+   "unit": "kJ mol^-1",
+   "role": "given",
+   "value": "118",
+   "quote": "118 kJ mol⁻¹"
+  },
+  {
+   "id": "dH298",
+   "symbol": "dH298",
+   "unit": "kJ mol^-1",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "dH318",
+   "symbol": "dH318",
+   "unit": "kJ mol^-1",
+   "role": "find",
+   "quote": "dilution enthalpy at 325 K",
+   "allow_negative": true
+  }
+ ],
+ "steps": [
+  {
+   "find": "dH298",
+   "equation": "dH298 = Hdil - Hconc",
+   "law": "Hess’s law"
+  },
+  {
+   "find": "dH318",
+   "equation": "Qinitial + dH318 = dH298 + Qfinal",
+   "law": "Hess’s law"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "-7",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "b",
+   "value": "-3.5",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "c",
+   "value": "7",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "d",
+   "value": "-14",
+   "unit": "kJ mol^-1"
+  }
+ ],
+ "answer_for_options": "dH318"
+}

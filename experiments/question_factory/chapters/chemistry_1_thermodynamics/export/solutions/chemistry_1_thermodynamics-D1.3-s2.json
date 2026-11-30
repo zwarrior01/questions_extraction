@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Internal energy to Gibbs energy",
+  "chip": "Chemistry · Thermodynamics · Gibbs Energy and Spontaneity",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Gibbs Energy and Spontaneity"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For CO₂(g)→CO(g)+½O₂(g), let ΔrU=u and ΔrS=s at temperature T. The reaction Gibbs energy is"
+  ],
+  "options": [
+   {
+    "text": "u + ½RT + Ts",
+    "why_wrong": "The entropy contribution to Gibbs energy is −TΔS."
+   },
+   {
+    "text": "u − ½RT − Ts",
+    "why_wrong": "The gas-mole correction has the wrong sign and the entropy term must be subtracted."
+   },
+   {
+    "text": "u − Ts",
+    "why_wrong": "The reaction has a change in gaseous stoichiometric amount, so ΔH differs from ΔU."
+   },
+   {
+    "text": "u + ½RT − Ts"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Express the Gibbs free energy change in terms of ΔU and ΔS.",
+ "steps": [
+  {
+   "title": "Count gaseous moles",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Δn_g = 4 − (2 + 7) = −5; liquid water is excluded."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Convert to enthalpy",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔH = ΔU + Δn_gRT = ΔU − 5RT."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Include entropy",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔG = ΔH − TΔS = ΔU − 5RT − TΔS."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Count only gaseous species, convert ΔU to ΔH, then include entropy.",
+ "mistake": "Counting liquid water in Δn_g gives the wrong pressure–volume correction.",
+ "remember": "Use gaseous stoichiometric coefficients in ΔH − ΔU = Δn_gRT.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-D1.3-s2",
+  "variant": "D1.3",
+  "role": "challenge"
+ }
+}

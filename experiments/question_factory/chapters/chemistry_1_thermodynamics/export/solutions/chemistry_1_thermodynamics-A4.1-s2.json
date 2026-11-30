@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Gas stoichiometry correction",
+  "chip": "Chemistry · Thermodynamics · Enthalpy, H",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Enthalpy, H"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For ideal gases at temperature T, which reaction has ΔrH − ΔrU = −2RT?"
+  ],
+  "options": [
+   {
+    "text": "N₂(g) + 3H₂(g) → 2NH₃(g)"
+   },
+   {
+    "text": "2CO(g) + O₂(g) → 2CO₂(g)",
+    "why_wrong": "The gaseous coefficient decreases by one, rather than by two."
+   },
+   {
+    "text": "H₂(g) + I₂(g) → 2HI(g)",
+    "why_wrong": "There is no change in the total gaseous stoichiometric coefficient."
+   },
+   {
+    "text": "N₂O₄(g) → 2NO₂(g)",
+    "why_wrong": "The gaseous coefficient increases, giving a positive correction."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Identify the reaction with an enthalpy correction of −2RT.",
+ "steps": [
+  {
+   "title": "Count gaseous species",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔrH − ΔrU = Δn_gRT; only gaseous stoichiometric coefficients enter Δn_g."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the count",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g = 2 − 4 = −2, giving ΔrH − ΔrU = −2RT."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Count gaseous coefficients without including condensed species.",
+ "mistake": "Do not count condensed species in Δn_g.",
+ "remember": "Physical states determine the enthalpy–internal-energy correction.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-A4.1-s2",
+  "variant": "A4.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Alternative paths on p–V plot",
+  "chip": "Chemistry · Thermodynamics · Work",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Work"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal gas goes between the labelled states A and C along either route ABC or ADC in the p–V graph. Which comparison of work on the gas and heat absorbed is correct?"
+  ],
+  "options": [
+   {
+    "text": "w_ABC < w_ADC and q_ABC > q_ADC"
+   },
+   {
+    "text": "w_ABC = w_ADC and q_ABC = q_ADC",
+    "why_wrong": "Equal endpoints do not make the work areas equal."
+   },
+   {
+    "text": "w_ABC > w_ADC and q_ABC < q_ADC",
+    "why_wrong": "Larger expansion area means more negative work on the gas, not more positive work."
+   },
+   {
+    "text": "w_ABC < w_ADC and q_ABC < q_ADC",
+    "why_wrong": "For equal ΔU, more negative work requires more heat absorbed."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V",
+     "min": 0,
+     "max": 5
+    },
+    "y": {
+     "label": "p",
+     "min": 0,
+     "max": 4
+    },
+    "items": [
+     {
+      "type": "line",
+      "id": "ab",
+      "from": [
+       1,
+       3
+      ],
+      "to": [
+       4,
+       3
+      ],
+      "color": "a"
+     },
+     {
+      "type": "line",
+      "id": "bc",
+      "from": [
+       4,
+       3
+      ],
+      "to": [
+       4,
+       1
+      ],
+      "color": "a"
+     },
+     {
+      "type": "line",
+      "id": "ad",
+      "from": [
+       1,
+       3
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "color": "v"
+     },
+     {
+      "type": "line",
+      "id": "dc",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       4,
+       1
+      ],
+      "color": "v"
+     },
+     {
+      "type": "point",
+      "id": "A",
+      "at": [
+       1,
+       3
+      ],
+      "label": "A"
+     },
+     {
+      "type": "point",
+      "id": "B",
+      "at": [
+       4,
+       3
+      ],
+      "label": "B"
+     },
+     {
+      "type": "point",
+      "id": "C",
+      "at": [
+       4,
+       1
+      ],
+      "label": "C"
+     },
+     {
+      "type": "point",
+      "id": "D",
+      "at": [
+       1,
+       1
+      ],
+      "label": "D"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Compare signed work and heat along the two plotted paths.",
+ "steps": [
+  {
+   "title": "Compare the work areas",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Vertical legs do no volume work; AB has greater pressure than DC, so w_ABC < w_ADC."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use identical endpoints",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Both paths have the same ΔU. Since q = ΔU − w, q_ABC > q_ADC."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Compare signed areas, then hold the state-function change fixed.",
+ "mistake": "Equal endpoints fix ΔU, not q or w.",
+ "remember": "More work delivered along one path requires more heat input for the same endpoints.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-A3.3-s2",
+  "variant": "A3.3",
+  "role": "challenge"
+ }
+}
