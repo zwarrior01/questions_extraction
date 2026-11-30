@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-60 generated questions judged side by side with real ones of the same kind (Gemini).
+76 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.25; 1: 1, 2: 2, 3: 41, 4: 13, 5: 3
-- difficulty against the real ones: similar 35, easier 14, harder 11
-- exam fit: NEET 36, JEE Main 14, school only 7, JEE Advanced 2, none 1
+- realism (1-5): average 3.33; 1: 1, 2: 3, 3: 48, 4: 18, 5: 6
+- difficulty against the real ones: similar 38, harder 20, easier 18
+- exam fit: NEET 49, JEE Main 15, school only 8, JEE Advanced 3, none 1
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -35,6 +35,7 @@
 - C4.2 (1, harder, none): Tests systematic equilibrium treatment and fractional compositions from university analytical chemistry, completely outside the scope of NEET and JEE.
 - A1.3 (2, easier, school only): The question reads like a high-school worksheet because it explicitly states that helium is inert and embeds qualitative explanations directly inside the answer options.
 - D3.1 (2, easier, school only): Spoon-feeds the answer by explicitly stating 'Methylamine is a weak base' and explaining the mechanism inside the stem, making it read like a school worksheet question.
+- C2.5 (2, easier, school only): Dilutes a clever competitive exam question on normality into a wordy qualitative worksheet item while inappropriately introducing the concept of activity.
 - B1.1 (3, similar, NEET): Real exam questions use concrete colored systems like Fe³⁺/SCN⁻ rather than generic ions, and test shift and K-invariance separately rather than bundled together.
 - B1.2 (3, easier, NEET): Real papers use actual metal carbonates like CaCO₃ and leave the survival of both solid phases implicit rather than stating it as an explicit condition.
 - B2.2 (3, harder, JEE Main): Real Indian exam questions ask whether the equilibrium shifts rather than querying paired thermodynamic properties with unnatural phrasing like 'reacting-gas partial pressures'.
@@ -43,7 +44,6 @@
 - A1.2 (3, harder, JEE Main): The concept of volume-independent vapour pressure in condensed-phase equilibria is solid JEE material, but the term 'headspaces' is foreign to Indian competitive exam papers.
 - A2.1 (3, similar, NEET): A standard heterogeneous equilibrium problem that over-specifies that solids are pure and spells out 'concentration equilibrium constant' instead of using Kc.
 - A3.4 (3, similar, NEET): The underlying concept of mole conservation for a Delta n = 0 reaction is standard for NEET, but the phrasing reads like a textbook translation rather than an authentic exam question.
-- A4.1 (3, harder, JEE Main): The question combines reaction direction with Gibbs free energy criteria, making it more conceptually layered than the direct real comparison questions.
 
 ## Why generated questions were spotted (blind test)
 
