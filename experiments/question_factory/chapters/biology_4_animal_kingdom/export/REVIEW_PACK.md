@@ -1,4 +1,4 @@
-# Review pack: Biology, 4: Animal Kingdom (60 questions)
+# Review pack: Biology, 4: Animal Kingdom (120 questions)
 
 Paste this whole file into a NEW ChatGPT chat, then upload `questions.csv` and the images in `figs/` (each image is
 named after the question's `tag` column; `figure_png` names it).
