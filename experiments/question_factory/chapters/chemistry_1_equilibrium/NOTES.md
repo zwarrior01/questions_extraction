@@ -137,3 +137,8 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 
 - Corrected C2.2-s2's key to basic (option 3): the given Kw makes neutral pH 6.70, below the solution pH of 6.8. Aligned distractor feedback and expanded the worked solution into two steps; retained the unambiguous stem and options.
 - Validation: C2 --set 2 passes 13/13; finalize reports 152 items, 0 fail after shuffling. No unresolved factory issues. No git, blind pack, render or export commands were run.
+
+## Reviewer fix, 2026-11-30 (C2.3-s2)
+
+- Retained the 1.0 × 10⁻¹⁰ M HCl concentration and corrected the keyed pH range to between 6.99 and 7.00. Clarified the stem, corrected the low-pH distractor feedback, and expanded the solution using charge balance and water ionisation.
+- Validation: C2 --set 2 passes 13/13; finalize reports 152 items, 0 fail after shuffling. No remaining work or factory issues for this fix. No git, blind pack, render or export commands were run.
