@@ -1,5 +1,11 @@
 # Animal Kingdom — factory notes
 
+## Exam-style corrections (2026-11-30)
+
+- Rewrote B4.2 as an incorrectly matched flatworm–character question, distinguishing attachment from surface nutrition and retaining Planaria regeneration. Recast B1.2 with explicit, separate references to collar cells and sponge skeletal elements. Recast C1.1 using “respectively” and annelid distractors that distinguish parapodia, nephridia and ganglia.
+- Updated explanations, distractor reasons and worked solutions; preserved variant IDs, skills and difficulties. B4, B1 and C1 checks all pass; finalization reports 60 items and 0 failures after shuffling.
+- No outstanding issues from these fixes. No git commands, blind pack, render or export were run.
+
 ## Reviewer correction (2026-11-30)
 
 - Reworded B1.2 to ask which sponge cell is paired with its skeletal support. B1 passed; finalized the chapter with 0 failures.
