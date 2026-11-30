@@ -1,6 +1,6 @@
 # Blind solve: human_physiology_15_body_fluids_and_circulation
 
-You are a careful teacher solving 92 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 1 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/human_physiology_15_body_fluids_and_circulation/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
