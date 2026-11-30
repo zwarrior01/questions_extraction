@@ -100,3 +100,9 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Rewrote A1.3, C4.2, D3.1 and C2.5 in their named drafts, retaining their variant IDs, conceptual nature and difficulty. Shortened gas-solubility and salt-classification stems, removed answer cues and explanatory options, and classified zero pH without activity terminology.
 - Replaced C4.2's coupled charge-balance polynomial with a first-ionization equilibrium for the protonated amino-acid salt. Supplied constants require retaining acid depletion and distinguish this preparation from the amphiprotic form; revised its solution and distractors accordingly.
 - Validation: A1 5/5, C4 4/4, D3 3/3 and C2 13/13 pass. Finalize: 76 items, 0 fail after shuffling. Nothing remains for these fixes; no unresolved factory issues. No git, blind pack, render or export commands were run.
+
+## Set 2 authoring, 2026-11-30
+
+- Read the factory instructions, all 21 set 2 prompts, the map and the benchmark. Left the pattern map and every earlier set unchanged. Chose concise Indian-exam-style stems and real chemical systems where practical, following the benchmark's warnings about generic reactions, over-specified assumptions and worksheet-style options.
+- Wrote one draft item for each of the 76 variants in `drafts/*-s2.json`. No item needs a figure. `./qf.sh figures chemistry_1_equilibrium` reports 0 questions waiting; `./qf.sh finalize chemistry_1_equilibrium` reports 129 items and 0 fail after shuffling.
+- **Set 2 is not fully validated.** Several level checks still reject items for similarity to set 1 or numerical-plan/distractor issues. The 129-item finalize count includes only drafts accepted by successful level checks; it does not validate all 76 set 2 drafts. Continue fixing the rejected items and rerun their level checks before treating set 2 as complete. No blind pack, render, export or git command was run.
