@@ -1,30 +1,41 @@
 {
- "human_physiology_15_body_fluids_and_circulation-A1.3": {
+ "human_physiology_15_body_fluids_and_circulation-A1.1-s2": {
+  "answer": 3,
+  "reason": "Albumin is the principal plasma protein maintaining colloid oncotic pressure.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A1.2-s2": {
+  "answer": 3,
+  "reason": "After clotting, the liquid remaining after clot removal is serum.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A1.3-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "human_physiology_15_body_fluids_and_circulation-A1.3",
-   "subject": "physics",
-   "question": "In a healthy adult with 5 L of blood, the approximate plasma volume is:",
-   "unit_mode": "as_given",
+   "id": "human_physiology_15_body_fluids_and_circulation-A1.3-s2",
+   "subject": "maths",
+   "question": "A blood sample has a volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
+   "unit_mode": "si",
    "quantities": [
     {
-     "id": "Vblood",
-     "symbol": "V_{blood}",
+     "id": "V",
+     "symbol": "V",
      "unit": "L",
      "role": "given",
-     "value": "5",
-     "quote": "5 L of blood"
+     "value": "4",
+     "quote": "4 L"
     },
     {
-     "id": "fplasma",
-     "symbol": "f_{plasma}",
-     "unit": "",
-     "role": "constant",
-     "value": "0.55"
+     "id": "f",
+     "symbol": "f",
+     "unit": "%",
+     "role": "given",
+     "value": "55",
+     "quote": "55%"
     },
     {
-     "id": "Vplasma",
-     "symbol": "V_{plasma}",
+     "id": "Vp",
+     "symbol": "V_p",
      "unit": "L",
      "role": "find",
      "quote": "plasma volume"
@@ -32,104 +43,740 @@
    ],
    "steps": [
     {
-     "find": "Vplasma",
-     "equation": "Vplasma = fplasma*Vblood",
-     "law": "plasma fraction of blood volume"
+     "find": "Vp",
+     "equation": "Vp = V*f",
+     "law": "fraction of blood"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "5.00",
+     "value": "2.20",
      "unit": "L"
     },
     {
      "label": "b",
-     "value": "2.25",
+     "value": "2.75",
      "unit": "L"
     },
     {
      "label": "c",
-     "value": "4.55",
+     "value": "1.80",
      "unit": "L"
     },
     {
      "label": "d",
-     "value": "2.75",
+     "value": "4.00",
      "unit": "L"
     }
    ],
-   "answer_for_options": "Vplasma"
+   "answer_for_options": "Vp"
   }
  },
- "human_physiology_15_body_fluids_and_circulation-A4.4": {
-  "answer": 2,
-  "reason": "Fluid moves from the interstitial space into the circulation to restore plasma volume soon after blood loss.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-B1.3": {
-  "answer": 2,
-  "reason": "ABO type depends on whether A and B antigens are present on erythrocyte membranes.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-C2.2": {
-  "answer": 1,
-  "reason": "The pulmonary artery and aorta leave the right and left ventricles, which are separated by the interventricular septum.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-C3.3": {
-  "answer": 3,
-  "reason": "The aortic semilunar valve closes during ventricular diastole and prevents backflow into the left ventricle.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-C3.7": {
-  "answer": 2,
-  "reason": "Pulmonary veins enter the left atrium through openings that normally have no valves.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-D2.1": {
-  "answer": 3,
-  "reason": "Stroke volume is the volume ejected by one ventricle in a single heartbeat.",
-  "doubt": ""
- },
- "human_physiology_15_body_fluids_and_circulation-D5.1": {
+ "human_physiology_15_body_fluids_and_circulation-A1.4-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "human_physiology_15_body_fluids_and_circulation-D5.1",
-   "subject": "physics",
-   "question": "A cardiac cycle lasts 0.8 s, including 0.3 s of ventricular systole. Approximately how long separates ‘dub’ from the next ‘lub’?",
+   "id": "human_physiology_15_body_fluids_and_circulation-A1.4-s2",
+   "subject": "maths",
+   "question": "In a centrifuged blood sample, the plasma layer occupies about what fraction of the total volume?",
    "unit_mode": "si",
    "quantities": [
     {
-     "id": "Tcycle",
-     "symbol": "T_{cycle}",
-     "unit": "s",
-     "role": "given",
-     "value": "0.8",
-     "quote": "0.8 s"
-    },
-    {
-     "id": "Tsystole",
-     "symbol": "T_{systole}",
-     "unit": "s",
-     "role": "given",
-     "value": "0.3",
-     "quote": "0.3 s of ventricular systole"
-    },
-    {
-     "id": "Tgap",
-     "symbol": "T_{gap}",
-     "unit": "s",
+     "id": "f",
+     "symbol": "f",
+     "unit": "%",
      "role": "find",
-     "quote": "how long separates ‘dub’ from the next ‘lub’"
+     "quote": "what fraction of the total volume"
     }
    ],
    "steps": [
     {
-     "find": "Tgap",
-     "equation": "Tgap = Tcycle - Tsystole",
-     "law": "cardiac cycle duration"
+     "find": "f",
+     "equation": "f = 55"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "45",
+     "unit": "%"
+    },
+    {
+     "label": "b",
+     "value": "90",
+     "unit": "%"
+    },
+    {
+     "label": "c",
+     "value": "65",
+     "unit": "%"
+    },
+    {
+     "label": "d",
+     "value": "55",
+     "unit": "%"
+    }
+   ],
+   "answer_for_options": "f"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.1-s2": {
+  "answer": 3,
+  "reason": "Adult erythrocytes are produced in red bone marrow and chiefly removed by the spleen.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.2-s2": {
+  "answer": 2,
+  "reason": "Mature human erythrocytes lack nuclei and haemoglobin transports gases, but gas transport does not explain enucleation.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.3-s2": {
+  "answer": 3,
+  "reason": "A healthy adult man typically has about 5–5.5 million RBCs per mm³, 12–16 g haemoglobin per 100 mL, and a 120-day RBC lifespan.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.4-s2": {
+  "answer": 3,
+  "reason": "Adult haemoglobin has four globin chains, each associated with one haem group.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.5-s2": {
+  "answer": 4,
+  "reason": "A strongly hypotonic solution drives water into erythrocytes until they haemolyse.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.6-s2": {
+  "answer": 2,
+  "reason": "G6PD deficiency makes erythrocytes vulnerable to oxidant-induced haemolysis.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A2.7-s2": {
+  "answer": 3,
+  "reason": "Nitrate exposure can cause methaemoglobinaemia, which produces cyanosis.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A3.1-s2": {
+  "answer": 1,
+  "reason": "Neutrophils and monocytes are the principal phagocytic leucocytes.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A3.2-s2": {
+  "answer": 3,
+  "reason": "Basophils release histamine and heparin during inflammatory responses.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A3.3-s2": {
+  "answer": 3,
+  "reason": "Basophils release histamine, neutrophils phagocytose, eosinophils participate in allergic reactions, and lymphocytes mediate immunity.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A3.4-s2": {
+  "answer": 2,
+  "reason": "Monocytes and lymphocytes can leave capillaries and enter tissues.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A3.5-s2": {
+  "answer": 1,
+  "reason": "Granulocyte precursors develop in red bone marrow.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A4.1-s2": {
+  "answer": 1,
+  "reason": "Platelets are essential to haemostasis and clot formation.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A4.2-s2": {
+  "answer": 2,
+  "reason": "Lymphatic vessels collect tissue fluid and return it to the major veins.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A4.3-s2": {
+  "answer": 2,
+  "reason": "Lymph contains lymphocytes and intestinal lacteals absorb fats, while lymph does not normally contain abundant erythrocytes.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-A4.4-s2": {
+  "answer": 4,
+  "reason": "Tissue fluid enters the circulation through lymphatic drainage and helps restore plasma volume.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B1.1-s2": {
+  "answer": 1,
+  "reason": "A blood group with A antigen and anti-B plasma antibodies is group A.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B1.2-s2": {
+  "answer": 3,
+  "reason": "Group O erythrocytes have neither A nor B antigens, and its plasma has both antibodies.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B1.3-s2": {
+  "answer": 3,
+  "reason": "ABO blood group is identified by the A and B antigens on erythrocytes.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B2.1-s2": {
+  "answer": 3,
+  "reason": "Group O red cells lack A and B antigens and can be given to both recipients, ignoring Rh.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B2.2-s2": {
+  "answer": 1,
+  "reason": "Group AB recipients lack anti-B antibodies, so group B red cells are compatible.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B2.3-s2": {
+  "answer": 1,
+  "reason": "Group B plasma contains anti-A antibodies, which bind A antigens on the donor red cells.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B3.1-s2": {
+  "answer": 1,
+  "reason": "Reaction with anti-Rh serum indicates Rh antigen on the cells and therefore Rh-positive status.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B3.2-s2": {
+  "answer": 1,
+  "reason": "Maternal anti-Rh antibodies can cross the placenta and harm an Rh-positive foetus.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B3.3-s2": {
+  "answer": 3,
+  "reason": "Anti-Rh immunoglobulin prevents an unsensitised mother from becoming actively sensitised.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B4.1-s2": {
+  "answer": 1,
+  "reason": "Thrombin converts prothrombin, and then converts soluble fibrinogen into insoluble fibrin.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B4.2-s2": {
+  "answer": 3,
+  "reason": "Free calcium ions are required at several stages of the normal coagulation cascade.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B4.3-s2": {
+  "answer": 1,
+  "reason": "Platelets and injured tissues release factors that initiate clotting reactions.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B4.4-s2": {
+  "answer": 2,
+  "reason": "Prothrombin is a plasma protein that is converted to thrombin.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-B4.5-s2": {
+  "answer": 1,
+  "reason": "Heparin is a naturally occurring anticoagulant.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C1.1-s2": {
+  "answer": 4,
+  "reason": "In closed circulation, blood remains within a network of vessels.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C1.2-s2": {
+  "answer": 1,
+  "reason": "Fish have single circulation, so blood passes through the heart once per circuit.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C1.3-s2": {
+  "answer": 2,
+  "reason": "Fish have one atrium and one ventricle, amphibians have two atria and one ventricle, and crocodiles have four chambers.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C1.4-s2": {
+  "answer": 1,
+  "reason": "Cephalopods are the molluscan group with a closed circulatory system.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C2.1-s2": {
+  "answer": 1,
+  "reason": "The heart develops from mesoderm and is enclosed by the pericardium.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C2.2-s2": {
+  "answer": 1,
+  "reason": "The wall separating the ventricles is the interventricular septum.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C2.3-s2": {
+  "answer": 2,
+  "reason": "Ventricles need thicker muscle because they generate pressure to propel blood into the arteries.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C2.4-s2": {
+  "answer": 2,
+  "reason": "The coronary sulcus externally marks the boundary between atria and ventricles.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C2.5-s2": {
+  "answer": 2,
+  "reason": "Valves are covered by endocardium, and endocardial continuity with vessel endothelium does not explain that covering.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.1-s2": {
+  "answer": 1,
+  "reason": "The left atrium empties into the left ventricle through the bicuspid (mitral) valve.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.2-s2": {
+  "answer": 4,
+  "reason": "A leaking right atrioventricular valve allows backflow into the right atrium and reduces flow into the pulmonary artery.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.3-s2": {
+  "answer": 1,
+  "reason": "The aortic semilunar valve prevents backflow from the aorta into the left ventricle.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.4-s2": {
+  "answer": 3,
+  "reason": "Chordae tendineae lie in the ventricles and attach to atrioventricular valve cusps.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.5-s2": {
+  "answer": 1,
+  "reason": "Damaged chordae can allow the mitral cusps to prolapse toward the left atrium during contraction.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.6-s2": {
+  "answer": 3,
+  "reason": "The right atrioventricular (tricuspid) valve has three cusps and is at the right atrioventricular opening.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C3.7-s2": {
+  "answer": 1,
+  "reason": "Atrial muscle contraction can narrow the pulmonary venous openings.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C4.1-s2": {
+  "answer": 4,
+  "reason": "The sinoatrial node is in the upper right region of the right atrium.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C4.2-s2": {
+  "answer": 4,
+  "reason": "The heart is myogenic rather than neurogenic, while the sinoatrial node can fire spontaneously.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C4.3-s2": {
+  "answer": 1,
+  "reason": "The impulse normally travels from SAN to AVN, then AV bundle, then Purkinje fibres.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C4.4-s2": {
+  "answer": 2,
+  "reason": "The sinoatrial node normally initiates each heartbeat.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-C4.5-s2": {
+  "answer": 1,
+  "reason": "Sodium entry contributes to pacemaker-cell depolarisation, so a severe extracellular sodium fall can disturb SA nodal activity.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.1-s2": {
+  "answer": 2,
+  "reason": "During joint diastole the AV valves are open and the semilunar valves are closed, permitting ventricular filling.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.2-s2": {
+  "answer": 2,
+  "reason": "Ventricular systole begins with AV valve closure, before rising pressure opens the semilunar valves.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.3-s2": {
+  "answer": 2,
+  "reason": "The first sound follows AV valve closure and the second follows semilunar valve closure.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.4-s2": {
+  "answer": 2,
+  "reason": "After atrial systole, ventricular systole is followed by joint diastole.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.5-s2": {
+  "answer": 3,
+  "reason": "Aortic pressure reaches its systolic peak during left ventricular ejection.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D1.6-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D1.6-s2",
+   "subject": "maths",
+   "question": "Atrial contraction adds approximately what percentage to ventricular filling?",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "p",
+     "symbol": "p",
+     "unit": "%",
+     "role": "find",
+     "quote": "what percentage"
+    }
+   ],
+   "steps": [
+    {
+     "find": "p",
+     "equation": "p = 30"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "70",
+     "unit": "%"
+    },
+    {
+     "label": "b",
+     "value": "50",
+     "unit": "%"
+    },
+    {
+     "label": "c",
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "label": "d",
+     "value": "30",
+     "unit": "%"
+    }
+   ],
+   "answer_for_options": "p"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-D2.1-s2": {
+  "answer": 2,
+  "reason": "Stroke volume is the volume pumped by each ventricle in one beat.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D2.2-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D2.2-s2",
+   "subject": "maths",
+   "question": "A heart beats at 70 beats min⁻¹ and ejects 60 mL per beat from each ventricle. What is its cardiac output?",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "hr",
+     "symbol": "HR",
+     "unit": "min^-1",
+     "role": "given",
+     "value": "70",
+     "quote": "70 beats min⁻¹"
+    },
+    {
+     "id": "sv",
+     "symbol": "SV",
+     "unit": "mL",
+     "role": "given",
+     "value": "60",
+     "quote": "60 mL"
+    },
+    {
+     "id": "co",
+     "symbol": "CO",
+     "unit": "L min^-1",
+     "role": "find",
+     "quote": "cardiac output"
+    }
+   ],
+   "steps": [
+    {
+     "find": "co",
+     "equation": "co = hr*sv",
+     "law": "cardiac output"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "6.0",
+     "unit": "L min^-1"
+    },
+    {
+     "label": "b",
+     "value": "4.2",
+     "unit": "L min^-1"
+    },
+    {
+     "label": "c",
+     "value": "0.86",
+     "unit": "L min^-1"
+    },
+    {
+     "label": "d",
+     "value": "8.4",
+     "unit": "L min^-1"
+    }
+   ],
+   "answer_for_options": "co"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-D2.3-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D2.3-s2",
+   "subject": "maths",
+   "question": "A heart completes 90 cycles per minute and has a cardiac output of 6.3 L min⁻¹. What volume does each ventricle eject per beat?",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "co",
+     "symbol": "CO",
+     "unit": "L min^-1",
+     "role": "given",
+     "value": "6.3",
+     "quote": "6.3 L min⁻¹"
+    },
+    {
+     "id": "hr",
+     "symbol": "HR",
+     "unit": "min^-1",
+     "role": "given",
+     "value": "90",
+     "quote": "90 cycles per minute"
+    },
+    {
+     "id": "sv",
+     "symbol": "SV",
+     "unit": "mL",
+     "role": "find",
+     "quote": "What volume does each ventricle eject per beat"
+    }
+   ],
+   "steps": [
+    {
+     "find": "sv",
+     "equation": "sv = co/hr",
+     "law": "stroke volume"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "7",
+     "unit": "mL"
+    },
+    {
+     "label": "b",
+     "value": "140",
+     "unit": "mL"
+    },
+    {
+     "label": "c",
+     "value": "63",
+     "unit": "mL"
+    },
+    {
+     "label": "d",
+     "value": "70",
+     "unit": "mL"
+    }
+   ],
+   "answer_for_options": "sv"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-D3.1-s2": {
+  "answer": 2,
+  "reason": "The P wave represents depolarisation of both atria.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D3.2-s2": {
+  "answer": 2,
+  "reason": "The QRS complex represents ventricular depolarisation immediately before contraction.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D3.3-s2": {
+  "answer": 4,
+  "reason": "Completion of the T wave marks ventricular repolarisation and the end of systole.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D4.1-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D4.1-s2",
+   "subject": "maths",
+   "question": "A 25 s ECG recording of a regular rhythm contains 30 QRS complexes. What is the heart rate?",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "n",
+     "symbol": "N",
+     "unit": "",
+     "role": "given",
+     "value": "30",
+     "quote": "30 QRS complexes"
+    },
+    {
+     "id": "t",
+     "symbol": "t",
+     "unit": "s",
+     "role": "given",
+     "value": "25",
+     "quote": "25 s"
+    },
+    {
+     "id": "hr",
+     "symbol": "HR",
+     "unit": "s^-1",
+     "role": "find",
+     "quote": "heart rate"
+    }
+   ],
+   "steps": [
+    {
+     "find": "hr",
+     "equation": "hr = n/t",
+     "law": "heart rate from ECG count"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "72",
+     "unit": "min^-1"
+    },
+    {
+     "label": "b",
+     "value": "120",
+     "unit": "min^-1"
+    },
+    {
+     "label": "c",
+     "value": "36",
+     "unit": "min^-1"
+    },
+    {
+     "label": "d",
+     "value": "60",
+     "unit": "min^-1"
+    }
+   ],
+   "answer_for_options": "hr"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-D4.2-s2": {
+  "answer": 4,
+  "reason": "In the simplified limb-electrode arrangement, the third recording electrode is attached at the right ankle.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D4.3-s2": {
+  "answer": 2,
+  "reason": "A higher heart rate means more cycles per minute and therefore a shorter cycle length.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-D5.1-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D5.1-s2",
+   "subject": "maths",
+   "question": "A cardiac cycle lasts 0.9 s, including 0.35 s of ventricular systole. How long is the interval from the second heart sound to the next first heart sound?",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "T",
+     "symbol": "T",
+     "unit": "s",
+     "role": "given",
+     "value": "0.9",
+     "quote": "0.9 s"
+    },
+    {
+     "id": "Ts",
+     "symbol": "T_s",
+     "unit": "s",
+     "role": "given",
+     "value": "0.35",
+     "quote": "0.35 s of ventricular systole"
+    },
+    {
+     "id": "dt",
+     "symbol": "dt",
+     "unit": "s",
+     "role": "find",
+     "quote": "interval from the second heart sound to the next first heart sound"
+    }
+   ],
+   "steps": [
+    {
+     "find": "dt",
+     "equation": "dt = T-Ts",
+     "law": "cardiac-cycle interval"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "0.45",
+     "unit": "s"
+    },
+    {
+     "label": "b",
+     "value": "0.55",
+     "unit": "s"
+    },
+    {
+     "label": "c",
+     "value": "0.90",
+     "unit": "s"
+    },
+    {
+     "label": "d",
+     "value": "0.35",
+     "unit": "s"
+    }
+   ],
+   "answer_for_options": "dt"
+  }
+ },
+ "human_physiology_15_body_fluids_and_circulation-D5.2-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "human_physiology_15_body_fluids_and_circulation-D5.2-s2",
+   "subject": "maths",
+   "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "T",
+     "symbol": "T",
+     "unit": "s",
+     "role": "given",
+     "value": "1.0",
+     "quote": "1.0 s cardiac cycle"
+    },
+    {
+     "id": "Tc",
+     "symbol": "T_c",
+     "unit": "s",
+     "role": "given",
+     "value": "0.4",
+     "quote": "0.4 s"
+    },
+    {
+     "id": "Tr",
+     "symbol": "T_r",
+     "unit": "s",
+     "role": "find",
+     "quote": "relaxation phase"
+    }
+   ],
+   "steps": [
+    {
+     "find": "Tr",
+     "equation": "Tr = T-Tc",
+     "law": "remaining cycle time"
     }
    ],
    "figure": null,
@@ -141,36 +788,121 @@
     },
     {
      "label": "b",
-     "value": "0.3",
+     "value": "0.6",
      "unit": "s"
     },
     {
      "label": "c",
-     "value": "0.5",
+     "value": "0.1",
      "unit": "s"
     },
     {
      "label": "d",
-     "value": "0.8",
+     "value": "0.5",
      "unit": "s"
     }
    ],
-   "answer_for_options": "Tgap"
+   "answer_for_options": "Tr"
   }
  },
- "human_physiology_15_body_fluids_and_circulation-E2.3": {
-  "answer": 3,
-  "reason": "Without functioning one-way valves, gravity causes blood to collect in the leg veins.",
+ "human_physiology_15_body_fluids_and_circulation-E1.1-s2": {
+  "answer": 2,
+  "reason": "Blood leaves the right ventricle through the pulmonary artery, passes through the lungs, and returns by pulmonary veins to the left atrium.",
   "doubt": ""
  },
- "human_physiology_15_body_fluids_and_circulation-E3.4": {
+ "human_physiology_15_body_fluids_and_circulation-E1.2-s2": {
+  "answer": 2,
+  "reason": "Nutrient-rich blood from the intestine reaches the liver through the hepatic portal vein.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E1.3-s2": {
+  "answer": 2,
+  "reason": "The coronary vessels supply the heart muscle itself.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E1.4-s2": {
   "answer": 1,
-  "reason": "Reduced extracellular calcium lowers the calcium available to trigger cardiac muscle contraction, decreasing contractile force.",
+  "reason": "Pulmonary veins empty into the left atrium, blood passes through the left ventricle, and systemic output leaves via the aorta.",
   "doubt": ""
  },
- "human_physiology_15_body_fluids_and_circulation-E4.1": {
+ "human_physiology_15_body_fluids_and_circulation-E1.5-s2": {
+  "answer": 1,
+  "reason": "The foramen ovale and ductus arteriosus allow foetal blood to bypass the lungs.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E1.6-s2": {
+  "answer": 1,
+  "reason": "The spleen receives systemic arterial blood through the splenic artery without portal or pulmonary arterial inflow.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E2.1-s2": {
   "answer": 4,
-  "reason": "Repeated resting pressure readings of 160/100 mm Hg are in the hypertensive range.",
+  "reason": "An artery is defined by carrying blood away from the heart, regardless of oxygen content.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E2.2-s2": {
+  "answer": 3,
+  "reason": "The arterial tunica media is thick because it contains smooth muscle and elastic fibres.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E2.3-s2": {
+  "answer": 2,
+  "reason": "Failed venous valves allow blood to pool in the lower-limb veins.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E2.4-s2": {
+  "answer": 4,
+  "reason": "Systemic aortic pressure is higher than pulmonary artery pressure, which is higher than pulmonary venous pressure.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E2.5-s2": {
+  "answer": 1,
+  "reason": "A peripheral intravenous injection places a substance directly into a vein and bloodstream.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E3.1-s2": {
+  "answer": 3,
+  "reason": "Sympathetic stimulation generally raises heart rate and contraction strength, increasing cardiac output.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E3.2-s2": {
+  "answer": 3,
+  "reason": "Parasympathetic stimulation slows the heart, but the cardiac control centre is in the medulla rather than hypothalamus.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E3.3-s2": {
+  "answer": 4,
+  "reason": "The adrenal medulla releases catecholamines that increase heart rate and cardiac output.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E3.4-s2": {
+  "answer": 1,
+  "reason": "A marked fall in extracellular calcium reduces the force of cardiac contraction.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E4.1-s2": {
+  "answer": 4,
+  "reason": "Repeated blood pressure of 150/100 mm Hg indicates hypertension.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E4.2-s2": {
+  "answer": 1,
+  "reason": "Angina reflects inadequate oxygen supply to cardiac muscle, not brain tissue.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E4.3-s2": {
+  "answer": 3,
+  "reason": "Inability of the heart to meet the body’s pumping requirements is heart failure.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E4.4-s2": {
+  "answer": 4,
+  "reason": "Streptokinase promotes fibrinolysis and can break down a coronary thrombus.",
+  "doubt": ""
+ },
+ "human_physiology_15_body_fluids_and_circulation-E5.1-s2": {
+  "answer": 4,
+  "reason": "Statements I, II, and IV are correct; group O plasma contains both anti-A and anti-B antibodies, making III false.",
   "doubt": ""
  }
 }
