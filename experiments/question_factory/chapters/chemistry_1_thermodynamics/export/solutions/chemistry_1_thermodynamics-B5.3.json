@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Dilution and Kirchhoff correction",
+  "chip": "Chemistry · Thermodynamics · Enthalpy of Dilution",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Enthalpy of Dilution"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "At T₁, molar solution enthalpies at two dilutions are a and b, with constant reaction heat-capacity changes u and v, respectively. Enthalpy per mole for dilution from the first to the second at T₂ is"
+  ],
+  "options": [
+   {
+    "text": "(a − b) + (u − v)(T₂ − T₁)",
+    "why_wrong": "This gives the enthalpy for reversing the dilution."
+   },
+   {
+    "text": "(b − a) + (v − u)(T₂ − T₁)"
+   },
+   {
+    "text": "(b − a) + (v + u)(T₂ − T₁)",
+    "why_wrong": "The two solution routes are subtracted, so their heat-capacity changes must also be subtracted."
+   },
+   {
+    "text": "(b − a) + (v − u)(T₁ − T₂)",
+    "why_wrong": "The temperature correction uses final temperature minus initial temperature."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the enthalpy per mole for dilution from the first solution to the second at T₂.",
+ "steps": [
+  {
+   "title": "Subtract solution routes",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At T₁, dilution enthalpy is b − a and its reaction heat-capacity change is v − u."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the temperature correction",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Kirchhoff’s relation gives ΔdilH(T₂) = (b − a) + (v − u)(T₂ − T₁)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Form the difference of solution routes, then apply the constant-heat-capacity correction.",
+ "mistake": "Keep concentration change separate from temperature change.",
+ "remember": "Subtract both enthalpy and heat-capacity changes when subtracting reaction routes.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-B5.3",
+  "variant": "B5.3",
+  "role": "challenge"
+ }
+}

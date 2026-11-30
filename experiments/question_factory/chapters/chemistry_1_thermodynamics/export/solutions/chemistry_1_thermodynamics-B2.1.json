@@ -1,0 +1,181 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Route diagram",
+  "chip": "Chemistry · Thermodynamics · Hess’s Law of Constant Heat Summation",
+  "subject": "Chemistry",
+  "chapter": "Thermodynamics",
+  "subtopic": "Hess’s Law of Constant Heat Summation"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The enthalpy levels X, Y and Z are shown. Signed enthalpy changes for X→Z and X→Y are a and b respectively. For Y→Z, c equals"
+  ],
+  "options": [
+   {
+    "text": "−a − b",
+    "why_wrong": "This reverses the total route without making the corresponding route balance."
+   },
+   {
+    "text": "b − a",
+    "why_wrong": "This is the enthalpy for the reverse step Z→Y."
+   },
+   {
+    "text": "a − b"
+   },
+   {
+    "text": "a + b",
+    "why_wrong": "The first step must be subtracted from the total rather than added again."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "route",
+     "min": 0,
+     "max": 5
+    },
+    "y": {
+     "label": "H",
+     "min": 0,
+     "max": 5
+    },
+    "items": [
+     {
+      "type": "line",
+      "id": "Xlevel",
+      "from": [
+       0.7,
+       4
+      ],
+      "to": [
+       4.4,
+       4
+      ],
+      "color": "ink",
+      "label": "X"
+     },
+     {
+      "type": "line",
+      "id": "Ylevel",
+      "from": [
+       0.7,
+       2.7
+      ],
+      "to": [
+       4.4,
+       2.7
+      ],
+      "color": "ink",
+      "label": "Y"
+     },
+     {
+      "type": "line",
+      "id": "Zlevel",
+      "from": [
+       0.7,
+       0.8
+      ],
+      "to": [
+       4.4,
+       0.8
+      ],
+      "color": "ink",
+      "label": "Z"
+     },
+     {
+      "type": "line",
+      "id": "direct",
+      "from": [
+       1.1,
+       4
+      ],
+      "to": [
+       1.1,
+       0.8
+      ],
+      "color": "a",
+      "label": "a"
+     },
+     {
+      "type": "line",
+      "id": "first",
+      "from": [
+       2.6,
+       4
+      ],
+      "to": [
+       2.6,
+       2.7
+      ],
+      "color": "v",
+      "label": "b"
+     },
+     {
+      "type": "line",
+      "id": "missing",
+      "from": [
+       3.8,
+       2.7
+      ],
+      "to": [
+       3.8,
+       0.8
+      ],
+      "color": "v",
+      "label": "c"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Express the missing signed enthalpy step in terms of the two given steps.",
+ "steps": [
+  {
+   "title": "Compare the two routes",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Hess’s law gives ΔH(X→Z) = ΔH(X→Y) + ΔH(Y→Z)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Isolate the missing step",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus a = b + c and c = a − b."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Equate the direct enthalpy change to the sum along the indirect route.",
+ "mistake": "Subtract the already known steps from the total.",
+ "remember": "Use signed changes, even when all arrows describe downward changes.",
+ "source": {
+  "factory_id": "chemistry_1_thermodynamics-B2.1",
+  "variant": "B2.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_thermodynamics-A4.2",
+ "subject": "chemistry",
+ "question": "Burning 0.0200 mol of a substance in a bomb calorimeter of total heat capacity 8.00 kJ K⁻¹ raises its temperature by 1.50 K. Its molar combustion internal energy is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "n",
+   "symbol": "n",
+   "unit": "mol",
+   "role": "given",
+   "quote": "0.0200 mol",
+   "value": "0.0200"
+  },
+  {
+   "id": "C",
+   "symbol": "C",
+   "unit": "kJ K^-1",
+   "role": "given",
+   "quote": "8.00 kJ K⁻¹",
+   "value": "8.00"
+  },
+  {
+   "id": "dT",
+   "symbol": "dT",
+   "unit": "K",
+   "role": "given",
+   "quote": "1.50 K",
+   "value": "1.50"
+  },
+  {
+   "id": "qr",
+   "symbol": "qr",
+   "unit": "kJ",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "Um",
+   "symbol": "Um",
+   "unit": "kJ mol^-1",
+   "role": "find",
+   "quote": "molar combustion internal energy",
+   "allow_negative": true
+  }
+ ],
+ "steps": [
+  {
+   "find": "qr",
+   "equation": "qr = -C*dT",
+   "law": "calorimetry"
+  },
+  {
+   "find": "Um",
+   "equation": "qr = n*Um",
+   "law": "molar energy"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "600",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "b",
+   "value": "-12",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "c",
+   "value": "-600",
+   "unit": "kJ mol^-1"
+  },
+  {
+   "label": "d",
+   "value": "-1.2e03",
+   "unit": "kJ mol^-1"
+  }
+ ],
+ "answer_for_options": "Um"
+}
