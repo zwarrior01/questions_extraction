@@ -1,0 +1,431 @@
+{
+ "level": "B2",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "set": 2,
+   "tag": "B2.1-s2",
+   "item": {
+    "variant": "B2.1",
+    "question": "A person's inspiratory reserve volume is 3000 mL, expiratory reserve volume is 1000 mL and tidal volume is 500 mL. What is the vital capacity?",
+    "options": [
+     "3500 mL",
+     "4000 mL",
+     "4500 mL",
+     "5000 mL"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Vital capacity is the sum of inspiratory reserve, tidal and expiratory reserve volumes.",
+     "VC = 3000 + 500 + 1000 = 4500 mL."
+    ],
+    "distractors": {
+     "1": "This omits tidal volume.",
+     "2": "This omits expiratory reserve volume.",
+     "4": "This adds residual volume as if it were part of vital capacity."
+    },
+    "chunk_ids": [
+     "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.1",
+     "subject": "biology",
+     "question": "A person's inspiratory reserve volume is 3000 mL, expiratory reserve volume is 1000 mL and tidal volume is 500 mL. What is the vital capacity?",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "IRV",
+       "symbol": "IRV",
+       "unit": "mL",
+       "role": "given",
+       "value": "3000",
+       "quote": "3000 mL"
+      },
+      {
+       "id": "ERV",
+       "symbol": "ERV",
+       "unit": "mL",
+       "role": "given",
+       "value": "1000",
+       "quote": "1000 mL"
+      },
+      {
+       "id": "TV",
+       "symbol": "TV",
+       "unit": "mL",
+       "role": "given",
+       "value": "500",
+       "quote": "500 mL"
+      },
+      {
+       "id": "VC",
+       "symbol": "VC",
+       "unit": "mL",
+       "role": "find",
+       "quote": "vital capacity"
+      }
+     ],
+     "steps": [
+      {
+       "find": "VC",
+       "equation": "VC = IRV + TV + ERV"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3500",
+       "unit": "mL"
+      },
+      {
+       "label": "b",
+       "value": "4000",
+       "unit": "mL"
+      },
+      {
+       "label": "c",
+       "value": "4500",
+       "unit": "mL"
+      },
+      {
+       "label": "d",
+       "value": "5000",
+       "unit": "mL"
+      }
+     ],
+     "answer_for_options": "VC"
+    },
+    "solution": {
+     "title": "Vital capacity",
+     "ask": "A person's inspiratory reserve volume is 3000 mL, expiratory reserve volume is 1000 mL and tidal volume is 500 mL. What is the vital capacity?",
+     "plan": "Calculate VC from given reserve volumes and tidal volume.",
+     "steps": [
+      {
+       "title": "Recall the principle",
+       "lines": [
+        "Vital capacity is the sum of inspiratory reserve, tidal and expiratory reserve volumes."
+       ]
+      },
+      {
+       "title": "Apply it",
+       "lines": [
+        "VC = 3000 + 500 + 1000 = 4500 mL."
+       ]
+      }
+     ],
+     "mistake": "This omits tidal volume.",
+     "remember": "VC = 3000 + 500 + 1000 = 4500 mL."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "VC": {
+      "value": 4500.0,
+      "unit": "mL",
+      "tex": "4500",
+      "part": null,
+      "symbol": "VC"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.2",
+   "set": 2,
+   "tag": "B2.2-s2",
+   "item": {
+    "variant": "B2.2",
+    "question": "IRV = 2800 mL, ERV = 1000 mL and TV = 500 mL. What is IC − EC?",
+    "options": [
+     "3800 mL",
+     "2300 mL",
+     "1800 mL",
+     "500 mL"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "IC = IRV + TV and EC = ERV + TV, so the tidal volume cancels in IC − EC.",
+     "IRV − ERV = 2800 mL − 1000 mL = 1800 mL."
+    ],
+    "distractors": {
+     "1": "This adds IRV and ERV instead of subtracting them.",
+     "2": "This subtracts tidal volume from IRV rather than taking IC − EC.",
+     "4": "This uses tidal volume alone; it cancels from the difference."
+    },
+    "chunk_ids": [
+     "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.2",
+     "subject": "biology",
+     "question": "IRV = 2800 mL, ERV = 1000 mL and TV = 500 mL. What is IC − EC?",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "IRV",
+       "symbol": "IRV",
+       "unit": "mL",
+       "role": "given",
+       "value": "2800",
+       "quote": "2800 mL"
+      },
+      {
+       "id": "ERV",
+       "symbol": "ERV",
+       "unit": "mL",
+       "role": "given",
+       "value": "1000",
+       "quote": "1000 mL"
+      },
+      {
+       "id": "TV",
+       "symbol": "TV",
+       "unit": "mL",
+       "role": "given",
+       "value": "500",
+       "quote": "500 mL"
+      },
+      {
+       "id": "IC",
+       "symbol": "IC",
+       "unit": "mL",
+       "role": "intermediate"
+      },
+      {
+       "id": "EC",
+       "symbol": "EC",
+       "unit": "mL",
+       "role": "intermediate"
+      },
+      {
+       "id": "diff",
+       "symbol": "IC − EC",
+       "unit": "mL",
+       "role": "find",
+       "quote": "IC − EC"
+      }
+     ],
+     "steps": [
+      {
+       "find": "IC",
+       "equation": "IC = IRV + TV"
+      },
+      {
+       "find": "EC",
+       "equation": "EC = ERV + TV"
+      },
+      {
+       "find": "diff",
+       "equation": "diff = IC - EC"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3800",
+       "unit": "mL"
+      },
+      {
+       "label": "b",
+       "value": "2300",
+       "unit": "mL"
+      },
+      {
+       "label": "c",
+       "value": "1800",
+       "unit": "mL"
+      },
+      {
+       "label": "d",
+       "value": "500",
+       "unit": "mL"
+      }
+     ],
+     "answer_for_options": "diff"
+    },
+    "solution": {
+     "title": "Inspiratory versus expiratory capacity",
+     "ask": "IRV = 2800 mL, ERV = 1000 mL and TV = 500 mL. What is IC − EC?",
+     "plan": "Use IC = IRV + TV and EC = ERV + TV; subtract so TV cancels.",
+     "steps": [
+      {
+       "title": "Write both capacities",
+       "lines": [
+        "IC = IRV + TV and EC = ERV + TV."
+       ]
+      },
+      {
+       "title": "Subtract",
+       "lines": [
+        "IC − EC = IRV − ERV = 1800 mL."
+       ]
+      }
+     ],
+     "mistake": "This adds IRV and ERV instead of subtracting them.",
+     "remember": "In IC − EC, the shared tidal volume cancels, leaving IRV − ERV."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "diff": {
+      "value": 1800.0,
+      "unit": "mL",
+      "tex": "1800",
+      "part": null,
+      "symbol": "IC − EC"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.3",
+   "set": 2,
+   "tag": "B2.3-s2",
+   "item": {
+    "variant": "B2.3",
+    "question": "A person's total lung capacity is 6000 mL and vital capacity is 4800 mL. What is the residual volume?",
+    "options": [
+     "1200 mL",
+     "4800 mL",
+     "6000 mL",
+     "10800 mL"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Total lung capacity equals vital capacity plus residual volume.",
+     "RV = TLC − VC = 6000 mL − 4800 mL = 1200 mL."
+    ],
+    "distractors": {
+     "2": "This is the stated vital capacity.",
+     "3": "This is the total capacity, including residual volume.",
+     "4": "This adds vital capacity to total capacity."
+    },
+    "chunk_ids": [
+     "7e8b60b8-7f81-5c3c-8ea0-c3325a9e6764"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.3",
+     "subject": "biology",
+     "question": "A person's total lung capacity is 6000 mL and vital capacity is 4800 mL. What is the residual volume?",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "TLC",
+       "symbol": "TLC",
+       "unit": "mL",
+       "role": "given",
+       "value": "6000",
+       "quote": "6000 mL"
+      },
+      {
+       "id": "VC",
+       "symbol": "VC",
+       "unit": "mL",
+       "role": "given",
+       "value": "4800",
+       "quote": "4800 mL"
+      },
+      {
+       "id": "RV",
+       "symbol": "RV",
+       "unit": "mL",
+       "role": "find",
+       "quote": "residual volume"
+      }
+     ],
+     "steps": [
+      {
+       "find": "RV",
+       "equation": "TLC = VC + RV"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1200",
+       "unit": "mL"
+      },
+      {
+       "label": "b",
+       "value": "4800",
+       "unit": "mL"
+      },
+      {
+       "label": "c",
+       "value": "6000",
+       "unit": "mL"
+      },
+      {
+       "label": "d",
+       "value": "10800",
+       "unit": "mL"
+      }
+     ],
+     "answer_for_options": "RV"
+    },
+    "solution": {
+     "title": "Total capacity and residual volume",
+     "ask": "A person's total lung capacity is 6000 mL and vital capacity is 4800 mL. What is the residual volume?",
+     "plan": "Find RV from TLC and VC.",
+     "steps": [
+      {
+       "title": "Recall the principle",
+       "lines": [
+        "Total lung capacity equals vital capacity plus residual volume."
+       ]
+      },
+      {
+       "title": "Apply it",
+       "lines": [
+        "RV = TLC − VC = 6000 mL − 4800 mL = 1200 mL."
+       ]
+      }
+     ],
+     "mistake": "This is the stated vital capacity.",
+     "remember": "RV = TLC − VC = 6000 mL − 4800 mL = 1200 mL."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "RV": {
+      "value": 1200.0,
+      "unit": "mL",
+      "tex": "1200",
+      "part": null,
+      "symbol": "RV"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
