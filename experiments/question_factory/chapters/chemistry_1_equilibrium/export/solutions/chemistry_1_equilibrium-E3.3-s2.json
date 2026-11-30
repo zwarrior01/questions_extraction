@@ -1,0 +1,81 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Residual calcium from a fluoride measurement",
+  "chip": "Chemistry · Equilibrium · Common Ion Effect on Solubility of Ionic Salts",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Common Ion Effect on Solubility of Ionic Salts"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration."
+  ],
+  "options": [
+   {
+    "text": "4.0 × 10⁻⁹ mol L⁻¹",
+    "why_wrong": "This divides Ksp by [F⁻] instead of [F⁻]²."
+   },
+   {
+    "text": "4.0 × 10⁻⁷ mol L⁻¹"
+   },
+   {
+    "text": "4.0 × 10⁻¹¹ mol L⁻¹",
+    "why_wrong": "This treats Ksp itself as the calcium concentration and omits the fluoride factor."
+   },
+   {
+    "text": "8.0 × 10⁻⁷ mol L⁻¹",
+    "why_wrong": "This adds an unnecessary factor of two; the measured equilibrium fluoride concentration already enters Ksp as [F⁻]²."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the equilibrium free calcium concentration.",
+ "steps": [
+  {
+   "title": "Convert the fluoride measurement",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[F⁻] = 10⁻²·⁰⁰ M = 0.0100 M."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the solubility product",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "CaF₂(s) ⇌ Ca²⁺ + 2F⁻, so Ksp = [Ca²⁺][F⁻]².",
+       "[Ca²⁺] = (4.0 × 10⁻¹¹)/(0.0100)² = 4.0 × 10⁻⁷ mol L⁻¹."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Convert pF to free fluoride concentration, then apply Ksp.",
+ "mistake": "Using the pure-water relation [F⁻] = 2[Ca²⁺] in fluoride-treated water.",
+ "remember": "With solid CaF₂ present, measured free fluoride fixes free calcium through Ksp.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-E3.3-s2",
+  "variant": "E3.3",
+  "role": "practice"
+ }
+}

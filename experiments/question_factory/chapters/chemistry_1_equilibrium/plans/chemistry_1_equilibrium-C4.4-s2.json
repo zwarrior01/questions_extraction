@@ -1,0 +1,88 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C4.4-s2",
+ "subject": "chemistry",
+ "question": "An acid bath contains 0.020 M H₂A and 0.100 M HCl. For H₂A, K₁ = 1.0 × 10⁻⁴ mol L⁻¹ and K₂ = 2.0 × 10⁻⁹ mol L⁻¹. Taking [H⁺] from HCl and neglecting acid depletion, estimate [A²⁻].",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "c",
+   "symbol": "c",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".020",
+   "quote": "0.020 M H₂A"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".100",
+   "quote": "0.100 M HCl"
+  },
+  {
+   "id": "kone",
+   "symbol": "kone",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "1e-4",
+   "quote": "K₁ = 1.0 × 10⁻⁴ mol L⁻¹"
+  },
+  {
+   "id": "ktwo",
+   "symbol": "ktwo",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "2e-9",
+   "quote": "K₂ = 2.0 × 10⁻⁹ mol L⁻¹"
+  },
+  {
+   "id": "ha",
+   "symbol": "ha",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "aa",
+   "symbol": "aa",
+   "unit": "mol/L",
+   "role": "find",
+   "quote": "[A²⁻]"
+  }
+ ],
+ "steps": [
+  {
+   "find": "ha",
+   "equation": "kone = h*ha/c"
+  },
+  {
+   "find": "aa",
+   "equation": "ktwo = h*aa/ha"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2e-5",
+   "unit": "mol/L"
+  },
+  {
+   "label": "b",
+   "value": "2e-9",
+   "unit": "mol/L"
+  },
+  {
+   "label": "c",
+   "value": "4e-15",
+   "unit": "mol/L"
+  },
+  {
+   "label": "d",
+   "value": "4e-13",
+   "unit": "mol/L"
+  }
+ ],
+ "answer_for_options": "aa"
+}

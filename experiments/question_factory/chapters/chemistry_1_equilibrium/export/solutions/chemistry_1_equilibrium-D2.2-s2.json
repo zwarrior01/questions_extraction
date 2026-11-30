@@ -1,0 +1,81 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Acetate buffer after mixing with alkali",
+  "chip": "Chemistry · Equilibrium · Designing Buffer Solution",
+  "subject": "Chemistry",
+  "chapter": "Equilibrium",
+  "subtopic": "Designing Buffer Solution"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A flask holds 100 mL of 0.200 M CH₃COOH and 200 mL of 0.100 M CH₃COONa. Then 50 mL of 0.200 M NaOH is added. Calculate the approximate final pH (pKa = 4.76; log 3 = 0.477)."
+  ],
+  "options": [
+   {
+    "text": "4.28",
+    "why_wrong": "This inverts the final acetate-to-acid ratio, incorrectly predicting that adding base lowers pH."
+   },
+   {
+    "text": "4.94",
+    "why_wrong": "This counts the additional acetate but fails to subtract the acid consumed, using 0.0300/0.0200."
+   },
+   {
+    "text": "5.24"
+   },
+   {
+    "text": "4.76",
+    "why_wrong": "This retains the original equal acid and acetate amounts and ignores the hydroxide dose."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Calculate the final buffer pH.",
+ "steps": [
+  {
+   "title": "Neutralize the acid first",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Initially there are 0.0200 mol each of acetic acid and acetate; the dose supplies 0.0100 mol OH⁻.",
+       "CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O leaves 0.0100 mol acid and 0.0300 mol acetate."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the final buffer ratio",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "pH ≈ pKa + log(nacetate/nacid) = 4.76 + log 3 ≈ 5.24."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Convert volumes and molarities to moles, neutralize, then use the final acetate-to-acid ratio.",
+ "mistake": "Using concentrations from separate stock solutions directly in the buffer equation.",
+ "remember": "Neutralization changes both buffer amounts; their mole ratio equals their concentration ratio in the final mixture.",
+ "source": {
+  "factory_id": "chemistry_1_equilibrium-D2.2-s2",
+  "variant": "D2.2",
+  "role": "challenge"
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-D2.2-s2",
+ "subject": "chemistry",
+ "question": "A flask holds 100 mL of 0.200 M CH₃COOH and 200 mL of 0.100 M CH₃COONa. Then 50 mL of 0.200 M NaOH is added. Calculate the approximate final pH (pKa = 4.76; log 3 = 0.477).",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "va",
+   "symbol": "va",
+   "unit": "L",
+   "role": "given",
+   "value": ".100",
+   "quote": "100 mL"
+  },
+  {
+   "id": "ca",
+   "symbol": "ca",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".200",
+   "quote": "0.200 M CH₃COOH"
+  },
+  {
+   "id": "vs",
+   "symbol": "vs",
+   "unit": "L",
+   "role": "given",
+   "value": ".200",
+   "quote": "200 mL"
+  },
+  {
+   "id": "cs",
+   "symbol": "cs",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".100",
+   "quote": "0.100 M CH₃COONa"
+  },
+  {
+   "id": "vb",
+   "symbol": "vb",
+   "unit": "L",
+   "role": "given",
+   "value": ".050",
+   "quote": "50 mL"
+  },
+  {
+   "id": "cb",
+   "symbol": "cb",
+   "unit": "mol/L",
+   "role": "given",
+   "value": ".200",
+   "quote": "0.200 M NaOH"
+  },
+  {
+   "id": "pka",
+   "symbol": "pka",
+   "unit": "",
+   "role": "given",
+   "value": "4.76",
+   "quote": "pKa = 4.76"
+  },
+  {
+   "id": "na",
+   "symbol": "na",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "ns",
+   "symbol": "ns",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "nb",
+   "symbol": "nb",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "naf",
+   "symbol": "naf",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "nsf",
+   "symbol": "nsf",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "unit": "",
+   "role": "find",
+   "quote": "pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "na",
+   "equation": "na = va*ca"
+  },
+  {
+   "find": "ns",
+   "equation": "ns = vs*cs"
+  },
+  {
+   "find": "nb",
+   "equation": "nb = vb*cb"
+  },
+  {
+   "find": "naf",
+   "equation": "naf = na-nb"
+  },
+  {
+   "find": "nsf",
+   "equation": "nsf = ns+nb"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = pka+log(nsf/naf)"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "4.28",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "4.94",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "5.24",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "4.76",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "ph"
+}
