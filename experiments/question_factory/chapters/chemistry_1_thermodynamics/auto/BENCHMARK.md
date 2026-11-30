@@ -2,9 +2,9 @@
 
 126 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.29; 1: 3, 2: 5, 3: 84, 4: 20, 5: 14
-- difficulty against the real ones: similar 49, harder 46, easier 31
-- exam fit: NEET 57, JEE Main 43, school only 12, JEE Advanced 11, none 3
+- realism (1-5): average 3.41; 1: 1, 3: 87, 4: 22, 5: 16
+- difficulty against the real ones: similar 52, harder 45, easier 29
+- exam fit: NEET 62, JEE Main 43, JEE Advanced 11, school only 9, none 1
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -33,17 +33,17 @@
 ## Lowest realism
 
 - B5.3 (1, harder, none): With its bizarre notation, awkward phrasing, and out-of-syllabus physical chemistry topic, this question would never appear in NEET or JEE.
-- C1.3-s2 (1, easier, none): The question is fatally flawed as an exam item because the intended answer simply repeats the stem's premise in a circular fashion.
-- D3.1-s2 (1, harder, none): Reads like a discrete mathematics or algorithmic modeling problem rather than a chemistry question, using non-standard terms like 'occurrences' and 'favourable'.
-- B1.2-s2 (2, easier, school only): A basic Hess's law manipulation that reads like a school worksheet due to non-standard notation, using lowercase 'h' for enthalpy and omitting units.
-- B3.4-s2 (2, similar, school only): While the principle that bond formation lowers potential energy and releases heat is correct, using gaseous NaCl molecules is chemically artificial for Indian curricula where NaCl is treated strictly as an ionic lattice.
-- B4.3-s2 (2, harder, JEE Main): A thought-provoking thermodynamic question undermined by asymmetric options and unstated entropy assumptions.
-- B5.3-s2 (2, harder, JEE Advanced): Combines enthalpy of dilution with Kirchhoff's equation, but uses non-standard thermodynamic notation and clunky qualifications that would never appear in a real paper.
-- C3.3-s2 (2, harder, school only): The arbitrary algebraic substitution and asymmetric option list make this read like a contrived school exercise rather than an authentic competitive exam problem.
 - A3.3 (3, similar, JEE Main): The term 'quasistatic' and the unstated sign convention for work reflect university physics textbooks rather than Indian chemistry exam style, which typically specifies reversible processes.
 - A4.1 (3, similar, NEET): The stem includes an unnecessary disclaimer to neglect condensed phases even though all options are purely gaseous, and uses formal IUPAC subscripts rather than standard exam notation.
 - A4.2 (3, similar, JEE Main): Indian competitive exams refer to 'heat of combustion at constant volume' or 'ΔU of combustion' rather than 'molar combustion internal energy', and rarely enforce rigid significant-figure formatting.
 - A4.3 (3, similar, NEET): Real Indian papers present direct outcome choices or use the Assertion-Reason format rather than embedding explanatory 'because' clauses and university-level Cₚ,ₘ notation into each option.
+- A1.1 (3, harder, school only): The question tests standard system classification, but the options provide explanatory justifications ('since...') and the stem explicitly defines the boundary, typical of a textbook exercise rather than a NEET/JEE question.
+- A1.3 (3, similar, JEE Main): The question tests intensive properties through their operational definition of dividing a sample in half, which reads more like a textbook explanation than a typical direct NEET/JEE question.
+- A2.2 (3, similar, NEET): The question correctly tests first-law sign conventions for paddle work, but frames the setup with formal textbook phrasing rather than standard exam phrasing.
+- A2.3 (3, harder, JEE Main): Tests a classic cyclic-process first-law relation, but artificially redefines the work sign convention in the stem instead of following standard exam conventions.
+- A3.2 (3, harder, JEE Advanced): A sound conceptual question comparing reversible and irreversible isothermal paths, but formatted with raw underscore notation and framed with textbook-style thought-experiment phrasing.
+- B1.2 (3, easier, NEET): Reversing and halving a thermochemical equation is standard NEET material, but using 'h' for enthalpy and writing 'at a specified temperature' are distinct textbook tells.
+- B1.4 (3, easier, NEET): Framing calorific value as an abstract algebraic ratio between hypothetical fuels P and Q reads like a physics worksheet problem rather than an authentic chemistry exam question.
 
 ## Why generated questions were spotted (blind test)
 
