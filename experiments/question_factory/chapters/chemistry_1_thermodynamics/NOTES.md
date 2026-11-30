@@ -70,3 +70,10 @@
 - Worked unattended as requested; chose new chemical contexts, process conditions and numerical data for all 58 variants, preserving each mapped form, difficulty and role. Kept the pattern map and set 1 unchanged.
 - Applied the benchmark notes while writing: used standard chemistry notation and concise stems, stated only needed conditions, removed explanatory clauses from options, and used fresh numerical values. Reused the chapter's existing graph tool where a figure was needed.
 - All 18 set 2 level checks pass, including earlier-set similarity and numerical-plan checks. `figures` reports 0 questions waiting; `finalize` reports 126 items and 0 fail. No blind pack, render, export or git command was run.
+
+## Blind disagreement fixes (2026-11-30, set 2)
+
+- B5.1-s2: clarified stoichiometric mixing, fixed volumes and the dilute-solution heat-capacity approximation; key remains the doubled temperature rise.
+- D2.2-s2: corrected the sign analysis and key. K<1 gives ΔrG°>0; Q<K gives ΔrG<0.
+- E3.1-s2: specified a Carnot engine and absolute temperatures; common positive shifts lower its efficiency.
+- Checks: B5, D2 and E3 set 2 pass. Finalization reports 126 items and 0 failures. No blind pack, render, export or git command was run.
