@@ -1,0 +1,228 @@
+{
+  "items": [
+    {
+      "variant": "D5.1",
+      "question": "A cardiac cycle lasts 0.9 s, including 0.35 s of ventricular systole. How long is the interval from the second heart sound to the next first heart sound?",
+      "options": [
+        "0.35 s",
+        "0.45 s",
+        "0.90 s",
+        "0.55 s"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The second sound marks semilunar valve closure at the end of ventricular systole.",
+        "The next first sound follows ventricular diastole, so the interval is 0.90 s − 0.35 s.",
+        "0.55 s"
+      ],
+      "distractors": {
+        "1": "This reports ventricular systole rather than the interval from the second sound to the next first sound.",
+        "2": "This subtracts 0.45 s instead of the given systolic duration.",
+        "3": "This reports the entire cycle without subtracting ventricular systole."
+      },
+      "chunk_ids": [
+        "48460146-a916-5af3-9a9a-a8c2a40ee793",
+        "61cd5a14-b46d-529e-9e54-0deab13001bf"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D5.1",
+        "subject": "biology",
+        "question": "A cardiac cycle lasts 0.9 s, including 0.35 s of ventricular systole. How long is the interval from the second heart sound to the next first heart sound?",
+        "unit_mode": "si",
+        "figure": null,
+        "quantities": [
+          {
+            "id": "cycle",
+            "symbol": "T",
+            "unit": "s",
+            "role": "given",
+            "value": "0.9",
+            "quote": "0.9 s"
+          },
+          {
+            "id": "systole",
+            "symbol": "t_s",
+            "unit": "s",
+            "role": "given",
+            "value": "0.35",
+            "quote": "0.35 s"
+          },
+          {
+            "id": "interval",
+            "symbol": "t_d",
+            "unit": "s",
+            "role": "find",
+            "quote": "interval from the second heart sound to the next first heart sound"
+          }
+        ],
+        "steps": [
+          {
+            "find": "interval",
+            "equation": "cycle = systole + interval"
+          }
+        ],
+        "options": [
+          {
+            "label": "a",
+            "value": "0.35",
+            "unit": "s"
+          },
+          {
+            "label": "b",
+            "value": "0.45",
+            "unit": "s"
+          },
+          {
+            "label": "c",
+            "value": "0.90",
+            "unit": "s"
+          },
+          {
+            "label": "d",
+            "value": "0.55",
+            "unit": "s"
+          }
+        ],
+        "answer_for_options": "interval"
+      },
+      "solution": {
+        "title": "Time from the second sound to the next first sound",
+        "ask": "Find the approximate interval from dub to the next lub.",
+        "plan": "Associate each sound with ventricular systole and subtract systole from the cycle duration.",
+        "steps": [
+          {
+            "title": "Locate the sounds",
+            "lines": [
+              "The second sound follows ventricular systole; the next first sound marks the next systole."
+            ]
+          },
+          {
+            "title": "Subtract systole from the cycle",
+            "lines": [
+              "0.90 s − 0.35 s = 0.55 s.",
+              "0.55 s"
+            ]
+          }
+        ],
+        "mistake": "Taking the lub-to-dub interval or using joint diastole alone.",
+        "remember": "The interval from the second heart sound to the next first sound is approximately ventricular diastole."
+      }
+    },
+    {
+      "variant": "D5.2",
+      "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
+      "options": [
+        "0.1 s",
+        "0.5 s",
+        "0.6 s",
+        "0.4 s"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "One cardiac cycle consists of ventricular systole and ventricular diastole.",
+        "1.0 s − 0.4 s = 0.6 s.",
+        "0.6 s"
+      ],
+      "distractors": {
+        "1": "This subtracts 0.9 s rather than the stated systolic duration.",
+        "2": "This reports contraction duration instead of relaxation.",
+        "4": "This subtracts 0.5 s rather than 0.4 s."
+      },
+      "chunk_ids": [
+        "48460146-a916-5af3-9a9a-a8c2a40ee793",
+        "61cd5a14-b46d-529e-9e54-0deab13001bf"
+      ],
+      "plan": {
+        "quantities": [
+          {
+            "id": "cycle",
+            "symbol": "T",
+            "unit": "s",
+            "role": "given",
+            "value": "1.0",
+            "quote": "1.0 s"
+          },
+          {
+            "id": "systole",
+            "symbol": "t_s",
+            "unit": "s",
+            "role": "given",
+            "value": "0.4",
+            "quote": "0.4 s"
+          },
+          {
+            "id": "diastole",
+            "symbol": "t_d",
+            "unit": "s",
+            "role": "find",
+            "quote": "relaxation phase"
+          }
+        ],
+        "steps": [
+          {
+            "find": "diastole",
+            "equation": "cycle = systole + diastole"
+          }
+        ],
+        "options": [
+          {
+            "label": "a",
+            "value": "0.1",
+            "unit": "s"
+          },
+          {
+            "label": "b",
+            "value": "0.5",
+            "unit": "s"
+          },
+          {
+            "label": "c",
+            "value": "0.6",
+            "unit": "s"
+          },
+          {
+            "label": "d",
+            "value": "0.4",
+            "unit": "s"
+          }
+        ],
+        "answer_for_options": "diastole",
+        "schema": "wsp-1",
+        "id": "D5.2",
+        "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
+        "subject": "biology",
+        "figure": null,
+        "unit_mode": "si"
+      },
+      "solution": {
+        "title": "Standard ventricular diastolic duration",
+        "ask": "In a standard 0.80 s cardiac cycle with ventricular systole lasting 0.30 s, how long is ventricular diastole?",
+        "plan": "Subtract the stated ventricular systole from the complete cycle duration.",
+        "steps": [
+          {
+            "title": "Recall the relevant principle",
+            "lines": [
+              "Ventricular systole and ventricular diastole together occupy one complete cycle."
+            ]
+          },
+          {
+            "title": "Apply it to the question",
+            "lines": [
+              "1.0 s − 0.4 s = 0.6 s.",
+              "0.6 s"
+            ]
+          }
+        ],
+        "mistake": "Equating joint diastole with the full ventricular diastole.",
+        "remember": "Ventricles remain relaxed during joint diastole and atrial systole."
+      }
+    }
+  ]
+}

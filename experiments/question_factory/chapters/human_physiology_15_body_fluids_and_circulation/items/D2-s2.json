@@ -1,0 +1,331 @@
+{
+ "level": "D2",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "set": 2,
+   "tag": "D2.1-s2",
+   "item": {
+    "variant": "D2.1",
+    "question": "Which statement correctly defines the stroke volume of a ventricle?",
+    "options": [
+     "Pumped by both ventricles per beat",
+     "Pumped by each ventricle per beat",
+     "Pumped by each ventricle per minute",
+     "Received by both atria per minute"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "A stroke is one ventricular contraction, so stroke volume is measured for one beat.",
+     "Stroke volume refers to the output of each ventricle separately.",
+     "Pumped by each ventricle per beat"
+    ],
+    "distractors": {
+     "1": "The two ventricles pump in series; their ejected volumes are not added to define stroke volume.",
+     "3": "The volume pumped by each ventricle per minute is cardiac output.",
+     "4": "Stroke volume describes ventricular ejection per beat, not combined atrial inflow per minute."
+    },
+    "chunk_ids": [
+     "48460146-a916-5af3-9a9a-a8c2a40ee793",
+     "61cd5a14-b46d-529e-9e54-0deab13001bf"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Stroke volume and cardiac output",
+     "ask": "Identify the definition of stroke volume.",
+     "plan": "Distinguish volume per beat from volume per minute and identify the pumping chamber.",
+     "steps": [
+      {
+       "title": "Identify the unit event",
+       "lines": [
+        "A stroke is one ventricular contraction, so stroke volume is measured for one beat."
+       ]
+      },
+      {
+       "title": "Identify the pump",
+       "lines": [
+        "Stroke volume refers to the output of each ventricle separately.",
+        "Pumped by each ventricle per beat"
+       ]
+      }
+     ],
+     "mistake": "Adding the outputs of both ventricles or using a one-minute interval.",
+     "remember": "Stroke volume is per ventricle per beat; cardiac output is per ventricle per minute."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "set": 2,
+   "tag": "D2.2-s2",
+   "item": {
+    "variant": "D2.2",
+    "question": "A heart beats at 70 beats min⁻¹ and ejects 60 mL per beat from each ventricle. What is its cardiac output?",
+    "options": [
+     "6.0 L min⁻¹",
+     "4.2 L min⁻¹",
+     "8.4 L min⁻¹",
+     "0.86 L min⁻¹"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Cardiac output equals heart rate multiplied by stroke volume.",
+     "70 × 60 mL = 4200 mL min⁻¹ = 4.2 L min⁻¹.",
+     "4.2 L min⁻¹"
+    ],
+    "distractors": {
+     "1": "This uses 100 mL rather than 60 mL as the volume ejected per beat.",
+     "3": "This doubles the output by adding the two ventricular outputs.",
+     "4": "This divides stroke volume by heart rate instead of multiplying."
+    },
+    "chunk_ids": [
+     "48460146-a916-5af3-9a9a-a8c2a40ee793",
+     "61cd5a14-b46d-529e-9e54-0deab13001bf"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.2",
+     "subject": "biology",
+     "question": "A heart beats at 70 beats min⁻¹ and ejects 60 mL per beat from each ventricle. What is its cardiac output?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "min^-1",
+       "role": "given",
+       "value": "70",
+       "quote": "70 beats min⁻¹"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "mL",
+       "role": "given",
+       "value": "60",
+       "quote": "60 mL"
+      },
+      {
+       "id": "c",
+       "symbol": "c",
+       "unit": "L min^-1",
+       "role": "find",
+       "quote": "cardiac output"
+      }
+     ],
+     "steps": [
+      {
+       "find": "c",
+       "equation": "c = h*v"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "6.0",
+       "unit": "L min^-1"
+      },
+      {
+       "label": "b",
+       "value": "4.2",
+       "unit": "L min^-1"
+      },
+      {
+       "label": "c",
+       "value": "8.4",
+       "unit": "L min^-1"
+      },
+      {
+       "label": "d",
+       "value": "0.86",
+       "unit": "L min^-1"
+      }
+     ],
+     "answer_for_options": "c"
+    },
+    "solution": {
+     "title": "Compute cardiac output",
+     "ask": "Determine compute cardiac output.",
+     "plan": "Identify the given quantities and solve the defining relation in consistent units.",
+     "steps": [
+      {
+       "title": "Recall the principle",
+       "lines": [
+        "CO = HR × SV."
+       ]
+      },
+      {
+       "title": "Apply it",
+       "lines": [
+        "70 × 60 mL = 4200 mL min⁻¹ = 4.2 L min⁻¹.",
+        "4.2 L min⁻¹"
+       ]
+      }
+     ],
+     "mistake": "Doubling output or missing mL to L conversion.",
+     "remember": "Cardiac output is stated for each ventricle; do not add the two serial pumps."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "c": {
+      "value": 4.2,
+      "unit": "L min^-1",
+      "tex": "4.2",
+      "part": null,
+      "symbol": "c"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.3",
+   "set": 2,
+   "tag": "D2.3-s2",
+   "item": {
+    "variant": "D2.3",
+    "question": "A heart completes 90 cycles per minute and has a cardiac output of 6.3 L min⁻¹. What volume does each ventricle eject per beat?",
+    "options": [
+     "70 mL",
+     "7 mL",
+     "140 mL",
+     "63 mL"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Stroke volume is cardiac output divided by heart rate.",
+     "6.3 L min⁻¹ ÷ 90 min⁻¹ = 0.07 L per beat = 70 mL per beat.",
+     "70 mL"
+    ],
+    "distractors": {
+     "2": "This converts 0.07 L to 7 mL instead of 70 mL.",
+     "3": "This doubles the volume per beat by combining both ventricles.",
+     "4": "This uses cardiac output as though it were a volume per beat."
+    },
+    "chunk_ids": [
+     "48460146-a916-5af3-9a9a-a8c2a40ee793",
+     "61cd5a14-b46d-529e-9e54-0deab13001bf"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.3",
+     "subject": "biology",
+     "question": "A heart completes 90 cycles per minute and has a cardiac output of 6.3 L min⁻¹. What volume does each ventricle eject per beat?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "c",
+       "symbol": "c",
+       "unit": "L min^-1",
+       "role": "given",
+       "value": "6.3",
+       "quote": "6.3 L min⁻¹"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "min^-1",
+       "role": "given",
+       "value": "90",
+       "quote": "90 cycles per minute"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "mL",
+       "role": "find",
+       "quote": "volume does each ventricle eject per beat"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "c = h*v"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "70",
+       "unit": "mL"
+      },
+      {
+       "label": "b",
+       "value": "7",
+       "unit": "mL"
+      },
+      {
+       "label": "c",
+       "value": "140",
+       "unit": "mL"
+      },
+      {
+       "label": "d",
+       "value": "63",
+       "unit": "mL"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Infer stroke volume",
+     "ask": "Determine infer stroke volume.",
+     "plan": "Identify the given quantities and solve the defining relation in consistent units.",
+     "steps": [
+      {
+       "title": "Recall the principle",
+       "lines": [
+        "SV = CO/HR."
+       ]
+      },
+      {
+       "title": "Apply it",
+       "lines": [
+        "6.3 L min⁻¹ ÷ 90 min⁻¹ = 0.07 L per beat = 70 mL per beat.",
+        "70 mL"
+       ]
+      }
+     ],
+     "mistake": "Multiplying instead of dividing or failing unit conversion.",
+     "remember": "Recover stroke volume by dividing cardiac output by the number of beats per minute."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 70.0,
+      "unit": "mL",
+      "tex": "70",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

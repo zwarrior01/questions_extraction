@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "variant": "D4.1",
+      "question": "A 25 s ECG recording of a regular rhythm contains 30 QRS complexes. What is the heart rate?",
+      "options": [
+        "72 beats min⁻¹",
+        "36 beats min⁻¹",
+        "60 beats min⁻¹",
+        "120 beats min⁻¹"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "HR = 60 × count/time.",
+        "Substitution gives 72 beats min⁻¹.",
+        "72 beats min⁻¹"
+      ],
+      "distractors": {
+        "2": "This counts 30 complexes as if they occurred in 50 s rather than 25 s.",
+        "3": "This uses 25 s as the multiplier instead of scaling the count to one minute.",
+        "4": "This doubles the correctly scaled rate."
+      },
+      "chunk_ids": [
+        "c3af8a1b-31b5-5bc2-a929-1ab3a36e164d",
+        "ed6d7228-90a9-56e7-a132-1ffc479c1628",
+        "48460146-a916-5af3-9a9a-a8c2a40ee793",
+        "61cd5a14-b46d-529e-9e54-0deab13001bf"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D4.1",
+        "subject": "biology",
+        "question": "A 25 s ECG recording of a regular rhythm contains 30 QRS complexes. What is the heart rate?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "",
+            "role": "given",
+            "value": "30",
+            "quote": "30 QRS complexes"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "unit": "s",
+            "role": "given",
+            "value": "25",
+            "quote": "25 s"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "min^-1",
+            "role": "find",
+            "quote": "heart rate"
+          }
+        ],
+        "steps": [
+          {
+            "find": "h",
+            "equation": "h = n/t"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "72",
+            "unit": "min^-1"
+          },
+          {
+            "label": "b",
+            "value": "36",
+            "unit": "min^-1"
+          },
+          {
+            "label": "c",
+            "value": "60",
+            "unit": "min^-1"
+          },
+          {
+            "label": "d",
+            "value": "120",
+            "unit": "min^-1"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Count QRS complexes",
+        "ask": "Determine count qrs complexes.",
+        "plan": "Identify the given quantities and solve the defining relation in consistent units.",
+        "steps": [
+          {
+            "title": "Recall the principle",
+            "lines": [
+              "HR = 60 × count/time."
+            ]
+          },
+          {
+            "title": "Apply it",
+            "lines": [
+              "Substitution gives 72 beats min⁻¹.",
+              "72 beats min⁻¹"
+            ]
+          }
+        ],
+        "mistake": "Counting all P, QRS and T deflections as separate beats.",
+        "remember": "Count QRS complexes per unit time; each complex corresponds to ventricular excitation for one beat."
+      }
+    },
+    {
+      "variant": "D4.2",
+      "question": "In the simplified limb-electrode arrangement, the third electrode is attached at which site?",
+      "options": [
+        "Right ankle",
+        "Left side of the chest",
+        "Right side of the chest",
+        "Left ankle"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "The simplified standard ECG described in NCERT uses three leads.",
+        "The attachment sites are both wrists and the left ankle; more detailed recordings use additional chest leads.",
+        "Left ankle"
+      ],
+      "distractors": {
+        "1": "The textbook specifies the left rather than right ankle.",
+        "2": "Chest leads are used in more detailed evaluation, not the stated simplified three-lead arrangement.",
+        "3": "A chest site does not replace the specified left ankle in this textbook arrangement."
+      },
+      "chunk_ids": [
+        "c3af8a1b-31b5-5bc2-a929-1ab3a36e164d",
+        "ed6d7228-90a9-56e7-a132-1ffc479c1628",
+        "48460146-a916-5af3-9a9a-a8c2a40ee793",
+        "61cd5a14-b46d-529e-9e54-0deab13001bf"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Standard lead positions",
+        "ask": "Determine standard lead positions.",
+        "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+        "steps": [
+          {
+            "title": "Recall the principle",
+            "lines": [
+              "The simplified NCERT ECG arrangement uses three limb electrodes, one on each wrist and one on a lower limb."
+            ]
+          },
+          {
+            "title": "Apply it",
+            "lines": [
+              "In this simplified limb-electrode arrangement, the third electrode is on the left ankle; more detailed ECG recordings may also use chest electrodes.",
+              "Left ankle"
+            ]
+          }
+        ],
+        "mistake": "Replacing the left ankle with the right ankle or chest.",
+        "remember": "For the NCERT setup remember both wrists and the left ankle."
+      }
+    },
+    {
+      "variant": "D4.3",
+      "question": "What happens to the length of a cardiac cycle when a regular heart rate rises?",
+      "options": [
+        "Increases because more cycles fit into a minute",
+        "Decreases because cycles per minute increase",
+        "Increases because ventricular contractions strengthen",
+        "Remains unchanged because stroke volume is constant"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a regular rhythm, cycle duration equals one minute divided by the number of cycles in that minute.",
+        "A higher rate therefore means a shorter time for each cycle, irrespective of an assumed stroke volume.",
+        "Decreases because cycles per minute increase"
+      ],
+      "distractors": {
+        "1": "More cycles in a fixed minute require less rather than more time for each cycle.",
+        "3": "Contractile strength does not reverse the inverse relationship between rate and cycle duration.",
+        "4": "Stroke volume describes volume, not the inverse relationship between heart rate and cycle time."
+      },
+      "chunk_ids": [
+        "c3af8a1b-31b5-5bc2-a929-1ab3a36e164d",
+        "ed6d7228-90a9-56e7-a132-1ffc479c1628",
+        "48460146-a916-5af3-9a9a-a8c2a40ee793",
+        "61cd5a14-b46d-529e-9e54-0deab13001bf"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Rate and cycle duration",
+        "ask": "Determine rate and cycle duration.",
+        "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+        "steps": [
+          {
+            "title": "Recall the principle",
+            "lines": [
+              "For a regular rhythm, cycle duration equals one minute divided by the number of cycles in that minute."
+            ]
+          },
+          {
+            "title": "Apply it",
+            "lines": [
+              "A higher rate therefore means a shorter time for each cycle, irrespective of an assumed stroke volume.",
+              "Decreases because cycles per minute increase"
+            ]
+          }
+        ],
+        "mistake": "Treating rate and period as directly proportional.",
+        "remember": "Heart rate and complete cycle duration vary inversely."
+      }
+    }
+  ]
+}

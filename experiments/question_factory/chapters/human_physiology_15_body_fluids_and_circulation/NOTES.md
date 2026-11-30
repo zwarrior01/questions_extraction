@@ -132,3 +132,9 @@ No new factory issue remains unresolved. The previous note about the existing EC
 - Preserved variant IDs, nature, difficulty and chunk metadata, and left all other draft items unchanged. C3.7 now identifies the valveless pulmonary venous entry without myocardial-sleeve physiology. E3.4 retains the calcium–contractile-force relationship with parallel options and no laboratory setup.
 - A1.3 retains its plasma-volume skill but requires recall of the normal plasma fraction. D5.1 uses standard cycle durations and the interval from dub to the next lub. Updated both numerical plans; the wordless solver verified 2.75 L and 0.5 s, respectively.
 - All ten affected level checks pass (41/41 items). Chapter finalization passes: **92 items, 0 fail after shuffling**. No disputes or unresolved factory issues from this correction round. No git command, blind pack, render or export was run.
+
+# Set 2 — 30 November 2026
+
+- Added one new question for each of the 92 variants across all 22 levels. Kept the map and set 1 unchanged. Set 2 varies contexts and, for numerical items, values; revised wording and answer rationales to avoid the prior benchmark's flagged worksheet phrasing and unnecessary qualifications.
+- For A3.3, the second matching list uses a–d labels rather than repeating set 1's 1–4 labels; the matching format and leucocyte-function skill are unchanged. D5.2 uses a different cycle duration and systolic duration from set 1.
+- All 22 set 2 level checks pass. `figures` reports 0 questions waiting. `finalize` reports 184 items and 0 failures after shuffling. No new figure tool was needed. No blind pack, render, export or git command was run.
