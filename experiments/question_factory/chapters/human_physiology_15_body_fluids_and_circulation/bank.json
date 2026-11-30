@@ -8567,26 +8567,27 @@
   ],
   "item": {
    "variant": "A1.3",
-   "question": "A person has a total blood volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
+   "question": "The approximate plasma volume in 100 mL of normal human blood is",
    "options": [
-    "1.80 L",
-    "2.75 L",
-    "2.20 L",
-    "4.00 L"
+    "55 mL",
+    "45 mL",
+    "90 mL",
+    "8 mL"
    ],
-   "answer": 3,
+   "answer": 1,
    "nature": "numerical",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Plasma is 55% of the total blood volume of 4 L.",
-    "Multiplying 4 L by 0.55 gives 2.2 L.",
-    "2.2 L"
+    "Plasma constitutes approximately 55% of normal blood by volume.",
+    "Use plasma volume = total blood volume × plasma fraction.",
+    "Plasma volume = 100 mL × 0.55 = 55 mL.",
+    "55 mL"
    ],
    "distractors": {
-    "1": "This uses the approximately 45% formed-element fraction instead of the plasma fraction.",
-    "2": "This uses a standard blood volume of 5 L instead of the given 4 L, giving 0.55 × 5 L = 2.75 L.",
-    "4": "This treats the entire blood volume as plasma and ignores formed elements."
+    "2": "This uses the 45% formed-element fraction instead of the plasma fraction.",
+    "3": "This confuses the water percentage within plasma with the plasma percentage of whole blood.",
+    "4": "This confuses the protein percentage within plasma with the plasma percentage of whole blood."
    },
    "chunk_ids": [
     "8a2ee0f3-4774-54db-a501-cdeec6b5579f",
@@ -8597,17 +8598,17 @@
     "schema": "wsp-1",
     "id": "human_physiology_15_body_fluids_and_circulation-A1.3-s2",
     "subject": "biology",
-    "question": "A person has a total blood volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
+    "question": "The approximate plasma volume in 100 mL of normal human blood is",
     "unit_mode": "si",
     "figure": null,
     "quantities": [
      {
       "id": "V",
       "symbol": "V",
-      "unit": "L",
+      "unit": "mL",
       "role": "given",
-      "value": "4",
-      "quote": "4 L"
+      "value": "100",
+      "quote": "100 mL"
      },
      {
       "id": "f",
@@ -8619,7 +8620,7 @@
      {
       "id": "Vp",
       "symbol": "V_p",
-      "unit": "L",
+      "unit": "mL",
       "role": "find",
       "quote": "plasma volume"
      }
@@ -8633,119 +8634,49 @@
     "options": [
      {
       "label": "a",
-      "value": "1.80",
-      "unit": "L"
+      "value": "55",
+      "unit": "mL"
      },
      {
       "label": "b",
-      "value": "2.75",
-      "unit": "L"
+      "value": "45",
+      "unit": "mL"
      },
      {
       "label": "c",
-      "value": "2.20",
-      "unit": "L"
+      "value": "90",
+      "unit": "mL"
      },
      {
       "label": "d",
-      "value": "4.00",
-      "unit": "L"
+      "value": "8",
+      "unit": "mL"
      }
     ],
     "answer_for_options": "Vp"
    },
    "solution": {
-    "title": "Plasma fraction of whole blood",
-    "ask": "Find the approximate plasma volume in a total blood volume of 4 L.",
-    "plan": "Recall the normal plasma fraction and apply it to the total blood volume.",
+    "title": "Plasma volume in a blood sample",
+    "ask": "The approximate plasma volume in 100 mL of normal human blood is",
+    "plan": "Recall the normal plasma fraction and apply it to the sample volume.",
     "steps": [
      {
       "title": "Recall blood composition",
       "lines": [
-       "Plasma constitutes approximately 55% of normal blood by volume; formed elements constitute approximately 45%."
+       "Plasma constitutes approximately 55% of normal blood by volume."
       ]
      },
      {
-      "title": "Calculate the plasma volume",
+      "title": "Find the plasma volume",
       "lines": [
-       "Vplasma = 4 L × 0.55 = 2.2 L.",
-       "2.2 L"
+       "Use plasma volume = total blood volume × plasma fraction.",
+       "Plasma volume = 100 mL × 0.55 = 55 mL.",
+       "55 mL"
       ]
      }
     ],
-    "mistake": "Using the formed-element fraction, treating whole blood as plasma, or substituting a standard 5 L blood volume for the given volume.",
-    "remember": "The plasma fraction refers to whole blood; the water fraction refers to plasma alone."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_15_body_fluids_and_circulation-A1.3-s2",
-    "subject": "maths",
-    "question": "A person has a total blood volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "V",
-      "symbol": "V",
-      "unit": "L",
-      "role": "given",
-      "value": "4",
-      "quote": "4 L"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "unit": "%",
-      "role": "given",
-      "value": "55",
-      "quote": "55%"
-     },
-     {
-      "id": "Vp",
-      "symbol": "V_p",
-      "unit": "L",
-      "role": "find",
-      "quote": "plasma volume"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Vp",
-      "equation": "Vp = p*V"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1.80",
-      "unit": "L"
-     },
-     {
-      "label": "b",
-      "value": "2.75",
-      "unit": "L"
-     },
-     {
-      "label": "c",
-      "value": "2.20",
-      "unit": "L"
-     },
-     {
-      "label": "d",
-      "value": "4.00",
-      "unit": "L"
-     }
-    ],
-    "answer_for_options": "Vp"
-   },
-   "values": {
-    "Vp": "2.2 L"
+    "mistake": "Using a percentage describing plasma composition as the plasma fraction of whole blood.",
+    "remember": "Plasma forms nearly 55% of whole blood."
    }
   },
   "checks": {
@@ -8753,14 +8684,14 @@
    "solved": {
     "answers": {
      "Vp": {
-      "value": 2.2,
-      "unit": "L",
-      "tex": "2.2",
+      "value": 55.0,
+      "unit": "mL",
+      "tex": "55",
       "part": null,
       "symbol": "V_p"
      }
     },
-    "chosen": "c",
+    "chosen": "a",
     "warnings": []
    }
   }
@@ -9323,26 +9254,26 @@
   ],
   "item": {
    "variant": "A2.5",
-   "question": "Human erythrocytes placed in a strongly dilute solution swell and burst. What accounts for this?",
+   "question": "Human erythrocytes are suspended in 0.2% NaCl solution. Which response is expected?",
    "options": [
-    "Water loss followed by crenation",
-    "No net water movement or size change",
-    "Cell division followed by increased cell number",
-    "Water entry followed by haemolysis"
+    "Haemolysis due to osmotic water entry",
+    "Agglutination due to antigen–antibody binding",
+    "Crenation due to osmotic water loss",
+    "Coagulation due to fibrin formation"
    ],
-   "answer": 4,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Distilled water is markedly hypotonic to erythrocyte cytoplasm.",
-    "Water enters by osmosis; a membrane without a rigid cell wall can rupture.",
-    "Water entry followed by haemolysis"
+    "Normal saline is approximately 0.9% NaCl, so 0.2% NaCl is hypotonic to erythrocyte cytoplasm.",
+    "Water enters the cells by osmosis; continued swelling can rupture their membranes and release haemoglobin.",
+    "Haemolysis due to osmotic water entry"
    ],
    "distractors": {
-    "1": "Water leaves erythrocytes in a hypertonic rather than hypotonic medium.",
-    "2": "Distilled water is not isotonic with the erythrocyte cytoplasm.",
-    "3": "Mature human erythrocytes do not divide; swelling does not increase cell number."
+    "2": "Agglutination requires binding between erythrocyte antigens and corresponding antibodies, not a dilute salt solution.",
+    "3": "Crenation follows water loss in a hypertonic medium; 0.2% NaCl is hypotonic.",
+    "4": "Fibrin formation is coagulation, whereas a hypotonic medium acts through osmotic water movement."
    },
    "chunk_ids": [
     "18c002d1-5254-5ddc-848f-bbb8414c4dc1",
@@ -9350,35 +9281,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Osmotic haemolysis",
-    "ask": "Washed human erythrocytes remain in distilled water. Which change is expected?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Erythrocytes in a hypotonic medium",
+    "ask": "Human erythrocytes are suspended in 0.2% NaCl solution. Which response is expected?",
+    "plan": "Compare the solution with normal saline, then infer osmotic water movement.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Compare concentrations",
       "lines": [
-       "Distilled water is markedly hypotonic to erythrocyte cytoplasm."
+       "Normal saline is approximately 0.9% NaCl, so 0.2% NaCl is hypotonic to erythrocyte cytoplasm."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Predict the response",
       "lines": [
-       "Water enters by osmosis; a membrane without a rigid cell wall can rupture.",
-       "Water entry followed by haemolysis"
+       "Water enters the cells by osmosis; continued swelling can rupture their membranes and release haemoglobin.",
+       "Haemolysis due to osmotic water entry"
       ]
      }
     ],
-    "mistake": "Reversing the direction of osmotic water movement.",
-    "remember": "A markedly hypotonic medium causes erythrocyte swelling and haemolysis."
+    "mistake": "Confusing osmotic haemolysis with immune agglutination or clot formation.",
+    "remember": "Hypotonic solutions cause water entry into erythrocytes and may cause haemolysis."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "A strongly hypotonic solution drives water into erythrocytes until they haemolyse.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -9790,26 +9713,26 @@
   ],
   "item": {
    "variant": "A3.4",
-   "question": "Which pair of formed elements of blood can pass through capillary walls into tissues?",
+   "question": "Which pair consists of agranulocytes capable of diapedesis?",
    "options": [
-    "Platelets and erythroblasts",
-    "Erythrocytes and neutrophils",
     "Monocytes and lymphocytes",
-    "Erythrocytes and platelets"
+    "Neutrophils and monocytes",
+    "Eosinophils and basophils",
+    "Neutrophils and eosinophils"
    ],
-   "answer": 3,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Diapedesis is migration of leucocytes across small-vessel walls.",
-    "Monocytes and lymphocytes are leucocytes capable of this migration.",
+    "Monocytes and lymphocytes are agranulocytes; neutrophils, eosinophils and basophils are granulocytes.",
+    "Diapedesis is migration of leucocytes through small-vessel walls and is also exhibited by agranulocytes.",
     "Monocytes and lymphocytes"
    ],
    "distractors": {
-    "1": "Platelets and erythroblasts do not constitute a pair of circulating defence leucocytes.",
-    "2": "Neutrophils can undergo diapedesis, but normal erythrocytes do not.",
-    "4": "Normal erythrocytes and platelets do not undergo leucocyte diapedesis."
+    "2": "Monocytes are agranulocytes, but neutrophils are granulocytes.",
+    "3": "Both eosinophils and basophils are granulocytes.",
+    "4": "Both are granulocytes; their ability to undergo diapedesis does not make them agranulocytes."
    },
    "chunk_ids": [
     "18c002d1-5254-5ddc-848f-bbb8414c4dc1",
@@ -9817,35 +9740,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Leucocyte diapedesis",
-    "ask": "Which pair can leave capillaries by diapedesis to participate in tissue defence?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Diapedesis in agranulocytes",
+    "ask": "Which pair consists of agranulocytes capable of diapedesis?",
+    "plan": "Identify the agranulocytes and recall whether diapedesis is restricted to granulocytes.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Classify the leucocytes",
       "lines": [
-       "Diapedesis is migration of leucocytes across small-vessel walls."
+       "Monocytes and lymphocytes are agranulocytes; neutrophils, eosinophils and basophils are granulocytes."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Apply the property",
       "lines": [
-       "Monocytes and lymphocytes are leucocytes capable of this migration.",
+       "Diapedesis is migration of leucocytes through small-vessel walls and is also exhibited by agranulocytes.",
        "Monocytes and lymphocytes"
       ]
      }
     ],
-    "mistake": "Assuming that only phagocytic granulocytes can undergo diapedesis.",
-    "remember": "Diapedesis is a leucocyte property and is not restricted to granulocytes."
+    "mistake": "Restricting diapedesis to granulocytes.",
+    "remember": "Monocytes and lymphocytes are agranulocytes capable of diapedesis."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "Monocytes and lymphocytes can leave blood capillaries and enter tissues.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -10027,26 +9942,26 @@
   ],
   "item": {
    "variant": "A4.2",
-   "question": "Fluid filtered from blood into tissues is collected and returned to venous blood by which route?",
+   "question": "Which pathway carries lymph from tissue spaces back into the blood?",
    "options": [
-    "Tissue spaces → aorta",
-    "Lymphatic vessels → major veins",
-    "Tissue spaces → hepatic portal vein",
-    "Lymphatic vessels → major arteries"
+    "Lymphatic capillaries → lymphatic vessels → subclavian veins",
+    "Lymphatic capillaries → lymphatic vessels → subclavian arteries",
+    "Lymphatic capillaries → lymphatic vessels → pulmonary veins",
+    "Lymphatic capillaries → lymphatic vessels → hepatic portal vein"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Lymphatic vessels collect interstitial fluid from tissue spaces.",
-    "The lymphatic system drains the collected fluid back into major veins.",
-    "Lymphatic vessels → major veins"
+    "Interstitial fluid enters lymphatic capillaries and is carried through larger lymphatic vessels.",
+    "The major lymphatic ducts drain into veins near the junctions of the subclavian and internal jugular veins.",
+    "Lymphatic capillaries → lymphatic vessels → subclavian veins"
    ],
    "distractors": {
-    "1": "The aorta carries blood away from the heart and does not directly collect tissue fluid.",
-    "3": "The hepatic portal vein carries blood from the digestive tract to the liver, not general tissue-fluid drainage.",
-    "4": "Lymph rejoins the venous rather than arterial side of the circulation."
+    "2": "The major lymphatic ducts drain into veins, not subclavian arteries.",
+    "3": "Pulmonary veins return blood from the lungs to the left atrium; they do not receive the major lymphatic ducts.",
+    "4": "The hepatic portal vein carries blood to the liver, rather than receiving general lymphatic drainage."
    },
    "chunk_ids": [
     "18c002d1-5254-5ddc-848f-bbb8414c4dc1",
@@ -10055,35 +9970,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Tissue fluid and return",
-    "ask": "Determine tissue fluid and return.",
-    "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+    "title": "Return of tissue fluid",
+    "ask": "Which pathway carries lymph from tissue spaces back into the blood?",
+    "plan": "Trace lymphatic drainage to its junction with the blood vascular system.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Collect tissue fluid",
       "lines": [
-       "Lymphatic vessels collect interstitial fluid from tissue spaces."
+       "Interstitial fluid enters lymphatic capillaries and is carried through larger lymphatic vessels."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Return it to blood",
       "lines": [
-       "The lymphatic system drains the collected fluid back into major veins.",
-       "Lymphatic vessels → major veins"
+       "The major lymphatic ducts drain into veins near the junctions of the subclavian and internal jugular veins.",
+       "Lymphatic capillaries → lymphatic vessels → subclavian veins"
       ]
      }
     ],
-    "mistake": "Sending lymph into arteries or treating it as protein-rich whole blood.",
-    "remember": "Lymphatic drainage returns tissue fluid to major veins."
+    "mistake": "Confusing lymphatic drainage with pulmonary or portal blood flow.",
+    "remember": "Lymph rejoins blood at the major veins near the heart."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Lymphatic vessels collect tissue fluid and return it to the major veins.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -10424,26 +10331,26 @@
   ],
   "item": {
    "variant": "B1.3",
-   "question": "A laboratory identifies an ABO group by testing erythrocyte surfaces for which pair of antigens?",
+   "question": "The ABO classification of human blood is primarily based on the presence or absence of",
    "options": [
-    "Anti-A and anti-B antibodies on erythrocytes",
-    "A and B antigens in plasma",
+    "Rh antigen on erythrocytes",
     "A and B antigens on erythrocytes",
-    "Rh antigens on erythrocytes"
+    "Anti-A and anti-B antibodies in plasma",
+    "A and B antigens on leucocytes"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "The presence or absence of A and B surface antigens distinguishes the ABO groups.",
-    "Anti-A and anti-B are plasma antibodies; Rh belongs to a separate grouping system.",
+    "ABO groups are defined by the presence or absence of A and B antigens on erythrocytes.",
+    "Anti-A and anti-B are corresponding plasma antibodies; the Rh antigen defines a separate blood-group system.",
     "A and B antigens on erythrocytes"
    ],
    "distractors": {
-    "1": "Anti-A and anti-B are present in plasma, not normally on erythrocyte surfaces.",
-    "2": "The A and B antigens used for ABO typing are on erythrocyte surfaces, not free in plasma.",
-    "4": "Rh antigens determine Rh grouping, a separate classification from ABO."
+    "1": "The Rh antigen determines Rh status, not the ABO group.",
+    "3": "Plasma antibodies correspond to ABO groups, but A and B erythrocyte antigens are the primary basis of the classification.",
+    "4": "ABO grouping uses erythrocyte surface antigens, rather than leucocyte antigens."
    },
    "chunk_ids": [
     "c953e947-1eed-5f22-a2c2-90414a891c66",
@@ -10455,34 +10362,26 @@
    "plan": null,
    "solution": {
     "title": "Basis of ABO grouping",
-    "ask": "Identify the markers used in ABO blood grouping.",
-    "plan": "Distinguish erythrocyte surface antigens from plasma antibodies and Rh markers.",
+    "ask": "The ABO classification of human blood is primarily based on the presence or absence of",
+    "plan": "Distinguish the erythrocyte markers defining ABO groups from plasma antibodies and Rh markers.",
     "steps": [
      {
-      "title": "Recall the grouping markers",
+      "title": "Identify the defining markers",
       "lines": [
-       "The presence or absence of A and B surface antigens distinguishes the ABO groups."
+       "ABO groups are defined by the presence or absence of A and B antigens on erythrocytes."
       ]
      },
      {
-      "title": "Locate the markers",
+      "title": "Distinguish other blood components",
       "lines": [
-       "Anti-A and anti-B are plasma antibodies; Rh belongs to a separate grouping system.",
+       "Anti-A and anti-B are corresponding plasma antibodies; the Rh antigen defines a separate blood-group system.",
        "A and B antigens on erythrocytes"
       ]
      }
     ],
-    "mistake": "Placing ABO antibodies on erythrocytes or confusing ABO with Rh grouping.",
-    "remember": "ABO grouping uses A and B antigens on the erythrocyte surface."
+    "mistake": "Confusing the primary ABO markers with their corresponding plasma antibodies.",
+    "remember": "ABO grouping depends on erythrocyte surface antigens A and B."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "ABO blood group is identified by the A and B antigens on erythrocytes.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -11134,61 +11033,53 @@
   ],
   "item": {
    "variant": "B4.3",
-   "question": "Platelets and injured tissues release which substances to initiate the enzymatic reactions of blood coagulation?",
+   "question": "Which substance released at a site of tissue injury initiates blood coagulation?",
    "options": [
-    "Factors that activate the clotting cascade",
-    "Fibrin threads",
-    "Albumin",
-    "Haemoglobin"
+    "Fibrinogen",
+    "Heparin",
+    "Thromboplastin",
+    "Prothrombin"
    ],
-   "answer": 1,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Platelets and damaged tissues release factors that start linked enzymatic reactions.",
-    "These reactions activate the clotting cascade.",
-    "Factors that activate the clotting cascade"
+    "Damaged tissues expose or release tissue factor, traditionally called tissue thromboplastin, which initiates coagulation reactions.",
+    "The cascade leads to thrombin formation and then conversion of fibrinogen into fibrin; heparin opposes coagulation.",
+    "Thromboplastin"
    ],
    "distractors": {
-    "2": "Fibrin is formed later from fibrinogen in the cascade.",
-    "3": "Albumin helps maintain osmotic balance.",
-    "4": "Haemoglobin transports gases and does not initiate clotting."
+    "1": "Fibrinogen is the soluble plasma precursor of fibrin, rather than the initiating tissue factor.",
+    "2": "Heparin is an anticoagulant and does not initiate clot formation.",
+    "4": "Prothrombin is an inactive plasma precursor converted to thrombin during coagulation."
    },
    "chunk_ids": [
     "4c443a15-aeba-57b1-8402-32401cd217f9"
    ],
    "plan": null,
    "solution": {
-    "title": "Initiation at injury",
-    "ask": "Determine initiation at injury.",
-    "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+    "title": "Initiation of coagulation",
+    "ask": "Which substance released at a site of tissue injury initiates blood coagulation?",
+    "plan": "Distinguish an initiating tissue factor from plasma clotting precursors and an anticoagulant.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Identify the initiating factor",
       "lines": [
-       "Injury stimulates platelets and local tissues to release factors that initiate linked enzymatic reactions."
+       "Damaged tissues expose or release tissue factor, traditionally called tissue thromboplastin, which initiates coagulation reactions."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Separate initiation from later conversions",
       "lines": [
-       "Platelets and injured tissues release factors that initiate the coagulation cascade.",
-       "Factors that activate the clotting cascade"
+       "The cascade leads to thrombin formation and then conversion of fibrinogen into fibrin; heparin opposes coagulation.",
+       "Thromboplastin"
       ]
      }
     ],
-    "mistake": "Attributing initiation to erythrocyte haemoglobin.",
-    "remember": "Clotting starts through activating factors; its mesh is formed from fibrinogen-derived fibrin."
+    "mistake": "Choosing a clotting precursor instead of the factor initiating coagulation at injured tissue.",
+    "remember": "Tissue thromboplastin initiates clotting; fibrin forms the final mesh."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Platelets and injured tissues release factors that initiate clotting reactions.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -11366,26 +11257,26 @@
   ],
   "item": {
    "variant": "C1.1",
-   "question": "Which of the following characterizes blood flow in a closed circulatory system?",
+   "question": "Compared with open circulation, closed circulation provides more precise control of",
    "options": [
-    "Blood leaving vessels to fill body cavities",
-    "Blood confined to a closed vessel network",
-    "Blood discharged into open body sinuses",
-    "Blood bathing organs directly in the haemocoel"
+    "Separation of oxygenated and deoxygenated blood",
+    "Oxygen affinity of respiratory pigments",
+    "Formation of erythrocytes in blood-forming tissues",
+    "Distribution of blood among organs"
    ],
-   "answer": 2,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "In a closed circulatory system blood remains within a branching vessel network.",
-    "This arrangement permits more precise control of flow to different organs than an open system.",
-    "Blood confined to a closed vessel network"
+    "In closed circulation, blood remains within vessels rather than directly bathing organs in open sinuses.",
+    "Flow through different vessel branches can be regulated, allowing more precise distribution of blood to individual organs.",
+    "Distribution of blood among organs"
    ],
    "distractors": {
-    "1": "Normal discharge into body cavities is a feature of an open rather than closed system.",
-    "3": "Open sinuses characterise open circulation, where organ-specific flow is less precisely regulated.",
-    "4": "Direct bathing of organs in haemocoel fluid describes open circulation."
+    "1": "Closed circulation does not itself ensure complete separation of oxygenated and deoxygenated blood; chamber arrangement also matters.",
+    "2": "Oxygen affinity depends on the respiratory pigment and local conditions, rather than whether circulation is open or closed.",
+    "3": "Blood-cell formation is not the organ-flow advantage conferred by a closed vessel network."
    },
    "chunk_ids": [
     "07f3d018-63d2-5a2f-b58b-cc2894c116b0",
@@ -11394,35 +11285,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Open versus closed",
-    "ask": "Determine open versus closed.",
-    "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+    "title": "Functional advantage of closed circulation",
+    "ask": "Compared with open circulation, closed circulation provides more precise control of",
+    "plan": "Identify the consequence of keeping blood within a branching vessel network.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Recall the arrangement",
       "lines": [
-       "In a closed circulatory system blood remains within a branching vessel network."
+       "In closed circulation, blood remains within vessels rather than directly bathing organs in open sinuses."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Infer its advantage",
       "lines": [
-       "This arrangement permits more precise control of flow to different organs than an open system.",
-       "Blood confined to a closed vessel network"
+       "Flow through different vessel branches can be regulated, allowing more precise distribution of blood to individual organs.",
+       "Distribution of blood among organs"
       ]
      }
     ],
-    "mistake": "Calling a system open because the heart has openings.",
-    "remember": "Closed circulation keeps blood inside vessels and permits more precise flow regulation."
+    "mistake": "Equating closed circulation with complete double circulation.",
+    "remember": "Closed vessels permit more precise regulation of blood supply to individual organs."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "In a closed circulatory system, blood remains within a closed network of vessels.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -11764,26 +11647,26 @@
   ],
   "item": {
    "variant": "C2.2",
-   "question": "A defect in the wall between the right and left ventricles involves which partition?",
+   "question": "The chambers receiving blood from the venae cavae and pulmonary veins are separated by the",
    "options": [
     "Interventricular septum",
     "Interatrial septum",
     "Left atrioventricular septum",
     "Right atrioventricular septum"
    ],
-   "answer": 1,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The right ventricle supplies the pulmonary artery; the left ventricle supplies the aorta.",
-    "An opening connecting these ventricles lies in their shared partition.",
-    "Interventricular septum"
+    "The venae cavae open into the right atrium; the pulmonary veins open into the left atrium.",
+    "The right and left atria are separated by the thin interatrial septum.",
+    "Interatrial septum"
    ],
    "distractors": {
-    "2": "The interatrial septum separates the receiving chambers, not the chambers supplying the two arteries.",
-    "3": "The left atrioventricular septum separates the left atrium from the left ventricle.",
-    "4": "The right atrioventricular septum separates the right atrium from the right ventricle."
+    "1": "The interventricular septum separates the arterial pumping chambers, rather than the venous receiving chambers.",
+    "3": "The left atrioventricular partition lies between the left atrium and left ventricle.",
+    "4": "The right atrioventricular partition lies between the right atrium and right ventricle."
    },
    "chunk_ids": [
     "07f3d018-63d2-5a2f-b58b-cc2894c116b0",
@@ -11792,35 +11675,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Partition between the ventricular pumps",
-    "ask": "Identify the septum between the two arterial pumping chambers.",
-    "plan": "Identify the chamber supplying each artery, then locate their shared partition.",
+    "title": "Partition between the receiving chambers",
+    "ask": "The chambers receiving blood from the venae cavae and pulmonary veins are separated by the",
+    "plan": "Identify the chambers receiving the two venous inflows, then identify their common partition.",
     "steps": [
      {
-      "title": "Identify the chambers",
+      "title": "Locate the inflows",
       "lines": [
-       "The right ventricle supplies the pulmonary artery; the left ventricle supplies the aorta."
+       "The venae cavae open into the right atrium; the pulmonary veins open into the left atrium."
       ]
      },
      {
-      "title": "Locate the partition",
+      "title": "Identify the partition",
       "lines": [
-       "An opening connecting these ventricles lies in their shared partition.",
-       "Interventricular septum"
+       "The right and left atria are separated by the thin interatrial septum.",
+       "Interatrial septum"
       ]
      }
     ],
-    "mistake": "Confusing a partition between the two ventricles with a partition between an atrium and a ventricle.",
-    "remember": "The interventricular septum separates the right and left ventricular pumps."
+    "mistake": "Identifying the receiving chambers as ventricles.",
+    "remember": "Venae cavae → right atrium; pulmonary veins → left atrium; interatrial septum separates them."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The wall separating the ventricles is the interventricular septum.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -12491,26 +12366,26 @@
   ],
   "item": {
    "variant": "C3.6",
-   "question": "The tricuspid valve has how many cusps and lies between which chambers?",
+   "question": "Which description fits the valve between the right atrium and right ventricle?",
    "options": [
-    "Three cusps; left atrium and left ventricle",
-    "Two cusps; right atrium and right ventricle",
-    "Three cusps; right atrium and right ventricle",
-    "Two cusps; left atrium and left ventricle"
+    "Aortic semilunar valve; three cusps",
+    "Pulmonary semilunar valve; three cusps",
+    "Tricuspid valve; three cusps",
+    "Bicuspid valve; two cusps"
    ],
    "answer": 3,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "The tricuspid valve guards the opening from right atrium to right ventricle.",
-    "Its name refers to its three cusps.",
-    "Three cusps; right atrium and right ventricle"
+    "The right atrioventricular opening is guarded by the tricuspid valve.",
+    "It has three cusps; the bicuspid valve is on the left, while semilunar valves guard the ventricular arterial outlets.",
+    "Tricuspid valve; three cusps"
    ],
    "distractors": {
-    "1": "The tricuspid valve guards the right rather than left AV opening.",
-    "2": "The right AV valve has three cusps, not two.",
-    "4": "This describes the bicuspid or mitral valve."
+    "1": "The aortic semilunar valve lies between the left ventricle and aorta.",
+    "2": "The pulmonary semilunar valve lies between the right ventricle and pulmonary artery.",
+    "4": "The bicuspid valve has two cusps and lies between the left atrium and left ventricle."
    },
    "chunk_ids": [
     "07f3d018-63d2-5a2f-b58b-cc2894c116b0",
@@ -12521,35 +12396,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Tricuspid cusp number and position",
-    "ask": "Which cusp number and location correctly describe the tricuspid valve?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Right atrioventricular valve",
+    "ask": "Which description fits the valve between the right atrium and right ventricle?",
+    "plan": "Match the right atrioventricular opening to its valve and cusp count.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Locate the valve",
       "lines": [
-       "The tricuspid valve guards the opening from right atrium to right ventricle."
+       "The right atrioventricular opening is guarded by the tricuspid valve."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Distinguish the alternatives",
       "lines": [
-       "Its name refers to its three cusps.",
-       "Three cusps; right atrium and right ventricle"
+       "It has three cusps; the bicuspid valve is on the left, while semilunar valves guard the ventricular arterial outlets.",
+       "Tricuspid valve; three cusps"
       ]
      }
     ],
-    "mistake": "Interchanging the right tricuspid and left bicuspid valves.",
-    "remember": "Tricuspid means three cusps at the right AV opening."
+    "mistake": "Confusing the right atrioventricular valve with the right ventricular outlet valve.",
+    "remember": "The right AV opening has a tricuspid valve with three cusps."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "The tricuspid valve has three cusps and separates the right atrium from the right ventricle.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -13139,26 +13006,26 @@
   ],
   "item": {
    "variant": "D1.2",
-   "question": "At the start of ventricular systole, which event occurs before the semilunar valves open?",
+   "question": "When ventricular pressure exceeds atrial pressure but remains below arterial pressure, the cardiac valves are",
    "options": [
-    "Opening of semilunar valves into atria",
-    "Opening of atrioventricular valves",
-    "Closure of pulmonary veins",
-    "Closure of atrioventricular valves"
+    "AV valves open; semilunar valves open",
+    "AV valves open; semilunar valves closed",
+    "AV valves closed; semilunar valves closed",
+    "AV valves closed; semilunar valves open"
    ],
-   "answer": 4,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Early ventricular contraction raises ventricular pressure above atrial pressure, shutting the AV valves.",
-    "Further pressure rise above arterial pressure then opens the semilunar valves for ejection.",
-    "Closure of atrioventricular valves"
+    "Ventricular pressure above atrial pressure closes the atrioventricular valves.",
+    "Semilunar valves remain closed until ventricular pressure exceeds the pressure in the aorta and pulmonary artery.",
+    "AV valves closed; semilunar valves closed"
    ],
    "distractors": {
-    "1": "Semilunar valves connect ventricles to arteries rather than to atria.",
-    "2": "Rising ventricular pressure closes rather than opens the AV valves.",
-    "3": "Pulmonary veins are not the valve group whose closure initiates ventricular systole."
+    "1": "Both groups cannot be open under the stated pressure differences; both are closed.",
+    "2": "AV valves cannot remain open when ventricular pressure exceeds atrial pressure.",
+    "4": "Semilunar valves require ventricular pressure to exceed arterial pressure before opening."
    },
    "chunk_ids": [
     "48460146-a916-5af3-9a9a-a8c2a40ee793",
@@ -13166,35 +13033,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Pressure-driven sequence",
-    "ask": "Determine pressure-driven sequence.",
-    "plan": "Compare ventricular pressure successively with atrial and arterial pressure.",
+    "title": "Valve state during early ventricular systole",
+    "ask": "When ventricular pressure exceeds atrial pressure but remains below arterial pressure, the cardiac valves are",
+    "plan": "Compare ventricular pressure separately with atrial pressure and arterial pressure.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Determine the AV valve state",
       "lines": [
-       "Early ventricular contraction raises ventricular pressure above atrial pressure, shutting the AV valves."
+       "Ventricular pressure above atrial pressure closes the atrioventricular valves."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Determine the semilunar valve state",
       "lines": [
-       "Further pressure rise above arterial pressure then opens the semilunar valves for ejection.",
-       "Closure of atrioventricular valves"
+       "Semilunar valves remain closed until ventricular pressure exceeds the pressure in the aorta and pulmonary artery.",
+       "AV valves closed; semilunar valves closed"
       ]
      }
     ],
-    "mistake": "Equating AV closure with immediate arterial ejection.",
-    "remember": "Ventricular pressure first closes AV valves and then opens semilunar valves."
+    "mistake": "Assuming that semilunar opening occurs immediately upon AV valve closure.",
+    "remember": "Early ventricular systole includes an interval when both valve groups are closed."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "At the beginning of ventricular systole, the atrioventricular valves close before the semilunar valves open.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -13295,25 +13154,26 @@
   ],
   "item": {
    "variant": "D1.4",
-   "question": "Starting from atrial systole, the major phases of a cardiac cycle proceed in which order?",
+   "question": "Atrial systole is followed successively by which phases of the normal cardiac cycle?",
    "options": [
-    "Atrial systole → joint diastole → ventricular systole",
-    "Joint diastole → ventricular systole → atrial systole",
-    "Atrial systole → ventricular systole → joint diastole",
-    "Ventricular systole → atrial systole → joint diastole"
+    "Joint diastole → atrial systole",
+    "Ventricular systole → joint diastole",
+    "Ventricular systole → atrial systole",
+    "Joint diastole → ventricular systole"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Atrial systole is followed by ventricular systole, then joint diastole.",
-    "Atrial systole → ventricular systole → joint diastole"
+    "Atrial systole completes ventricular filling and is followed by ventricular systole while the atria relax.",
+    "Ventricular relaxation brings both atria and ventricles into joint diastole before the next atrial systole.",
+    "Ventricular systole → joint diastole"
    ],
    "distractors": {
-    "1": "Ventricular systole follows atrial systole before the next joint diastole.",
-    "2": "This starts at the wrong phase and reverses atrial and ventricular contraction.",
-    "4": "This sequence neither starts at the specified phase nor preserves normal atrioventricular order."
+    "1": "This omits ventricular systole between atrial systole and the ensuing joint diastole.",
+    "3": "Joint diastole intervenes between ventricular systole and the next atrial systole.",
+    "4": "Ventricular systole occurs before the ensuing joint diastole."
    },
    "chunk_ids": [
     "48460146-a916-5af3-9a9a-a8c2a40ee793",
@@ -13321,35 +13181,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Mechanical phase ordering",
-    "ask": "Starting with atrial systole, which sequence describes the major mechanical phases of one normal cardiac cycle?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Sequence of cardiac phases",
+    "ask": "Atrial systole is followed successively by which phases of the normal cardiac cycle?",
+    "plan": "Trace the phases after atrial contraction until the next cycle begins.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Follow atrial contraction",
       "lines": [
-       "Atrial systole completes ventricular filling before ventricular systole."
+       "Atrial systole completes ventricular filling and is followed by ventricular systole while the atria relax."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Complete the sequence",
       "lines": [
-       "Atrial contraction is followed by ventricular contraction and then joint relaxation.",
-       "Atrial systole → ventricular systole → joint diastole"
+       "Ventricular relaxation brings both atria and ventricles into joint diastole before the next atrial systole.",
+       "Ventricular systole → joint diastole"
       ]
      }
     ],
-    "mistake": "Placing joint diastole between atrial and ventricular systole.",
-    "remember": "From atrial systole: atrial contraction, ventricular contraction, joint relaxation."
+    "mistake": "Inserting joint diastole between atrial contraction and ventricular contraction.",
+    "remember": "Atrial systole → ventricular systole → joint diastole → next atrial systole."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "The major phases proceed from atrial systole to ventricular systole and then joint diastole.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -14690,26 +14542,26 @@
   ],
   "item": {
    "variant": "D4.3",
-   "question": "What happens to the length of a cardiac cycle when a regular heart rate rises?",
+   "question": "Successive R peaks become closer on an ECG recorded at constant speed. What does this indicate?",
    "options": [
-    "Increases because ventricular contractions strengthen",
-    "Decreases because cycles per minute increase",
-    "Increases because more cycles fit into a minute",
-    "Remains unchanged because stroke volume is constant"
+    "Higher heart rate; longer cardiac cycles",
+    "Lower heart rate; longer cardiac cycles",
+    "Lower heart rate; shorter cardiac cycles",
+    "Higher heart rate; shorter cardiac cycles"
    ],
-   "answer": 2,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "For a regular rhythm, cycle duration equals one minute divided by the number of cycles in that minute.",
-    "A higher rate therefore means a shorter time for each cycle, irrespective of an assumed stroke volume.",
-    "Decreases because cycles per minute increase"
+    "At constant recording speed, a smaller R–R spacing represents less time between successive ventricular depolarisations.",
+    "A shorter cardiac cycle allows more beats per minute, so heart rate increases.",
+    "Higher heart rate; shorter cardiac cycles"
    ],
    "distractors": {
-    "1": "Contractile strength does not reverse the inverse relationship between rate and cycle duration.",
-    "3": "More cycles in a fixed minute require less rather than more time for each cycle.",
-    "4": "Stroke volume describes volume, not the inverse relationship between heart rate and cycle time."
+    "1": "The higher rate is consistent with the tracing, but the cardiac cycles are shorter, not longer.",
+    "2": "Closer R peaks indicate shorter cycles and a higher rate, rather than longer cycles and a lower rate.",
+    "3": "The cycle duration decreases, but the number of cycles per minute consequently increases."
    },
    "chunk_ids": [
     "c3af8a1b-31b5-5bc2-a929-1ab3a36e164d",
@@ -14719,35 +14571,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Rate and cycle duration",
-    "ask": "Determine rate and cycle duration.",
-    "plan": "Use the relevant textbook distinction, then apply it to the given case.",
+    "title": "ECG spacing and cycle duration",
+    "ask": "Successive R peaks become closer on an ECG recorded at constant speed. What does this indicate?",
+    "plan": "Relate R–R spacing to cycle duration and then use the inverse relationship with heart rate.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Interpret the spacing",
       "lines": [
-       "For a regular rhythm, cycle duration equals one minute divided by the number of cycles in that minute."
+       "At constant recording speed, a smaller R–R spacing represents less time between successive ventricular depolarisations."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Relate duration to rate",
       "lines": [
-       "A higher rate therefore means a shorter time for each cycle, irrespective of an assumed stroke volume.",
-       "Decreases because cycles per minute increase"
+       "A shorter cardiac cycle allows more beats per minute, so heart rate increases.",
+       "Higher heart rate; shorter cardiac cycles"
       ]
      }
     ],
-    "mistake": "Treating rate and period as directly proportional.",
-    "remember": "Heart rate and complete cycle duration vary inversely."
+    "mistake": "Treating heart rate and cycle duration as directly proportional.",
+    "remember": "At constant recording speed, shorter R–R spacing means shorter cycles and a higher heart rate."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "A higher heart rate means more cycles per minute and therefore a shorter cycle length.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -14985,58 +14829,76 @@
   ],
   "item": {
    "variant": "D5.2",
-   "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
+   "question": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
    "options": [
-    "0.4 s",
-    "0.6 s",
+    "0.3 s",
+    "0.5 s",
     "0.1 s",
-    "0.5 s"
+    "0.4 s"
    ],
    "answer": 2,
    "nature": "numerical",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "One cardiac cycle consists of ventricular systole and ventricular diastole.",
-    "1.0 s − 0.4 s = 0.6 s.",
-    "0.6 s"
+    "Cycle duration = one minute divided by the number of beats in that minute.",
+    "T = 60 s ÷ 75 = 0.8 s.",
+    "Ventricular diastole occupies the cycle outside ventricular systole and includes both joint diastole and atrial systole.",
+    "Ventricular diastole = 0.8 s − 0.3 s = 0.5 s.",
+    "0.5 s"
    ],
    "distractors": {
-    "1": "This subtracts 0.5 s rather than 0.4 s.",
-    "3": "This subtracts 0.9 s rather than the stated systolic duration.",
-    "4": "This reports contraction duration instead of relaxation."
+    "1": "This repeats the given ventricular systolic duration.",
+    "3": "This is the usual approximate duration of atrial systole alone, not the complete ventricular relaxation period.",
+    "4": "This confuses joint diastole with the complete ventricular diastole, which also includes atrial systole."
    },
    "chunk_ids": [
     "48460146-a916-5af3-9a9a-a8c2a40ee793",
     "61cd5a14-b46d-529e-9e54-0deab13001bf"
    ],
    "plan": {
+    "schema": "wsp-1",
+    "id": "human_physiology_15_body_fluids_and_circulation-D5.2-s2",
+    "subject": "biology",
+    "question": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
+    "unit_mode": "si",
+    "figure": null,
     "quantities": [
+     {
+      "id": "rate",
+      "symbol": "r",
+      "unit": "min^-1",
+      "role": "given",
+      "value": "75",
+      "quote": "75 beats min⁻¹"
+     },
      {
       "id": "cycle",
       "symbol": "T",
       "unit": "s",
-      "role": "given",
-      "value": "1.0",
-      "quote": "1.0 s"
+      "role": "intermediate"
      },
      {
       "id": "systole",
       "symbol": "t_s",
       "unit": "s",
       "role": "given",
-      "value": "0.4",
-      "quote": "0.4 s"
+      "value": "0.3",
+      "quote": "0.3 s"
      },
      {
       "id": "diastole",
       "symbol": "t_d",
       "unit": "s",
       "role": "find",
-      "quote": "relaxation phase"
+      "quote": "Ventricular diastole"
      }
     ],
     "steps": [
+     {
+      "find": "cycle",
+      "equation": "cycle = 1/rate"
+     },
      {
       "find": "diastole",
       "equation": "cycle = systole + diastole"
@@ -15045,12 +14907,12 @@
     "options": [
      {
       "label": "a",
-      "value": "0.4",
+      "value": "0.3",
       "unit": "s"
      },
      {
       "label": "b",
-      "value": "0.6",
+      "value": "0.5",
       "unit": "s"
      },
      {
@@ -15060,111 +14922,35 @@
      },
      {
       "label": "d",
-      "value": "0.5",
+      "value": "0.4",
       "unit": "s"
      }
     ],
-    "answer_for_options": "diastole",
-    "schema": "wsp-1",
-    "id": "human_physiology_15_body_fluids_and_circulation-D5.2-s2",
-    "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
-    "subject": "biology",
-    "figure": null,
-    "unit_mode": "si"
+    "answer_for_options": "diastole"
    },
    "solution": {
-    "title": "Standard ventricular diastolic duration",
-    "ask": "In a standard 0.80 s cardiac cycle with ventricular systole lasting 0.30 s, how long is ventricular diastole?",
-    "plan": "Subtract the stated ventricular systole from the complete cycle duration.",
+    "title": "Ventricular diastole from heart rate",
+    "ask": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
+    "plan": "Find the cardiac-cycle duration from heart rate, then subtract ventricular systole.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Find one cycle",
       "lines": [
-       "Ventricular systole and ventricular diastole together occupy one complete cycle."
+       "Cycle duration = one minute divided by the number of beats in that minute.",
+       "T = 60 s ÷ 75 = 0.8 s."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Find ventricular diastole",
       "lines": [
-       "1.0 s − 0.4 s = 0.6 s.",
-       "0.6 s"
+       "Ventricular diastole occupies the cycle outside ventricular systole and includes both joint diastole and atrial systole.",
+       "Ventricular diastole = 0.8 s − 0.3 s = 0.5 s.",
+       "0.5 s"
       ]
      }
     ],
-    "mistake": "Equating joint diastole with the full ventricular diastole.",
-    "remember": "Ventricles remain relaxed during joint diastole and atrial systole."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "human_physiology_15_body_fluids_and_circulation-D5.2-s2",
-    "subject": "maths",
-    "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
-    "unit_mode": "as_given",
-    "quantities": [
-     {
-      "id": "T",
-      "symbol": "T",
-      "unit": "s",
-      "role": "given",
-      "value": "1.0",
-      "quote": "1.0 s cardiac cycle"
-     },
-     {
-      "id": "Tc",
-      "symbol": "T_c",
-      "unit": "s",
-      "role": "given",
-      "value": "0.4",
-      "quote": "0.4 s"
-     },
-     {
-      "id": "Tr",
-      "symbol": "T_r",
-      "unit": "s",
-      "role": "find",
-      "quote": "relaxation phase"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Tr",
-      "equation": "Tr = T-Tc",
-      "law": "remaining cycle time"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.4",
-      "unit": "s"
-     },
-     {
-      "label": "b",
-      "value": "0.6",
-      "unit": "s"
-     },
-     {
-      "label": "c",
-      "value": "0.1",
-      "unit": "s"
-     },
-     {
-      "label": "d",
-      "value": "0.5",
-      "unit": "s"
-     }
-    ],
-    "answer_for_options": "Tr"
-   },
-   "values": {
-    "Tr": "0.6 s"
+    "mistake": "Equating joint diastole with the whole ventricular diastole.",
+    "remember": "Ventricular diastole includes joint diastole and atrial systole."
    }
   },
   "checks": {
@@ -15172,9 +14958,9 @@
    "solved": {
     "answers": {
      "diastole": {
-      "value": 0.6,
+      "value": 0.5,
       "unit": "s",
-      "tex": "0.6",
+      "tex": "0.5",
       "part": null,
       "symbol": "t_d"
      }
@@ -15585,61 +15371,53 @@
   ],
   "item": {
    "variant": "E1.6",
-   "question": "Which organ receives arterial blood from the systemic circulation without a portal or pulmonary arterial inflow?",
+   "question": "In humans, which organ receives blood through systemic arteries alone?",
    "options": [
-    "Spleen",
     "Liver",
-    "Lung",
-    "Pituitary gland"
+    "Lungs",
+    "Anterior pituitary",
+    "Spleen"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The spleen receives arterial blood through the splenic artery, a branch of the systemic arterial circulation.",
-    "It does not have the additional portal or pulmonary arterial inflow specified in the alternatives.",
+    "The spleen receives its blood through the splenic artery, part of the systemic arterial circulation.",
+    "The liver and anterior pituitary also receive portal blood, while the lungs receive pulmonary arterial blood as well as bronchial arterial blood.",
     "Spleen"
    ],
    "distractors": {
-    "2": "The liver has additional hepatic portal venous inflow.",
-    "3": "The lungs receive pulmonary arterial inflow in addition to bronchial arterial blood.",
-    "4": "The anterior pituitary receives hypothalamo-hypophyseal portal venous inflow."
+    "1": "The liver receives hepatic portal venous blood in addition to hepatic arterial blood.",
+    "2": "The lungs receive pulmonary arterial blood in addition to systemic bronchial arterial blood.",
+    "3": "The anterior pituitary receives blood through the hypothalamo-hypophyseal portal system."
    },
    "chunk_ids": [
     "a9491bfd-836a-588f-b1d4-84c85c7cd76a"
    ],
    "plan": null,
    "solution": {
-    "title": "Organ receiving systemic arterial inflow",
-    "ask": "Which adult mammalian organ normally receives its vascular inflow through systemic arteries alone, without an additional portal or pulmonary arterial inflow?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Systemic arterial supply of an organ",
+    "ask": "In humans, which organ receives blood through systemic arteries alone?",
+    "plan": "Compare systemic arterial supply with portal and pulmonary inflows.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Identify the arterial-only supply",
       "lines": [
-       "The spleen receives arterial blood through the splenic artery, a branch of the systemic arterial circulation."
+       "The spleen receives its blood through the splenic artery, part of the systemic arterial circulation."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Compare the other organs",
       "lines": [
-       "It does not have the additional portal or pulmonary arterial inflow specified in the alternatives.",
+       "The liver and anterior pituitary also receive portal blood, while the lungs receive pulmonary arterial blood as well as bronchial arterial blood.",
        "Spleen"
       ]
      }
     ],
-    "mistake": "Assuming all organs have only a direct systemic arterial supply.",
-    "remember": "The spleen receives systemic arterial inflow; the liver also receives portal venous blood."
+    "mistake": "Overlooking portal or pulmonary inflow when comparing organ blood supplies.",
+    "remember": "The spleen has systemic arterial inflow; the liver also has portal venous inflow."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The spleen receives systemic arterial blood through the splenic artery without portal or pulmonary arterial inflow.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -15975,61 +15753,53 @@
   ],
   "item": {
    "variant": "E2.5",
-   "question": "Which route places a substance directly into the bloodstream?",
+   "question": "Which injection site allows a substance to enter circulating blood without first being absorbed from tissues?",
    "options": [
-    "Peripheral intravenous injection",
-    "Intradermal injection",
-    "Subcutaneous injection",
-    "Intramuscular injection"
+    "Skeletal muscle of the arm",
+    "Lumen of a lymphatic vessel",
+    "Lumen of an arm vein",
+    "Connective tissue beneath the skin"
    ],
-   "answer": 1,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Intravenous administration places a drug in venous blood without an intervening tissue-absorption step.",
-    "Venous return then carries it through the right heart, lungs and left heart to the systemic circulation.",
-    "Peripheral intravenous injection"
+    "A substance placed within an arm vein is already in circulating blood, so no tissue-absorption step is required.",
+    "Venous return carries it to the right heart, then through the pulmonary circulation and left heart before systemic distribution.",
+    "Lumen of an arm vein"
    ],
    "distractors": {
-    "2": "An intradermal drug is placed in skin rather than directly in the circulation.",
-    "3": "A subcutaneous drug must first be absorbed from tissue.",
-    "4": "An intramuscular drug must first be absorbed from tissue."
+    "1": "A substance placed in skeletal muscle must be absorbed into local vessels before blood can distribute it.",
+    "2": "A lymphatic vessel initially carries the substance in lymph; it reaches blood only after lymphatic drainage into veins.",
+    "4": "A substance placed beneath the skin must be absorbed from connective tissue before entering blood."
    },
    "chunk_ids": [
     "a9491bfd-836a-588f-b1d4-84c85c7cd76a"
    ],
    "plan": null,
    "solution": {
-    "title": "Intravenous route and rapid distribution",
-    "ask": "Which administration route introduces a drug directly into circulating blood for rapid distribution through the heart?",
-    "plan": "Recall the relevant structure or process, then distinguish the alternatives.",
+    "title": "Direct entry into venous blood",
+    "ask": "Which injection site allows a substance to enter circulating blood without first being absorbed from tissues?",
+    "plan": "Distinguish placement inside a blood vessel from tissue absorption and lymphatic transport.",
     "steps": [
      {
-      "title": "Recall the relevant principle",
+      "title": "Identify direct entry",
       "lines": [
-       "Intravenous administration places a drug in venous blood without an intervening tissue-absorption step."
+       "A substance placed within an arm vein is already in circulating blood, so no tissue-absorption step is required."
       ]
      },
      {
-      "title": "Apply it to the question",
+      "title": "Trace subsequent transport",
       "lines": [
-       "Venous return then carries it through the right heart, lungs and left heart to the systemic circulation.",
-       "Peripheral intravenous injection"
+       "Venous return carries it to the right heart, then through the pulmonary circulation and left heart before systemic distribution.",
+       "Lumen of an arm vein"
       ]
      }
     ],
-    "mistake": "Confusing local injection into muscle with direct entry into blood.",
-    "remember": "Intravenous administration bypasses tissue absorption; it is not inherently risk-free."
+    "mistake": "Treating lymphatic transport or tissue injection as direct entry into circulating blood.",
+    "remember": "Direct placement in a vein bypasses tissue absorption and uses venous return for transport."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "A peripheral intravenous injection places a substance directly into a vein and bloodstream.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -16442,26 +16212,26 @@
   ],
   "item": {
    "variant": "E4.2",
-   "question": "Which association is incorrect?",
+   "question": "Which statement about circulatory disorders is incorrect?",
    "options": [
-    "Angina — inadequate oxygen supply to brain tissue",
-    "Hypertension — persistently elevated arterial pressure",
-    "Coronary atherosclerosis — narrowed myocardial supply vessels",
-    "Angina — inadequate oxygen supply to cardiac muscle"
+    "Heart failure occurs when the heart cannot pump enough blood for the body.",
+    "Coronary atherosclerosis narrows arteries supplying the heart muscle.",
+    "Cardiac arrest is the cessation of the heartbeat.",
+    "Angina pectoris is the death of heart muscle following coronary blockage."
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Angina is acute chest pain associated with inadequate oxygen reaching cardiac muscle.",
-    "The brain-tissue association is incorrect; coronary deposits narrow supply vessels, and hypertension means persistently high pressure.",
-    "Angina — inadequate oxygen supply to brain tissue"
+    "Angina is chest pain due to inadequate oxygen reaching the myocardium; myocardial death following coronary blockage is myocardial infarction.",
+    "Coronary deposits narrow the arterial lumen; heart failure means inadequate pumping, while cardiac arrest means the heartbeat stops.",
+    "Angina pectoris is the death of heart muscle following coronary blockage."
    ],
    "distractors": {
-    "2": "This association correctly defines hypertension.",
-    "3": "This association is correct: deposits of calcium, fat, cholesterol and fibrous tissue narrow coronary arteries.",
-    "4": "This is the correct tissue and mechanism for angina."
+    "1": "This correctly describes inadequate pumping in heart failure.",
+    "2": "This correctly describes narrowing of coronary arteries by atherosclerotic deposits.",
+    "3": "This correctly distinguishes cardiac arrest, in which the heartbeat stops."
    },
    "chunk_ids": [
     "69af079f-c701-5de0-8a35-36ac57d91d86",
@@ -16473,35 +16243,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "CAD and angina",
-    "ask": "Determine cad and angina.",
-    "plan": "Locate the tissue affected by each disorder; select the mismatched association.",
+    "title": "Distinguishing angina from myocardial infarction",
+    "ask": "Which statement about circulatory disorders is incorrect?",
+    "plan": "Compare the defining change in each disorder, especially oxygen shortage versus muscle death.",
     "steps": [
      {
-      "title": "Recall the principle",
+      "title": "Distinguish angina and infarction",
       "lines": [
-       "Angina is acute chest pain associated with inadequate oxygen reaching cardiac muscle."
+       "Angina is chest pain due to inadequate oxygen reaching the myocardium; myocardial death following coronary blockage is myocardial infarction."
       ]
      },
      {
-      "title": "Apply it",
+      "title": "Check the remaining statements",
       "lines": [
-       "The brain-tissue association is incorrect; coronary deposits narrow supply vessels, and hypertension means persistently high pressure.",
-       "Angina — inadequate oxygen supply to brain tissue"
+       "Coronary deposits narrow the arterial lumen; heart failure means inadequate pumping, while cardiac arrest means the heartbeat stops.",
+       "Angina pectoris is the death of heart muscle following coronary blockage."
       ]
      }
     ],
-    "mistake": "Assigning angina to inadequate oxygen in brain rather than myocardium.",
-    "remember": "Angina concerns inadequate myocardial oxygen, while CAD narrows the coronary supply."
+    "mistake": "Equating transient inadequate myocardial oxygen supply with death of heart muscle.",
+    "remember": "Angina is pain from insufficient myocardial oxygen; infarction involves myocardial damage or death."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Angina reflects inadequate oxygen supply to cardiac muscle, not brain tissue.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],

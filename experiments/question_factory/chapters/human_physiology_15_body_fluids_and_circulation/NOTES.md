@@ -147,3 +147,9 @@ No new factory issue remains unresolved. The previous note about the existing EC
 
 - Corrected all 14 flagged variants across A1, A3, B2, B3, C1, C3, D1, D3, D4, E1, E4 and E5. Aligned stems with options, corrected distractor rationales against the actual draft option order, clarified Rh wording, and corrected the pressure value in both explanation and worked solution. A1.3 now describes total blood volume; its numerical plan and solution agree with the 4 L given volume.
 - All 12 affected set 2 level checks pass. Finalization: **184 items; 0 fail after shuffling**. No disputes, remaining corrections or factory issues. No git command, blind pack, render or export was run.
+
+# Set 2 exam-realism repairs — 30 November 2026
+
+- Rewrote all 16 flagged variants: A1.3, A2.5, A3.4, A4.2, B1.3, B4.3, C1.1, C2.2, C3.6, D1.2, D1.4, D4.3, D5.2, E1.6, E2.5 and E4.2. Used PROFILE.md and the supplied PYQ/Aakash references to remove answer cues, redundant wording, category errors and implausible distractors; aligned keys, distractor reasons and worked solutions. Preserved variant IDs, skills, nature, difficulty and chunk metadata; other draft items and set 1 remain unchanged.
+- A1.3 now requires recall of the plasma fraction for a conventional 100 mL blood sample. D5.2 derives cycle duration from a normal 75 beats per minute before finding ventricular diastole. Updated numerical plans; the wordless solver verified 55 mL and 0.5 s with no errors or warnings.
+- All 15 affected set 2 level checks pass. Finalization passes: **184 items; 0 fail after shuffling**. No disputes or unresolved factory issues. No git command, blind pack, render or export was run.

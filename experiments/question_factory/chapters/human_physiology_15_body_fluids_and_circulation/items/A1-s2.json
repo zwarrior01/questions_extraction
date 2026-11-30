@@ -129,26 +129,27 @@
    "tag": "A1.3-s2",
    "item": {
     "variant": "A1.3",
-    "question": "A person has a total blood volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
+    "question": "The approximate plasma volume in 100 mL of normal human blood is",
     "options": [
-     "2.20 L",
-     "1.80 L",
-     "4.00 L",
-     "2.75 L"
+     "45 mL",
+     "55 mL",
+     "90 mL",
+     "8 mL"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "Plasma is 55% of the total blood volume of 4 L.",
-     "Multiplying 4 L by 0.55 gives 2.2 L.",
-     "2.2 L"
+     "Plasma constitutes approximately 55% of normal blood by volume.",
+     "Use plasma volume = total blood volume × plasma fraction.",
+     "Plasma volume = 100 mL × 0.55 = 55 mL.",
+     "55 mL"
     ],
     "distractors": {
-     "2": "This uses the approximately 45% formed-element fraction instead of the plasma fraction.",
-     "3": "This treats the entire blood volume as plasma and ignores formed elements.",
-     "4": "This uses a standard blood volume of 5 L instead of the given 4 L, giving 0.55 × 5 L = 2.75 L."
+     "1": "This uses the 45% formed-element fraction instead of the plasma fraction.",
+     "3": "This confuses the water percentage within plasma with the plasma percentage of whole blood.",
+     "4": "This confuses the protein percentage within plasma with the plasma percentage of whole blood."
     },
     "chunk_ids": [
      "8a2ee0f3-4774-54db-a501-cdeec6b5579f",
@@ -159,17 +160,17 @@
      "schema": "wsp-1",
      "id": "A1.3",
      "subject": "biology",
-     "question": "A person has a total blood volume of 4 L. If plasma forms 55% of blood, what is the plasma volume?",
+     "question": "The approximate plasma volume in 100 mL of normal human blood is",
      "unit_mode": "si",
      "figure": null,
      "quantities": [
       {
        "id": "V",
        "symbol": "V",
-       "unit": "L",
+       "unit": "mL",
        "role": "given",
-       "value": "4",
-       "quote": "4 L"
+       "value": "100",
+       "quote": "100 mL"
       },
       {
        "id": "f",
@@ -181,7 +182,7 @@
       {
        "id": "Vp",
        "symbol": "V_p",
-       "unit": "L",
+       "unit": "mL",
        "role": "find",
        "quote": "plasma volume"
       }
@@ -195,62 +196,63 @@
      "options": [
       {
        "label": "a",
-       "value": "2.20",
-       "unit": "L"
+       "value": "45",
+       "unit": "mL"
       },
       {
        "label": "b",
-       "value": "1.80",
-       "unit": "L"
+       "value": "55",
+       "unit": "mL"
       },
       {
        "label": "c",
-       "value": "4.00",
-       "unit": "L"
+       "value": "90",
+       "unit": "mL"
       },
       {
        "label": "d",
-       "value": "2.75",
-       "unit": "L"
+       "value": "8",
+       "unit": "mL"
       }
      ],
      "answer_for_options": "Vp"
     },
     "solution": {
-     "title": "Plasma fraction of whole blood",
-     "ask": "Find the approximate plasma volume in a total blood volume of 4 L.",
-     "plan": "Recall the normal plasma fraction and apply it to the total blood volume.",
+     "title": "Plasma volume in a blood sample",
+     "ask": "The approximate plasma volume in 100 mL of normal human blood is",
+     "plan": "Recall the normal plasma fraction and apply it to the sample volume.",
      "steps": [
       {
        "title": "Recall blood composition",
        "lines": [
-        "Plasma constitutes approximately 55% of normal blood by volume; formed elements constitute approximately 45%."
+        "Plasma constitutes approximately 55% of normal blood by volume."
        ]
       },
       {
-       "title": "Calculate the plasma volume",
+       "title": "Find the plasma volume",
        "lines": [
-        "Vplasma = 4 L × 0.55 = 2.2 L.",
-        "2.2 L"
+        "Use plasma volume = total blood volume × plasma fraction.",
+        "Plasma volume = 100 mL × 0.55 = 55 mL.",
+        "55 mL"
        ]
       }
      ],
-     "mistake": "Using the formed-element fraction, treating whole blood as plasma, or substituting a standard 5 L blood volume for the given volume.",
-     "remember": "The plasma fraction refers to whole blood; the water fraction refers to plasma alone."
+     "mistake": "Using a percentage describing plasma composition as the plasma fraction of whole blood.",
+     "remember": "Plasma forms nearly 55% of whole blood."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "Vp": {
-      "value": 2.2,
-      "unit": "L",
-      "tex": "2.2",
+      "value": 55.0,
+      "unit": "mL",
+      "tex": "55",
       "part": null,
       "symbol": "V_p"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": []
    },
    "round": "codex"

@@ -114,58 +114,76 @@
     },
     {
       "variant": "D5.2",
-      "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
+      "question": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
       "options": [
         "0.1 s",
-        "0.5 s",
-        "0.6 s",
-        "0.4 s"
+        "0.3 s",
+        "0.4 s",
+        "0.5 s"
       ],
-      "answer": 3,
+      "answer": 4,
       "nature": "numerical",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "One cardiac cycle consists of ventricular systole and ventricular diastole.",
-        "1.0 s − 0.4 s = 0.6 s.",
-        "0.6 s"
+        "Cycle duration = one minute divided by the number of beats in that minute.",
+        "T = 60 s ÷ 75 = 0.8 s.",
+        "Ventricular diastole occupies the cycle outside ventricular systole and includes both joint diastole and atrial systole.",
+        "Ventricular diastole = 0.8 s − 0.3 s = 0.5 s.",
+        "0.5 s"
       ],
       "distractors": {
-        "1": "This subtracts 0.9 s rather than the stated systolic duration.",
-        "2": "This reports contraction duration instead of relaxation.",
-        "4": "This subtracts 0.5 s rather than 0.4 s."
+        "1": "This is the usual approximate duration of atrial systole alone, not the complete ventricular relaxation period.",
+        "2": "This repeats the given ventricular systolic duration.",
+        "3": "This confuses joint diastole with the complete ventricular diastole, which also includes atrial systole."
       },
       "chunk_ids": [
         "48460146-a916-5af3-9a9a-a8c2a40ee793",
         "61cd5a14-b46d-529e-9e54-0deab13001bf"
       ],
       "plan": {
+        "schema": "wsp-1",
+        "id": "D5.2",
+        "subject": "biology",
+        "question": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
+        "unit_mode": "si",
+        "figure": null,
         "quantities": [
+          {
+            "id": "rate",
+            "symbol": "r",
+            "unit": "min^-1",
+            "role": "given",
+            "value": "75",
+            "quote": "75 beats min⁻¹"
+          },
           {
             "id": "cycle",
             "symbol": "T",
             "unit": "s",
-            "role": "given",
-            "value": "1.0",
-            "quote": "1.0 s"
+            "role": "intermediate"
           },
           {
             "id": "systole",
             "symbol": "t_s",
             "unit": "s",
             "role": "given",
-            "value": "0.4",
-            "quote": "0.4 s"
+            "value": "0.3",
+            "quote": "0.3 s"
           },
           {
             "id": "diastole",
             "symbol": "t_d",
             "unit": "s",
             "role": "find",
-            "quote": "relaxation phase"
+            "quote": "Ventricular diastole"
           }
         ],
         "steps": [
+          {
+            "find": "cycle",
+            "equation": "cycle = 1/rate"
+          },
           {
             "find": "diastole",
             "equation": "cycle = systole + diastole"
@@ -179,49 +197,45 @@
           },
           {
             "label": "b",
-            "value": "0.5",
+            "value": "0.3",
             "unit": "s"
           },
           {
             "label": "c",
-            "value": "0.6",
+            "value": "0.4",
             "unit": "s"
           },
           {
             "label": "d",
-            "value": "0.4",
+            "value": "0.5",
             "unit": "s"
           }
         ],
-        "answer_for_options": "diastole",
-        "schema": "wsp-1",
-        "id": "D5.2",
-        "question": "Ventricular relaxation occupies the remainder of a 1.0 s cardiac cycle when contraction lasts 0.4 s. How long is the relaxation phase?",
-        "subject": "biology",
-        "figure": null,
-        "unit_mode": "si"
+        "answer_for_options": "diastole"
       },
       "solution": {
-        "title": "Standard ventricular diastolic duration",
-        "ask": "In a standard 0.80 s cardiac cycle with ventricular systole lasting 0.30 s, how long is ventricular diastole?",
-        "plan": "Subtract the stated ventricular systole from the complete cycle duration.",
+        "title": "Ventricular diastole from heart rate",
+        "ask": "At a heart rate of 75 beats min⁻¹, ventricular systole lasts 0.3 s. Ventricular diastole lasts approximately",
+        "plan": "Find the cardiac-cycle duration from heart rate, then subtract ventricular systole.",
         "steps": [
           {
-            "title": "Recall the relevant principle",
+            "title": "Find one cycle",
             "lines": [
-              "Ventricular systole and ventricular diastole together occupy one complete cycle."
+              "Cycle duration = one minute divided by the number of beats in that minute.",
+              "T = 60 s ÷ 75 = 0.8 s."
             ]
           },
           {
-            "title": "Apply it to the question",
+            "title": "Find ventricular diastole",
             "lines": [
-              "1.0 s − 0.4 s = 0.6 s.",
-              "0.6 s"
+              "Ventricular diastole occupies the cycle outside ventricular systole and includes both joint diastole and atrial systole.",
+              "Ventricular diastole = 0.8 s − 0.3 s = 0.5 s.",
+              "0.5 s"
             ]
           }
         ],
-        "mistake": "Equating joint diastole with the full ventricular diastole.",
-        "remember": "Ventricles remain relaxed during joint diastole and atrial systole."
+        "mistake": "Equating joint diastole with the whole ventricular diastole.",
+        "remember": "Ventricular diastole includes joint diastole and atrial systole."
       }
     }
   ]
