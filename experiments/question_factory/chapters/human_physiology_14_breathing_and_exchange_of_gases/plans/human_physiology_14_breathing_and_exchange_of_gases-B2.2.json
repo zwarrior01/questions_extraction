@@ -2,24 +2,24 @@
  "schema": "wsp-1",
  "id": "human_physiology_14_breathing_and_exchange_of_gases-B2.2",
  "subject": "biology",
- "question": "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?",
+ "question": "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity.",
  "unit_mode": "as_given",
  "quantities": [
   {
-   "id": "IRV",
-   "symbol": "IRV",
+   "id": "VC",
+   "symbol": "VC",
    "unit": "mL",
    "role": "given",
-   "value": "2700",
-   "quote": "2700 mL"
+   "value": "4500",
+   "quote": "4500 mL"
   },
   {
-   "id": "ERV",
-   "symbol": "ERV",
+   "id": "EC",
+   "symbol": "EC",
    "unit": "mL",
    "role": "given",
-   "value": "1000",
-   "quote": "1000 mL"
+   "value": "1600",
+   "quote": "1600 mL"
   },
   {
    "id": "TV",
@@ -30,61 +30,51 @@
    "quote": "500 mL"
   },
   {
+   "id": "IRV",
+   "symbol": "IRV",
+   "unit": "mL",
+   "role": "intermediate"
+  },
+  {
    "id": "IC",
    "symbol": "IC",
    "unit": "mL",
-   "role": "intermediate"
-  },
-  {
-   "id": "EC",
-   "symbol": "EC",
-   "unit": "mL",
-   "role": "intermediate"
-  },
-  {
-   "id": "delta",
-   "symbol": "delta",
-   "unit": "mL",
    "role": "find",
-   "quote": "By how much does IC exceed EC"
+   "quote": "Find inspiratory capacity"
   }
  ],
  "steps": [
   {
+   "find": "IRV",
+   "equation": "VC = IRV + EC"
+  },
+  {
    "find": "IC",
    "equation": "IC = IRV + TV"
-  },
-  {
-   "find": "EC",
-   "equation": "EC = ERV + TV"
-  },
-  {
-   "find": "delta",
-   "equation": "delta = IC - EC"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "3700",
+   "value": "3400",
    "unit": "mL"
   },
   {
    "label": "b",
-   "value": "2200",
+   "value": "2900",
    "unit": "mL"
   },
   {
    "label": "c",
-   "value": "2700",
+   "value": "2100",
    "unit": "mL"
   },
   {
    "label": "d",
-   "value": "1700",
+   "value": "4000",
    "unit": "mL"
   }
  ],
- "answer_for_options": "delta"
+ "answer_for_options": "IC"
 }

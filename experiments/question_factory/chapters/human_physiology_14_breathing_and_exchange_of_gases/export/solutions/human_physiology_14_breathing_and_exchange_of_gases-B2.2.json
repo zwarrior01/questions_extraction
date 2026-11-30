@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Inspiratory versus expiratory capacity",
+  "title": "Inspiratory and expiratory capacities",
   "chip": "Biology · 14: Breathing and Exchange of Gases · Respiratory Volumes and Capacities",
   "subject": "Biology",
   "chapter": "14: Breathing and Exchange of Gases",
@@ -12,65 +12,65 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "IRV = 2700 mL, ERV = 1000 mL and TV = 500 mL. By how much does IC exceed EC?"
+   "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity."
   ],
   "options": [
    {
-    "text": "3700 mL",
-    "why_wrong": "This adds the reserves instead of subtracting the capacities."
+    "text": "3400 mL"
    },
    {
-    "text": "2200 mL",
-    "why_wrong": "This retains tidal volume although it occurs in both capacities and cancels."
+    "text": "2900 mL",
+    "why_wrong": "This gives inspiratory reserve volume and omits the tidal volume included in inspiratory capacity."
    },
    {
-    "text": "2700 mL",
-    "why_wrong": "This treats inspiratory reserve alone as the difference."
+    "text": "2100 mL",
+    "why_wrong": "Adding tidal volume to expiratory capacity counts tidal volume twice and omits inspiratory reserve."
    },
    {
-    "text": "1700 mL"
+    "text": "4000 mL",
+    "why_wrong": "Subtracting tidal volume from vital capacity leaves the two reserve volumes, not inspiratory capacity."
    }
   ],
-  "answer": 4
+  "answer": 1
  },
- "ask": "Calculate difference between IC and EC.",
+ "ask": "Vital capacity is 4500 mL, expiratory capacity 1600 mL and tidal volume 500 mL. Find inspiratory capacity.",
  "steps": [
   {
-   "title": "Choose the relationship",
+   "title": "Identify the volumes",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "IC = IRV + TV and EC = ERV + TV; subtract the two capacities."
+       "Expiratory capacity (EC) includes tidal volume (TV) and expiratory reserve volume (ERV).",
+       "Vital capacity (VC) includes these volumes plus inspiratory reserve volume (IRV)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Substitute and solve",
+   "title": "Find inspiratory reserve",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "IC = IRV + TV",
-       "EC = ERV + TV",
-       "delta = IC - EC"
+       "IRV = VC − EC = 4500 − 1600 = 2900 mL."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Find inspiratory capacity",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "difference between IC and EC: 1700 mL."
+       "IC = IRV + TV = 2900 + 500 = 3400 mL.",
+       "Inspiratory capacity is 3400 mL."
       ]
      }
     }
@@ -78,15 +78,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
- "mistake": "This adds the reserves instead of subtracting the capacities.",
- "remember": "IC = IRV + TV and EC = ERV + TV; subtract the two capacities.",
+ "plan": "Use expiratory capacity to separate inspiratory reserve from vital capacity, then include tidal volume.",
+ "mistake": "Vital capacity minus expiratory capacity gives inspiratory reserve, not inspiratory capacity.",
+ "remember": "IC = TV + IRV; EC = TV + ERV; VC = IRV + TV + ERV.",
  "source": {
   "factory_id": "human_physiology_14_breathing_and_exchange_of_gases-B2.2",
   "variant": "B2.2",
