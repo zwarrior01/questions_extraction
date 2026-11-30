@@ -1,0 +1,92 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_thermodynamics-A4.5",
+ "subject": "chemistry",
+ "question": "A mixture contains 2.0 mol of helium and 3.0 mol of neon, both treated as monatomic ideal gases. The ratio Cₚ/Cᵥ of the mixture is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "nHe",
+   "symbol": "n_He",
+   "unit": "mol",
+   "role": "given",
+   "quote": "2.0 mol",
+   "value": "2.0"
+  },
+  {
+   "id": "nNe",
+   "symbol": "n_Ne",
+   "unit": "mol",
+   "role": "given",
+   "quote": "3.0 mol",
+   "value": "3.0"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "unit": "J mol^-1 K^-1",
+   "role": "constant",
+   "value": "8.314"
+  },
+  {
+   "id": "Cv",
+   "symbol": "C_v",
+   "unit": "J K^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "Cp",
+   "symbol": "C_p",
+   "unit": "J K^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "gamma",
+   "symbol": "gamma",
+   "unit": "",
+   "role": "find",
+   "quote": "ratio Cₚ/Cᵥ"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Cv",
+   "equation": "Cv = (3/2)*(nHe+nNe)*R",
+   "law": "monatomic ideal-gas heat capacity"
+  },
+  {
+   "find": "Cp",
+   "equation": "Cp = Cv+(nHe+nNe)*R",
+   "law": "Mayer relation for an ideal-gas mixture"
+  },
+  {
+   "find": "gamma",
+   "equation": "gamma = Cp/Cv",
+   "law": "heat-capacity ratio"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.40",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "3.33",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "0.600",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "1.67",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "gamma"
+}
