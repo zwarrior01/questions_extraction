@@ -1,0 +1,85 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.8-s2",
+ "subject": "chemistry",
+ "question": "A lab sample has pH = 10.0. How many H₃O⁺ particles are present in a 50.0 mL portion? (Nₐ = 6.02 × 10²³ mol⁻¹)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "vol",
+   "symbol": "V",
+   "unit": "mL",
+   "role": "given",
+   "value": "50.0",
+   "quote": "50.0 mL portion"
+  },
+  {
+   "id": "ph",
+   "symbol": "pH",
+   "unit": "",
+   "role": "given",
+   "value": "10.0",
+   "quote": "pH = 10.0"
+  },
+  {
+   "id": "na",
+   "symbol": "N_A",
+   "unit": "mol^-1",
+   "role": "given",
+   "value": "6.02e23",
+   "quote": "6.02 × 10²³ mol⁻¹"
+  },
+  {
+   "id": "cs",
+   "symbol": "c°",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "h",
+   "symbol": "[H3O+]",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "count",
+   "symbol": "N",
+   "unit": "",
+   "role": "find",
+   "quote": "How many H₃O⁺ particles"
+  }
+ ],
+ "steps": [
+  {
+   "find": "h",
+   "equation": "h = cs*10^(-ph)",
+   "law": "pH definition"
+  },
+  {
+   "find": "count",
+   "equation": "count = h*vol*na",
+   "law": "Avogadro relation"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "3.01e12"
+  },
+  {
+   "label": "b",
+   "value": "3.01e14"
+  },
+  {
+   "label": "c",
+   "value": "3.01e17"
+  },
+  {
+   "label": "d",
+   "value": "3.01e10"
+  }
+ ],
+ "answer_for_options": "count"
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.6-s2",
+ "subject": "chemistry",
+ "question": "At 25°C, 0.0020 M Ba(OH)₂ is completely dissociated in water. Its pH is approximately (log 4 = 0.60)",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "c",
+   "symbol": "c",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.0020",
+   "quote": "0.0020 M Ba(OH)₂"
+  },
+  {
+   "id": "cs",
+   "symbol": "c°",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "oh",
+   "symbol": "[OH^-]",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "pkw",
+   "symbol": "pK_w",
+   "unit": "",
+   "role": "constant",
+   "value": "14"
+  },
+  {
+   "id": "ph",
+   "symbol": "pH",
+   "unit": "",
+   "role": "find",
+   "quote": "pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "oh",
+   "equation": "oh = 2*c"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = pkw+log(oh/cs)"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "12.0"
+  },
+  {
+   "label": "b",
+   "value": "2.4"
+  },
+  {
+   "label": "c",
+   "value": "11.6"
+  },
+  {
+   "label": "d",
+   "value": "11.0"
+  }
+ ],
+ "answer_for_options": "ph"
+}

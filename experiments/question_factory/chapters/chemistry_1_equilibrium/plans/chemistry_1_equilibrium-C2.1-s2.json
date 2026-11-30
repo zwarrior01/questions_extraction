@@ -1,0 +1,102 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.1-s2",
+ "subject": "chemistry",
+ "question": "What is the pH after 20 mL of 0.10 M HClO₄ reacts with 5.0 mL of 0.10 M Ca(OH)₂ at 25°C? (log 4 = 0.60)",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "va",
+   "symbol": "V_a",
+   "unit": "mL",
+   "role": "given",
+   "value": "20",
+   "quote": "20 mL of 0.10 M HClO₄"
+  },
+  {
+   "id": "ca",
+   "symbol": "c_a",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.10",
+   "quote": "0.10 M HClO₄"
+  },
+  {
+   "id": "vb",
+   "symbol": "V_b",
+   "unit": "mL",
+   "role": "given",
+   "value": "5.0",
+   "quote": "5.0 mL of 0.10 M Ca(OH)₂"
+  },
+  {
+   "id": "cb",
+   "symbol": "c_b",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.10",
+   "quote": "0.10 M Ca(OH)₂"
+  },
+  {
+   "id": "v",
+   "symbol": "V",
+   "unit": "mL",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "[H3O+]",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "cs",
+   "symbol": "c°",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "ph",
+   "symbol": "pH",
+   "unit": "",
+   "role": "find",
+   "quote": "pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v",
+   "equation": "v = va+vb"
+  },
+  {
+   "find": "h",
+   "equation": "h*v = ca*va-2*cb*vb"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = -log(h/cs)",
+   "law": "pH definition"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "12.6"
+  },
+  {
+   "label": "b",
+   "value": "0.40"
+  },
+  {
+   "label": "c",
+   "value": "1.40"
+  },
+  {
+   "label": "d",
+   "value": "2.00"
+  }
+ ],
+ "answer_for_options": "ph"
+}

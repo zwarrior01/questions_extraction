@@ -1,0 +1,102 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-A3.3-s2",
+ "subject": "chemistry",
+ "question": "At constant temperature and volume, 300 torr of NH₃(g) dissociates according to 2NH₃(g) ⇌ N₂(g) + 3H₂(g). If the total pressure at equilibrium is 450 torr, Kp is",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "p0",
+   "symbol": "p_0",
+   "unit": "torr",
+   "role": "given",
+   "value": "300",
+   "quote": "300 torr of NH₃(g)"
+  },
+  {
+   "id": "pt",
+   "symbol": "p_t",
+   "unit": "torr",
+   "role": "given",
+   "value": "450",
+   "quote": "450 torr"
+  },
+  {
+   "id": "x",
+   "symbol": "x",
+   "unit": "torr",
+   "role": "intermediate"
+  },
+  {
+   "id": "pa",
+   "symbol": "p_{NH3}",
+   "unit": "torr",
+   "role": "intermediate"
+  },
+  {
+   "id": "pn",
+   "symbol": "p_{N2}",
+   "unit": "torr",
+   "role": "intermediate"
+  },
+  {
+   "id": "ph",
+   "symbol": "p_{H2}",
+   "unit": "torr",
+   "role": "intermediate"
+  },
+  {
+   "id": "k",
+   "symbol": "K_p",
+   "unit": "torr^2",
+   "role": "find",
+   "quote": "Kp"
+  }
+ ],
+ "steps": [
+  {
+   "find": "x",
+   "equation": "pt = p0+2*x"
+  },
+  {
+   "find": "pa",
+   "equation": "pa = p0-2*x"
+  },
+  {
+   "find": "pn",
+   "equation": "pn = x"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = 3*x"
+  },
+  {
+   "find": "k",
+   "equation": "k = pn*ph^3/pa^2"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "7.59e4",
+   "unit": "torr^2"
+  },
+  {
+   "label": "b",
+   "value": "1.27e4",
+   "unit": "torr^2"
+  },
+  {
+   "label": "c",
+   "value": "3.80e4",
+   "unit": "torr^2"
+  },
+  {
+   "label": "d",
+   "value": "1.90e4",
+   "unit": "torr^2"
+  }
+ ],
+ "answer_for_options": "k"
+}

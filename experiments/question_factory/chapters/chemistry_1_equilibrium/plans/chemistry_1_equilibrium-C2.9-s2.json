@@ -1,0 +1,94 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-C2.9-s2",
+ "subject": "chemistry",
+ "question": "A 5.0 mL portion of 0.20 M HBr is transferred to 95.0 mL aqueous NaClO₄ at 25°C. What pH does the mixture have?",
+ "unit_mode": "as_given",
+ "quantities": [
+  {
+   "id": "va",
+   "symbol": "V_a",
+   "unit": "mL",
+   "role": "given",
+   "value": "5.0",
+   "quote": "5.0 mL portion"
+  },
+  {
+   "id": "ca",
+   "symbol": "c_a",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.20",
+   "quote": "0.20 M HBr"
+  },
+  {
+   "id": "vs",
+   "symbol": "V_s",
+   "unit": "mL",
+   "role": "given",
+   "value": "95.0",
+   "quote": "95.0 mL aqueous NaClO₄"
+  },
+  {
+   "id": "vt",
+   "symbol": "V_t",
+   "unit": "mL",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "[H3O+]",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "cs",
+   "symbol": "c°",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "ph",
+   "symbol": "pH",
+   "unit": "",
+   "role": "find",
+   "quote": "what pH does the mixture have"
+  }
+ ],
+ "steps": [
+  {
+   "find": "vt",
+   "equation": "vt = va+vs"
+  },
+  {
+   "find": "h",
+   "equation": "h*vt = ca*va"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = -log(h/cs)",
+   "law": "pH definition"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2.00"
+  },
+  {
+   "label": "b",
+   "value": "3.00"
+  },
+  {
+   "label": "c",
+   "value": "0.70"
+  },
+  {
+   "label": "d",
+   "value": "7.00"
+  }
+ ],
+ "answer_for_options": "ph"
+}
