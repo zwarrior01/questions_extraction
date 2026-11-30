@@ -12,26 +12,26 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "At 25°C, an HCl solution has analytical concentration 1.0 × 10⁻¹⁰ M. Its pH is closest to"
+   "At 25°C, an HCl solution has analytical concentration 1.0 × 10⁻¹⁰ M. In which range does its pH lie?"
   ],
   "options": [
-   {
-    "text": "between 7.0 and 7.2",
-    "why_wrong": "Adding a strong acid cannot make the solution basic."
-   },
    {
     "text": "below 6.0",
     "why_wrong": "The added acid is much too dilute for pH below 6."
    },
    {
-    "text": "between 6.0 and 6.2",
-    "why_wrong": "This treats the analytical acid concentration as [H₃O⁺]."
+    "text": "between 6.99 and 7.00"
    },
    {
-    "text": "between 6.7 and 6.9"
+    "text": "between 6.0 and 6.2",
+    "why_wrong": "This range requires a hydronium concentration much greater than the nearly 1.0 × 10⁻⁷ M present here."
+   },
+   {
+    "text": "between 7.0 and 7.2",
+    "why_wrong": "Adding a strong acid cannot make the solution basic."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
  "ask": "Choose the pH range for the trace strong-acid solution.",
  "steps": [
@@ -42,8 +42,22 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The water contribution is about 1.0 × 10⁻⁷ M, much larger than the analytical acid concentration.",
-       "The acid adds a small positive amount of hydronium, so the pH is slightly below 7."
+       "Complete HCl ionisation gives [Cl⁻] = c = 1.0 × 10⁻¹⁰ M. Charge balance requires [H₃O⁺] = c + [OH⁻].",
+       "With h = [H₃O⁺] and Kw = 1.0 × 10⁻¹⁴, this gives h² − ch − Kw = 0."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Identify the pH range",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The positive root is h = (c + √(c² + 4Kw))/2, only slightly above 1.0 × 10⁻⁷ M.",
+       "Thus the pH is slightly below 7 and lies between 6.99 and 7.00."
       ]
      }
     }
@@ -51,7 +65,7 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
