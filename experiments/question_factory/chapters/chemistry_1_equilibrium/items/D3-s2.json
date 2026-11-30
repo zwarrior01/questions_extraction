@@ -59,24 +59,26 @@
    "tag": "D3.2-s2",
    "item": {
     "variant": "D3.2",
-    "question": "At 25°C, a 0.010 M solution of BHCl is prepared. For weak base B, Kb = 1.0 × 10⁻⁵ mol L⁻¹. The approximate pH is",
+    "question": "At 25°C, 50 mL of 0.40 M NH₃ is mixed with 50 mL of 0.40 M HCl. The pH of the resulting solution is approximately (Kb of NH₃ = 2.0 × 10⁻⁵; Kw = 1.0 × 10⁻¹⁴)",
     "options": [
+     "5.0",
      "9.0",
-     "3.4",
      "7.0",
-     "5.5"
+     "4.85"
     ],
-    "answer": 4,
+    "answer": 1,
     "nature": "numerical",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Ka(BH⁺) = Kw/Kb = 10⁻⁹ M and [H⁺] ≈ √(Ka c) = 10⁻⁵ M, giving pH = 5.0."
+     "Equal amounts of NH₃ and HCl form NH₄Cl; its concentration after mixing is 0.20 M.",
+     "Ka(NH₄⁺) = Kw/Kb = 5.0 × 10⁻¹⁰.",
+     "[H⁺] ≈ √(Ka c) = 1.0 × 10⁻⁵ M, giving pH ≈ 5.0."
     ],
     "distractors": {
-     "1": "This treats the conjugate-acid salt as basic.",
-     "2": "This incorrectly uses Kb as the ionization constant of BH⁺.",
-     "3": "This ignores hydrolysis of the conjugate acid BH⁺."
+     "2": "This treats the hydrolysing salt as basic; NH₄⁺ is a weak acid and the pH is below 7.",
+     "3": "The salt NH₄Cl undergoes acidic hydrolysis, even though the acid and base were mixed in equal amounts.",
+     "4": "This uses 0.40 M as the final salt concentration and ignores the doubling of volume on mixing."
     },
     "chunk_ids": [
      "3a84ebe1-1446-52a3-9261-5818f979bfc1",
@@ -86,31 +88,63 @@
      "schema": "wsp-1",
      "id": "D3.2",
      "subject": "chemistry",
-     "question": "At 25°C, a 0.010 M solution of BHCl is prepared. For weak base B, Kb = 1.0 × 10⁻⁵ mol L⁻¹. The approximate pH is",
+     "question": "At 25°C, 50 mL of 0.40 M NH₃ is mixed with 50 mL of 0.40 M HCl. The pH of the resulting solution is approximately (Kb of NH₃ = 2.0 × 10⁻⁵; Kw = 1.0 × 10⁻¹⁴)",
      "unit_mode": "as_given",
+     "figure": null,
      "quantities": [
       {
-       "id": "c",
-       "symbol": "c",
+       "id": "cb",
+       "symbol": "cb",
        "unit": "mol/L",
        "role": "given",
-       "value": ".010",
-       "quote": "0.010 M"
+       "value": "0.40",
+       "quote": "0.40 M NH₃"
+      },
+      {
+       "id": "ca",
+       "symbol": "ca",
+       "unit": "mol/L",
+       "role": "given",
+       "value": "0.40",
+       "quote": "0.40 M HCl"
+      },
+      {
+       "id": "vb",
+       "symbol": "vb",
+       "unit": "mL",
+       "role": "given",
+       "value": "50",
+       "quote": "50 mL of 0.40 M NH₃"
+      },
+      {
+       "id": "va",
+       "symbol": "va",
+       "unit": "mL",
+       "role": "given",
+       "value": "50",
+       "quote": "50 mL of 0.40 M HCl"
       },
       {
        "id": "kb",
        "symbol": "kb",
        "unit": "mol/L",
        "role": "given",
-       "value": "1.0e-5",
-       "quote": "Kb = 1.0 × 10⁻⁵ mol L⁻¹"
+       "value": "2.0e-5",
+       "quote": "Kb of NH₃ = 2.0 × 10⁻⁵"
       },
       {
        "id": "kw",
        "symbol": "kw",
        "unit": "mol^2/L^2",
-       "role": "constant",
-       "value": "1e-14"
+       "role": "given",
+       "value": "1.0e-14",
+       "quote": "Kw = 1.0 × 10⁻¹⁴"
+      },
+      {
+       "id": "c",
+       "symbol": "c",
+       "unit": "mol/L",
+       "role": "intermediate"
       },
       {
        "id": "ka",
@@ -141,6 +175,10 @@
      ],
      "steps": [
       {
+       "find": "c",
+       "equation": "c = cb*vb/(va+vb)"
+      },
+      {
        "find": "ka",
        "equation": "ka*kb = kw"
       },
@@ -153,58 +191,79 @@
        "equation": "ph = -log(h/cs)"
       }
      ],
-     "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "9.0"
+       "value": "5.0",
+       "unit": ""
       },
       {
        "label": "b",
-       "value": "3.4"
+       "value": "9.0",
+       "unit": ""
       },
       {
        "label": "c",
-       "value": "7.0"
+       "value": "7.0",
+       "unit": ""
       },
       {
        "label": "d",
-       "value": "5.5"
+       "value": "4.85",
+       "unit": ""
       }
      ],
      "answer_for_options": "ph"
     },
     "solution": {
-     "title": "Weak-base salt pH",
-     "ask": "Find the requested equilibrium quantity.",
-     "plan": "Use the stated equilibrium relation and substitute the given values.",
+     "title": "Ammonium salt formed by neutralisation",
+     "ask": "Find the pH after mixing equal amounts of ammonia and hydrochloric acid.",
+     "plan": "Complete the neutralisation, calculate the salt concentration, then apply ammonium-ion hydrolysis.",
      "steps": [
       {
-       "title": "Use the equilibrium relation",
+       "title": "Complete the neutralisation",
        "lines": [
-        "Ka(BH⁺) = Kw/Kb = 10⁻⁹ M and [H⁺] ≈ √(Ka c) = 10⁻⁵ M, giving pH = 5.0."
+        "NH₃ + HCl → NH₄Cl.",
+        "The reactants have equal amounts, so neither is left in excess; [NH₄Cl] = 0.40 × 50/(50 + 50) = 0.20 M."
+       ]
+      },
+      {
+       "title": "Use the conjugate-acid constant",
+       "lines": [
+        "Ka(NH₄⁺) = Kw/Kb(NH₃) = 5.0 × 10⁻¹⁰."
+       ]
+      },
+      {
+       "title": "Calculate the acidity",
+       "lines": [
+        "[H⁺] ≈ √(Ka c) = 1.0 × 10⁻⁵ M.",
+        "Hence pH ≈ 5.0."
        ]
       }
      ],
-     "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
-     "remember": "Ka(BH⁺) = Kw/Kb = 10⁻⁹ M and [H⁺] ≈ √(Ka c) = 10⁻⁵ M, giving pH = 5.0."
+     "mistake": "Assuming that complete neutralisation of a weak base produces a neutral solution.",
+     "remember": "At the equivalence point, a weak base and strong acid give an acidic salt solution."
     }
    },
-   "problems": [
-    "too close to an earlier set's question of this variant: write a different situation, not a reworded copy"
-   ],
+   "problems": [],
    "solved": {
     "answers": {
      "ph": {
-      "value": 5.5,
+      "value": 5.0,
       "unit": "",
-      "tex": "5.5",
+      "tex": "5",
       "part": null,
       "symbol": "ph"
      }
     },
-    "chosen": "d",
-    "warnings": []
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'ca'",
+      "message": "the given 'ca' is not used in any equation."
+     }
+    ]
    },
    "round": "codex"
   },
@@ -214,24 +273,27 @@
    "tag": "D3.3-s2",
    "item": {
     "variant": "D3.3",
-    "question": "For a dilute solution of sodium benzoate, concentration c and acid constant Ka for benzoic acid, the leading hydrolysis result at 25°C is",
+    "question": "For a c M aqueous solution of potassium acetate at 25°C, the approximate [OH⁻] is (Ka is the acid dissociation constant of acetic acid; hydrolysis is small)",
     "options": [
-     "[OH⁻] ≈ √(Kw c/Ka)",
-     "[H⁺] ≈ √(Kw c/Ka)",
-     "[OH⁻] ≈ √(Ka c/Kw)",
-     "[OH⁻] ≈ Kw/Ka"
+     "√(Kw c/Ka)",
+     "√(Ka c)",
+     "√(Kw Ka/c)",
+     "Kw/Ka"
     ],
     "answer": 1,
     "nature": "concept",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "For the conjugate base, Kb = Kw/Ka and [OH⁻] ≈ √(Kb c) = √(Kw c/Ka)."
+     "CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻.",
+     "For acetate, Kh = Kw/Ka.",
+     "Let x = [OH⁻]. Then Kh = x²/(c − x) ≈ x²/c.",
+     "[OH⁻] ≈ √(Kw c/Ka)."
     ],
     "distractors": {
-     "2": "This is the weak-base hydrolysis relation for benzoate.",
-     "3": "The salt is basic, so the leading ion concentration is hydroxide.",
-     "4": "This inverts the relation between Kb and Ka."
+     "2": "This uses the acid constant directly; acetate hydrolysis is governed by Kw/Ka.",
+     "3": "This is the approximate hydrogen-ion concentration, obtained from Kw/[OH⁻], rather than [OH⁻].",
+     "4": "Kw/Ka is the hydrolysis constant, not the hydroxide concentration; the concentration c and square root are missing."
     },
     "chunk_ids": [
      "3a84ebe1-1446-52a3-9261-5818f979bfc1",
@@ -239,19 +301,27 @@
     ],
     "plan": null,
     "solution": {
-     "title": "Weak-acid salt expression",
-     "ask": "Select the correct conclusion for the stated equilibrium.",
-     "plan": "Apply the equilibrium relation to the stated chemical system.",
+     "title": "Hydroxide concentration from salt hydrolysis",
+     "ask": "Select the expression for hydroxide-ion concentration.",
+     "plan": "Find the base dissociation constant of acetate and apply its hydrolysis equilibrium.",
      "steps": [
       {
-       "title": "Apply the equilibrium principle",
+       "title": "Write the hydrolysis equilibrium",
        "lines": [
-        "For the conjugate base, Kb = Kw/Ka and [OH⁻] ≈ √(Kb c) = √(Kw c/Ka)."
+        "CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻.",
+        "For acetate, Kh = Kw/Ka."
+       ]
+      },
+      {
+       "title": "Use small hydrolysis",
+       "lines": [
+        "Let x = [OH⁻]. Then Kh = x²/(c − x) ≈ x²/c.",
+        "[OH⁻] ≈ √(Kw c/Ka)."
        ]
       }
      ],
-     "mistake": "Confusing the immediate change with the condition for equilibrium.",
-     "remember": "For the conjugate base, Kb = Kw/Ka and [OH⁻] ≈ √(Kb c) = √(Kw c/Ka)."
+     "mistake": "Using Ka directly for acetate instead of the conjugate-base constant Kw/Ka.",
+     "remember": "For a salt of a weak acid and strong base, [OH⁻] ≈ √(Kw c/Ka)."
     }
    },
    "problems": [],

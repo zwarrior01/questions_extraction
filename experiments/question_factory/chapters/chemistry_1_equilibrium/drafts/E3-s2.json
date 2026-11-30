@@ -129,26 +129,27 @@
     },
     {
       "variant": "E3.3",
-      "question": "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration.",
+      "question": "Ni(OH)₂ is precipitated by adding NaOH to a nickel(II) salt solution at 25°C. If the equilibrium pH is 10.0, [Ni²⁺] is (Ksp = 2.0 × 10⁻¹⁵; Kw = 1.0 × 10⁻¹⁴)",
       "options": [
-        "4.0 × 10⁻⁹ mol L⁻¹",
-        "4.0 × 10⁻¹¹ mol L⁻¹",
-        "8.0 × 10⁻⁷ mol L⁻¹",
-        "4.0 × 10⁻⁷ mol L⁻¹"
+        "2.0 × 10⁻¹¹ M",
+        "2.0 × 10⁻⁷ M",
+        "1.0 × 10⁻⁷ M",
+        "2.0 × 10⁻⁵ M"
       ],
-      "answer": 4,
+      "answer": 2,
       "nature": "numerical",
       "difficulty": 3,
       "figure": null,
       "explanation": [
-        "[F⁻] = 10⁻²·⁰⁰ M = 0.0100 M.",
-        "CaF₂(s) ⇌ Ca²⁺ + 2F⁻, so Ksp = [Ca²⁺][F⁻]².",
-        "[Ca²⁺] = (4.0 × 10⁻¹¹)/(0.0100)² = 4.0 × 10⁻⁷ mol L⁻¹."
+        "At pH 10.0, [H⁺] = 1.0 × 10⁻¹⁰ M.",
+        "[OH⁻] = Kw/[H⁺] = 1.0 × 10⁻⁴ M.",
+        "Ni(OH)₂(s) ⇌ Ni²⁺ + 2OH⁻, so Ksp = [Ni²⁺][OH⁻]².",
+        "[Ni²⁺] = (2.0 × 10⁻¹⁵)/(1.0 × 10⁻⁴)² = 2.0 × 10⁻⁷ M."
       ],
       "distractors": {
-        "1": "This divides Ksp by [F⁻] instead of [F⁻]².",
-        "2": "This treats Ksp itself as the calcium concentration and omits the fluoride factor.",
-        "3": "This adds an unnecessary factor of two; the measured equilibrium fluoride concentration already enters Ksp as [F⁻]²."
+        "1": "This divides Ksp by [OH⁻] instead of [OH⁻]².",
+        "3": "The coefficient two gives the exponent on [OH⁻]; it does not require dividing Ksp/[OH⁻]² by two.",
+        "4": "This corresponds to [OH⁻] = 10⁻⁵ M, whereas pH 10.0 gives [OH⁻] = 10⁻⁴ M at 25°C."
       },
       "chunk_ids": [
         "7d9e8a6f-a05a-573d-abfe-a581994e0f07",
@@ -189,103 +190,121 @@
         "schema": "wsp-1",
         "id": "E3.3",
         "subject": "chemistry",
-        "question": "Fluoride treatment leaves CaF₂ precipitate in contact with water. A measurement gives the equilibrium pF = 2.00, where pF = −log([F⁻]/1 M). If Ksp(CaF₂) = 4.0 × 10⁻¹¹ mol³ L⁻³, find the residual free calcium concentration.",
+        "question": "Ni(OH)₂ is precipitated by adding NaOH to a nickel(II) salt solution at 25°C. If the equilibrium pH is 10.0, [Ni²⁺] is (Ksp = 2.0 × 10⁻¹⁵; Kw = 1.0 × 10⁻¹⁴)",
         "unit_mode": "as_given",
         "quantities": [
           {
-            "id": "pf",
-            "symbol": "pf",
+            "id": "ph",
+            "symbol": "ph",
             "unit": "",
             "role": "given",
-            "value": "2.00",
-            "quote": "pF = 2.00"
+            "value": "10.0",
+            "quote": "pH is 10.0"
           },
           {
-            "id": "k",
-            "symbol": "k",
+            "id": "ksp",
+            "symbol": "ksp",
             "unit": "mol^3/L^3",
             "role": "given",
-            "value": "4e-11",
-            "quote": "4.0 × 10⁻¹¹ mol³ L⁻³"
+            "value": "2.0e-15",
+            "quote": "Ksp = 2.0 × 10⁻¹⁵"
           },
           {
-            "id": "cref",
-            "symbol": "cref",
+            "id": "kw",
+            "symbol": "kw",
+            "unit": "mol^2/L^2",
+            "role": "given",
+            "value": "1.0e-14",
+            "quote": "Kw = 1.0 × 10⁻¹⁴"
+          },
+          {
+            "id": "cs",
+            "symbol": "cs",
             "unit": "mol/L",
             "role": "constant",
-            "value": "1",
-            "quote": "1 M"
+            "value": "1"
           },
           {
-            "id": "cf",
-            "symbol": "cf",
+            "id": "h",
+            "symbol": "h",
             "unit": "mol/L",
             "role": "intermediate"
           },
           {
-            "id": "cp",
-            "symbol": "cp",
+            "id": "oh",
+            "symbol": "oh",
+            "unit": "mol/L",
+            "role": "intermediate"
+          },
+          {
+            "id": "ni",
+            "symbol": "ni",
             "unit": "mol/L",
             "role": "find",
-            "quote": "free calcium concentration"
+            "quote": "[Ni²⁺]"
           }
         ],
         "steps": [
           {
-            "find": "cf",
-            "equation": "cf = cref*10^(-pf)"
+            "find": "h",
+            "equation": "h = cs*10^(-ph)"
           },
           {
-            "find": "cp",
-            "equation": "k = cp*cf^2"
+            "find": "oh",
+            "equation": "kw = h*oh"
+          },
+          {
+            "find": "ni",
+            "equation": "ksp = ni*oh^2"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "4e-9",
+            "value": "2.0e-11",
             "unit": "mol/L"
           },
           {
             "label": "b",
-            "value": "4e-11",
+            "value": "2.0e-7",
             "unit": "mol/L"
           },
           {
             "label": "c",
-            "value": "8e-7",
+            "value": "1.0e-7",
             "unit": "mol/L"
           },
           {
             "label": "d",
-            "value": "4e-7",
+            "value": "2.0e-5",
             "unit": "mol/L"
           }
         ],
-        "answer_for_options": "cp"
+        "answer_for_options": "ni"
       },
       "solution": {
-        "title": "Residual calcium from a fluoride measurement",
-        "ask": "Find the equilibrium free calcium concentration.",
-        "plan": "Convert pF to free fluoride concentration, then apply Ksp.",
+        "title": "Nickel-ion concentration after hydroxide precipitation",
+        "ask": "Calculate the equilibrium Ni²⁺ concentration.",
+        "plan": "Obtain [OH⁻] from pH and Kw, then use the solubility product of Ni(OH)₂.",
         "steps": [
           {
-            "title": "Convert the fluoride measurement",
+            "title": "Find hydroxide concentration",
             "lines": [
-              "[F⁻] = 10⁻²·⁰⁰ M = 0.0100 M."
+              "At pH 10.0, [H⁺] = 1.0 × 10⁻¹⁰ M.",
+              "[OH⁻] = Kw/[H⁺] = 1.0 × 10⁻⁴ M."
             ]
           },
           {
             "title": "Apply the solubility product",
             "lines": [
-              "CaF₂(s) ⇌ Ca²⁺ + 2F⁻, so Ksp = [Ca²⁺][F⁻]².",
-              "[Ca²⁺] = (4.0 × 10⁻¹¹)/(0.0100)² = 4.0 × 10⁻⁷ mol L⁻¹."
+              "Ni(OH)₂(s) ⇌ Ni²⁺ + 2OH⁻, so Ksp = [Ni²⁺][OH⁻]².",
+              "[Ni²⁺] = (2.0 × 10⁻¹⁵)/(1.0 × 10⁻⁴)² = 2.0 × 10⁻⁷ M."
             ]
           }
         ],
-        "mistake": "Using the pure-water relation [F⁻] = 2[Ca²⁺] in fluoride-treated water.",
-        "remember": "With solid CaF₂ present, measured free fluoride fixes free calcium through Ksp."
+        "mistake": "Applying the pure-water relation [OH⁻] = 2[Ni²⁺] when NaOH supplies additional hydroxide.",
+        "remember": "Use the equilibrium hydroxide concentration in Ksp, with the stoichiometric exponent of two."
       }
     }
   ]

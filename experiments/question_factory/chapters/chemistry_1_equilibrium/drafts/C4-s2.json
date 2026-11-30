@@ -45,24 +45,29 @@
     },
     {
       "variant": "C4.2",
-      "question": "For the protonated amino acid H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻, the charge balance in an aqueous solution also containing chloride is",
+      "question": "A 0.020 M H₂GCl solution is half-neutralised with NaOH at constant volume. H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻ have K₁ = 4.0 × 10⁻³ and K₂ = 2.0 × 10⁻¹⁰. Which relation approximately determines h = [H⁺] (M)?",
       "options": [
-        "[H⁺] + [H₂G⁺] = [OH⁻] + [Cl⁻] + [G⁻]",
-        "[H⁺] + [H₂G⁺] = [OH⁻] + [Cl⁻] + [HG] + 2[G⁻]",
-        "[H⁺] = [OH⁻] + [Cl⁻]",
-        "[H₂G⁺] = [Cl⁻]"
+        "h = K₁",
+        "h² = K₁K₂",
+        "h² = K₁(0.020 − h)",
+        "h(0.010 + h) = K₁(0.010 − h)"
       ],
-      "answer": 1,
+      "answer": 4,
       "nature": "concept",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "Positive charge is [H⁺] + [H₂G⁺]; negative charge is [OH⁻] + [Cl⁻] + [G⁻]. HG is neutral."
+        "H₂G⁺ + OH⁻ → HG + H₂O.",
+        "Half-neutralisation leaves 0.010 M H₂G⁺ and forms 0.010 M HG before equilibrium is established.",
+        "The very small K₂ makes the second dissociation negligible at this acidity.",
+        "First dissociation gives [HG] ≈ 0.010 + h and [H₂G⁺] ≈ 0.010 − h.",
+        "K₁ = h[HG]/[H₂G⁺].",
+        "Hence h(0.010 + h) = K₁(0.010 − h)."
       ],
       "distractors": {
-        "2": "This incorrectly includes neutral [HG] and assigns a coefficient of 2 to [G⁻], although G⁻ has charge −1, not −2.",
-        "3": "This omits the amino-acid ions [H₂G⁺] and [G⁻] from the charge balance.",
-        "4": "This omits [H⁺], [OH⁻], and [G⁻], all of which contribute to the charge balance."
+        "1": "h = K₁ assumes equal equilibrium concentrations of H₂G⁺ and HG; K₁ is too large relative to 0.010 M to neglect their changes.",
+        "2": "h² = K₁K₂ is the amphiprotic approximation for HG alone; this solution also contains substantial H₂G⁺.",
+        "3": "This ignores NaOH neutralisation and treats the original 0.020 M protonated salt as an unneutralised acid."
       },
       "chunk_ids": [
         "f2e0b4f7-d8f0-5d4b-b91c-101a49704ff0",
@@ -75,19 +80,34 @@
       ],
       "plan": null,
       "solution": {
-        "title": "Ionization of a protonated amino acid",
-        "ask": "Select the correct conclusion for the stated equilibrium.",
-        "plan": "Apply the equilibrium relation to the stated chemical system.",
+        "title": "Ionization after partial neutralisation of an amino-acid salt",
+        "ask": "Select the relation determining hydrogen-ion concentration after half-neutralisation.",
+        "plan": "First account for NaOH neutralisation, then allow the remaining H₂G⁺ to dissociate.",
         "steps": [
           {
-            "title": "Apply the equilibrium principle",
+            "title": "Account for neutralisation",
             "lines": [
-              "Positive charge is [H⁺] + [H₂G⁺]; negative charge is [OH⁻] + [Cl⁻] + [G⁻]. HG is neutral."
+              "H₂G⁺ + OH⁻ → HG + H₂O.",
+              "Half-neutralisation leaves 0.010 M H₂G⁺ and forms 0.010 M HG before equilibrium is established."
+            ]
+          },
+          {
+            "title": "Allow the first dissociation",
+            "lines": [
+              "The very small K₂ makes the second dissociation negligible at this acidity.",
+              "First dissociation gives [HG] ≈ 0.010 + h and [H₂G⁺] ≈ 0.010 − h."
+            ]
+          },
+          {
+            "title": "Apply the first ionization constant",
+            "lines": [
+              "K₁ = h[HG]/[H₂G⁺].",
+              "Hence h(0.010 + h) = K₁(0.010 − h)."
             ]
           }
         ],
-        "mistake": "Confusing the immediate change with the condition for equilibrium.",
-        "remember": "Positive charge is [H⁺] + [H₂G⁺]; negative charge is [OH⁻] + [Cl⁻] + [G⁻]. HG is neutral."
+        "mistake": "Equating h to K₁ at half-neutralisation without checking whether ionization changes the acid/base concentrations appreciably.",
+        "remember": "At half-neutralisation, equal prepared amounts need not give equal equilibrium concentrations."
       }
     },
     {
@@ -134,12 +154,12 @@
     },
     {
       "variant": "C4.4",
-      "question": "An acid bath contains 0.020 M H₂A and 0.100 M HCl. For H₂A, K₁ = 1.0 × 10⁻⁴ mol L⁻¹ and K₂ = 2.0 × 10⁻⁹ mol L⁻¹. Taking [H⁺] from HCl and neglecting acid depletion, estimate [A²⁻].",
+      "question": "An aqueous solution contains 0.020 M H₂A and 0.100 M HCl. If K₁ = 1.0 × 10⁻⁴ and K₂ = 2.0 × 10⁻⁹ for H₂A, the concentration of A²⁻ is approximately",
       "options": [
-        "2.0 × 10⁻⁵ mol L⁻¹",
-        "2.0 × 10⁻⁹ mol L⁻¹",
-        "4.0 × 10⁻¹³ mol L⁻¹",
-        "4.0 × 10⁻¹⁵ mol L⁻¹"
+        "2.0 × 10⁻⁵ M",
+        "2.0 × 10⁻⁹ M",
+        "4.0 × 10⁻¹³ M",
+        "4.0 × 10⁻¹⁵ M"
       ],
       "answer": 3,
       "nature": "numerical",
@@ -173,7 +193,7 @@
         "schema": "wsp-1",
         "id": "C4.4",
         "subject": "chemistry",
-        "question": "An acid bath contains 0.020 M H₂A and 0.100 M HCl. For H₂A, K₁ = 1.0 × 10⁻⁴ mol L⁻¹ and K₂ = 2.0 × 10⁻⁹ mol L⁻¹. Taking [H⁺] from HCl and neglecting acid depletion, estimate [A²⁻].",
+        "question": "An aqueous solution contains 0.020 M H₂A and 0.100 M HCl. If K₁ = 1.0 × 10⁻⁴ and K₂ = 2.0 × 10⁻⁹ for H₂A, the concentration of A²⁻ is approximately",
         "unit_mode": "as_given",
         "quantities": [
           {
@@ -198,7 +218,7 @@
             "unit": "mol/L",
             "role": "given",
             "value": "1e-4",
-            "quote": "K₁ = 1.0 × 10⁻⁴ mol L⁻¹"
+            "quote": "K₁ = 1.0 × 10⁻⁴"
           },
           {
             "id": "ktwo",
@@ -206,7 +226,7 @@
             "unit": "mol/L",
             "role": "given",
             "value": "2e-9",
-            "quote": "K₂ = 2.0 × 10⁻⁹ mol L⁻¹"
+            "quote": "K₂ = 2.0 × 10⁻⁹"
           },
           {
             "id": "ha",
@@ -219,7 +239,7 @@
             "symbol": "aa",
             "unit": "mol/L",
             "role": "find",
-            "quote": "[A²⁻]"
+            "quote": "concentration of A²⁻"
           }
         ],
         "steps": [
@@ -259,13 +279,14 @@
       },
       "solution": {
         "title": "Minor ion in a strong-acid medium",
-        "ask": "Estimate the divalent-anion concentration.",
+        "ask": "Find the equilibrium concentration of A²⁻.",
         "plan": "Use the HCl acidity in both successive dissociation expressions.",
         "steps": [
           {
             "title": "Account for the first dissociation",
             "lines": [
               "HCl supplies [H⁺] ≈ 0.100 M, suppressing both dissociations of H₂A.",
+              "K₁ is much smaller than 0.100 M, so H₂A remains almost entirely undissociated.",
               "[HA⁻] ≈ K₁[H₂A]/[H⁺] = 2.0 × 10⁻⁵ mol L⁻¹."
             ]
           },
