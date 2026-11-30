@@ -2,9 +2,9 @@
 
 120 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.71; 1: 1, 2: 2, 3: 55, 4: 35, 5: 27
-- difficulty against the real ones: similar 63, easier 43, harder 14
-- exam fit: NEET 105, school only 14, none 1
+- realism (1-5): average 3.76; 3: 57, 4: 35, 5: 28
+- difficulty against the real ones: similar 65, easier 41, harder 14
+- exam fit: NEET 108, school only 12
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,8 +14,8 @@
 
 ## Most common tells
 
+- options not in exam style (4)
 - omits standard 'which of the following' stem opener (2)
-- options not in exam style (2)
 - unconventional stem phrasing ('symmetry sequence applies') (1)
 - arrow notation in options instead of standard 'respectively' format (1)
 - paraphrases pseudocoelom rather than naming the anatomical condition directly (1)
@@ -32,9 +32,6 @@
 
 ## Lowest realism
 
-- B1.2-s2 (1, harder, none): Unsuitable for NEET due to non-NCERT cell types and a flawed distractor that mistakenly categorizes a cnidarian cnidocyte as a sponge cell.
-- C3.3-s2 (2, easier, school only): The question is far too simplistic for a competitive entrance exam because it pairs specific mollusc genera with obvious diagnostic traits of entirely different phyla.
-- E3.1-s2 (2, easier, school only): The distractors belong to entirely different vertebrate classes (fishes and mammals), rendering the question trivial and suited only for middle school science.
 - A3.2 (3, similar, NEET): Directly tests NCERT diagrammatic body plans, but the trailing article 'a' in the stem and the biologically mismatched distractor 'spongocoel' give it a worksheet feel.
 - A4.1 (3, easier, school only): Reads like a school worksheet question where obvious, non-competing distractors make identifying the textbook definition of metamerism trivial.
 - A1.2 (3, easier, school only): The question uses informal terminology ('gut') and an irrelevant distractor category ('intracellular'), reading like an elementary school worksheet rather than a NEET question.
@@ -44,6 +41,9 @@
 - B2.2 (3, similar, NEET): Tests a core NCERT fact on Obelia metagenesis, but the conversational phrasing 'by what mode?' and uncapitalized options give it a worksheet tone.
 - B2.3 (3, similar, NEET): Tests high-yield NCERT examples for polyp and medusa body forms, but uses atypical phrasing ('Which association combines...') rather than the standard NEET match format.
 - B3.1 (3, easier, NEET): Identifies Ctenophora using two prominent diagnostic traits, but substitutes exact NCERT terminology with informal paraphrasing and ends abruptly.
+- B4.3 (3, easier, school only): The introductory sentence about absorbing nutrients directly is irrelevant fluff before asking an elementary recall question on sucker function.
+- A5.1 (3, easier, NEET): The qualifier 'despite different common names' is unnatural and unnecessary since the options list generic scientific names rather than common names.
+- B1.1 (3, easier, NEET): Uses Western worksheet phrasing and cross-phylum distractors that make the correct cavity trivial to identify without tracing the canal system.
 
 ## Why generated questions were spotted (blind test)
 
