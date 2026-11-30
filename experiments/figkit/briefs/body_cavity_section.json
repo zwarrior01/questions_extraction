@@ -1,0 +1,21 @@
+{
+  "tool": "body_cavity_section",
+  "pack": "bio",
+  "title": "Transverse animal body section with germ layers and an unnamed body space",
+  "use_when": "Animal Kingdom NCERT 4.1.3–4.1.4, Figures 4.2–4.3: interpret body cavities from the arrangement of mesoderm around the gut and body wall.",
+  "situations": ["Animal Kingdom A3.2: transverse triploblastic section with mesoderm on both boundaries of space X outside the gut; identify X."],
+  "must_show": ["outer ectoderm, mesoderm and inner endoderm around a gut lumen", "a distinct unnamed space X when present", "mesoderm at both boundaries, only outside, or filling the interval according to lining", "external tissue labels with separate, unambiguous leaders"],
+  "must_not_show": ["coelom, pseudocoelom or acoelomate as an answer label", "animal or phylum names", "computed values or numerical annotations"],
+  "params": {
+    "lining": {"type": "string", "required": true, "enum": ["both", "outer", "filled"], "desc": "mesoderm placement: both cavity boundaries, outer boundary only, or solid interval without a cavity"},
+    "gut_radius": {"type": "number", "min": 22, "max": 34, "desc": "schematic radius of gut lumen, SVG units"}
+  },
+  "parts": ["ectoderm", "mesoderm", "endoderm", "gut", "space"],
+  "examples": [
+    {"name": "A3.2 lined space", "params": {"lining": "both", "gut_radius": 28}},
+    {"name": "outer lining, narrow gut", "params": {"lining": "outer", "gut_radius": 22}},
+    {"name": "solid interval, wide gut", "params": {"lining": "filled", "gut_radius": 34}}
+  ],
+  "similar_tools": ["layered_section", "kit_demo", "hanging_wires"],
+  "notes": ["Qualitative section, not a scale anatomical drawing. Neutral tissue fills distinguish germ layers; blue X marks the asked space.", "No dynamic state or deformation is depicted."]
+}
