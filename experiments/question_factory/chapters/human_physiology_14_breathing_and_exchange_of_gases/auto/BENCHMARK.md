@@ -2,9 +2,9 @@
 
 60 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.45; 1: 2, 2: 6, 3: 28, 4: 11, 5: 13
-- difficulty against the real ones: similar 31, easier 18, harder 11
-- exam fit: NEET 52, school only 6, none 2
+- realism (1-5): average 3.77; 3: 31, 4: 12, 5: 17
+- difficulty against the real ones: similar 35, easier 13, harder 12
+- exam fit: NEET 57, school only 3
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -32,18 +32,18 @@
 
 ## Lowest realism
 
-- C3.2 (1, easier, none): NEET biology never tests elementary subtraction, particularly using arbitrary partial pressure values that deviate from NCERT.
-- D1.4 (1, easier, none): The question is fatally flawed because the phrase 'mitochondrial consumption' in the stem directly gives away 'Mitochondria' as the correct answer.
-- C1.1 (2, easier, school only): The question suffers from category mismatch and implausible distractors, making the general principle option trivially obvious.
-- C1.2 (2, easier, school only): Reduces a physiology concept to a trivial primary-school subtraction problem by spoon-feeding both numbers in the stem, while using a non-NCERT value (100 mm Hg).
-- B2.2 (2, harder, school only): An artificial comparative arithmetic puzzle testing algebraic cancellation rather than genuine physiological understanding, with no precedent in past medical entrance exams.
-- D3.3 (2, easier, NEET): Suffers from inaccurate physiological phrasing and grossly unscientific distractors that make finding the correct answer trivial compared to real exam questions.
-- E3.3 (2, easier, NEET): A poorly constructed recall item where the stem inadvertently defines and gives away the answer through the phrase 'fibrous tissue' while mixing pathological processes with disease entities in the options.
-- E4.2 (2, similar, NEET): The underlying concept and options mirror standard NEET questions, but mentioning 'NCERT' directly in the stem is a classic hallmark of coaching institute mock papers.
 - A4.2 (3, harder, NEET): The physiological concept is correct, but the two-sentence stem and semicolon-linked options read like a textbook review exercise.
 - A5.1 (3, similar, NEET): While testing the correct muscles of forced expiration, the phrasing ('chiefly recruits') and distractors sound like a medical physiology textbook.
 - A5.2 (3, harder, NEET): A quantitative problem using artificial numbers and SI notation (min⁻¹) that reads like a physiology worksheet rather than a NEET biology question.
 - A5.4 (3, easier, NEET): By defining a hiccup as an 'interrupted inspiratory movement' in the stem, the question gives away the core concept of the original question and reduces it to simple recall of the diaphragm.
+- B1.1 (3, similar, NEET): A straightforward volume-definition question that reads like a textbook exercise because it uses 'quiet expiration' and leaves forceful effort implicit.
+- B1.3 (3, similar, NEET): Tests the standard components of functional residual capacity, but framed in conversational worksheet language using 'quiet expiration' rather than official NCERT phrasing.
+- A3.3 (3, easier, school only): Poor distractor construction allows the question to be answered purely by basic biological fact-checking without ever consulting the diagram.
+- B3.3 (3, similar, NEET): Converts a conceptual respiratory capacity question into a worksheet-style arithmetic problem using an arbitrary non-NCERT tidal volume value.
+- C2.3 (3, easier, school only): Reads like an introductory school worksheet question due to an explicit qualifier clause and explanatory options featuring an absurd distractor.
+- D1.1 (3, easier, NEET): Reads like a worksheet item where CO₂ transport options were borrowed as distractors, trivially giving away the answer via the word 'oxygen'.
+- A1.1 (3, similar, NEET): Tests the final step of respiration from NCERT accurately, but the guided narrative stem and phrasing read like a textbook study question rather than a NEET exam item.
+- A1.3 (3, similar, NEET): Tests the essential physical requirements of a respiratory surface well, but the 'least suitable' formulation and descriptive options read more like a school worksheet than an authentic NEET question.
 
 ## Why generated questions were spotted (blind test)
 
