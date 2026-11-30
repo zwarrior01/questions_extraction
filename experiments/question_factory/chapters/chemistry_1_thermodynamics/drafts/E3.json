@@ -1,0 +1,158 @@
+{
+  "items": [
+    {
+      "variant": "E3.1",
+      "question": "A reversible engine operates between Tₕ and T𝚌, with Tₕ>T𝚌>0. Both reservoir temperatures are increased by the same positive amount δ. Its efficiency",
+      "options": [
+        "remains unchanged because Tₕ−T𝚌 stays fixed",
+        "becomes unity because both temperatures increase",
+        "decreases because Tₕ−T𝚌 stays fixed while Tₕ increases",
+        "increases because the hot reservoir becomes hotter"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "η = (Tₕ − T𝚌)/Tₕ using absolute temperatures.",
+        "η′ = (Tₕ − T𝚌)/(Tₕ + δ), which is smaller because only the denominator increases."
+      ],
+      "distractors": {
+        "1": "Carnot efficiency depends on the temperature ratio, not the temperature difference alone.",
+        "2": "Complete conversion of heat from finite-temperature reservoirs is not achieved by this change.",
+        "4": "The cold reservoir is also heated; the fixed temperature difference is a smaller fraction of Tₕ."
+      },
+      "chunk_ids": [
+        "1e7f96dc-7e63-5953-8382-f2decb42b929",
+        "f0f259d3-0a76-5751-8455-26a19157e14a"
+      ],
+      "solution": {
+        "title": "Reversible engine limit",
+        "ask": "Determine the efficiency change when both reservoir temperatures rise equally.",
+        "plan": "Express Carnot efficiency as temperature difference divided by hot temperature.",
+        "steps": [
+          {
+            "title": "Write the reversible efficiency",
+            "lines": [
+              "η = (Tₕ − T𝚌)/Tₕ using absolute temperatures."
+            ]
+          },
+          {
+            "title": "Apply the common shift",
+            "lines": [
+              "η′ = (Tₕ − T𝚌)/(Tₕ + δ), which is smaller because only the denominator increases."
+            ]
+          }
+        ],
+        "mistake": "Use absolute temperature ratios rather than temperature differences alone.",
+        "remember": "A common additive shift changes the absolute-temperature ratio."
+      },
+      "plan": null
+    },
+    {
+      "variant": "E3.2",
+      "question": "A reversible refrigerator operates between T𝚌 and Tₕ, with Tₕ>T𝚌>0. If its work input per cycle is W, the heat rejected to the hot reservoir is",
+      "options": [
+        "WT𝚌/(Tₕ − T𝚌)",
+        "W(Tₕ − T𝚌)/Tₕ",
+        "WTₕ/T𝚌",
+        "WTₕ/(Tₕ − T𝚌)"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Qₕ/Tₕ = Q𝚌/T𝚌 for positive heat magnitudes.",
+        "Qₕ = Q𝚌 + W; combining the relations gives Qₕ = WTₕ/(Tₕ − T𝚌)."
+      ],
+      "distractors": {
+        "1": "This is the heat extracted from the cold reservoir, not the heat rejected to the hot reservoir.",
+        "2": "This multiplies by the corresponding engine efficiency instead of finding refrigerator heat rejection.",
+        "3": "This uses the reservoir ratio without the work balance involving their temperature difference."
+      },
+      "chunk_ids": [
+        "f0f259d3-0a76-5751-8455-26a19157e14a",
+        "1e7f96dc-7e63-5953-8382-f2decb42b929"
+      ],
+      "solution": {
+        "title": "Refrigerator energy balance",
+        "ask": "Find the heat rejected by the reversible refrigerator.",
+        "plan": "Combine the reversible heat ratio with energy conservation.",
+        "steps": [
+          {
+            "title": "Use reversible entropy balance",
+            "lines": [
+              "Qₕ/Tₕ = Q𝚌/T𝚌 for positive heat magnitudes."
+            ]
+          },
+          {
+            "title": "Include work input",
+            "lines": [
+              "Qₕ = Q𝚌 + W; combining the relations gives Qₕ = WTₕ/(Tₕ − T𝚌)."
+            ]
+          }
+        ],
+        "mistake": "A refrigerator COP may exceed unity.",
+        "remember": "A refrigerator rejects both extracted heat and the supplied work to the hot reservoir."
+      },
+      "plan": null
+    },
+    {
+      "variant": "E3.3",
+      "question": "Two reversible engines operate in series between Tₕ, Tₘ and T𝚌, with work-output ratio W₁/W₂=r. All heat rejected by the first enters the second. For general r>0, the intermediate temperature Tₘ equals",
+      "options": [
+        "(Tₕ + rT𝚌)/(1 + r)",
+        "(rTₕ + T𝚌)/(1 + r)",
+        "√(TₕT𝚌)",
+        "(Tₕ + T𝚌)/2"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "For input Q to the first engine, its rejection is QTₘ/Tₕ, which becomes the second engine’s input.",
+        "W₁ = Q(Tₕ − Tₘ)/Tₕ and W₂ = Q(Tₘ − T𝚌)/Tₕ.",
+        "r = (Tₕ − Tₘ)/(Tₘ − T𝚌), giving Tₘ = (Tₕ + rT𝚌)/(1 + r)."
+      ],
+      "distractors": {
+        "2": "This reverses the stated work-output ratio; it corresponds to W₂/W₁ = r.",
+        "3": "This enforces equal efficiencies rather than the stated work-output ratio.",
+        "4": "Equal work outputs give this result, but the specified ratio is not generally unity."
+      },
+      "chunk_ids": [
+        "f0f259d3-0a76-5751-8455-26a19157e14a",
+        "1e7f96dc-7e63-5953-8382-f2decb42b929"
+      ],
+      "solution": {
+        "title": "Coupled reversible engines",
+        "ask": "Find the intermediate temperature from the engines’ work-output ratio.",
+        "plan": "Express both work outputs using the first heat input before applying their ratio.",
+        "steps": [
+          {
+            "title": "Track the shared heat",
+            "lines": [
+              "For input Q to the first engine, its rejection is QTₘ/Tₕ, which becomes the second engine’s input."
+            ]
+          },
+          {
+            "title": "Write both work outputs",
+            "lines": [
+              "W₁ = Q(Tₕ − Tₘ)/Tₕ and W₂ = Q(Tₘ − T𝚌)/Tₕ."
+            ]
+          },
+          {
+            "title": "Apply the output ratio",
+            "lines": [
+              "r = (Tₕ − Tₘ)/(Tₘ − T𝚌), giving Tₘ = (Tₕ + rT𝚌)/(1 + r)."
+            ]
+          }
+        ],
+        "mistake": "The second engine receives only the heat rejected by the first.",
+        "remember": "Engines in series share rejected heat; their efficiencies cannot simply be added."
+      },
+      "plan": null
+    }
+  ]
+}

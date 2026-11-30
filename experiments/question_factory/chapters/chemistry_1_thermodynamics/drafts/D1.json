@@ -1,0 +1,213 @@
+{
+  "items": [
+    {
+      "variant": "D1.1",
+      "question": "A reaction has temperature-independent ΔH < 0 and ΔS < 0. At constant pressure, its forward direction is thermodynamically favourable",
+      "options": [
+        "at no positive temperature",
+        "below the temperature ΔH/ΔS",
+        "above the temperature ΔH/ΔS",
+        "at every positive temperature"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "ΔG = ΔH − TΔS contains a negative enthalpy term and a positive entropy penalty.",
+        "ΔG < 0 when T < ΔH/ΔS, so the forward direction is favourable below that temperature."
+      ],
+      "distractors": {
+        "1": "At sufficiently low temperature the negative enthalpy contribution dominates.",
+        "3": "The entropy penalty grows with temperature and eventually defeats the exothermic contribution.",
+        "4": "Both terms in ΔG are not negative for this sign combination."
+      },
+      "chunk_ids": [
+        "ea3a4d96-8f8d-5f1c-9702-6cf713d325dc",
+        "5a40cce6-2758-5c27-80ed-433149226faf"
+      ],
+      "solution": {
+        "title": "Signs and spontaneity",
+        "ask": "Identify the temperature range of thermodynamic favourability.",
+        "plan": "Compare the negative enthalpy with the positive −TΔS term.",
+        "steps": [
+          {
+            "title": "Inspect the signs",
+            "lines": [
+              "ΔG = ΔH − TΔS contains a negative enthalpy term and a positive entropy penalty."
+            ]
+          },
+          {
+            "title": "Locate the crossing",
+            "lines": [
+              "ΔG < 0 when T < ΔH/ΔS, so the forward direction is favourable below that temperature."
+            ]
+          }
+        ],
+        "mistake": "Exothermic is not sufficient for spontaneity at every temperature.",
+        "remember": "For negative ΔH and ΔS, increasing temperature reduces forward favourability."
+      },
+      "plan": null
+    },
+    {
+      "variant": "D1.2",
+      "question": "A reaction has ΔH=+48.0 kJ mol⁻¹ and ΔS=+80.0 J mol⁻¹ K⁻¹, both temperature-independent. Above which temperature does ΔG become negative?",
+      "options": [
+        "1.2 × 10³ K",
+        "300 K",
+        "600 K",
+        "0.6 K"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "At the sign change, ΔG = ΔH − TΔS = 0.",
+        "The boundary is T = ΔH/ΔS = 600 K; positive ΔS makes ΔG negative above it."
+      ],
+      "distractors": {
+        "1": "An extra factor of two has been inserted into ΔH/ΔS.",
+        "2": "The entropy contribution has incorrectly been doubled.",
+        "4": "The kilojoule-to-joule conversion has been missed."
+      },
+      "chunk_ids": [
+        "1addc65c-3d22-5285-a380-c90c6ae0da03"
+      ],
+      "solution": {
+        "title": "Crossover temperature",
+        "ask": "Find the temperature above which the Gibbs-energy change is negative.",
+        "plan": "Solve ΔG = 0, then use the entropy sign to select the temperature side.",
+        "steps": [
+          {
+            "title": "Find the boundary",
+            "lines": [
+              "At the sign change, ΔG = ΔH − TΔS = 0."
+            ]
+          },
+          {
+            "title": "Identify the favourable side",
+            "lines": [
+              "The boundary is T = ΔH/ΔS = 600 K; positive ΔS makes ΔG negative above it."
+            ]
+          }
+        ],
+        "mistake": "Convert entropy and enthalpy to compatible units.",
+        "remember": "The crossover itself has ΔG = 0, not ΔG < 0."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D1.2",
+        "subject": "chemistry",
+        "question": "A reaction has ΔH=+48.0 kJ mol⁻¹ and ΔS=+80.0 J mol⁻¹ K⁻¹, both temperature-independent. Above which temperature does ΔG become negative?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "H",
+            "symbol": "H",
+            "unit": "kJ mol^-1",
+            "role": "given",
+            "quote": "48.0 kJ mol⁻¹",
+            "value": "48.0"
+          },
+          {
+            "id": "S",
+            "symbol": "S",
+            "unit": "J mol^-1 K^-1",
+            "role": "given",
+            "quote": "80.0 J mol⁻¹ K⁻¹",
+            "value": "80.0"
+          },
+          {
+            "id": "Tc",
+            "symbol": "Tc",
+            "unit": "K",
+            "role": "find",
+            "quote": "which temperature",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "Tc",
+            "equation": "H = Tc*S",
+            "law": "Gibbs crossover"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.2e03",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "300",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "600",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "0.6",
+            "unit": "K"
+          }
+        ],
+        "answer_for_options": "Tc"
+      }
+    },
+    {
+      "variant": "D1.3",
+      "question": "For N₂O₄(g)→2NO₂(g) at temperature T, let ΔrU=u and ΔrS=s. Treating the gases as ideal, the reaction Gibbs energy is",
+      "options": [
+        "u − RT − Ts",
+        "u − Ts",
+        "u + RT + Ts",
+        "u + RT − Ts"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The gaseous coefficient increases by one, giving ΔrH = u + RT.",
+        "ΔrG = ΔrH − TΔrS = u + RT − Ts."
+      ],
+      "distractors": {
+        "1": "Dissociation increases gaseous moles, so the enthalpy correction is positive.",
+        "2": "Internal energy cannot replace enthalpy when the gaseous stoichiometric coefficient changes.",
+        "3": "Gibbs energy subtracts TΔS rather than adding it."
+      },
+      "chunk_ids": [
+        "10c3efee-3bcb-5af5-909e-478b5a4147f6",
+        "ca3c3582-9315-5e38-ac1f-aa900cbbfada"
+      ],
+      "solution": {
+        "title": "Internal energy to Gibbs energy",
+        "ask": "Express reaction Gibbs energy using internal energy and entropy.",
+        "plan": "Apply the gas-mole correction before forming ΔH − TΔS.",
+        "steps": [
+          {
+            "title": "Convert internal energy to enthalpy",
+            "lines": [
+              "The gaseous coefficient increases by one, giving ΔrH = u + RT."
+            ]
+          },
+          {
+            "title": "Include entropy",
+            "lines": [
+              "ΔrG = ΔrH − TΔrS = u + RT − Ts."
+            ]
+          }
+        ],
+        "mistake": "ΔU cannot replace ΔH when gaseous mole number changes.",
+        "remember": "The pressure–volume correction and the entropy term are separate contributions."
+      },
+      "plan": null
+    }
+  ]
+}

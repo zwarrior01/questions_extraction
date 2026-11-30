@@ -1,0 +1,284 @@
+{
+  "items": [
+    {
+      "variant": "A4.1",
+      "question": "For ideal gases at the same temperature, which reaction has ΔrH − ΔrU = −2RT? Neglect condensed-phase volume changes.",
+      "options": [
+        "2CO(g) + O₂(g) → 2CO₂(g)",
+        "N₂(g) + 3H₂(g) → 2NH₃(g)",
+        "H₂(g) + I₂(g) → 2HI(g)",
+        "N₂O₄(g) → 2NO₂(g)"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "ΔrH − ΔrU = Δn_gRT; only gaseous stoichiometric coefficients enter Δn_g.",
+        "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g = 2 − 4 = −2, giving ΔrH − ΔrU = −2RT."
+      ],
+      "distractors": {
+        "1": "The gaseous coefficient decreases by one, rather than by two.",
+        "3": "There is no change in the total gaseous stoichiometric coefficient.",
+        "4": "The gaseous coefficient increases, giving a positive correction."
+      },
+      "chunk_ids": [
+        "10c3efee-3bcb-5af5-909e-478b5a4147f6"
+      ],
+      "solution": {
+        "title": "Gas stoichiometry correction",
+        "ask": "Identify the reaction with an enthalpy correction of −2RT.",
+        "plan": "Count gaseous coefficients without including condensed species.",
+        "steps": [
+          {
+            "title": "Count gaseous species",
+            "lines": [
+              "ΔrH − ΔrU = Δn_gRT; only gaseous stoichiometric coefficients enter Δn_g."
+            ]
+          },
+          {
+            "title": "Apply the count",
+            "lines": [
+              "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn_g = 2 − 4 = −2, giving ΔrH − ΔrU = −2RT."
+            ]
+          }
+        ],
+        "mistake": "Do not count condensed species in Δn_g.",
+        "remember": "Physical states determine the enthalpy–internal-energy correction."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A4.2",
+      "question": "Burning 0.0200 mol of a substance in a bomb calorimeter of total heat capacity 8.00 kJ K⁻¹ raises its temperature by 1.50 K. Its molar combustion internal energy is",
+      "options": [
+        "−12 kJ mol⁻¹",
+        "−1.2 × 10³ kJ mol⁻¹",
+        "−600 kJ mol⁻¹",
+        "600 kJ mol⁻¹"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The reaction loses heat equal to the calorimeter gain: q_rxn = −C_cal ΔT.",
+        "At constant volume, ΔUₘ = q_rxn/n = −600 kJ mol⁻¹."
+      ],
+      "distractors": {
+        "1": "This is the heat for the sample, without division by its amount.",
+        "2": "An extra factor of two has been introduced when converting to molar energy.",
+        "4": "This is the calorimeter heat gain per mole, with the reaction sign reversed."
+      },
+      "chunk_ids": [
+        "c20656a4-9f38-5050-b8eb-9c6cafb5742b",
+        "7b4ef0f9-7008-53e4-b9b1-3af89537d13a"
+      ],
+      "solution": {
+        "title": "Bomb calorimeter",
+        "ask": "Find the molar combustion internal energy from the calorimeter readings.",
+        "plan": "Find the reaction heat with the opposite sign to the calorimeter heat, then divide by moles.",
+        "steps": [
+          {
+            "title": "Balance heat",
+            "lines": [
+              "The reaction loses heat equal to the calorimeter gain: q_rxn = −C_cal ΔT."
+            ]
+          },
+          {
+            "title": "Convert to a molar change",
+            "lines": [
+              "At constant volume, ΔUₘ = q_rxn/n = −600 kJ mol⁻¹."
+            ]
+          }
+        ],
+        "mistake": "The calorimeter gains the heat the reaction loses.",
+        "remember": "Bomb calorimetry measures constant-volume reaction energy."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A4.2",
+        "subject": "chemistry",
+        "question": "Burning 0.0200 mol of a substance in a bomb calorimeter of total heat capacity 8.00 kJ K⁻¹ raises its temperature by 1.50 K. Its molar combustion internal energy is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "mol",
+            "role": "given",
+            "quote": "0.0200 mol",
+            "value": "0.0200"
+          },
+          {
+            "id": "C",
+            "symbol": "C",
+            "unit": "kJ K^-1",
+            "role": "given",
+            "quote": "8.00 kJ K⁻¹",
+            "value": "8.00"
+          },
+          {
+            "id": "dT",
+            "symbol": "dT",
+            "unit": "K",
+            "role": "given",
+            "quote": "1.50 K",
+            "value": "1.50"
+          },
+          {
+            "id": "qr",
+            "symbol": "qr",
+            "unit": "kJ",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "Um",
+            "symbol": "Um",
+            "unit": "kJ mol^-1",
+            "role": "find",
+            "quote": "molar combustion internal energy",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "qr",
+            "equation": "qr = -C*dT",
+            "law": "calorimetry"
+          },
+          {
+            "find": "Um",
+            "equation": "qr = n*Um",
+            "law": "molar energy"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-12",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "b",
+            "value": "-1.2e03",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "c",
+            "value": "-600",
+            "unit": "kJ mol^-1"
+          },
+          {
+            "label": "d",
+            "value": "600",
+            "unit": "kJ mol^-1"
+          }
+        ],
+        "answer_for_options": "Um"
+      }
+    },
+    {
+      "variant": "A4.3",
+      "question": "Equal amounts of the same ideal gas, initially at the same temperature, receive equal heat at constant volume or constant pressure. Which sample has the greater temperature rise?",
+      "options": [
+        "The constant-pressure sample, because expansion adds internal energy",
+        "Both equally, because internal energy is a state function",
+        "The constant-pressure sample, because Cₚ,ₘ is smaller than Cᵥ,ₘ",
+        "The constant-volume sample, because its molar heat capacity is smaller"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "With only volume work, q_v = ΔU and q_p = ΔH.",
+        "For equal amounts, Cₚ,ₘ = Cᵥ,ₘ + R > Cᵥ,ₘ.",
+        "ΔT = q/(nCₘ), so the constant-volume sample has the larger temperature rise."
+      ],
+      "distractors": {
+        "1": "Expansion delivers work to the surroundings; it does not add energy to the gas.",
+        "2": "Equal heat inputs along different constraints need not give equal final states.",
+        "3": "For an ideal gas, Cₚ,ₘ = Cᵥ,ₘ + R, so the stated inequality is reversed."
+      },
+      "chunk_ids": [
+        "4547e457-364d-5cfa-8fdd-8dc0830511a3",
+        "73be61fd-6787-5f56-8509-1f0fc711279d"
+      ],
+      "solution": {
+        "title": "Heat capacities and heating",
+        "ask": "Identify which heating constraint gives the greater temperature rise.",
+        "plan": "Use the heat-capacity relation to compare q/(nCₘ).",
+        "steps": [
+          {
+            "title": "Compare capacities",
+            "lines": [
+              "With only volume work, q_v = ΔU and q_p = ΔH.",
+              "For equal amounts, Cₚ,ₘ = Cᵥ,ₘ + R > Cᵥ,ₘ."
+            ]
+          },
+          {
+            "title": "Use equal heat input",
+            "lines": [
+              "ΔT = q/(nCₘ), so the constant-volume sample has the larger temperature rise."
+            ]
+          }
+        ],
+        "mistake": "The molar Mayer relation differs from the relation for n moles.",
+        "remember": "Constant-pressure heating spends some heat on expansion work."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A4.4",
+      "question": "An ideal gas with constant γ expands reversibly and adiabatically from volume V to rV, where r > 1. Its temperature changes from T to",
+      "options": [
+        "T r^(1−γ)",
+        "T r^(γ−1)",
+        "T/r",
+        "T"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "For a reversible adiabatic change of an ideal gas, TV^(γ−1) is constant.",
+        "T_f(rV)^(γ−1) = TV^(γ−1), hence T_f = T r^(1−γ)."
+      ],
+      "distractors": {
+        "2": "This predicts heating during a reversible adiabatic expansion.",
+        "3": "This imposes the isobaric volume–temperature ratio rather than the adiabatic relation.",
+        "4": "Constant temperature describes an isothermal change, not this adiabatic expansion."
+      },
+      "chunk_ids": [
+        "5a031fa6-d0c9-5022-9c91-3d4bcdc15008",
+        "4547e457-364d-5cfa-8fdd-8dc0830511a3"
+      ],
+      "solution": {
+        "title": "Reversible adiabatic path",
+        "ask": "Find the final temperature after reversible adiabatic expansion.",
+        "plan": "Apply the reversible adiabatic temperature–volume invariant.",
+        "steps": [
+          {
+            "title": "Use the adiabatic invariant",
+            "lines": [
+              "For a reversible adiabatic change of an ideal gas, TV^(γ−1) is constant."
+            ]
+          },
+          {
+            "title": "Compare the states",
+            "lines": [
+              "T_f(rV)^(γ−1) = TV^(γ−1), hence T_f = T r^(1−γ)."
+            ]
+          }
+        ],
+        "mistake": "A reversible adiabatic expansion cools an ideal gas.",
+        "remember": "For γ > 1 and r > 1, reversible adiabatic expansion cools the gas."
+      },
+      "plan": null
+    }
+  ]
+}

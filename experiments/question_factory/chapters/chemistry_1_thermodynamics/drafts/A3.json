@@ -1,0 +1,326 @@
+{
+  "items": [
+    {
+      "variant": "A3.1",
+      "question": "A gas expands from 2.0 L to 5.0 L against a constant external pressure of 1.5 bar. The pressure–volume work on the gas is",
+      "options": [
+        "−4.5 J",
+        "−900 J",
+        "−450 J",
+        "450 J"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "For constant external pressure, w = −p_ext(Vf − Vi).",
+        "Substitute the given pressure and volume change to obtain w = −450 J."
+      ],
+      "distractors": {
+        "1": "The bar-litre to joule conversion has been omitted.",
+        "2": "The volume change has been doubled.",
+        "4": "Expansion work on the gas is negative, not positive."
+      },
+      "chunk_ids": [
+        "ef733d4c-dc6b-5aff-aa73-0bb27de24240"
+      ],
+      "solution": {
+        "title": "Constant external pressure",
+        "ask": "Find the pressure–volume work on the expanding gas.",
+        "plan": "Use external pressure and let the solver convert bar and litres.",
+        "steps": [
+          {
+            "title": "Choose the pressure",
+            "lines": [
+              "For constant external pressure, w = −p_ext(Vf − Vi)."
+            ]
+          },
+          {
+            "title": "Use compatible units",
+            "lines": [
+              "Substitute the given pressure and volume change to obtain w = −450 J."
+            ]
+          }
+        ],
+        "mistake": "Use external pressure and the sign of the volume change.",
+        "remember": "Expansion makes pressure–volume work on the gas negative."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A3.1",
+        "subject": "chemistry",
+        "question": "A gas expands from 2.0 L to 5.0 L against a constant external pressure of 1.5 bar. The pressure–volume work on the gas is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Vi",
+            "symbol": "Vi",
+            "unit": "L",
+            "role": "given",
+            "quote": "2.0 L",
+            "value": "2.0"
+          },
+          {
+            "id": "Vf",
+            "symbol": "Vf",
+            "unit": "L",
+            "role": "given",
+            "quote": "5.0 L",
+            "value": "5.0"
+          },
+          {
+            "id": "p",
+            "symbol": "p",
+            "unit": "bar",
+            "role": "given",
+            "quote": "1.5 bar",
+            "value": "1.5"
+          },
+          {
+            "id": "w",
+            "symbol": "w",
+            "unit": "J",
+            "role": "find",
+            "quote": "work on the gas",
+            "allow_negative": true
+          }
+        ],
+        "steps": [
+          {
+            "find": "w",
+            "equation": "w = -p*(Vf-Vi)",
+            "law": "pressure-volume work"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-4.5",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "-900",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "-450",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "450",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "w"
+      }
+    },
+    {
+      "variant": "A3.2",
+      "question": "Identical ideal-gas samples expand isothermally between the same two volumes, reversibly or against constant external pressure equal to the final pressure. Which comparison of heat absorbed is correct?",
+      "options": [
+        "q_irr > q_rev > 0",
+        "q_rev = q_irr > 0",
+        "q_rev = q_irr = 0",
+        "q_rev > q_irr > 0"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For an ideal gas ΔU = 0, so heat absorbed equals work delivered.",
+        "The reversible curve lies above the final-pressure line during expansion; therefore q_rev > q_irr > 0."
+      ],
+      "distractors": {
+        "1": "The reversible expansion delivers the greatest work between these states.",
+        "2": "Equal endpoints fix ΔU, but do not fix heat for different paths.",
+        "3": "Isothermal ideal-gas expansion has ΔU = 0, but heat balances nonzero work."
+      },
+      "chunk_ids": [
+        "ce51c445-4ad8-5018-9fc6-2b4d1186170f",
+        "5a031fa6-d0c9-5022-9c91-3d4bcdc15008"
+      ],
+      "solution": {
+        "title": "Reversible and free expansion",
+        "ask": "Compare the heat absorbed on reversible and irreversible isothermal paths.",
+        "plan": "Compare work output and then use ΔU = 0.",
+        "steps": [
+          {
+            "title": "Use the isothermal condition",
+            "lines": [
+              "For an ideal gas ΔU = 0, so heat absorbed equals work delivered."
+            ]
+          },
+          {
+            "title": "Compare work areas",
+            "lines": [
+              "The reversible curve lies above the final-pressure line during expansion; therefore q_rev > q_irr > 0."
+            ]
+          }
+        ],
+        "mistake": "Logarithm argument and work convention must agree.",
+        "remember": "Reversible isothermal expansion gives maximum work output between fixed states."
+      },
+      "plan": null
+    },
+    {
+      "variant": "A3.3",
+      "question": "An ideal gas follows either quasistatic path ABC or ADC shown in the p–V diagram. Comparing the two paths from A to C, which relation holds?",
+      "options": [
+        "w_ABC < w_ADC and q_ABC > q_ADC",
+        "w_ABC > w_ADC and q_ABC < q_ADC",
+        "w_ABC = w_ADC and q_ABC = q_ADC",
+        "w_ABC < w_ADC and q_ABC < q_ADC"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 5
+          },
+          "y": {
+            "label": "p",
+            "min": 0,
+            "max": 4
+          },
+          "items": [
+            {
+              "type": "line",
+              "id": "ab",
+              "from": [
+                1,
+                3
+              ],
+              "to": [
+                4,
+                3
+              ],
+              "color": "a"
+            },
+            {
+              "type": "line",
+              "id": "bc",
+              "from": [
+                4,
+                3
+              ],
+              "to": [
+                4,
+                1
+              ],
+              "color": "a"
+            },
+            {
+              "type": "line",
+              "id": "ad",
+              "from": [
+                1,
+                3
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "color": "v"
+            },
+            {
+              "type": "line",
+              "id": "dc",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                4,
+                1
+              ],
+              "color": "v"
+            },
+            {
+              "type": "point",
+              "id": "A",
+              "at": [
+                1,
+                3
+              ],
+              "label": "A"
+            },
+            {
+              "type": "point",
+              "id": "B",
+              "at": [
+                4,
+                3
+              ],
+              "label": "B"
+            },
+            {
+              "type": "point",
+              "id": "C",
+              "at": [
+                4,
+                1
+              ],
+              "label": "C"
+            },
+            {
+              "type": "point",
+              "id": "D",
+              "at": [
+                1,
+                1
+              ],
+              "label": "D"
+            }
+          ]
+        },
+        "caption": "Two quasistatic paths from A to C; axes use arbitrary common units."
+      },
+      "explanation": [
+        "Vertical legs do no volume work; AB has greater pressure than DC, so w_ABC < w_ADC.",
+        "Both paths have the same ΔU. Since q = ΔU − w, q_ABC > q_ADC."
+      ],
+      "distractors": {
+        "2": "Larger expansion area means more negative work on the gas, not more positive work.",
+        "3": "Equal endpoints do not make the work areas equal.",
+        "4": "For equal ΔU, more negative work requires more heat absorbed."
+      },
+      "chunk_ids": [
+        "503e4dc6-eb38-5553-a377-6abaee81c511",
+        "f0f259d3-0a76-5751-8455-26a19157e14a"
+      ],
+      "solution": {
+        "title": "Alternative paths on p–V plot",
+        "ask": "Compare signed work and heat along the two plotted paths.",
+        "plan": "Compare signed areas, then hold the state-function change fixed.",
+        "steps": [
+          {
+            "title": "Compare the work areas",
+            "lines": [
+              "Vertical legs do no volume work; AB has greater pressure than DC, so w_ABC < w_ADC."
+            ]
+          },
+          {
+            "title": "Use identical endpoints",
+            "lines": [
+              "Both paths have the same ΔU. Since q = ΔU − w, q_ABC > q_ADC."
+            ]
+          }
+        ],
+        "mistake": "Equal endpoints fix ΔU, not q or w.",
+        "remember": "More work delivered along one path requires more heat input for the same endpoints."
+      },
+      "plan": null
+    }
+  ]
+}

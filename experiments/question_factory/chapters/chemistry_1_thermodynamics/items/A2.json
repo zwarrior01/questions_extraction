@@ -1,0 +1,327 @@
+{
+ "level": "A2",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A2.1",
+   "set": 1,
+   "tag": "A2.1",
+   "item": {
+    "variant": "A2.1",
+    "question": "A closed system releases 360 J of heat while 220 J of work is done on it. Its change in internal energy is",
+    "options": [
+     "140 J",
+     "−580 J",
+     "580 J",
+     "−140 J"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Heat leaves the system, so q = −360 J; work on it is w = +220 J.",
+     "ΔU = q + w = −140 J."
+    ],
+    "distractors": {
+     "1": "Reversing the signs of both energy transfers gives this value.",
+     "2": "Adding the magnitudes treats work supplied as another energy loss.",
+     "3": "Adding the magnitudes treats heat released as heat absorbed."
+    },
+    "chunk_ids": [
+     "f0f259d3-0a76-5751-8455-26a19157e14a"
+    ],
+    "solution": {
+     "title": "Heat and work signs",
+     "ask": "Find the signed change in internal energy.",
+     "plan": "Assign chemistry signs to heat and work, then add them.",
+     "steps": [
+      {
+       "title": "Assign transfer signs",
+       "lines": [
+        "Heat leaves the system, so q = −360 J; work on it is w = +220 J."
+       ]
+      },
+      {
+       "title": "Apply the first law",
+       "lines": [
+        "ΔU = q + w = −140 J."
+       ]
+      }
+     ],
+     "mistake": "Heat evolved has negative q.",
+     "remember": "Energy entering the system contributes positively to ΔU."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.1",
+     "subject": "chemistry",
+     "question": "A closed system releases 360 J of heat while 220 J of work is done on it. Its change in internal energy is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Qout",
+       "symbol": "Qout",
+       "unit": "J",
+       "role": "given",
+       "quote": "360 J",
+       "value": "360"
+      },
+      {
+       "id": "win",
+       "symbol": "win",
+       "unit": "J",
+       "role": "given",
+       "quote": "220 J",
+       "value": "220"
+      },
+      {
+       "id": "q",
+       "symbol": "q",
+       "unit": "J",
+       "role": "intermediate",
+       "allow_negative": true
+      },
+      {
+       "id": "dU",
+       "symbol": "dU",
+       "unit": "J",
+       "role": "find",
+       "quote": "change in internal energy",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q = -Qout",
+       "law": "heat sign convention"
+      },
+      {
+       "find": "dU",
+       "equation": "dU = q+win",
+       "law": "first law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "140",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "-580",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "580",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "-140",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "dU"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dU": {
+      "value": -140.0,
+      "unit": "J",
+      "tex": "-140",
+      "part": null,
+      "symbol": "dU"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'heat sign convention' (q = -Qout) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A2.2",
+   "set": 1,
+   "tag": "A2.2",
+   "item": {
+    "variant": "A2.2",
+    "question": "A liquid warms when a paddle is rotated in a closed, rigid, thermally insulated vessel. Which relation describes the liquid during stirring?",
+    "options": [
+     "q = 0, w > 0 and ΔU > 0",
+     "q > 0, w = 0 and ΔU > 0",
+     "q = 0, w = 0 and ΔU = 0",
+     "q = 0, w < 0 and ΔU < 0"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Insulation gives q = 0; the paddle transfers energy as work on the liquid.",
+     "ΔU = w > 0, hence q = 0, w > 0 and ΔU > 0."
+    ],
+    "distractors": {
+     "2": "Warming alone does not prove heat entered; the insulating wall prevents heat transfer.",
+     "3": "Rigidity prevents volume work, but the paddle still supplies shaft work.",
+     "4": "The paddle does work on the liquid, which is positive in the chemistry convention."
+    },
+    "chunk_ids": [
+     "64eaf9c3-e51a-5d61-b733-ba14c84ba6e8",
+     "9180c040-139f-520f-8617-90e468b84309"
+    ],
+    "solution": {
+     "title": "Adiabatic work",
+     "ask": "Identify the signs of heat, work and internal-energy change during stirring.",
+     "plan": "Distinguish work through the paddle from heat through the wall.",
+     "steps": [
+      {
+       "title": "Identify the transfer",
+       "lines": [
+        "Insulation gives q = 0; the paddle transfers energy as work on the liquid."
+       ]
+      },
+      {
+       "title": "Apply the first law",
+       "lines": [
+        "ΔU = w > 0, hence q = 0, w > 0 and ΔU > 0."
+       ]
+      }
+     ],
+     "mistake": "Adiabatic does not mean no energy exchange.",
+     "remember": "A rigid insulated system can still receive non-expansion work."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A2.3",
+   "set": 1,
+   "tag": "A2.3",
+   "item": {
+    "variant": "A2.3",
+    "question": "A gas completes a cycle and delivers net work W to the surroundings. Taking W as positive, which statement about the cycle is correct?",
+    "options": [
+     "ΔU = −W and net heat absorbed is W",
+     "ΔU = 0 and net heat absorbed is W",
+     "ΔU = W and net heat absorbed is zero",
+     "ΔU = 0 and net heat released is W"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "A cycle returns the gas to its initial state, giving ΔU = 0.",
+     "Work on the gas is −W; 0 = q − W gives net heat absorbed equal to W."
+    ],
+    "distractors": {
+     "1": "The return to the starting state requires zero net change in internal energy.",
+     "3": "Internal energy returns to its starting value over a cycle.",
+     "4": "Work output requires equal net heat input, not heat output."
+    },
+    "chunk_ids": [
+     "22e4a695-a6e6-5219-8004-0b86335256d8",
+     "f0f259d3-0a76-5751-8455-26a19157e14a"
+    ],
+    "solution": {
+     "title": "Cyclic energy balance",
+     "ask": "Relate net heat input to work output over the cycle.",
+     "plan": "Use the cyclic change in internal energy before applying energy conservation.",
+     "steps": [
+      {
+       "title": "Use the endpoint condition",
+       "lines": [
+        "A cycle returns the gas to its initial state, giving ΔU = 0."
+       ]
+      },
+      {
+       "title": "Balance transfers",
+       "lines": [
+        "Work on the gas is −W; 0 = q − W gives net heat absorbed equal to W."
+       ]
+      }
+     ],
+     "mistake": "A cyclic process need not have zero heat and work separately.",
+     "remember": "Net heat input equals net work output for a complete cycle."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A2.4",
+   "set": 1,
+   "tag": "A2.4",
+   "item": {
+    "variant": "A2.4",
+    "question": "A non-ideal gas changes from (p₁,V₁) to (p₂,V₂), with internal-energy change u. Its enthalpy change is",
+    "options": [
+     "u",
+     "u + p₂V₂ − p₁V₁",
+     "u + (p₂ − p₁)(V₂ − V₁)",
+     "u + p₁(V₂ − V₁)"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system.",
+     "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+    ],
+    "distractors": {
+     "1": "A nonzero change in pV must be included in enthalpy.",
+     "3": "The change in a product is not the product of the changes.",
+     "4": "This incorrectly assumes the pressure remains at p₁."
+    },
+    "chunk_ids": [
+     "73be61fd-6787-5f56-8509-1f0fc711279d"
+    ],
+    "solution": {
+     "title": "Non-ideal endpoint enthalpy",
+     "ask": "Find the enthalpy change from the endpoint properties.",
+     "plan": "Apply H = U + pV separately at the two endpoints.",
+     "steps": [
+      {
+       "title": "Use the definition at each endpoint",
+       "lines": [
+        "H₁ = U₁ + p₁V₁ and H₂ = U₂ + p₂V₂ for any simple compressible system."
+       ]
+      },
+      {
+       "title": "Subtract endpoint values",
+       "lines": [
+        "ΔH = ΔU + p₂V₂ − p₁V₁ = u + p₂V₂ − p₁V₁."
+       ]
+      }
+     ],
+     "mistake": "For a general gas use the endpoint pV products, not ΔnRT.",
+     "remember": "The enthalpy definition does not require an ideal gas."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
