@@ -337,6 +337,184 @@
    "problems": [],
    "solved": null,
    "round": "codex"
+  },
+  {
+   "variant": "A4.5",
+   "set": 1,
+   "tag": "A4.5",
+   "item": {
+    "variant": "A4.5",
+    "question": "A mixture contains 2.0 mol of helium and 3.0 mol of neon, both treated as monatomic ideal gases. The ratio Cₚ/Cᵥ of the mixture is",
+    "options": [
+     "0.600",
+     "1.40",
+     "1.67",
+     "3.33"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "For each monatomic ideal gas, Cᵥ,ₘ = 3R/2 and Cₚ,ₘ = 5R/2.",
+     "Heat capacities add: Cᵥ = (2.0 + 3.0)(3R/2) and Cₚ = (2.0 + 3.0)(5R/2).",
+     "The common amount factor cancels, giving Cₚ/Cᵥ = 5/3 ≈ 1.67."
+    ],
+    "distractors": {
+     "1": "This is the inverse ratio Cᵥ/Cₚ.",
+     "2": "This uses the heat-capacity ratio for a rigid diatomic ideal gas.",
+     "4": "This adds the two component ratios instead of taking the ratio of the summed heat capacities."
+    },
+    "chunk_ids": [
+     "4547e457-364d-5cfa-8fdd-8dc0830511a3",
+     "73be61fd-6787-5f56-8509-1f0fc711279d"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A4.5",
+     "subject": "chemistry",
+     "question": "A mixture contains 2.0 mol of helium and 3.0 mol of neon, both treated as monatomic ideal gases. The ratio Cₚ/Cᵥ of the mixture is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "nHe",
+       "symbol": "n_He",
+       "unit": "mol",
+       "role": "given",
+       "quote": "2.0 mol",
+       "value": "2.0"
+      },
+      {
+       "id": "nNe",
+       "symbol": "n_Ne",
+       "unit": "mol",
+       "role": "given",
+       "quote": "3.0 mol",
+       "value": "3.0"
+      },
+      {
+       "id": "R",
+       "symbol": "R",
+       "unit": "J mol^-1 K^-1",
+       "role": "constant",
+       "value": "8.314"
+      },
+      {
+       "id": "Cv",
+       "symbol": "C_v",
+       "unit": "J K^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "Cp",
+       "symbol": "C_p",
+       "unit": "J K^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "gamma",
+       "symbol": "gamma",
+       "unit": "",
+       "role": "find",
+       "quote": "ratio Cₚ/Cᵥ"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Cv",
+       "equation": "Cv = (3/2)*(nHe+nNe)*R",
+       "law": "monatomic ideal-gas heat capacity"
+      },
+      {
+       "find": "Cp",
+       "equation": "Cp = Cv+(nHe+nNe)*R",
+       "law": "Mayer relation for an ideal-gas mixture"
+      },
+      {
+       "find": "gamma",
+       "equation": "gamma = Cp/Cv",
+       "law": "heat-capacity ratio"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.600",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.40",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.67",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3.33",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "gamma"
+    },
+    "solution": {
+     "title": "Heat-capacity ratio of a monatomic gas mixture",
+     "ask": "Find the heat-capacity ratio of the helium–neon mixture.",
+     "plan": "Add the component heat capacities at each constraint, then divide their totals.",
+     "steps": [
+      {
+       "title": "Sum the heat capacities",
+       "lines": [
+        "Both gases have Cᵥ,ₘ = 3R/2 and Cₚ,ₘ = 5R/2.",
+        "Cᵥ = (2.0 + 3.0)(3R/2); Cₚ = (2.0 + 3.0)(5R/2)."
+       ]
+      },
+      {
+       "title": "Take the ratio",
+       "lines": [
+        "The total amount and R cancel: Cₚ/Cᵥ = 5/3 ≈ 1.67."
+       ]
+      }
+     ],
+     "mistake": "Add heat capacities, not the heat-capacity ratios.",
+     "remember": "Any mixture of monatomic ideal gases has the monatomic heat-capacity ratio."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "gamma": {
+      "value": 1.6666666666666667,
+      "unit": "",
+      "tex": "1.67",
+      "part": null,
+      "symbol": "gamma"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Cv)",
+      "message": "'monatomic ideal-gas heat capacity' (Cv = (3/2)*(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Cp)",
+      "message": "'Mayer relation for an ideal-gas mixture' (Cp = Cv+(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (gamma)",
+      "message": "'heat-capacity ratio' (gamma = Cp/Cv) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []
