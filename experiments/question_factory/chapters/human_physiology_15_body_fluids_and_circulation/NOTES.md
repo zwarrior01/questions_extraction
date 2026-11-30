@@ -142,3 +142,8 @@ No new factory issue remains unresolved. The previous note about the existing EC
 # Set 2 blind-solve correction — 30 November 2026
 
 - Reworded D4.2-s2 to ask directly for the lower-limb attachment site in NCERT's simplified ECG setup, removing the potentially ambiguous ordinal ‘third electrode’. The key remains left ankle.
+
+# Set 2 reviewer corrections — 30 November 2026
+
+- Corrected all 14 flagged variants across A1, A3, B2, B3, C1, C3, D1, D3, D4, E1, E4 and E5. Aligned stems with options, corrected distractor rationales against the actual draft option order, clarified Rh wording, and corrected the pressure value in both explanation and worked solution. A1.3 now describes total blood volume; its numerical plan and solution agree with the 4 L given volume.
+- All 12 affected set 2 level checks pass. Finalization: **184 items; 0 fail after shuffling**. No disputes, remaining corrections or factory issues. No git command, blind pack, render or export was run.
