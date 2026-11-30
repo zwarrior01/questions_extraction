@@ -1,12 +1,121 @@
 {
- "chemistry_1_thermodynamics-D1.3": {
-  "answer": 2,
-  "reason": "For ideal gases, ΔᵣG = ΔᵣU + Δn_gRT − TΔᵣS, so with Δn_g = +1 it is u + RT − Ts.",
+ "chemistry_1_thermodynamics-A1.5": {
+  "answer": 3,
+  "reason": "At the triple point all three phases are at the same temperature, and the mean translational kinetic energy per molecule depends only on temperature.",
   "doubt": ""
  },
- "chemistry_1_thermodynamics-E3.1": {
-  "answer": 2,
-  "reason": "Carnot efficiency is 1 − T𝚌/Tₕ, and adding the same positive δ leaves Tₕ − T𝚌 fixed while increasing Tₕ, so the efficiency decreases.",
+ "chemistry_1_thermodynamics-A4.5": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "chemistry_1_thermodynamics-A4.5",
+   "subject": "chemistry",
+   "question": "A mixture contains 2.0 mol of helium and 3.0 mol of neon, both treated as monatomic ideal gases. The ratio Cₚ/Cᵥ of the mixture is",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "nHe",
+     "symbol": "n_{\\mathrm{He}}",
+     "unit": "mol",
+     "role": "given",
+     "value": "2.0",
+     "quote": "2.0 mol of helium"
+    },
+    {
+     "id": "nNe",
+     "symbol": "n_{\\mathrm{Ne}}",
+     "unit": "mol",
+     "role": "given",
+     "value": "3.0",
+     "quote": "3.0 mol of neon"
+    },
+    {
+     "id": "R",
+     "symbol": "R",
+     "unit": "J mol^-1 K^-1",
+     "role": "constant",
+     "value": "8.314"
+    },
+    {
+     "id": "ntot",
+     "symbol": "n_{\\mathrm{tot}}",
+     "unit": "mol",
+     "role": "intermediate"
+    },
+    {
+     "id": "Cp",
+     "symbol": "C_p",
+     "unit": "J K^-1",
+     "role": "intermediate"
+    },
+    {
+     "id": "Cv",
+     "symbol": "C_v",
+     "unit": "J K^-1",
+     "role": "intermediate"
+    },
+    {
+     "id": "gamma",
+     "symbol": "C_p/C_v",
+     "unit": "",
+     "role": "find",
+     "quote": "ratio Cₚ/Cᵥ of the mixture"
+    }
+   ],
+   "steps": [
+    {
+     "find": "ntot",
+     "equation": "ntot = nHe + nNe"
+    },
+    {
+     "find": "Cp",
+     "equation": "Cp = (5/2)*ntot*R",
+     "law": "ideal gas"
+    },
+    {
+     "find": "Cv",
+     "equation": "Cv = (3/2)*ntot*R",
+     "law": "ideal gas"
+    },
+    {
+     "find": "gamma",
+     "equation": "gamma = Cp/Cv"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "1.40"
+    },
+    {
+     "label": "b",
+     "value": "3.33"
+    },
+    {
+     "label": "c",
+     "value": "0.600"
+    },
+    {
+     "label": "d",
+     "value": "1.67"
+    }
+   ],
+   "answer_for_options": "gamma"
+  }
+ },
+ "chemistry_1_thermodynamics-B2.5": {
+  "answer": 1,
+  "reason": "Enthalpy is a state function, so its change depends only on the initial and final states; this path independence is a consequence of the first law.",
+  "doubt": ""
+ },
+ "chemistry_1_thermodynamics-B3.4": {
+  "answer": 3,
+  "reason": "A stable bonded molecule has lower potential energy than the separated atoms, and the energy difference is released during bond formation.",
+  "doubt": ""
+ },
+ "chemistry_1_thermodynamics-C1.4": {
+  "answer": 4,
+  "reason": "Total entropy has SI units J K⁻¹, and dividing by amount in moles gives molar entropy in J mol⁻¹ K⁻¹.",
   "doubt": ""
  }
 }
