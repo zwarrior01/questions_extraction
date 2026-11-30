@@ -106,3 +106,10 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Read the factory instructions, all 21 set 2 prompts, the map and the benchmark. Left the pattern map and every earlier set unchanged. Chose concise Indian-exam-style stems and real chemical systems where practical, following the benchmark's warnings about generic reactions, over-specified assumptions and worksheet-style options.
 - Wrote one draft item for each of the 76 variants in `drafts/*-s2.json`. No item needs a figure. `./qf.sh figures chemistry_1_equilibrium` reports 0 questions waiting; `./qf.sh finalize chemistry_1_equilibrium` reports 129 items and 0 fail after shuffling.
 - **Set 2 is not fully validated.** Several level checks still reject items for similarity to set 1 or numerical-plan/distractor issues. The 129-item finalize count includes only drafts accepted by successful level checks; it does not validate all 76 set 2 drafts. Continue fixing the rejected items and rerun their level checks before treating set 2 as complete. No blind pack, render, export or git command was run.
+
+## Blind disagreement review, 2026-11-30 (A2, A4, B1, B3, E2)
+
+- Corrected keys in set 2 for A2.5 (removing product lowers Qc while Kc is fixed), A4.1 (Qc < Kc drives the forward direction), and B3.3 (pressure favours melting and lowers ice's melting point).
+- Rewrote B1.4's choices to include the unchanged phase equilibrium explicitly and keyed that response.
+- Left E2.2 unchanged: equal Ksp alone does not establish a universal solubility ordering for salts with unlike stoichiometries. Recorded the rationale in `auto/disputes.json`.
+- Ran the requested set 2 checks and finalized the chapter. No blind pack, render, export or git command was run.
