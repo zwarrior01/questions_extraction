@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Indicator colour-form ratio",
+  "title": "Change in the ratio of indicator forms",
   "chip": "Chemistry · Equilibrium · Designing Buffer Solution",
   "subject": "Chemistry",
   "chapter": "Equilibrium",
@@ -12,37 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "An indicator HIn has pKIn = 5.0. In a solution of pH 6.0, which form is present at the greater concentration?"
+   "For an indicator HIn ⇌ H⁺ + In⁻ with pKIn = 5.0, the solution pH is increased from 4.0 to 6.0. Which change occurs in the ratio [HIn]/[In⁻]?"
   ],
   "options": [
    {
-    "text": "Both are equal",
-    "why_wrong": "The conjugate base predominates one pH unit above pKIn."
+    "text": "The ratio increases by a factor of 2",
+    "why_wrong": "pH is logarithmic: a two-unit rise changes the ratio by a factor of 100, with the acid form decreasing."
    },
    {
-    "text": "HIn",
-    "why_wrong": "This is the less abundant acid form when pH exceeds pKIn."
+    "text": "The ratio increases by a factor of 100",
+    "why_wrong": "Increasing pH decreases the acid-to-base ratio; this describes the inverse ratio."
    },
    {
-    "text": "In⁻"
+    "text": "The ratio decreases by a factor of 100"
    },
    {
-    "text": "Neither form is present",
-    "why_wrong": "The indicator forms interconvert; both forms are present."
+    "text": "The ratio decreases by a factor of 2",
+    "why_wrong": "A two-unit pH rise produces a hundredfold decrease, not a twofold decrease."
    }
   ],
   "answer": 3
  },
- "ask": "Select the correct conclusion for the stated equilibrium.",
+ "ask": "Determine how the acid-to-base indicator ratio changes.",
  "steps": [
   {
-   "title": "Apply the equilibrium principle",
+   "title": "Write the ratio",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Since pH exceeds pKIn by one unit, log([In⁻]/[HIn]) = 1 and the deprotonated form In⁻ is more abundant."
+       "KIn = [H⁺][In⁻]/[HIn], so [HIn]/[In⁻] = 10^(pKIn − pH)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare the two solutions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At pH 4.0 the ratio is 10, and at pH 6.0 it is 0.10.",
+       "The ratio [HIn]/[In⁻] decreases by a factor of 100."
       ]
      }
     }
@@ -56,9 +70,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the equilibrium relation to the stated chemical system.",
- "mistake": "Confusing the immediate change with the condition for equilibrium.",
- "remember": "Since pH exceeds pKIn by one unit, log([In⁻]/[HIn]) = 1 and the deprotonated form In⁻ is more abundant.",
+ "plan": "Express the acid-to-base ratio in terms of pKIn and compare the two pH values.",
+ "mistake": "Reversing the ratio or treating a two-unit pH change as a twofold concentration change.",
+ "remember": "Each unit increase in pH decreases the acid-to-base indicator ratio tenfold.",
  "source": {
   "factory_id": "chemistry_1_equilibrium-D5.1-s2",
   "variant": "D5.1",

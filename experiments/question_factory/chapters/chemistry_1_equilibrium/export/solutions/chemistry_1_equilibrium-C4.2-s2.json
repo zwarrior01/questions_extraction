@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Ionization of a protonated amino acid",
+  "title": "Ionization after partial neutralisation of an amino-acid salt",
   "chip": "Chemistry · Equilibrium · Di- and Polybasic Acids and Di- and Polyacidic Bases",
   "subject": "Chemistry",
   "chapter": "Equilibrium",
@@ -12,37 +12,66 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For the protonated amino acid H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻, the charge balance in an aqueous solution also containing chloride is"
+   "A 0.020 M H₂GCl solution is half-neutralised with NaOH at constant volume. H₂G⁺ ⇌ H⁺ + HG and HG ⇌ H⁺ + G⁻ have K₁ = 4.0 × 10⁻³ and K₂ = 2.0 × 10⁻¹⁰. Which relation approximately determines h = [H⁺] (M)?"
   ],
   "options": [
    {
-    "text": "[H₂G⁺] = [Cl⁻]",
-    "why_wrong": "This omits [H⁺], [OH⁻], and [G⁻], all of which contribute to the charge balance."
+    "text": "h² = K₁(0.020 − h)",
+    "why_wrong": "This ignores NaOH neutralisation and treats the original 0.020 M protonated salt as an unneutralised acid."
    },
    {
-    "text": "[H⁺] = [OH⁻] + [Cl⁻]",
-    "why_wrong": "This omits the amino-acid ions [H₂G⁺] and [G⁻] from the charge balance."
+    "text": "h = K₁",
+    "why_wrong": "h = K₁ assumes equal equilibrium concentrations of H₂G⁺ and HG; K₁ is too large relative to 0.010 M to neglect their changes."
    },
    {
-    "text": "[H⁺] + [H₂G⁺] = [OH⁻] + [Cl⁻] + [HG] + 2[G⁻]",
-    "why_wrong": "This incorrectly includes neutral [HG] and assigns a coefficient of 2 to [G⁻], although G⁻ has charge −1, not −2."
+    "text": "h² = K₁K₂",
+    "why_wrong": "h² = K₁K₂ is the amphiprotic approximation for HG alone; this solution also contains substantial H₂G⁺."
    },
    {
-    "text": "[H⁺] + [H₂G⁺] = [OH⁻] + [Cl⁻] + [G⁻]"
+    "text": "h(0.010 + h) = K₁(0.010 − h)"
    }
   ],
   "answer": 4
  },
- "ask": "Select the correct conclusion for the stated equilibrium.",
+ "ask": "Select the relation determining hydrogen-ion concentration after half-neutralisation.",
  "steps": [
   {
-   "title": "Apply the equilibrium principle",
+   "title": "Account for neutralisation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Positive charge is [H⁺] + [H₂G⁺]; negative charge is [OH⁻] + [Cl⁻] + [G⁻]. HG is neutral."
+       "H₂G⁺ + OH⁻ → HG + H₂O.",
+       "Half-neutralisation leaves 0.010 M H₂G⁺ and forms 0.010 M HG before equilibrium is established."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Allow the first dissociation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The very small K₂ makes the second dissociation negligible at this acidity.",
+       "First dissociation gives [HG] ≈ 0.010 + h and [H₂G⁺] ≈ 0.010 − h."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the first ionization constant",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "K₁ = h[HG]/[H₂G⁺].",
+       "Hence h(0.010 + h) = K₁(0.010 − h)."
       ]
      }
     }
@@ -56,9 +85,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the equilibrium relation to the stated chemical system.",
- "mistake": "Confusing the immediate change with the condition for equilibrium.",
- "remember": "Positive charge is [H⁺] + [H₂G⁺]; negative charge is [OH⁻] + [Cl⁻] + [G⁻]. HG is neutral.",
+ "plan": "First account for NaOH neutralisation, then allow the remaining H₂G⁺ to dissociate.",
+ "mistake": "Equating h to K₁ at half-neutralisation without checking whether ionization changes the acid/base concentrations appreciably.",
+ "remember": "At half-neutralisation, equal prepared amounts need not give equal equilibrium concentrations.",
  "source": {
   "factory_id": "chemistry_1_equilibrium-C4.2-s2",
   "variant": "C4.2",

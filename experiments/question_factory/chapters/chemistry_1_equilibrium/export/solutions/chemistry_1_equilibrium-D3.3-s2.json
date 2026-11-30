@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Weak-acid salt expression",
+  "title": "Hydroxide concentration from salt hydrolysis",
   "chip": "Chemistry · Equilibrium · Hydrolysis of Salts and the pH of their Solutions",
   "subject": "Chemistry",
   "chapter": "Equilibrium",
@@ -12,37 +12,52 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For a dilute solution of sodium benzoate, concentration c and acid constant Ka for benzoic acid, the leading hydrolysis result at 25°C is"
+   "For a c M aqueous solution of potassium acetate at 25°C, the approximate [OH⁻] is (Ka is the acid dissociation constant of acetic acid; hydrolysis is small)"
   ],
   "options": [
    {
-    "text": "[H⁺] ≈ √(Kw c/Ka)",
-    "why_wrong": "This is the weak-base hydrolysis relation for benzoate."
+    "text": "Kw/Ka",
+    "why_wrong": "Kw/Ka is the hydrolysis constant, not the hydroxide concentration; the concentration c and square root are missing."
    },
    {
-    "text": "[OH⁻] ≈ √(Kw c/Ka)"
+    "text": "√(Kw c/Ka)"
    },
    {
-    "text": "[OH⁻] ≈ Kw/Ka",
-    "why_wrong": "This inverts the relation between Kb and Ka."
+    "text": "√(Ka c)",
+    "why_wrong": "This uses the acid constant directly; acetate hydrolysis is governed by Kw/Ka."
    },
    {
-    "text": "[OH⁻] ≈ √(Ka c/Kw)",
-    "why_wrong": "The salt is basic, so the leading ion concentration is hydroxide."
+    "text": "√(Kw Ka/c)",
+    "why_wrong": "This is the approximate hydrogen-ion concentration, obtained from Kw/[OH⁻], rather than [OH⁻]."
    }
   ],
   "answer": 2
  },
- "ask": "Select the correct conclusion for the stated equilibrium.",
+ "ask": "Select the expression for hydroxide-ion concentration.",
  "steps": [
   {
-   "title": "Apply the equilibrium principle",
+   "title": "Write the hydrolysis equilibrium",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "For the conjugate base, Kb = Kw/Ka and [OH⁻] ≈ √(Kb c) = √(Kw c/Ka)."
+       "CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻.",
+       "For acetate, Kh = Kw/Ka."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use small hydrolysis",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Let x = [OH⁻]. Then Kh = x²/(c − x) ≈ x²/c.",
+       "[OH⁻] ≈ √(Kw c/Ka)."
       ]
      }
     }
@@ -56,9 +71,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the equilibrium relation to the stated chemical system.",
- "mistake": "Confusing the immediate change with the condition for equilibrium.",
- "remember": "For the conjugate base, Kb = Kw/Ka and [OH⁻] ≈ √(Kb c) = √(Kw c/Ka).",
+ "plan": "Find the base dissociation constant of acetate and apply its hydrolysis equilibrium.",
+ "mistake": "Using Ka directly for acetate instead of the conjugate-base constant Kw/Ka.",
+ "remember": "For a salt of a weak acid and strong base, [OH⁻] ≈ √(Kw c/Ka).",
  "source": {
   "factory_id": "chemistry_1_equilibrium-D3.3-s2",
   "variant": "D3.3",

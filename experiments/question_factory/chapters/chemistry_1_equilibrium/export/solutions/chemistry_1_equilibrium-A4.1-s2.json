@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Reaction quotient",
+  "title": "Direction of hydrogen iodide formation",
   "chip": "Chemistry · Equilibrium · Predicting the Direction of the Reaction",
   "subject": "Chemistry",
   "chapter": "Equilibrium",
@@ -12,37 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For a reaction mixture at a fixed temperature, Qc = 0.20 and Kc = 5.0. The spontaneous net change is"
+   "For H₂(g) + I₂(g) ⇌ 2HI(g), Kc = 57 at 700 K. At an instant, [H₂] = [I₂] = 0.20 M and [HI] = 1.20 M. The reaction will proceed in the"
   ],
   "options": [
    {
-    "text": "not determined without the rate constants",
-    "why_wrong": "Qc below Kc specifies the spontaneous net direction without needing rate constants."
+    "text": "forward direction, as Qc > Kc",
+    "why_wrong": "The forward direction is correct, but the stated inequality is wrong: Qc is less than Kc."
    },
    {
-    "text": "towards reactants",
-    "why_wrong": "A reverse net change would occur if Qc exceeded Kc."
+    "text": "forward direction, as Qc < Kc"
    },
    {
-    "text": "zero, because Qc and Kc are both positive",
-    "why_wrong": "The sign of Qc−Kc determines the direction; positive values alone do not imply zero net change."
+    "text": "backward direction, as Qc < Kc",
+    "why_wrong": "When Qc is less than Kc, products form and Qc rises; the reaction proceeds forward."
    },
    {
-    "text": "towards products"
+    "text": "backward direction, as Qc > Kc",
+    "why_wrong": "The concentrations give Qc = 36, which is smaller than 57, so the backward direction is not favoured."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Select the correct conclusion for the stated equilibrium.",
+ "ask": "Determine the direction of reaction for the given concentrations.",
  "steps": [
   {
-   "title": "Apply the equilibrium principle",
+   "title": "Calculate the reaction quotient",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Since Qc is less than Kc, the forward net reaction forms products and raises Qc until equilibrium is reached."
+       "Qc = [HI]²/([H₂][I₂]) = (1.20)²/(0.20 × 0.20) = 36."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare with equilibrium",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Qc = 36 < 57 = Kc.",
+       "The reaction proceeds in the forward direction, forming more HI."
       ]
      }
     }
@@ -50,15 +64,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the equilibrium relation to the stated chemical system.",
- "mistake": "Confusing the immediate change with the condition for equilibrium.",
- "remember": "Since Qc is less than Kc, the forward net reaction forms products and raises Qc until equilibrium is reached.",
+ "plan": "Calculate Qc using the stoichiometric powers and compare it with Kc.",
+ "mistake": "Using the reciprocal of the reaction quotient or reversing the direction criterion.",
+ "remember": "Qc < Kc favours the forward direction; Qc > Kc favours the backward direction.",
  "source": {
   "factory_id": "chemistry_1_equilibrium-A4.1-s2",
   "variant": "A4.1",

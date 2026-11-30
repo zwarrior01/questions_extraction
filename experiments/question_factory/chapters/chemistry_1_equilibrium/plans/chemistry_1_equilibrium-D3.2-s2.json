@@ -1,0 +1,131 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_equilibrium-D3.2-s2",
+ "subject": "chemistry",
+ "question": "At 25°C, 50 mL of 0.40 M NH₃ is mixed with 50 mL of 0.40 M HCl. The pH of the resulting solution is approximately (Kb of NH₃ = 2.0 × 10⁻⁵; Kw = 1.0 × 10⁻¹⁴)",
+ "unit_mode": "as_given",
+ "figure": null,
+ "quantities": [
+  {
+   "id": "cb",
+   "symbol": "cb",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.40",
+   "quote": "0.40 M NH₃"
+  },
+  {
+   "id": "ca",
+   "symbol": "ca",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "0.40",
+   "quote": "0.40 M HCl"
+  },
+  {
+   "id": "vb",
+   "symbol": "vb",
+   "unit": "mL",
+   "role": "given",
+   "value": "50",
+   "quote": "50 mL of 0.40 M NH₃"
+  },
+  {
+   "id": "va",
+   "symbol": "va",
+   "unit": "mL",
+   "role": "given",
+   "value": "50",
+   "quote": "50 mL of 0.40 M HCl"
+  },
+  {
+   "id": "kb",
+   "symbol": "kb",
+   "unit": "mol/L",
+   "role": "given",
+   "value": "2.0e-5",
+   "quote": "Kb of NH₃ = 2.0 × 10⁻⁵"
+  },
+  {
+   "id": "kw",
+   "symbol": "kw",
+   "unit": "mol^2/L^2",
+   "role": "given",
+   "value": "1.0e-14",
+   "quote": "Kw = 1.0 × 10⁻¹⁴"
+  },
+  {
+   "id": "c",
+   "symbol": "c",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "ka",
+   "symbol": "ka",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "mol/L",
+   "role": "intermediate"
+  },
+  {
+   "id": "cs",
+   "symbol": "cs",
+   "unit": "mol/L",
+   "role": "constant",
+   "value": "1"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "unit": "",
+   "role": "find",
+   "quote": "pH"
+  }
+ ],
+ "steps": [
+  {
+   "find": "c",
+   "equation": "c = cb*vb/(va+vb)"
+  },
+  {
+   "find": "ka",
+   "equation": "ka*kb = kw"
+  },
+  {
+   "find": "h",
+   "equation": "h^2 = ka*c"
+  },
+  {
+   "find": "ph",
+   "equation": "ph = -log(h/cs)"
+  }
+ ],
+ "options": [
+  {
+   "label": "a",
+   "value": "7.0",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "9.0",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "4.85",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "5.0",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "ph"
+}

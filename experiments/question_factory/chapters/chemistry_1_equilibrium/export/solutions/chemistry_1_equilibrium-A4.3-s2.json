@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Standard Gibbs energy",
+  "title": "Equilibrium constant from standard Gibbs energy",
   "chip": "Chemistry · Equilibrium · Relationship between Equilibrium Constant K, Reaction Quotient Q",
   "subject": "Chemistry",
   "chapter": "Equilibrium",
@@ -12,37 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "At 350 K, ΔG° for a reaction is −RT ln 25. The dimensionless equilibrium constant is"
+   "The standard Gibbs energy change of a reaction at 400 K is −22.96 kJ mol⁻¹. Its equilibrium constant K is approximately (R = 8.31 J mol⁻¹ K⁻¹; ln 10 = 2.303)"
   ],
   "options": [
    {
-    "text": "5.0",
-    "why_wrong": "Taking an unnecessary square root changes the reaction scaling."
+    "text": "1.0 × 10³"
    },
    {
-    "text": "0.040",
-    "why_wrong": "Omitting the negative sign reverses the equilibrium preference."
+    "text": "0.0010",
+    "why_wrong": "Omitting the negative sign gives the reciprocal of the required equilibrium constant."
    },
    {
-    "text": "0.0016",
-    "why_wrong": "Squaring the constant corresponds to doubling the reaction equation."
+    "text": "1.0 × 10²",
+    "why_wrong": "The calculated logarithm is approximately 3, not 2."
    },
    {
-    "text": "25"
+    "text": "3.0",
+    "why_wrong": "This is approximately log K; the question asks for K itself."
    }
   ],
-  "answer": 4
+  "answer": 1
  },
- "ask": "Find the requested equilibrium quantity.",
+ "ask": "Calculate K at 400 K.",
  "steps": [
   {
-   "title": "Use the equilibrium relation",
+   "title": "Calculate the logarithm",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Using ΔG° = −RT ln K, the stated relation gives ln K = ln 25, hence K = 25."
+       "log K = −ΔG°/(2.303RT).",
+       "log K = 22960/(2.303 × 8.31 × 400) ≈ 3.00."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Take the antilogarithm",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "K ≈ 10³ = 1.0 × 10³."
       ]
      }
     }
@@ -50,15 +64,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use the stated equilibrium relation and substitute the given values.",
- "mistake": "Using the wrong stoichiometric relation or logarithm sign.",
- "remember": "Using ΔG° = −RT ln K, the stated relation gives ln K = ln 25, hence K = 25.",
+ "plan": "Use ΔG° = −2.303RT log K with Gibbs energy and R in consistent units.",
+ "mistake": "Losing the negative sign or reporting log K instead of K.",
+ "remember": "A negative ΔG° gives K > 1.",
  "source": {
   "factory_id": "chemistry_1_equilibrium-A4.3-s2",
   "variant": "A4.3",
