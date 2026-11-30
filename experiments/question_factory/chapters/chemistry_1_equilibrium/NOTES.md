@@ -132,3 +132,8 @@ New variants, all with `"extension": "exam"`, use the next available codes in th
 - Resumed the incomplete set 2, regenerated and reviewed the prescribed prompt for each of the 21 levels, and completed one item per variant without changing the map or earlier sets. Reworked duplicate items in A3, C2, C3 and E1; numerical plans and option keys now agree with the questions.
 - Applied the benchmark guidance by using concise Indian exam phrasing, concrete systems such as NH₃, PbSO₄, CaF₂/Ag₂CrO₄, and Feasible distractor mistakes; removed redundant assumptions and worksheet-style explanations. Where a standard form necessarily repeats, changed the chemical system, stoichiometry, values and/or what is asked.
 - Validation: all **76/76 set 2 questions pass across 21/21 levels**. Figures: **0 questions wait**. Finalize: **152 items, 0 fail after shuffling**. No blind pack, render, export or git command was run. No unresolved factory issue.
+
+## Blind disagreement fix, 2026-11-30 (C2.2-s2)
+
+- Corrected C2.2-s2's key to basic (option 3): the given Kw makes neutral pH 6.70, below the solution pH of 6.8. Aligned distractor feedback and expanded the worked solution into two steps; retained the unambiguous stem and options.
+- Validation: C2 --set 2 passes 13/13; finalize reports 152 items, 0 fail after shuffling. No unresolved factory issues. No git, blind pack, render or export commands were run.

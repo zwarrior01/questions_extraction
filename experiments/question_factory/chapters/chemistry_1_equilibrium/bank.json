@@ -10721,22 +10721,6 @@
     "remember": "Use the balanced equation to calculate the equilibrium amount of each reactant."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "k": {
-      "value": 2.4691358024691357,
-      "unit": "L^2/mol^2",
-      "tex": "2.47",
-      "part": null,
-      "symbol": "K_c"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10844,6 +10828,22 @@
    },
    "values": {
     "K": "2.47 L^2 mol^-2"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "k": {
+      "value": 2.4691358024691357,
+      "unit": "L^2/mol^2",
+      "tex": "2.47",
+      "part": null,
+      "symbol": "K_c"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
    }
   }
  },
@@ -11103,22 +11103,6 @@
     "remember": "Use the full stoichiometric change in total gas moles to relate the pressure rise to extent."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "k": {
-      "value": 37968.75,
-      "unit": "torr^2",
-      "tex": "3.8\\times10^{4}",
-      "part": null,
-      "symbol": "K_p"
-     }
-    },
-    "chosen": "c",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11228,6 +11212,22 @@
    },
    "values": {
     "K": "3.8\\times10^{4} torr^2"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "k": {
+      "value": 37968.75,
+      "unit": "torr^2",
+      "tex": "3.8\\times10^{4}",
+      "part": null,
+      "symbol": "K_p"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
    }
   }
  },
@@ -12997,28 +12997,6 @@
     "remember": "Calculate the excess reacting ion amount before dividing by the total volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ph": {
-      "value": 1.3979400086720377,
-      "unit": "",
-      "tex": "1.4",
-      "part": null,
-      "symbol": "pH"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (ph)",
-      "message": "'pH definition' (ph = -log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13118,6 +13096,28 @@
    "values": {
     "pH": "1.4 "
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 1.3979400086720377,
+      "unit": "",
+      "tex": "1.4",
+      "part": null,
+      "symbol": "pH"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (ph)",
+      "message": "'pH definition' (ph = -log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -13140,9 +13140,9 @@
    "question": "At 60°C, Kw = 4.0 × 10⁻¹⁴. A solution has pH 6.8. The solution is",
    "options": [
     "not classifiable from pH",
-    "acidic",
     "basic",
-    "neutral"
+    "neutral",
+    "acidic"
    ],
    "answer": 2,
    "nature": "concept",
@@ -13152,9 +13152,9 @@
     "At this temperature pHneutral = ½pKw = ½(13.40) = 6.70. Since 6.8 is greater than 6.70, the solution is basic."
    ],
    "distractors": {
-    "1": "The supplied Kw determines the neutral pH.",
-    "3": "A pH above the temperature-dependent neutral value is basic.",
-    "4": "Neutrality is at pH 6.70, not at 6.8."
+    "1": "The supplied Kw determines the neutral pH at this temperature, allowing the solution to be classified.",
+    "3": "Neutrality requires equal hydronium and hydroxide concentrations, corresponding here to pH 6.70.",
+    "4": "Although the pH is below 7, it is above the neutral pH of 6.70 at this temperature, so the solution is basic."
    },
    "chunk_ids": [
     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
@@ -13176,11 +13176,17 @@
     "plan": "Find the neutral pH from Kw and compare it with the stated pH.",
     "steps": [
      {
-      "title": "Neutral pH at elevated temperature",
+      "title": "Find the neutral pH",
       "lines": [
-       "pKw = −log(4.0 × 10⁻¹⁴) = 13.40, so pHneutral = 6.70.",
-       "The solution pH, 6.8, is above the neutral value.",
-       "The solution is basic."
+       "At neutrality, [H₃O⁺] = [OH⁻], so pHneutral = ½pKw.",
+       "pKw = −log(4.0 × 10⁻¹⁴) = 13.40, giving pHneutral = 6.70."
+      ]
+     },
+     {
+      "title": "Compare with the neutral value",
+      "lines": [
+       "The solution pH, 6.8, is above 6.70.",
+       "Thus [H₃O⁺] < [OH⁻], and the solution is basic."
       ]
      }
     ],
@@ -13191,14 +13197,6 @@
   "checks": {
    "problems": [],
    "solved": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": false,
-   "reason": "At 60°C, neutral pH is half of pKw, which is less than 6.8, so the solution is basic.",
-   "doubt": ""
   }
  },
  {
@@ -13268,10 +13266,6 @@
     "remember": "When a strong acid concentration is much smaller than 10⁻⁷ M, water ionisation controls most of the hydronium concentration."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13279,6 +13273,10 @@
    "agrees": true,
    "reason": "Water autoionisation keeps the pH just below 7 for such a dilute strong acid.",
    "doubt": "None of the listed intervals contains the actual pH, approximately 6.9998; option 4 is the closest."
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13406,28 +13404,6 @@
     "remember": "pH is the negative logarithm of hydronium concentration relative to 1 mol L⁻¹."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ph": {
-      "value": 0.0,
-      "unit": "",
-      "tex": "0",
-      "part": null,
-      "symbol": "pH"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ph)",
-      "message": "'pH definition' (ph = -log(c/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13493,6 +13469,28 @@
    },
    "values": {
     "pH": "0 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 0.0,
+      "unit": "",
+      "tex": "0",
+      "part": null,
+      "symbol": "pH"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ph)",
+      "message": "'pH definition' (ph = -log(c/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -13716,22 +13714,6 @@
     "remember": "Include the number of hydroxide ions released by each formula unit."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ph": {
-      "value": 11.602059991327963,
-      "unit": "",
-      "tex": "11.6",
-      "part": null,
-      "symbol": "pH"
-     }
-    },
-    "chosen": "c",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13823,6 +13805,22 @@
    },
    "values": {
     "pH": "11.6 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 11.602059991327963,
+      "unit": "",
+      "tex": "11.6",
+      "part": null,
+      "symbol": "pH"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
    }
   }
  },
@@ -14214,33 +14212,6 @@
     "remember": "Convert pH to [H₃O⁺] before calculating the particle count."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "count": {
-      "value": 3010000000000.0,
-      "unit": "",
-      "tex": "3.01\\times10^{12}",
-      "part": null,
-      "symbol": "N"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'pH definition' (h = cs*10^(-ph)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (count)",
-      "message": "'Avogadro relation' (count = h*vol*na) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -14331,6 +14302,33 @@
    },
    "values": {
     "N": "3.01\\times10^{12} "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "count": {
+      "value": 3010000000000.0,
+      "unit": "",
+      "tex": "3.01\\times10^{12}",
+      "part": null,
+      "symbol": "N"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'pH definition' (h = cs*10^(-ph)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (count)",
+      "message": "'Avogadro relation' (count = h*vol*na) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14495,28 +14493,6 @@
     "remember": "A neutral salt adds volume but does not neutralise a strong acid."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ph": {
-      "value": 2.0,
-      "unit": "",
-      "tex": "2",
-      "part": null,
-      "symbol": "pH"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (ph)",
-      "message": "'pH definition' (ph = -log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -14607,6 +14583,28 @@
    },
    "values": {
     "pH": "2 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 2.0,
+      "unit": "",
+      "tex": "2",
+      "part": null,
+      "symbol": "pH"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (ph)",
+      "message": "'pH definition' (ph = -log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14770,28 +14768,6 @@
     "remember": "Add hydronium amounts before dividing by the combined volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 0.028,
-      "unit": "mol/L",
-      "tex": "0.028",
-      "part": null,
-      "symbol": "[H3O+]"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'conservation of hydronium amount' (h*v = ca*va+cb*vb) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -14877,6 +14853,28 @@
    },
    "values": {
     "H": "0.028 mol/L"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.028,
+      "unit": "mol/L",
+      "tex": "0.028",
+      "part": null,
+      "symbol": "[H3O+]"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'conservation of hydronium amount' (h*v = ca*va+cb*vb) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -15084,28 +15082,6 @@
     "remember": "A difference of three pH units corresponds to a thousandfold concentration ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ratio": {
-      "value": 1000.0,
-      "unit": "",
-      "tex": "1000",
-      "part": null,
-      "symbol": "r"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ratio)",
-      "message": "'pH definition' (ratio = 10^(pr-ps)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15171,6 +15147,28 @@
    },
    "values": {
     "ratio": "1000 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 1000.0,
+      "unit": "",
+      "tex": "1000",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'pH definition' (ratio = 10^(pr-ps)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -15381,22 +15379,6 @@
     "remember": "For a weak monoprotic acid, the small-ionisation estimate is √(Ka c)."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 0.0013416407864998738,
-      "unit": "mol/L",
-      "tex": "0.00134",
-      "part": null,
-      "symbol": "[H3O+]"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15466,6 +15448,22 @@
    },
    "values": {
     "H": "0.00134 mol/L"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.0013416407864998738,
+      "unit": "mol/L",
+      "tex": "0.00134",
+      "part": null,
+      "symbol": "[H3O+]"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
    }
   }
  },
@@ -17940,22 +17938,6 @@
     "remember": "For a 1:1 salt, Ksp is the square of molar solubility."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "k": {
-      "value": 1.8309751767255933e-08,
-      "unit": "mol^2/L^2",
-      "tex": "1.83\\times10^{-8}",
-      "part": null,
-      "symbol": "Ksp"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -18035,6 +18017,22 @@
    },
    "values": {
     "K": "1.83\\times10^{-8} mol^2 L^-2"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "k": {
+      "value": 1.8309751767255933e-08,
+      "unit": "mol^2/L^2",
+      "tex": "1.83\\times10^{-8}",
+      "part": null,
+      "symbol": "Ksp"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -18160,22 +18158,6 @@
     "remember": "The ion coefficients determine both the concentrations and their powers in Ksp."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s": {
-      "value": 0.0002,
-      "unit": "mol/L",
-      "tex": "2\\times10^{-4}",
-      "part": null,
-      "symbol": "s"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -18237,6 +18219,22 @@
    },
    "values": {
     "S": "2\\times10^{-4} mol/L"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 0.0002,
+      "unit": "mol/L",
+      "tex": "2\\times10^{-4}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
    }
   }
  },
