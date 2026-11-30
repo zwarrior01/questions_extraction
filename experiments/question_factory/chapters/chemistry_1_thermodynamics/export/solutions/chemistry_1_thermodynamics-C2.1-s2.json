@@ -20,15 +20,15 @@
    },
    {
     "text": "−20 J mol⁻¹ K⁻¹",
-    "why_wrong": "The fusion enthalpy in kilojoules has not been converted to joules."
+    "why_wrong": "Uses the sign for the reverse transition (freezing)."
    },
    {
     "text": "40 J mol⁻¹ K⁻¹",
-    "why_wrong": "This is the entropy sign for freezing, the reverse transition."
+    "why_wrong": "Calculates the entropy change for two moles instead of the molar value."
    },
    {
     "text": "10 J mol⁻¹ K⁻¹",
-    "why_wrong": "The entropy for two moles has been used instead of the molar value."
+    "why_wrong": "Calculates the entropy change for 0.5 mol, halving the molar value."
    }
   ],
   "answer": 1
@@ -36,14 +36,26 @@
  "ask": "Find the requested quantity.",
  "steps": [
   {
+   "title": "Reason about the process",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For reversible melting at the transition temperature, ΔfusS = ΔfusH/T."
+      ]
+     }
+    }
+   ]
+  },
+  {
    "title": "Apply the relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "At melting equilibrium, ΔS = ΔH/T.",
-       "The molar entropy of fusion is 20 J mol⁻¹ K⁻¹."
+       "ΔfusS = 7000 J mol⁻¹ / 350 K = 20 J mol⁻¹ K⁻¹."
       ]
      }
     }

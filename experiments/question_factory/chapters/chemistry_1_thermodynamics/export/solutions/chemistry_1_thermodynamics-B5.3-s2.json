@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Dilution by Hess’s law",
+  "title": "Dilution with a temperature correction",
   "chip": "Chemistry · Thermodynamics · Enthalpy of Dilution",
   "subject": "Chemistry",
   "chapter": "Thermodynamics",
@@ -12,29 +12,42 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "At 300 K, NH₄NO₃ solution enthalpies at two dilutions are −48.0 and −53.0 kJ mol⁻¹. Heating them separately to 325 K requires 120 and 118 kJ mol⁻¹. Find the dilution enthalpy at 325 K."
+   "At T₀, molar solution enthalpies at water:solute ratios n₁:1 and n₂:1 (n₂>n₁) are h₁ and h₂. Dilution has constant reaction heat-capacity change c, including added water among reactants. Its enthalpy at T>T₀ is"
   ],
   "options": [
    {
-    "text": "−7 kJ mol⁻¹"
+    "text": "h₂ − h₁",
+    "why_wrong": "Omits the temperature correction from the reaction heat-capacity change."
    },
    {
-    "text": "−3.5 kJ mol⁻¹",
-    "why_wrong": "This reverses the sign of the dilution enthalpy at 318 K."
+    "text": "h₁ − h₂ + c(T − T₀)",
+    "why_wrong": "Reverses the difference of the solution enthalpies, giving the reverse dilution at T₀."
    },
    {
-    "text": "7 kJ mol⁻¹",
-    "why_wrong": "This is the dilution enthalpy at 298 K and omits the heating enthalpy difference."
+    "text": "h₂ − h₁ + c(T − T₀)"
    },
    {
-    "text": "−14 kJ mol⁻¹",
-    "why_wrong": "This reverses the difference between the two heating enthalpies."
+    "text": "h₂ − h₁ − c(T − T₀)",
+    "why_wrong": "Reverses the sign of the Kirchhoff correction for T > T₀."
    }
   ],
-  "answer": 1
+  "answer": 3
  },
- "ask": "Find the requested quantity.",
+ "ask": "Express the dilution enthalpy at the higher temperature.",
  "steps": [
+  {
+   "title": "Reason about the process",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At T₀, subtracting the two dissolution routes gives solution(n₁) + (n₂ − n₁)H₂O(l) → solution(n₂), with ΔdilH(T₀) = h₂ − h₁."
+      ]
+     }
+    }
+   ]
+  },
   {
    "title": "Apply the relation",
    "blocks": [
@@ -42,8 +55,20 @@
      "tool": "text",
      "data": {
       "lines": [
-       "Use Hess’s law to compare the two dissolution routes at the final temperature.",
-       "The dilution enthalpy is −7 kJ mol⁻¹."
+       "The reaction heat-capacity change c is Cₚ[solution(n₂)] − Cₚ[solution(n₁)] − (n₂ − n₁)Cₚ,ₘ[H₂O(l)]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Kirchhoff’s law gives ΔdilH(T) = ΔdilH(T₀) + c(T − T₀) = h₂ − h₁ + c(T − T₀)."
       ]
      }
     }
@@ -51,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 3
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the thermodynamic relation appropriate to the stated process and substitute the given data.",
- "mistake": "Heating the added water belongs to the initial-state route.",
- "remember": "A Hess cycle can compare dilution enthalpies at different temperatures using measured heating enthalpies.",
+ "plan": "Subtract the dissolution enthalpies at T₀, then integrate the constant reaction heat-capacity change.",
+ "mistake": "Omitting the added water from the dilution reactants gives an incorrect heat-capacity correction.",
+ "remember": "For dilution, the reaction heat capacity includes both the initial solution and the added solvent.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-B5.3-s2",
   "variant": "B5.3",

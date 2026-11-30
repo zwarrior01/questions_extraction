@@ -7513,10 +7513,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -7524,6 +7520,10 @@
    "agrees": true,
    "reason": "Density and molar heat capacity are intensive properties, so splitting the liquid leaves their values unchanged.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7816,6 +7816,14 @@
     "answer_for_options": "dU"
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The first law gives ΔU = q + w = −480 J + 310 J = −170 J when work received by the system is positive.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -7837,14 +7845,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The first law gives ΔU = q + w = −480 J + 310 J = −170 J when work received by the system is positive.",
-   "doubt": ""
   }
  },
  {
@@ -8145,28 +8145,6 @@
     "answer_for_options": "dH"
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "dH": {
-      "value": 2.1,
-      "unit": "kJ",
-      "tex": "2.1",
-      "part": null,
-      "symbol": "dH"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (dH)",
-      "message": "'definition of enthalpy' (dH = dU + P2*V2 - P1*V1) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -8261,6 +8239,28 @@
    },
    "values": {
     "dH": "2.1 kJ"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dH": {
+      "value": 2.1,
+      "unit": "kJ",
+      "tex": "2.1",
+      "part": null,
+      "symbol": "dH"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dH)",
+      "message": "'definition of enthalpy' (dH = dU + P2*V2 - P1*V1) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -9161,10 +9161,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9172,6 +9168,10 @@
    "agrees": true,
    "reason": "For the same heat input, the rigid vessel has the smaller heat capacity Cᵥ, so its temperature rises more than at constant pressure.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9401,38 +9401,6 @@
     "remember": "Any mixture of monatomic ideal gases has the monatomic heat-capacity ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "gamma": {
-      "value": 1.6666666666666667,
-      "unit": "",
-      "tex": "1.67",
-      "part": null,
-      "symbol": "gamma"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Cv)",
-      "message": "'monatomic ideal-gas heat capacity' (Cv = (3/2)*(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (Cp)",
-      "message": "'Mayer relation for an ideal-gas mixture' (Cp = Cv+(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (gamma)",
-      "message": "'heat-capacity ratio' (gamma = Cp/Cv) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -9527,6 +9495,38 @@
    },
    "values": {
     "gamma": "1.67 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "gamma": {
+      "value": 1.6666666666666667,
+      "unit": "",
+      "tex": "1.67",
+      "part": null,
+      "symbol": "gamma"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Cv)",
+      "message": "'monatomic ideal-gas heat capacity' (Cv = (3/2)*(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Cp)",
+      "message": "'Mayer relation for an ideal-gas mixture' (Cp = Cv+(nHe+nNe)*R) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (gamma)",
+      "message": "'heat-capacity ratio' (gamma = Cp/Cv) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -9823,10 +9823,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9834,6 +9830,10 @@
    "agrees": true,
    "reason": "The releases per gram are a/M for X and b/(2M) for Y, so their ratio Y/X is b/(2a).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10370,10 +10370,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10381,6 +10377,10 @@
    "agrees": true,
    "reason": "With common combustion products, H_P−H_Q = a−b > 0, so P→Q has ΔH = b−a < 0 and is exothermic.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10525,10 +10525,6 @@
     "remember": "Hess’s law rests on energy conservation and the state-function character of enthalpy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10536,6 +10532,10 @@
    "agrees": true,
    "reason": "Hess’s law says a reaction’s total enthalpy change is independent of the route taken.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10602,10 +10602,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10613,6 +10609,10 @@
    "agrees": true,
    "reason": "The mean of the four C−H dissociation enthalpies is A/4, while successive values differ as the molecule changes after each bond breaks.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10985,10 +10985,6 @@
     "remember": "A stable molecule has lower potential energy than its separated atoms."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10996,6 +10992,10 @@
    "agrees": true,
    "reason": "Forming gaseous NaCl lowers potential energy and releases the energy difference to the surroundings.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11218,28 +11218,6 @@
     "answer_for_options": "lat"
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "lat": {
-      "value": 800.0,
-      "unit": "kJ mol^-1",
-      "tex": "800",
-      "part": null,
-      "symbol": "lat"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (lat)",
-      "message": "'Born Haber cycle' (hf = sub+ion+dis/2+eg-lat) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11344,6 +11322,28 @@
    },
    "values": {
     "lattice": "800 kJ mol^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "lat": {
+      "value": 800.0,
+      "unit": "kJ mol^-1",
+      "tex": "800",
+      "part": null,
+      "symbol": "lat"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (lat)",
+      "message": "'Born Haber cycle' (hf = sub+ion+dis/2+eg-lat) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -11562,10 +11562,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11573,6 +11569,10 @@
    "agrees": true,
    "reason": "The weak base first absorbs i to ionise, reducing the heat released by strong acid–strong base neutralisation from h to h−i, so ΔH is i−h.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11648,10 +11648,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11659,6 +11655,10 @@
    "agrees": true,
    "reason": "At T₀ the dilution enthalpy is h₂−h₁, and Kirchhoff’s relation adds c(T−T₀) at temperature T.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11876,10 +11876,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11887,6 +11883,10 @@
    "agrees": true,
    "reason": "Thermodynamic favorability determines direction, while kinetics can make a favorable reaction proceed imperceptibly slowly.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12251,10 +12251,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -12262,6 +12258,10 @@
    "agrees": true,
    "reason": "Standard reaction entropy is the stoichiometric sum for products minus reactants: 2c−a−b.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12459,28 +12459,6 @@
     "answer_for_options": "ratio"
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ratio": {
-      "value": 0.9629787839954436,
-      "unit": "",
-      "tex": "0.963",
-      "part": null,
-      "symbol": "ratio"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ratio)",
-      "message": "'Trouton rule' (ratio = Tb/Tt) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -12547,6 +12525,28 @@
    },
    "values": {
     "ratio": "0.963 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 0.9629787839954436,
+      "unit": "",
+      "tex": "0.963",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'Trouton rule' (ratio = Tb/Tt) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -12971,28 +12971,6 @@
     "answer_for_options": "Tc"
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Tc": {
-      "value": 600.0,
-      "unit": "K",
-      "tex": "600",
-      "part": null,
-      "symbol": "Tc"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Tc)",
-      "message": "'Gibbs crossover' (H = Tc*S) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13063,6 +13041,28 @@
    },
    "values": {
     "T": "600 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Tc": {
+      "value": 600.0,
+      "unit": "K",
+      "tex": "600",
+      "part": null,
+      "symbol": "Tc"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Tc)",
+      "message": "'Gibbs crossover' (H = Tc*S) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -13748,10 +13748,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13759,6 +13755,10 @@
    "agrees": true,
    "reason": "The third law gives zero molar entropy for a perfect crystal with a unique ground state at 0 K, and reversible heating to 300 K gives positive entropy.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13901,10 +13901,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13912,6 +13908,10 @@
    "agrees": true,
    "reason": "Entropy accumulates as ∫Cₚ/T dT in each phase and gains ΔfusH/Tₘ at the melting transition.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -14208,10 +14208,6 @@
    },
    "plan": null
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14219,6 +14215,10 @@
    "agrees": true,
    "reason": "For a reversible refrigerator Qc/Tc = Qh/Th and W = Qh−Qc, giving Qh = WTh/(Th−Tc).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {

@@ -12,7 +12,7 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Two equal gas samples receive the same heat. One is heated in a rigid vessel and the other under constant pressure. Which has the larger temperature rise?"
+   "Two identical samples of the same ideal gas receive the same heat. One is heated in a rigid vessel and the other under constant pressure. Which has the larger temperature rise?"
   ],
   "options": [
    {
@@ -20,43 +20,55 @@
     "why_wrong": "At constant pressure, part of the supplied heat raises the gas internal energy after expansion work is done."
    },
    {
-    "text": "The comparison cannot be made",
-    "why_wrong": "The heat capacity relation and amount of gas are specified, so the comparison is determined."
+    "text": "The rigid-vessel sample"
    },
    {
     "text": "Both have the same temperature rise",
     "why_wrong": "For the same initial state, Cp is greater than Cv, so the temperature rises are not equal."
    },
    {
-    "text": "The rigid-vessel sample"
+    "text": "The comparison cannot be made",
+    "why_wrong": "The samples are identical ideal gases, so their equal amounts and Cₚ > Cᵥ determine the comparison."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Identify which heating constraint gives the greater temperature rise.",
+ "ask": "Compare the temperature rises for equal heat inputs to identical ideal-gas samples.",
  "steps": [
   {
-   "title": "Compare capacities",
+   "title": "Reason about the process",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "With only volume work, q_v = ΔU and q_p = ΔH.",
-       "For equal amounts, Cₚ,ₘ = Cᵥ,ₘ + R > Cᵥ,ₘ."
+       "In the rigid vessel, ΔV = 0, so w = 0 and qᵥ = nCᵥΔTᵥ."
       ]
      }
     }
    ]
   },
   {
-   "title": "Use equal heat input",
+   "title": "Apply the relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "ΔT = q/(nCₘ), so the constant-volume sample has the larger temperature rise."
+       "At constant pressure the gas does expansion work, and qₚ = nCₚΔTₚ with Cₚ = Cᵥ + R > Cᵥ."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For equal heat inputs and equal amounts, ΔTᵥ = q/(nCᵥ) > q/(nCₚ) = ΔTₚ: the rigid-vessel sample has the larger rise."
       ]
      }
     }
@@ -64,13 +76,13 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use the heat-capacity relation to compare q/(nCₘ).",
+ "plan": "Compare the constant-volume and constant-pressure heat capacities.",
  "mistake": "The molar Mayer relation differs from the relation for n moles.",
  "remember": "Constant-pressure heating spends some heat on expansion work.",
  "source": {

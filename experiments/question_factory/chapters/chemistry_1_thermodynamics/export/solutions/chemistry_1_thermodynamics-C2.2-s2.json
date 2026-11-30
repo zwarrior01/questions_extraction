@@ -12,50 +12,50 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For H₂(g)+Cl₂(g)→2HCl(g), let the standard molar entropies of H₂, Cl₂ and HCl be a, b and c, respectively. ΔrS° is"
+   "For H₂(g) + Cl₂(g) → 2HCl(g), let the standard molar entropies of H₂, Cl₂ and HCl be a, b and c, respectively. ΔrS° is"
   ],
   "options": [
    {
     "text": "2c − a − b"
    },
    {
+    "text": "a + b − 2c",
+    "why_wrong": "Evaluates reactants minus products, giving the entropy change for the reverse reaction."
+   },
+   {
     "text": "c − a − b",
-    "why_wrong": "This omits the coefficients of NO and NO₂."
+    "why_wrong": "Omits the stoichiometric coefficient of two for HCl."
    },
    {
     "text": "2c − 2a − b",
-    "why_wrong": "Elemental O₂ has nonzero absolute entropy at the specified nonzero temperature."
-   },
-   {
-    "text": "a + b − 2c",
-    "why_wrong": "This evaluates the entropy change for the reverse reaction."
+    "why_wrong": "Erroneously multiplies the standard molar entropy of H₂ by two."
    }
   ],
   "answer": 1
  },
- "ask": "Express standard reaction entropy using the supplied molar entropies.",
+ "ask": "Express the standard reaction entropy using the given molar entropies.",
  "steps": [
   {
-   "title": "Apply a stoichiometric sum",
+   "title": "Reason about the process",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Standard reaction entropy is the products’ sum minus the reactants’ sum."
+       "The standard reaction entropy is the stoichiometric sum of product entropies minus that of reactant entropies."
       ]
      }
     }
    ]
   },
   {
-   "title": "Retain elemental entropy",
+   "title": "Apply the relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Use every coefficient, including the O₂ term: ΔrS° = 2c − 2a − b."
+       "ΔrS° = 2S°ₘ(HCl) − S°ₘ(H₂) − S°ₘ(Cl₂) = 2c − a − b."
       ]
      }
     }
@@ -69,7 +69,7 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Multiply each absolute molar entropy by its reaction coefficient.",
+ "plan": "Apply the products-minus-reactants entropy sum with stoichiometric coefficients.",
  "mistake": "Do not confuse elemental entropy with formation enthalpy.",
  "remember": "An element’s standard molar entropy is not set to zero at room temperature.",
  "source": {

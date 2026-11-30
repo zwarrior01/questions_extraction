@@ -16,22 +16,22 @@
   ],
   "options": [
    {
-    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′"
+    "text": "∫(0→Tₘ) Cₚ,s dT′ + ΔfusH + ∫(Tₘ→T) Cₚ,l dT′",
+    "why_wrong": "These terms have units of enthalpy rather than entropy."
+   },
+   {
+    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + ΔfusH/T + ∫(Tₘ→T)(Cₚ,l/T′)dT′",
+    "why_wrong": "The fusion heat is exchanged at Tₘ, so its entropy contribution is ΔfusH/Tₘ."
    },
    {
     "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + ∫(Tₘ→T)(Cₚ,l/T′)dT′",
     "why_wrong": "This omits the finite entropy gain during melting."
    },
    {
-    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/T + ∫(Tₘ→T)(Cₚ,l/T′)dT′",
-    "why_wrong": "The fusion heat is exchanged at Tₘ, so its entropy contribution is h/Tₘ."
-   },
-   {
-    "text": "∫(0→Tₘ) Cₚ,s dT′ + h + ∫(Tₘ→T) Cₚ,l dT′",
-    "why_wrong": "These terms have units of enthalpy rather than entropy."
+    "text": "∫(0→Tₘ)(Cₚ,s/T′)dT′ + ΔfusH/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′"
    }
   ],
-  "answer": 1
+  "answer": 4
  },
  "ask": "Express absolute molar entropy including the melting contribution.",
  "steps": [
@@ -55,7 +55,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "Melting adds h/Tₘ, giving ∫(0→Tₘ)(Cₚ,s/T′)dT′ + h/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′."
+       "Melting adds ΔfusH/Tₘ, giving ∫(0→Tₘ)(Cₚ,s/T′)dT′ + ΔfusH/Tₘ + ∫(Tₘ→T)(Cₚ,l/T′)dT′."
       ]
      }
     }
@@ -63,7 +63,7 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 4
  },
  "gate": {
   "seconds": 8,

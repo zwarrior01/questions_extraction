@@ -17,15 +17,15 @@
   "options": [
    {
     "text": "6s − p − 3r",
-    "why_wrong": "This uses bonds formed minus bonds broken, reversing the enthalpy sign."
+    "why_wrong": "Uses bonds formed minus bonds broken, reversing the reaction enthalpy sign."
    },
    {
     "text": "p + r − 6s",
-    "why_wrong": "Two H−H bonds are broken, one from each H₂ molecule."
+    "why_wrong": "Omits the coefficient 3 for H₂, counting only one H−H bond broken."
    },
    {
     "text": "p + 3r − 3s",
-    "why_wrong": "Two C−H bonds already exist in the reactant, so only four additional ones are formed."
+    "why_wrong": "Counts only three N−H bonds, omitting the coefficient 2 of NH₃; six N−H bonds form."
    },
    {
     "text": "p + 3r − 6s"
@@ -33,29 +33,29 @@
   ],
   "answer": 4
  },
- "ask": "Express the reaction enthalpy using the given bond enthalpies.",
+ "ask": "Express the ammonia-formation enthalpy using the given bond enthalpies.",
  "steps": [
   {
-   "title": "Cancel unchanged bonds",
+   "title": "Reason about the process",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Both sides contain two corresponding C−H bonds; the net change breaks C≡C and two H−H bonds."
+       "Breaking the reactant bonds requires D(N≡N) + 3D(H−H); forming two NH₃ molecules releases 6D(N−H)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Count newly formed bonds",
+   "title": "Apply the relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Formation of one C−C and four additional C−H bonds releases energy, giving p + 2r − q − 4s."
+       "ΔrH = [D(N≡N) + 3D(H−H)] − [6D(N−H)] = p + 3r − 6s."
       ]
      }
     }
@@ -69,8 +69,8 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Count net bond changes and subtract formation energies from breaking energies.",
- "mistake": "New C−H bonds must also be counted.",
+ "plan": "Count all bonds broken and formed, including stoichiometric coefficients.",
+ "mistake": "Count six N−H bonds formed in two NH₃ molecules.",
  "remember": "Bond-enthalpy estimates apply to gas-phase species.",
  "source": {
   "factory_id": "chemistry_1_thermodynamics-B3.2-s2",
