@@ -36,3 +36,9 @@
 - `status` reports cached level results and can appear fully passing after the map acquires an additional variant. The fresh all-level check caught this discrepancy and the missing item was fixed; no factory code was changed or check bypassed.
 - The generic writing prompt uses physics-specific examples even for this chemistry chapter. Decisions were based on the actual chemistry passages, owner references and explicitly recorded Class 11–12 extensions.
 - No unresolved validation failures or figure requests remain. Independent blind verification has intentionally not been performed in this authoring session.
+
+## Blind disagreement fixes (2026-11-30)
+
+- D1.3: stated the forward gas-mole change (Δn_g = +1) and made the enthalpy correction explicit in the solution; key remains the option with `u + RT − Ts`.
+- E3.1: specified a Carnot engine and absolute temperatures in kelvins; common additive shifts lower its efficiency. Key remains unchanged.
+- Checks: D1 and E3 both pass; finalization reports 58 items and 0 failures. No blind pack, render, export, or git command was run.
