@@ -54,3 +54,38 @@ The runner owns subsequent blind packing, independent solving, rendering, export
 
 - Changed C3.2's “monobasic base” to “monoprotic base” to avoid the acid basicity/base acidity terminology error; retained the correct equilibrium relation and key.
 - Ran the C3 level check and finalized the chapter. No blind pack, render, export or git operation was run.
+
+## Missing exam forms extension, 2026-11-30
+
+- Read `CODEX_FACTORY.md`, the map and affected level prompts, the supplied textbook chunks, and the concrete owner/Aakash references with `refs/PROFILE.md`. Worked unattended and made the decisions below without asking for clarification. No external source was needed for these standard equilibrium forms.
+- The reported 307 unmatched entries comprise 18 concrete question kinds and 289 unusable synthetic/benchmark placeholders. Added **16 exam variants**, merging the mass-concentration and molar-concentration strong-base calculations into one form, and the two-acid and three-acid mixtures into one ion-amount balance form. Skipped all placeholder kinds: they supply no chemical system or data and cannot justify exam variants. Their pre-existing administrative reference placements remain historical placeholders, with no new coverage claim.
+- Kept the gas-comparison kind in this chapter because it specifically tests gaseous **active mass**, using moles per common volume in the equilibrium law. It is not a standalone gas-law extension. No other concrete listed kind required exclusion as belonging to another chapter.
+
+New variants, all with `"extension": "exam"`, use the next available codes in their existing levels:
+
+| Variant | New exam form and reason |
+| --- | --- |
+| A1.5 | Compare gaseous active masses from mass and molar mass in a common vessel; distinct from reversible-rate ratios. |
+| A2.5 | Distinguish concentration-dependent Qc from concentration-independent Kc at fixed temperature. |
+| B1.3 | Predict the reverse shift after product addition, with K unchanged. |
+| B1.4 | Recognize that adding an existing pure solid does not change its activity or disturb phase equilibrium. |
+| C1.4 | Explain solvent leveling of strong acids through their common aqueous acid H₃O⁺. |
+| C2.4 | Calculate strong-monoprotic-acid pH directly from molarity; includes the ideal 1 M case as a member of the form. |
+| C2.5 | Classify zero-pH solutions without confusing a zero logarithm with zero acidity. |
+| C2.6 | Calculate strong-base pH from molarity or mass per volume; set 1 uses the mass conversion. |
+| C2.7 | Obtain pOH, rather than pH, from hydronium concentration. |
+| C2.8 | Convert high pH and sample volume into a hydronium ion count. |
+| C2.9 | Dilute a strong acid into a nonhydrolysing neutral salt solution without inventing neutralization. |
+| C2.10 | Add hydronium amounts when mixing two or three strong acids; set 1 uses three equal-volume solutions. |
+| C2.11 | Order pH across strong acid, weak acid, neutral salt and strong base solutions. |
+| C2.12 | Convert a pH difference to a hydronium concentration ratio; no claim about intrinsic acid strength follows. |
+| C2.13 | Assess combined statements on pH, hydrolysis of neutralization products and temperature-dependent neutrality. |
+| D2.5 | Identify the physiological carbonic acid–bicarbonate pair and its proton-consuming member. |
+
+- Added the exact phrase **“beyond the textbook passages”** to the descriptions of C1.4 and D2.5: the passages support proton transfer, strong-acid ionization and buffers, but do not explicitly teach solvent-leveling terminology or identify the blood bicarbonate pair. Their questions use standard NCERT/exam chemistry. The other forms follow the supplied passages and their direct applications.
+- Corrected the *interpretation* of the defective all-solid reference, without changing its text: Le Chatelier's principle is not universally inapplicable to solids. The new B1.4 tests the legitimate absence of a disturbance when an existing pure-solid amount changes at fixed temperature and pressure with both phases present. A sulfur phase-transition equilibrium provides an unambiguous all-solid example.
+- Preserved every existing model and level, all **60 original variants**, and all **60 original draft items** exactly as JSON values. Appended one original set 1 item per new variant to A1, A2, B1, C1, C2 and D2. Existing per-variant reference lists were retained; relevant central `reference_map` placements and `reference_audit.json` were synchronized with the new forms. All 548 central reference IDs remain unique and accounted for.
+- Followed the supplied exam presentation: concise four-option questions, seven new numerical items with explicit solver plans, one combined-statement item, and no assertion–reason or matching additions. The new gaps are disproportionately numerical, so the full bank now has **18 numerical questions out of 76**; no existing questions were rewritten to force the earlier profile percentage. None of the added questions needs a drawing.
+- Validation: map **0 problems**, **76 variants**, **21 levels**, **34/34 subtopics**. Affected levels pass: A1 **5/5**, A2 **5/5**, B1 **4/4**, C1 **4/4**, C2 **13/13**, D2 **5/5**. Figures: **0 questions wait**. Finalize: **76 items, 0 fail after shuffling**. `exam_extension_review.json` records set 1 coverage, solver results and preservation checks; the older `scientific_review.json` remains the prior 60-item review.
+- One initial C2 plan label exceeded the solver schema's length limit; shortened the label and reran the check successfully. Corrected a displayed halfway rounding result for the hydronium count to agree with its keyed three-significant-figure value. Solver `LAW_NEW` notices for uncatalogued chemistry law labels are informational; no factory/catalogue files were changed. **Factory issues: no unresolved check failure.**
+- Completed the requested extension and checks. No git, blind pack, render or export commands were run. Subsequent independent review and commits remain with the runner.

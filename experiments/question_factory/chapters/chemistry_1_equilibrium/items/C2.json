@@ -325,6 +325,1361 @@
    "problems": [],
    "solved": null,
    "round": "codex"
+  },
+  {
+   "variant": "C2.4",
+   "set": 1,
+   "tag": "C2.4",
+   "item": {
+    "variant": "C2.4",
+    "question": "At 25°C, the pH of a 0.0050 M aqueous HBr solution is approximately (log 2 = 0.30)",
+    "options": [
+     "3.00",
+     "11.7",
+     "2.30",
+     "0.699"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "HBr is a strong monoprotic acid, so [H₃O⁺] ≈ 0.0050 M; water contributes negligibly.",
+     "pH = −log(0.0050) = 2.30."
+    ],
+    "distractors": {
+     "1": "This rounds the concentration down to 10⁻³ M before taking its logarithm.",
+     "2": "This reports pOH instead of the acidic solution’s pH.",
+     "4": "This uses the logarithm of the concentration coefficient while dropping the power of ten."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.4",
+     "subject": "chemistry",
+     "question": "At 25°C, the pH of a 0.0050 M aqueous HBr solution is approximately (log 2 = 0.30)",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "c",
+       "symbol": "c",
+       "role": "given",
+       "value": "0.0050",
+       "unit": "mol/L",
+       "quote": "0.0050 M"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "ph",
+       "symbol": "ph",
+       "role": "find",
+       "unit": "",
+       "quote": "pH"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ph",
+       "equation": "ph = -log(c/cs)",
+       "law": "pH definition"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.00",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "11.7",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "2.30",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.699",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ph"
+    },
+    "solution": {
+     "title": "Direct strong-acid pH",
+     "ask": "Find the pH of the HBr solution.",
+     "plan": "Use complete ionization and take the negative logarithm of hydronium molarity.",
+     "steps": [
+      {
+       "title": "Obtain hydronium concentration",
+       "lines": [
+        "HBr is a strong monoprotic acid, so [H₃O⁺] ≈ 0.0050 M; water contributes negligibly."
+       ]
+      },
+      {
+       "title": "Take the logarithm",
+       "lines": [
+        "pH = −log(0.0050) = 2.30."
+       ]
+      }
+     ],
+     "mistake": "Calculating pOH and reporting it as pH.",
+     "remember": "For a strong monoprotic acid, hydronium molarity is approximately the acid molarity."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 2.3010299956639813,
+      "unit": "",
+      "tex": "2.3",
+      "part": null,
+      "symbol": "ph"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ph)",
+      "message": "'pH definition' (ph = -log(c/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.5",
+   "set": 1,
+   "tag": "C2.5",
+   "item": {
+    "variant": "C2.5",
+    "question": "An aqueous solution at 25°C has pH zero. Which statement about its acid–base nature follows from this value?",
+    "options": [
+     "It is neutral because zero pH means no acidity",
+     "It is acidic because hydronium activity is much greater than in neutral water",
+     "It is basic because the logarithm is zero",
+     "Its nature cannot be determined without knowing the solute"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "pH = −log a(H₃O⁺), so pH zero means hydronium activity is unity, not zero.",
+     "Neutral water at 25°C has pH 7. The much lower pH shows that the solution is acidic."
+    ],
+    "distractors": {
+     "1": "Neutrality at 25°C corresponds to pH 7, not to pH zero.",
+     "3": "A zero logarithmic pH corresponds to unit hydronium activity, not to basicity.",
+     "4": "The pH at a stated temperature is sufficient to classify the solution relative to neutral water."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Nature of a zero-pH solution",
+     "ask": "Classify the solution using its pH.",
+     "plan": "Interpret zero on a logarithmic scale and compare with neutrality at 25°C.",
+     "steps": [
+      {
+       "title": "Interpret zero pH",
+       "lines": [
+        "pH = −log a(H₃O⁺), so pH zero means hydronium activity is unity, not zero."
+       ]
+      },
+      {
+       "title": "Compare with neutral water",
+       "lines": [
+        "Neutral water at 25°C has pH 7. The much lower pH shows that the solution is acidic."
+       ]
+      }
+     ],
+     "mistake": "Confusing a zero logarithm with zero hydronium ions.",
+     "remember": "Zero pH is acidic; zero hydronium activity would not have a finite pH."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.6",
+   "set": 1,
+   "tag": "C2.6",
+   "item": {
+    "variant": "C2.6",
+    "question": "An aqueous NaOH solution contains 0.080 g NaOH per litre at 25°C. Its pH is approximately (molar mass of NaOH = 40.0 g mol⁻¹; log 2 = 0.30)",
+    "options": [
+     "2.70",
+     "12.9",
+     "12.3",
+     "11.3"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "NaOH dissociates completely, so [OH⁻] = (0.080/40.0) mol L⁻¹ = 0.0020 M.",
+     "pH = 14 + log[OH⁻] = 11.3."
+    ],
+    "distractors": {
+     "1": "This is pOH, obtained before subtracting from pKw.",
+     "2": "This treats 0.080 g L⁻¹ as 0.080 mol L⁻¹ and omits division by molar mass.",
+     "3": "This places the hydroxide concentration one power of ten too high."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.6",
+     "subject": "chemistry",
+     "question": "An aqueous NaOH solution contains 0.080 g NaOH per litre at 25°C. Its pH is approximately (molar mass of NaOH = 40.0 g mol⁻¹; log 2 = 0.30)",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "given",
+       "value": "0.080",
+       "unit": "g/L",
+       "quote": "0.080 g NaOH per litre"
+      },
+      {
+       "id": "mm",
+       "symbol": "mm",
+       "role": "given",
+       "value": "40.0",
+       "unit": "g/mol",
+       "quote": "40.0 g mol⁻¹"
+      },
+      {
+       "id": "oh",
+       "symbol": "oh",
+       "role": "intermediate",
+       "unit": "mol/L"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "pkw",
+       "symbol": "pkw",
+       "role": "constant",
+       "value": "14",
+       "unit": ""
+      },
+      {
+       "id": "ph",
+       "symbol": "ph",
+       "role": "find",
+       "unit": "",
+       "quote": "pH"
+      }
+     ],
+     "steps": [
+      {
+       "find": "oh",
+       "equation": "oh = rho/mm",
+       "law": "mass concentration to molarity"
+      },
+      {
+       "find": "ph",
+       "equation": "ph = pkw+log(oh/cs)",
+       "law": "water ionic product and pOH"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2.70",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "12.9",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "12.3",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "11.3",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ph"
+    },
+    "solution": {
+     "title": "Strong-base pH from concentration",
+     "ask": "Find the pH from the mass concentration of NaOH.",
+     "plan": "Convert mass per litre to molarity, then convert pOH to pH.",
+     "steps": [
+      {
+       "title": "Find hydroxide molarity",
+       "lines": [
+        "NaOH dissociates completely, so [OH⁻] = (0.080/40.0) mol L⁻¹ = 0.0020 M."
+       ]
+      },
+      {
+       "title": "Convert to pH",
+       "lines": [
+        "pH = 14 + log[OH⁻] = 11.3."
+       ]
+      }
+     ],
+     "mistake": "Using the mass concentration directly inside the logarithm.",
+     "remember": "Convert grams per litre to moles per litre before calculating pH."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 11.301029995663981,
+      "unit": "",
+      "tex": "11.3",
+      "part": null,
+      "symbol": "ph"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (oh)",
+      "message": "'mass concentration to molarity' (oh = rho/mm) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (ph)",
+      "message": "'water ionic product and pOH' (ph = pkw+log(oh/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.7",
+   "set": 1,
+   "tag": "C2.7",
+   "item": {
+    "variant": "C2.7",
+    "question": "An aqueous solution at 25°C has hydronium ion concentration 2.0 × 10⁻⁹ M. Its pOH is approximately (log 2 = 0.30)",
+    "options": [
+     "8.70",
+     "5.30",
+     "9.30",
+     "4.70"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "pH = −log(2.0 × 10⁻⁹) = 8.70.",
+     "pOH = 14 − pH = 5.30."
+    ],
+    "distractors": {
+     "1": "This is pH rather than the requested pOH.",
+     "3": "This adds log 2 to 9 and also reports the wrong logarithmic quantity.",
+     "4": "This reverses the sign of log 2 while calculating pOH."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.7",
+     "subject": "chemistry",
+     "question": "An aqueous solution at 25°C has hydronium ion concentration 2.0 × 10⁻⁹ M. Its pOH is approximately (log 2 = 0.30)",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "given",
+       "value": "2.0e-9",
+       "unit": "mol/L",
+       "quote": "2.0 × 10⁻⁹ M"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "pkw",
+       "symbol": "pkw",
+       "role": "constant",
+       "value": "14",
+       "unit": ""
+      },
+      {
+       "id": "poh",
+       "symbol": "poh",
+       "role": "find",
+       "unit": "",
+       "quote": "pOH"
+      }
+     ],
+     "steps": [
+      {
+       "find": "poh",
+       "equation": "poh = pkw+log(h/cs)",
+       "law": "water ionic product"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "8.70",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "5.30",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "9.30",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "4.70",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "poh"
+    },
+    "solution": {
+     "title": "pOH from hydronium concentration",
+     "ask": "Find pOH from the hydronium concentration.",
+     "plan": "Calculate pH and use pH + pOH = 14 at 25°C.",
+     "steps": [
+      {
+       "title": "Convert concentration to pH",
+       "lines": [
+        "pH = −log(2.0 × 10⁻⁹) = 8.70."
+       ]
+      },
+      {
+       "title": "Use the ionic product of water",
+       "lines": [
+        "pOH = 14 − pH = 5.30."
+       ]
+      }
+     ],
+     "mistake": "Stopping at the negative logarithm of hydronium concentration.",
+     "remember": "Hydronium directly gives pH; pOH follows from pKw."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "poh": {
+      "value": 5.301029995663981,
+      "unit": "",
+      "tex": "5.3",
+      "part": null,
+      "symbol": "poh"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (poh)",
+      "message": "'water ionic product' (poh = pkw+log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.8",
+   "set": 1,
+   "tag": "C2.8",
+   "item": {
+    "variant": "C2.8",
+    "question": "A 25.0 mL aqueous solution has pH 11.0. Approximately how many hydronium ions does it contain? (Avogadro constant = 6.02 × 10²³ mol⁻¹)",
+    "options": [
+     "1.51 × 10¹¹",
+     "1.51 × 10¹⁴",
+     "1.51 × 10¹⁹",
+     "1.51 × 10¹⁰"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "[H₃O⁺] = 10⁻¹¹ mol L⁻¹ and 25.0 mL = 0.0250 L.",
+     "N = [H₃O⁺]VNA = 1.51 × 10¹¹ hydronium ions."
+    ],
+    "distractors": {
+     "2": "This uses the numerical volume in mL as if it were in litres.",
+     "3": "This counts hydroxide ions at 25°C instead of hydronium ions.",
+     "4": "This loses a power of ten in the volume or the hydronium concentration."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.8",
+     "subject": "chemistry",
+     "question": "A 25.0 mL aqueous solution has pH 11.0. Approximately how many hydronium ions does it contain? (Avogadro constant = 6.02 × 10²³ mol⁻¹)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "vol",
+       "symbol": "vol",
+       "role": "given",
+       "value": "25.0",
+       "unit": "mL",
+       "quote": "25.0 mL"
+      },
+      {
+       "id": "ph",
+       "symbol": "ph",
+       "role": "given",
+       "value": "11.0",
+       "unit": "",
+       "quote": "pH 11.0"
+      },
+      {
+       "id": "na",
+       "symbol": "na",
+       "role": "given",
+       "value": "6.02e23",
+       "unit": "mol^-1",
+       "quote": "6.02 × 10²³ mol⁻¹"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "intermediate",
+       "unit": "mol/L"
+      },
+      {
+       "id": "count",
+       "symbol": "count",
+       "role": "find",
+       "unit": "",
+       "quote": "how many hydronium ions"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "h = cs*10^(-ph)",
+       "law": "pH definition"
+      },
+      {
+       "find": "count",
+       "equation": "count = h*vol*na",
+       "law": "Avogadro relation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.51e11",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.51e14",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.51e19",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1.51e10",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "count"
+    },
+    "solution": {
+     "title": "Ion count from pH and volume",
+     "ask": "Find the number of hydronium ions in the sample.",
+     "plan": "Convert pH to hydronium molarity, then multiply by volume and Avogadro constant.",
+     "steps": [
+      {
+       "title": "Obtain ion amount",
+       "lines": [
+        "[H₃O⁺] = 10⁻¹¹ mol L⁻¹ and 25.0 mL = 0.0250 L."
+       ]
+      },
+      {
+       "title": "Count the ions",
+       "lines": [
+        "N = [H₃O⁺]VNA = 1.51 × 10¹¹ hydronium ions."
+       ]
+      }
+     ],
+     "mistake": "Using hydroxide concentration because the solution is basic.",
+     "remember": "Basic solutions still contain hydronium ions; their number follows from pH."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "count": {
+      "value": 150500000000.0,
+      "unit": "",
+      "tex": "1.5\\times10^{11}",
+      "part": null,
+      "symbol": "count"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'pH definition' (h = cs*10^(-ph)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (count)",
+      "message": "'Avogadro relation' (count = h*vol*na) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.9",
+   "set": 1,
+   "tag": "C2.9",
+   "item": {
+    "variant": "C2.9",
+    "question": "At 25°C, 20.0 mL of 0.030 M HNO₃ is added to 280 mL of aqueous KNO₃. The resulting pH is approximately (log 2 = 0.30)",
+    "options": [
+     "2.70",
+     "7.00",
+     "1.52",
+     "3.00"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "K⁺ and NO₃⁻ do not appreciably hydrolyse, so the acid is diluted without being neutralized.",
+     "[H₃O⁺] = 0.030 × 20.0/(20.0 + 280) = 0.0020 M.",
+     "pH = −log[H₃O⁺] = 2.70."
+    ],
+    "distractors": {
+     "2": "KNO₃ is a neutral salt and supplies no hydroxide to neutralize HNO₃.",
+     "3": "This retains the original acid concentration and ignores dilution by the salt solution.",
+     "4": "This drops the coefficient in the final hydronium concentration before taking the logarithm."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e",
+     "3a84ebe1-1446-52a3-9261-5818f979bfc1"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.9",
+     "subject": "chemistry",
+     "question": "At 25°C, 20.0 mL of 0.030 M HNO₃ is added to 280 mL of aqueous KNO₃. The resulting pH is approximately (log 2 = 0.30)",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "va",
+       "symbol": "va",
+       "role": "given",
+       "value": "20.0",
+       "unit": "mL",
+       "quote": "20.0 mL"
+      },
+      {
+       "id": "ca",
+       "symbol": "ca",
+       "role": "given",
+       "value": "0.030",
+       "unit": "mol/L",
+       "quote": "0.030 M HNO₃"
+      },
+      {
+       "id": "vs",
+       "symbol": "vs",
+       "role": "given",
+       "value": "280",
+       "unit": "mL",
+       "quote": "280 mL"
+      },
+      {
+       "id": "vt",
+       "symbol": "vt",
+       "role": "intermediate",
+       "unit": "mL"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "intermediate",
+       "unit": "mol/L"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "ph",
+       "symbol": "ph",
+       "role": "find",
+       "unit": "",
+       "quote": "resulting pH"
+      }
+     ],
+     "steps": [
+      {
+       "find": "vt",
+       "equation": "vt = va+vs",
+       "law": "additive solution volumes"
+      },
+      {
+       "find": "h",
+       "equation": "h*vt = ca*va",
+       "law": "conservation of acid amount"
+      },
+      {
+       "find": "ph",
+       "equation": "ph = -log(h/cs)",
+       "law": "pH definition"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2.70",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "7.00",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.52",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3.00",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ph"
+    },
+    "solution": {
+     "title": "Strong acid diluted by neutral salt",
+     "ask": "Find the pH after adding acid to the neutral salt solution.",
+     "plan": "Conserve acid moles and divide by the combined solution volume.",
+     "steps": [
+      {
+       "title": "Check for neutralization",
+       "lines": [
+        "K⁺ and NO₃⁻ do not appreciably hydrolyse, so the acid is diluted without being neutralized."
+       ]
+      },
+      {
+       "title": "Calculate the diluted concentration",
+       "lines": [
+        "[H₃O⁺] = 0.030 × 20.0/(20.0 + 280) = 0.0020 M.",
+        "pH = −log[H₃O⁺] = 2.70."
+       ]
+      }
+     ],
+     "mistake": "Treating a neutral salt solution as a strong-base solution.",
+     "remember": "A nonhydrolysing salt dilutes a strong acid without consuming it."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ph": {
+      "value": 2.6989700043360187,
+      "unit": "",
+      "tex": "2.7",
+      "part": null,
+      "symbol": "ph"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (vt)",
+      "message": "'additive solution volumes' (vt = va+vs) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'conservation of acid amount' (h*vt = ca*va) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (ph)",
+      "message": "'pH definition' (ph = -log(h/cs)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.10",
+   "set": 1,
+   "tag": "C2.10",
+   "item": {
+    "variant": "C2.10",
+    "question": "Equal volumes of three strong monoprotic acid solutions with pH 2.0, 3.0 and 3.0 are mixed at 25°C. The hydronium concentration of the mixture is approximately",
+    "options": [
+     "1.20 × 10⁻² M",
+     "1.00 × 10⁻³ M",
+     "4.00 × 10⁻³ M",
+     "2.15 × 10⁻³ M"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The three hydronium concentrations are 10⁻², 10⁻³ and 10⁻³ M.",
+     "[H₃O⁺]mix = (10⁻² + 10⁻³ + 10⁻³)/3 = 4.00 × 10⁻³ M."
+    ],
+    "distractors": {
+     "1": "This adds concentrations but omits division by the threefold total volume.",
+     "2": "This ignores the hydronium supplied by the solution of lowest pH.",
+     "4": "This averages pH values before converting back to concentration."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.10",
+     "subject": "chemistry",
+     "question": "Equal volumes of three strong monoprotic acid solutions with pH 2.0, 3.0 and 3.0 are mixed at 25°C. The hydronium concentration of the mixture is approximately",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "pa",
+       "symbol": "pa",
+       "role": "given",
+       "value": "2.0",
+       "unit": "",
+       "quote": "pH 2.0"
+      },
+      {
+       "id": "pb",
+       "symbol": "pb",
+       "role": "given",
+       "value": "3.0",
+       "unit": "",
+       "quote": "3.0 and"
+      },
+      {
+       "id": "pc",
+       "symbol": "pc",
+       "role": "given",
+       "value": "3.0",
+       "unit": "",
+       "quote": "and 3.0"
+      },
+      {
+       "id": "cs",
+       "symbol": "cs",
+       "role": "constant",
+       "value": "1",
+       "unit": "mol/L"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "find",
+       "unit": "mol/L",
+       "quote": "hydronium concentration of the mixture"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "h = cs*(10^(-pa)+10^(-pb)+10^(-pc))/3",
+       "law": "equal-volume ion balance"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.20e-2",
+       "unit": "mol/L"
+      },
+      {
+       "label": "b",
+       "value": "1.00e-3",
+       "unit": "mol/L"
+      },
+      {
+       "label": "c",
+       "value": "4.00e-3",
+       "unit": "mol/L"
+      },
+      {
+       "label": "d",
+       "value": "2.15e-3",
+       "unit": "mol/L"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Mixing strong acids",
+     "ask": "Find the hydronium concentration after mixing.",
+     "plan": "Add hydronium amounts; equal volumes make the final concentration their arithmetic mean.",
+     "steps": [
+      {
+       "title": "Convert each pH",
+       "lines": [
+        "The three hydronium concentrations are 10⁻², 10⁻³ and 10⁻³ M."
+       ]
+      },
+      {
+       "title": "Average concentrations for equal volumes",
+       "lines": [
+        "[H₃O⁺]mix = (10⁻² + 10⁻³ + 10⁻³)/3 = 4.00 × 10⁻³ M."
+       ]
+      }
+     ],
+     "mistake": "Averaging the pH values rather than the ion concentrations.",
+     "remember": "pH is logarithmic; mix solutions by ion amounts before taking logarithms."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.004,
+      "unit": "mol/L",
+      "tex": "0.004",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'equal-volume ion balance' (h = cs*(10^(-pa)+10^(-pb)+10^(-pc))/3) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.11",
+   "set": 1,
+   "tag": "C2.11",
+   "item": {
+    "variant": "C2.11",
+    "question": "At 25°C, P, Q, R and S are 0.020 M solutions of HClO₄, NaOH, KBr and propanoic acid respectively. Their increasing order of pH is",
+    "options": [
+     "P < R < S < Q",
+     "Q < R < S < P",
+     "S < P < R < Q",
+     "P < S < R < Q"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "HClO₄ is a strong monoprotic acid; propanoic acid is weak. Equal molarity gives pH(P) < pH(S).",
+     "KBr is neutral at 25°C and NaOH is basic. The increasing order is P < S < R < Q."
+    ],
+    "distractors": {
+     "1": "Propanoic acid is acidic, so its pH lies below that of neutral KBr.",
+     "2": "This places the strong base at the lowest pH and the strong acid at the highest pH.",
+     "3": "At equal molarity, weak propanoic acid has less hydronium and higher pH than strong HClO₄."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Ordering pH across solution types",
+     "ask": "Rank the four solutions in increasing pH.",
+     "plan": "Compare ionization of the acids, neutrality of the salt and hydroxide from the base.",
+     "steps": [
+      {
+       "title": "Order the acids",
+       "lines": [
+        "HClO₄ is a strong monoprotic acid; propanoic acid is weak. Equal molarity gives pH(P) < pH(S)."
+       ]
+      },
+      {
+       "title": "Place salt and base",
+       "lines": [
+        "KBr is neutral at 25°C and NaOH is basic. The increasing order is P < S < R < Q."
+       ]
+      }
+     ],
+     "mistake": "Assuming equally concentrated strong and weak acids have equal pH.",
+     "remember": "At equal concentration, stronger acid ionization gives lower pH."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.12",
+   "set": 1,
+   "tag": "C2.12",
+   "item": {
+    "variant": "C2.12",
+    "question": "Two aqueous solutions P and Q have pH 3.0 and 6.0 respectively. What is the ratio of hydronium ion concentrations, [H₃O⁺]P/[H₃O⁺]Q?",
+    "options": [
+     "2.00",
+     "1.00 × 10³",
+     "1.00 × 10⁻³",
+     "3.00"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "[H₃O⁺]P/[H₃O⁺]Q = 10^(−pHP)/10^(−pHQ) = 10^(pHQ − pHP).",
+     "The pH difference is 6.0 − 3.0, so [H₃O⁺]P/[H₃O⁺]Q = 1.00 × 10³."
+    ],
+    "distractors": {
+     "1": "This divides the pH values instead of comparing the corresponding hydronium concentrations.",
+     "3": "This reverses the requested concentration ratio; P has the lower pH and greater hydronium concentration.",
+     "4": "This reports the pH difference instead of raising ten to that difference."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.12",
+     "subject": "chemistry",
+     "question": "Two aqueous solutions P and Q have pH 3.0 and 6.0 respectively. What is the ratio of hydronium ion concentrations, [H₃O⁺]P/[H₃O⁺]Q?",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "pp",
+       "symbol": "pp",
+       "role": "given",
+       "value": "3.0",
+       "unit": "",
+       "quote": "pH 3.0"
+      },
+      {
+       "id": "pq",
+       "symbol": "pq",
+       "role": "given",
+       "value": "6.0",
+       "unit": "",
+       "quote": "6.0 respectively"
+      },
+      {
+       "id": "ratio",
+       "symbol": "ratio",
+       "role": "find",
+       "unit": "",
+       "quote": "ratio of hydronium ion concentrations"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ratio",
+       "equation": "ratio = 10^(pq-pp)",
+       "law": "pH definition"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2.00",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.00e3",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.00e-3",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3.00",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ratio"
+    },
+    "solution": {
+     "title": "Relative acidity from pH difference",
+     "ask": "Find the hydronium concentration ratio.",
+     "plan": "Convert the pH difference to a power of ten in the correct direction.",
+     "steps": [
+      {
+       "title": "Use the pH definition",
+       "lines": [
+        "[H₃O⁺]P/[H₃O⁺]Q = 10^(−pHP)/10^(−pHQ) = 10^(pHQ − pHP)."
+       ]
+      },
+      {
+       "title": "Evaluate the ratio",
+       "lines": [
+        "The pH difference is 6.0 − 3.0, so [H₃O⁺]P/[H₃O⁺]Q = 1.00 × 10³."
+       ]
+      }
+     ],
+     "mistake": "Treating pH as a linear measure of concentration.",
+     "remember": "Lower pH means greater hydronium concentration; each pH unit gives a factor of ten."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 1000.0,
+      "unit": "",
+      "tex": "1000",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'pH definition' (ratio = 10^(pq-pp)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.13",
+   "set": 1,
+   "tag": "C2.13",
+   "item": {
+    "variant": "C2.13",
+    "question": "Consider the statements:\nI. Pure water is acidic at a temperature where pKw = 13.\nII. Aqueous sodium propanoate is basic at 25°C.\nIII. Complete neutralization of CH₃COOH by NaOH gives pH 7 at 25°C.\nWhich are correct?",
+    "options": [
+     "I and II only",
+     "II and III only",
+     "II only",
+     "I and III only"
+    ],
+    "answer": 3,
+    "nature": "statements",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For pure water, pH = pKw/2 but [H₃O⁺] = [OH⁻], so it remains neutral: I is false.",
+     "Propanoate is the conjugate base of a weak acid and produces OH⁻ by hydrolysis: II is true.",
+     "The stoichiometric product is sodium acetate; CH₃COO⁻ hydrolyses to produce OH⁻, so the pH exceeds 7: III is false. Only II is correct."
+    ],
+    "distractors": {
+     "1": "Pure water remains neutral because its hydronium and hydroxide concentrations are equal, even when pKw differs from 14.",
+     "2": "Complete neutralization leaves sodium acetate, whose anion hydrolysis makes the solution basic.",
+     "4": "Pure water remains neutral, and acetate hydrolysis makes the neutralized acetic-acid solution basic."
+    },
+    "chunk_ids": [
+     "e0b4888e-6813-58e2-88b9-4ef556b1f2ca",
+     "8c1ace90-9483-52c7-8dd9-6ad84bb0b4c0",
+     "c95d6507-8b89-53f8-870b-f67659d62d28",
+     "d0cf41c7-990b-589e-9d20-156a7fd0d2d1",
+     "c6605f09-eac1-5411-8715-a3204e51191f",
+     "cc99f365-cc06-5ff2-b48d-b9dbb40d1bbd",
+     "a7f3a6cc-e369-5f85-b64a-8bba4884a551",
+     "3b04283a-73ee-5541-b103-8f8b851b7fb1",
+     "ea44ff29-eb9c-5df3-bed3-520f28ac27aa",
+     "7fc395de-39b0-5e1c-80b1-7c6d7a1cadb4",
+     "34f72b40-7980-54d5-a1d6-79c0e737d76e",
+     "3a84ebe1-1446-52a3-9261-5818f979bfc1",
+     "a67b7e5b-80db-5eea-87fa-883064b8530a"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "pH, hydrolysis and temperature statements",
+     "ask": "Select the correct statements about pH and hydrolysis.",
+     "plan": "Separate temperature-dependent neutrality from salt hydrolysis after neutralization.",
+     "steps": [
+      {
+       "title": "Assess pure water and propanoate",
+       "lines": [
+        "For pure water, pH = pKw/2 but [H₃O⁺] = [OH⁻], so it remains neutral: I is false.",
+        "Propanoate is the conjugate base of a weak acid and produces OH⁻ by hydrolysis: II is true."
+       ]
+      },
+      {
+       "title": "Assess the neutralization product",
+       "lines": [
+        "The stoichiometric product is sodium acetate; CH₃COO⁻ hydrolyses to produce OH⁻, so the pH exceeds 7: III is false. Only II is correct."
+       ]
+      }
+     ],
+     "mistake": "Assuming complete neutralization always makes a solution neutral.",
+     "remember": "Neutralization fixes stoichiometry; hydrolysis determines the final acid–base nature."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
   }
  ],
  "usage": []
