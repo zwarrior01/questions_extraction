@@ -129,26 +129,26 @@
    "tag": "A1.3",
    "item": {
     "variant": "A1.3",
-    "question": "A 40 mL blood sample contains 55% plasma by volume. What is its plasma volume?",
+    "question": "In a healthy adult with 5 L of blood, the approximate plasma volume is:",
     "options": [
-     "55 mL",
-     "22 mL",
-     "18 mL",
-     "40 mL"
+     "2.25 L",
+     "2.75 L",
+     "4.55 L",
+     "5.00 L"
     ],
     "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "V_plasma = V_blood × fraction.",
-     "Substitution gives 22 mL.",
-     "22 mL"
+     "Plasma constitutes approximately 55% of normal blood by volume; formed elements constitute approximately 45%.",
+     "V_plasma = V_blood × 55/100 = 5 × 55/100 L.",
+     "2.75 L"
     ],
     "distractors": {
-     "1": "This mistakes a percentage for a volume.",
-     "3": "This uses the complementary formed-element percentage.",
-     "4": "This treats the entire blood sample as plasma."
+     "1": "This uses the approximately 45% formed-element fraction instead of the plasma fraction.",
+     "3": "This applies the approximately 91% water content of plasma to the entire blood volume.",
+     "4": "This treats the entire blood volume as plasma and ignores formed elements."
     },
     "chunk_ids": [
      "8a2ee0f3-4774-54db-a501-cdeec6b5579f",
@@ -159,29 +159,29 @@
      "schema": "wsp-1",
      "id": "A1.3",
      "subject": "biology",
-     "question": "A 40 mL blood sample contains 55% plasma by volume. What is its plasma volume?",
+     "question": "In a healthy adult with 5 L of blood, the approximate plasma volume is:",
      "unit_mode": "si",
+     "figure": null,
      "quantities": [
       {
        "id": "V",
        "symbol": "V",
-       "unit": "mL",
+       "unit": "L",
        "role": "given",
-       "value": "40",
-       "quote": "40 mL"
+       "value": "5",
+       "quote": "5 L"
       },
       {
        "id": "f",
        "symbol": "f",
        "unit": "%",
-       "role": "given",
-       "value": "55",
-       "quote": "55%"
+       "role": "constant",
+       "value": "55"
       },
       {
        "id": "Vp",
-       "symbol": "Vp",
-       "unit": "mL",
+       "symbol": "V_p",
+       "unit": "L",
        "role": "find",
        "quote": "plasma volume"
       }
@@ -192,63 +192,62 @@
        "equation": "Vp = V*f"
       }
      ],
-     "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "55",
-       "unit": "mL"
+       "value": "2.25",
+       "unit": "L"
       },
       {
        "label": "b",
-       "value": "22",
-       "unit": "mL"
+       "value": "2.75",
+       "unit": "L"
       },
       {
        "label": "c",
-       "value": "18",
-       "unit": "mL"
+       "value": "4.55",
+       "unit": "L"
       },
       {
        "label": "d",
-       "value": "40",
-       "unit": "mL"
+       "value": "5.00",
+       "unit": "L"
       }
      ],
      "answer_for_options": "Vp"
     },
     "solution": {
-     "title": "Plasma volume",
-     "ask": "Determine plasma volume.",
-     "plan": "Identify the given quantities and solve the defining relation in consistent units.",
+     "title": "Plasma fraction of whole blood",
+     "ask": "Find the approximate plasma volume in 5 L of normal blood.",
+     "plan": "Recall the normal plasma fraction and apply it to the total blood volume.",
      "steps": [
       {
-       "title": "Recall the principle",
+       "title": "Recall blood composition",
        "lines": [
-        "V_plasma = V_blood × fraction."
+        "Plasma constitutes approximately 55% of normal blood by volume; formed elements constitute approximately 45%."
        ]
       },
       {
-       "title": "Apply it",
+       "title": "Calculate the plasma volume",
        "lines": [
-        "Substitution gives 22 mL.",
-        "22 mL"
+        "V_plasma = V_blood × 55/100 = 5 × 55/100 L.",
+        "2.75 L"
        ]
       }
      ],
-     "mistake": "Using the formed-element fraction.",
-     "remember": "A component volume equals the total volume multiplied by its volume fraction."
+     "mistake": "Using the formed-element fraction or the water fraction within plasma for the whole blood volume.",
+     "remember": "The plasma fraction refers to whole blood; the water fraction refers to plasma alone."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "Vp": {
-      "value": 22.0,
-      "unit": "mL",
-      "tex": "22",
+      "value": 2.75,
+      "unit": "L",
+      "tex": "2.75",
       "part": null,
-      "symbol": "Vp"
+      "symbol": "V_p"
      }
     },
     "chosen": "b",

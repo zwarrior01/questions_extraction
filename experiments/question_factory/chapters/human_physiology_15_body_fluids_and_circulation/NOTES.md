@@ -125,3 +125,10 @@ No new factory issue remains unresolved. The previous note about the existing EC
 # Review correction — 30 November 2026
 
 - Corrected C4.4 terminology from “pacesetter” to “pacemaker” in the stem and aligned solution wording with the NCERT designation of the SA node. C4 check and chapter finalization passed; no blind pack, render or export was run.
+
+# Exam-realism corrections — 30 November 2026
+
+- Rewrote C2.2, B1.3, C3.3, A1.3, E2.3, D2.1, E4.1, A4.4, C3.7, E3.4 and D5.1 using the supplied exam profile and references. Removed leading contrasts, explanatory options, artificial clinical framing and implausible distractors; refreshed keys, explanations and worked solutions.
+- Preserved variant IDs, nature, difficulty and chunk metadata, and left all other draft items unchanged. C3.7 now identifies the valveless pulmonary venous entry without myocardial-sleeve physiology. E3.4 retains the calcium–contractile-force relationship with parallel options and no laboratory setup.
+- A1.3 retains its plasma-volume skill but requires recall of the normal plasma fraction. D5.1 uses standard cycle durations and the interval from dub to the next lub. Updated both numerical plans; the wordless solver verified 2.75 L and 0.5 s, respectively.
+- All ten affected level checks pass (41/41 items). Chapter finalization passes: **92 items, 0 fail after shuffling**. No disputes or unresolved factory issues from this correction round. No git command, blind pack, render or export was run.
