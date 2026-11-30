@@ -123,50 +123,59 @@
    "tag": "C3.3-s2",
    "item": {
     "variant": "C3.3",
-    "question": "At constant temperature T and pressure, a process has ΔH=−x and ΔS_system=−y, with x,y>0. For the process to be spontaneous, the condition is",
+    "question": "An exothermic reaction has ΔS < 0. At constant temperature T and pressure, the entropy of the universe increases when:",
     "options": [
-     "x > Ty",
-     "x < Ty",
-     "x = Ty",
-     "The signs alone guarantee spontaneity"
+     "T < ΔH/ΔS",
+     "T > ΔH/ΔS",
+     "T = ΔH/ΔS",
+     "T < −ΔH/ΔS"
     ],
     "answer": 1,
     "nature": "concept",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "The surroundings receive heat x at temperature T, so ΔS_surroundings = x/T.",
-     "For spontaneity, ΔS_total = x/T − y > 0, requiring x > Ty. Equivalently, ΔG = −x + Ty < 0 requires x > Ty."
+     "At constant pressure, the surroundings gain entropy ΔSₛᵤᵣᵣ = −ΔH/T.",
+     "The entropy of the universe increases if ΔS − ΔH/T > 0, or TΔS > ΔH.",
+     "Since ΔS < 0, division reverses the inequality: T < ΔH/ΔS."
     ],
     "distractors": {
-     "2": "This makes ΔG positive.",
-     "3": "This gives ΔG=0, the limiting equilibrium condition.",
-     "4": "A negative enthalpy does not ensure spontaneity when entropy decreases."
+     "2": "Dividing TΔS > ΔH by the negative ΔS reverses the inequality; the required temperatures lie below the ratio.",
+     "3": "Equality gives zero entropy change for the universe, not a positive change.",
+     "4": "Both ΔH and ΔS are negative, so −ΔH/ΔS is negative and this condition allows no positive absolute temperature."
     },
     "chunk_ids": [
      "b20a282c-ad3c-5b52-9e4c-f31c065afd12",
      "6f0aa245-f33d-5be2-b801-1ad3b1f78e69"
     ],
     "solution": {
-     "title": "Heat reservoir balance",
-     "ask": "Find the condition for the process to be spontaneous.",
-     "plan": "Add system entropy loss to the heat reservoir’s entropy gain.",
+     "title": "Entropy balance with the surroundings",
+     "ask": "Find the temperature condition for a positive entropy change of the universe.",
+     "plan": "Add the reaction entropy to the surroundings’ entropy gain and use the negative sign of ΔS.",
      "steps": [
       {
-       "title": "Reason about the process",
+       "title": "Find the surroundings’ entropy change",
        "lines": [
-        "The surroundings receive heat x at temperature T, so ΔS_surroundings = x/T."
+        "The exothermic reaction releases heat −ΔH to the surroundings at temperature T.",
+        "Thus ΔSₛᵤᵣᵣ = −ΔH/T."
        ]
       },
       {
-       "title": "Apply the relation",
+       "title": "Require an increase for the universe",
        "lines": [
-        "For spontaneity, ΔS_total = x/T − y > 0, requiring x > Ty. Equivalently, ΔG = −x + Ty < 0 requires x > Ty."
+        "ΔSᵤₙᵢᵥ = ΔS − ΔH/T > 0 gives TΔS > ΔH."
+       ]
+      },
+      {
+       "title": "Use the entropy sign",
+       "lines": [
+        "Dividing by ΔS < 0 reverses the inequality.",
+        "Therefore T < ΔH/ΔS."
        ]
       }
      ],
-     "mistake": "A decrease in system entropy can be outweighed by surroundings.",
-     "remember": "At fixed T,p, ΔG < 0 and ΔS_universe > 0 express the same feasibility condition when only volume work occurs."
+     "mistake": "Dividing an inequality by a negative entropy change reverses its direction.",
+     "remember": "A reaction can lower its own entropy while increasing the entropy of the universe."
     },
     "plan": null
    },

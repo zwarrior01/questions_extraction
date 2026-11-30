@@ -84,3 +84,9 @@
 - B2.1 now has downward arrowheads on all three transitions and a question mark on the unknown step. Replaced B5.3 with a new symbolic dilution/Kirchhoff question that explicitly includes added water among the reactants. B4.2 specifies formation from gaseous Br₂ rather than assigning a standard formation enthalpy to that nonstandard reference state.
 - E1.1 consistently uses 300 K in the stem, options and solution: changing everything to 298 K duplicated set 1's numbers and failed the required similarity check. The final 300 K version passes and resolves the temperature mismatch.
 - All 15 changed set 2 levels pass; finalization reports 126 items and 0 failures after shuffling. No outstanding issues or disputes. No git, blind pack, render or export commands were run.
+
+## Set 2 exam-style repairs (2026-11-30)
+
+- Rewrote B1.2-s2, B3.4-s2, B4.3-s2, B5.3-s2, C1.3-s2, C3.3-s2 and D3.1-s2 after reviewing CODEX_FACTORY.md, PROFILE.md and local exam references; retained their variants, skills, conceptual nature and difficulty.
+- Standardised thermodynamic symbols and units; replaced gaseous NaCl with covalent HCl; stated the dissolution entropy assumption; made options parallel; replaced the circular slow-reaction answer with activation-energy reasoning; expressed coupling through stoichiometric moles of ATP. Updated explanations, worked solutions and distractors throughout.
+- All seven specified level checks with --set 2 passed. Finalization: 126 items, 0 fail after shuffling. No disputes or unresolved factory issues. No git, blind pack, render or export commands run.
