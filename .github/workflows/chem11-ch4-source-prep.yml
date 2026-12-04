@@ -1,0 +1,43 @@
+name: Chemistry 11 Chapter 4 source prep
+on:
+  push:
+    branches:
+      - feature/chem11-ch4-source-prep
+    paths:
+      - .github/workflows/chem11-ch4-source-prep.yml
+      - experiments/textbook_prep/**
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/chem11-ch4-source-prep.yml
+      - experiments/textbook_prep/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline extraction libraries
+        run: python -m pip install 'pymupdf>=1.24,<2' 'requests>=2.31,<3'
+      - name: Test extraction utilities (synthetic PDF)
+        run: python -m unittest discover -s experiments/textbook_prep -p 'test_*.py' -v
+      - name: Download chapter and prepare review candidates
+        run: |
+          python experiments/textbook_prep/chem11_ch4.py \
+            --url https://ncert.nic.in/textbook/pdf/kech104.pdf \
+            --out "$RUNNER_TEMP/chem11-ch4-review"
+      - name: Upload private review artifact (expires after 7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chem11-ch4-review
+          path: ${{ runner.temp }}/chem11-ch4-review/
+          retention-days: 7
+          if-no-files-found: warn

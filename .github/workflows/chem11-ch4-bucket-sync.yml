@@ -1,0 +1,36 @@
+name: Chemistry 11 Ch4 — upload textbook crops
+on:
+  push:
+    branches:
+      - feature/chem11-ch4-source-prep
+    paths:
+      - .github/workflows/chem11-ch4-bucket-sync.yml
+      - experiments/textbook_prep/chem11_ch4_bucket_sync.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install extraction dependencies
+        run: python -m pip install 'pymupdf>=1.24,<2' 'requests>=2.31,<3'
+      - name: Download source and extract crop candidates
+        run: python experiments/textbook_prep/chem11_ch4.py --url https://ncert.nic.in/textbook/pdf/kech104.pdf --out "${{ runner.temp }}/chem11-ch4-sync"
+      - name: Upload, verify, and register all 30 candidates
+        run: python experiments/textbook_prep/chem11_ch4_bucket_sync.py "${{ runner.temp }}/chem11-ch4-sync"
+      - name: Archive verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chem11-ch4-bucket-sync-report
+          path: ${{ runner.temp }}/chem11-ch4-sync/bucket_sync_report.json
+          retention-days: 7
+          if-no-files-found: warn
